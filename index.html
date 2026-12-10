@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="9183b8debce6de1e73deecdc174d7c3f7709ff26b6afc0489ea7b5d465f5c037">
+  <meta name="app-build" content="28c1a22ed8f42f087916648baa9f913deea455e4b364b2d3599d3e9af1c52632">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -130,6 +130,23 @@
     html[data-theme="blueprint"] { --bg:#061423; --card:#0b2036; --card2:#071829; --surface:#123049; --surface2:#0a1d30; --border:#1c4566; --text:#e8f6ff; --muted:#93b6cd; --accent:#38bdf8; --accent2:#22d3ee; --accentText:#7dd3fc; --accentSoft:rgba(56,189,248,.14); --accentBorder:rgba(56,189,248,.42); --glow:rgba(56,189,248,.12); }
     html[data-theme="dots"] { --bg:#0b0912; --card:#171226; --card2:#0f0b1b; --surface:#241a3a; --surface2:#120d1f; --border:#33254d; --text:#f5f0ff; --muted:#b0a1c9; --accent:#a78bfa; --accent2:#f472b6; --accentText:#c4b5fd; --accentSoft:rgba(167,139,250,.16); --accentBorder:rgba(167,139,250,.44); --glow:rgba(167,139,250,.14); }
     html[data-theme="hex"] { --bg:#08120c; --card:#0f2016; --card2:#091910; --surface:#163023; --surface2:#0b1d13; --border:#1f4530; --text:#ecfdf5; --muted:#95bda9; --accent:#34d399; --accent2:#a3e635; --accentText:#6ee7b7; --accentSoft:rgba(52,211,153,.16); --accentBorder:rgba(52,211,153,.44); --glow:rgba(52,211,153,.14); }
+
+    /* ===================== v2.11 : thème clair ===================== */
+    html[data-theme="clair"] { --bg:#f5f7fb; --card:#ffffff; --card2:#eef2f8; --surface:#e4ebf4; --surface2:#f1f5fa; --border:#ccd7e5; --text:#0f172a; --muted:#475569; --accent:#0284c7; --accent2:#2563eb; --accentText:#0369a1; --accentSoft:rgba(2,132,199,.12); --accentBorder:rgba(2,132,199,.40); --glow:rgba(2,132,199,.18); }
+    html[data-theme="clair"] .text-white,
+    html[data-theme="clair"] [class*="text-slate-1"],
+    html[data-theme="clair"] [class*="text-slate-2"],
+    html[data-theme="clair"] [class*="text-slate-3"] { color:#0f172a !important; }
+    html[data-theme="clair"] [class*="text-slate-4"],
+    html[data-theme="clair"] [class*="text-slate-5"],
+    html[data-theme="clair"] [class*="text-slate-6"] { color:#475569 !important; }
+    html[data-theme="clair"] [class*="text-amber-3"],
+    html[data-theme="clair"] [class*="text-emerald-3"],
+    html[data-theme="clair"] [class*="text-rose-3"],
+    html[data-theme="clair"] [class*="text-violet-3"],
+    html[data-theme="clair"] [class*="text-fuchsia-3"] { filter: brightness(.72) saturate(1.15); }
+    html[data-theme="clair"] .card-glow { box-shadow: 0 10px 28px -14px rgba(15,23,42,.28), 0 0 0 1px var(--glow) !important; }
+    html[data-theme="clair"] ::selection { color: #ffffff; }
 
     html[data-theme="carbon"] body::after,
     html[data-theme="blueprint"] body::after,
@@ -1526,7 +1543,7 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.10.0</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.11.0</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
@@ -1542,11 +1559,19 @@
           <span id="log-count" class="text-xs font-extrabold text-cyan-400">0</span>
         </div>
         <p class="text-[11px] text-slate-400 leading-relaxed" data-i18n="logHint">Chaque action (clic, réglage, erreur, action automatique) est écrite sur une ligne, avec la date et l’heure. Le journal repart à zéro à chaque lancement.</p>
+        <!-- v2.11 : filtre et aperçu du journal -->
+        <input id="log-filter" type="search" autocomplete="off" data-log-skip="1" placeholder="Filtrer le journal…" class="w-full mt-2 px-3 py-1.5 rounded-lg bg-[#131a2a] text-[11px] text-white placeholder-slate-600 border border-slate-700 focus:outline-none focus:border-cyan-500" />
+        <pre id="log-preview" class="mt-1.5 max-h-40 overflow-y-auto rounded-lg bg-[#0b0f19] border border-slate-800 p-2 text-[10px] leading-snug text-slate-400 whitespace-pre-wrap break-words"></pre>
         <div class="grid grid-cols-2 gap-1.5 mt-2">
           <button id="btn-log-send" type="button" class="col-span-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-[11px] font-bold transition active:scale-95" data-i18n="logSend">Envoyer les logs sur GitHub</button>
           <button id="btn-log-copy" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="logCopy">Copier</button>
           <button id="btn-log-download" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="logDownload">Télécharger</button>
+          <button id="btn-log-clear" type="button" class="col-span-2 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="logClear">Effacer le journal</button>
         </div>
+        <label class="flex items-center gap-2 mt-2 text-[11px] text-slate-400 leading-snug">
+          <input id="log-autosend" type="checkbox" data-log-skip="1" class="w-4 h-4 accent-cyan-500 shrink-0" />
+          <span data-i18n="logAutoSend">Envoyer le journal tout seul quand je quitte l'appli (jeton requis)</span>
+        </label>
         <div class="mt-2">
           <label for="log-token" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1" data-i18n="logTokenLabel">Jeton GitHub</label>
           <input id="log-token" type="password" autocomplete="off" spellcheck="false" data-log-skip="1" placeholder="ghp_…" class="w-full bg-[#131a2a] text-xs text-white placeholder-slate-600 px-3 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500" />
@@ -1578,7 +1603,7 @@
       </div>
       <div id="legal-body" class="legal-doc"></div>
       <p id="legal-lang-note" class="text-[11px] text-slate-500 mt-3"></p>
-      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.8.1 · 2026-12-10</p>
+      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.11.0 · 2026-12-10</p>
     </div>
   </div>
 
@@ -1644,7 +1669,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.10.0';
+    const APP_VERSION = '2.11.0';
     const APP_UPDATED = '2026-12-10';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2007,9 +2032,12 @@
     function updCollectBackup() {
       const data = { app: 'SciScroll', v: 1, ts: Date.now(), version: APP_VERSION, patch: updReadJson(UPD.patchKey), channel: updReadJson(UPD.channelKey), entries: {} };
       try {
+        // v2.11 : les secrets ne partent jamais dans un fichier de sauvegarde.
+        const secretKeys = [STORAGE_KEYS.API_KEY, STORAGE_KEYS.KEYS, 'sciscroll.log.token'];
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
           if (!key || key === UPD.patchKey || key === UPD.prevKey) continue;
+          if (secretKeys.indexOf(key) >= 0) continue;
           data.entries[key] = localStorage.getItem(key);
         }
       } catch (e) {}
@@ -2238,6 +2266,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.11.0', d: '2026-12-10', k: 'clNext' },
       { v: '2.10.0', d: '2026-12-10', k: 'clNew' },
       { v: '2.8.0', d: '2026-12-09', k: 'cl150' },
       { v: '2.7.0', d: '2026-12-09', k: 'cl149' },
@@ -2306,7 +2335,8 @@
       { id: 'carbon', key: 'themeCarbon', c1: '#475569', c2: '#94a3b8', pattern: true },
       { id: 'blueprint', key: 'themeBlueprint', c1: '#0ea5e9', c2: '#22d3ee', pattern: true },
       { id: 'dots', key: 'themeDots', c1: '#a78bfa', c2: '#f472b6', pattern: true },
-      { id: 'hex', key: 'themeHex', c1: '#34d399', c2: '#a3e635', pattern: true }
+      { id: 'hex', key: 'themeHex', c1: '#34d399', c2: '#a3e635', pattern: true },
+      { id: 'clair', key: 'themeClair', c1: '#0284c7', c2: '#2563eb' }
     ];
 
     const LANGUAGES = [
@@ -2392,10 +2422,13 @@
         surpriseTitle: 'Carte surprise', surpriseHint: 'Ouvre une carte déjà enregistrée, au hasard.', surpriseGo: 'Ouvrir', surpriseEmpty: 'Aucune carte en mémoire pour le moment.',
         logTitle: 'Journal des actions', logHint: 'Chaque action (clic, réglage, erreur, action automatique) est écrite sur une ligne, avec la date et l’heure. Le journal repart à zéro à chaque lancement.',
         logSend: 'Envoyer les logs sur GitHub', logSending: 'Envoi en cours…', logSent: 'Logs en ligne : {name}',
+        logClear: 'Effacer le journal', logCleared: 'Journal effacé.', logPreviewEmpty: 'Aucune ligne pour ce filtre.',
+        logAutoSend: 'Envoyer le journal tout seul quand je quitte l’appli (jeton requis)', logAutoSent: 'Journal envoyé en arrière-plan.',
         logSendFail: 'Envoi impossible : {error}', logCopy: 'Copier', logDownload: 'Télécharger', logDownloaded: 'Fichier de log téléchargé.',
         logTokenLabel: 'Jeton GitHub', logTokenHint: 'Le jeton reste sur cet appareil, jamais dans le fichier publié. Il lui faut le droit « Contents : Read and write » sur le dépôt.',
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
-        clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.'
+        clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
+        clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.'
       },
       en: {
         navTools: 'Tools', toolsTitle: 'Tools & progress', toolProgress: 'Progress', toolBalance: 'Balancer', toolLab: 'Lab',
@@ -2443,10 +2476,13 @@
         surpriseTitle: 'Surprise card', surpriseHint: 'Open a random saved card.', surpriseGo: 'Open', surpriseEmpty: 'No card saved yet.',
         logTitle: 'Action log', logHint: 'Each action (click, setting, error, automatic action) gets one line with the date and the time. The log starts empty at every launch.',
         logSend: 'Send the logs to GitHub', logSending: 'Sending…', logSent: 'Logs online: {name}',
+        logClear: 'Clear the log', logCleared: 'Log cleared.', logPreviewEmpty: 'No line matches this filter.',
+        logAutoSend: 'Send the log by itself when I leave the app (token needed)', logAutoSent: 'Log sent in the background.',
         logSendFail: 'Send failed: {error}', logCopy: 'Copy', logDownload: 'Download', logDownloaded: 'Log file downloaded.',
         logTokenLabel: 'GitHub token', logTokenHint: 'The token stays on this device, never in the published file. It needs the “Contents: Read and write” right on the repository.',
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
-        clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.'
+        clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
+        clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.'
       }
     };
 
@@ -2480,6 +2516,8 @@
     }
 
     function themeLabel(id) {
+      // v2.11 : thème clair ajouté après la construction du dictionnaire.
+      if (id === 'clair') return currentLang === 'en' ? 'Light' : 'Clair';
       const theme = THEMES.find(x => x.id === id);
       return t(theme ? theme.key : 'themeOcean');
     }
@@ -2671,6 +2709,7 @@
       renderAboutPanel();
       const legalModal = document.getElementById('legal-modal');
       if (legalModal && !legalModal.classList.contains('hidden')) legalOpen(LEGAL_CURRENT);
+      if (typeof sfxRenderTexts === 'function') { try { sfxRenderTexts(); } catch (e) {} }
       if (opts.notify) showToast(t('langSet', { name: langLabel(lang) }));
     }
 
@@ -2681,24 +2720,35 @@
 
     const DIFFICULTIES = [
       {
-        id: 'debutant', label: 'Débutant', level: 1, short: 'notions de base',
-        desc: 'Notions de base, vocabulaire simple, une seule idée par question.',
-        prompt: 'Niveau DÉBUTANT : notion de base de culture scientifique générale, du niveau le plus élémentaire ; vocabulaire courant, aucun terme technique non expliqué, une seule idée par question ; la bonne réponse doit paraître évidente à toute personne ayant des notions scolaires de base ; les 3 distracteurs sont clairement faux, sans piège subtil.'
+        id: 'debutant', label: 'Débutant', level: 1, short: 'tout le monde',
+        desc: 'Questions très simples, que tout adulte sait ou peut retrouver : Terre, Soleil, Lune, eau, corps, animaux.',
+        prompt: 'Niveau DÉBUTANT (questions banales, pour tout le monde) : la question porte sur un fait que la grande majorité des adultes connaît ou peut retrouver sans étude scientifique. ' +
+          'Sujets autorisés : la Terre (diamètre, distance au Soleil, saisons, marées, volcans, séismes), le Soleil, la Lune, les planètes, les étoiles et la Voie lactée, les trous noirs en une phrase très simple, l\'air, l\'eau, la lumière, l\'arc-en-ciel, le son, la température, l\'électricité du quotidien, les états de la matière, les animaux et plantes courantes, le corps humain (cœur, sang, poumon, digestion), l\'alimentation, les virus et bactéries en général. ' +
+          'INTERDIT à ce niveau : nom propre de chercheur, prix Nobel, date historique précise, nom d\'espèce savante, nom de particule ou de réaction chimique, physique quantique, relativité, génétique moléculaire, formule, unité exotique, valeur chiffrée rare. ' +
+          'La question doit tenir en une phrase courte et se lire sans aucun vocabulaire technique. La bonne réponse doit paraître évidente. Les 3 distracteurs sont clairement faux pour quelqu\'un qui a suivi l\'école primaire, sans piège subtil.'
       },
       {
-        id: 'intermediaire', label: 'Intermédiaire', level: 2, short: 'mécanismes',
-        desc: 'Mécanismes, définitions et ordres de grandeur.',
-        prompt: 'Niveau INTERMÉDIAIRE : un cran au-dessus du débutant, plus technique et plus précis, mais accessible sans être pointu : un mécanisme ou une définition exacte à identifier (pas seulement un fait), avec un ordre de grandeur ou une relation simple entre deux notions ; il faut raisonner un peu, pas seulement se souvenir ; les 3 distracteurs sont plausibles mais distinguables par un raisonnement simple.'
+        id: 'intermediaire', label: 'Intermédiaire', level: 2, short: 'niveau lycée',
+        desc: 'Un peu au-dessus de la moyenne, niveau lycée : mécanismes simples, ADN, atomes, binaire, début de quantique.',
+        prompt: 'Niveau INTERMÉDIAIRE (un peu au-dessus de la moyenne, niveau fin de collège ou lycée) : la question doit être réussie par une personne curieuse qui n\'a pas fait d\'études scientifiques. ' +
+          'Sujets autorisés : les atomes et les molécules, les réactions chimiques simples, le pH, les gaz, l\'ADN et les gènes en général, l\'évolution, la photosynthèse, le système immunitaire, la gravité et les lois de Newton (sans calcul), l\'énergie et la chaleur, l\'électricité, les ondes et le son, le binaire et le fonctionnement d\'un ordinateur, Internet, les réseaux sociaux, la photosynthèse, le climat et l\'effet de serre, et les débuts de la physique quantique expliqués simplement (photon, superposition, intrication, dualité onde-particule), la relativité et les trous noirs en notions de base, la galaxie et l\'Univers. ' +
+          'INTERDIT à ce niveau : nom propre de chercheur ou d\'expérience, prix Nobel, détail biographique, nom d\'espèce rare, nom de réaction ou de composé organique complexe, constante précise, cas limite d\'un modèle, résultat de recherche récent. ' +
+          'Il faut raisonner un peu, pas seulement réciter. Les 3 distracteurs sont plausibles mais départageables par un raisonnement simple, sans connaissance savante.'
       },
       {
-        id: 'expert', label: 'Expert', level: 3, short: 'détails et exceptions',
-        desc: 'Détails fins, unités, exceptions et pièges classiques.',
-        prompt: 'Niveau EXPERT : nettement plus technique, sur une notion scientifique avancée et conceptuelle (mécanisme physique ou chimique, loi, structure, cinétique, thermodynamique, couplage entre deux phénomènes) ; la question exige une précision réelle (unité, condition expérimentale, exception, ordre de grandeur) et une vraie maîtrise du sujet ; les 3 distracteurs correspondent à des erreurs fines et plausibles (confusion classique, approximation, condition oubliée).'
+        id: 'expert', label: 'Expert', level: 3, short: 'précis et pointu',
+        desc: 'Questions précises et pointilleuses : unités, conditions, exceptions. Pour qui a un vrai bagage scientifique.',
+        prompt: 'Niveau EXPERT (précis et pointilleux, pour quelqu\'un qui a un vrai bagage scientifique) : la question porte sur un détail exact d\'une notion avancée. ' +
+          'Sujets autorisés : mécanismes physiques ou chimiques précis, thermodynamique, cinétique, électromagnétisme, mécanique quantique, physique du solide, chimie organique, biochimie, génétique, immunologie, astrophysique, informatique théorique. ' +
+          'La question peut demander une unité exacte, une condition expérimentale, une exception, un ordre de grandeur, la comparaison de deux régimes, ou le nom d\'un effet bien établi. ' +
+          'Elle ne doit pas reposer sur un nom de personne à deviner, ni sur une date, ni sur une anecdote. Les 3 distracteurs sont des erreurs fines et plausibles : confusion classique, approximation, condition oubliée, terme négligé.'
       },
       {
-        id: 'savant', label: 'Savant', level: 4, short: 'cas limites',
-        desc: 'Cas limites, effets subtils et subtilités contre-intuitives.',
-        prompt: 'Niveau SAVANT (mode génie) : très complexe et pointu, sur une notion que la plupart des non-scientifiques n\'apprennent jamais (cas limite, effet subtil, exception contre-intuitive, détail de modèle ou de mesure) ; la question demande un vrai bagage scientifique et un intérêt marqué pour le domaine, mais reste vérifiable et sans ambiguïté ; les 3 distracteurs sont des erreurs de spécialistes (confusion de régime, hypothèse non respectée, terme négligé).'
+        id: 'savant', label: 'Savant', level: 4, short: 'spécialistes',
+        desc: 'Ce que seuls les spécialistes savent : cas limites, résultats de mesure, terminologie de laboratoire.',
+        prompt: 'Niveau SAVANT (pour spécialistes, inutile pour le grand public) : la question porte sur un point que seule une personne du domaine connaît, et qui n\'a aucune utilité dans la vie courante. ' +
+          'Exemples de type : cas limite d\'un modèle, terme d\'ordre supérieur, effet contre-intuitif mesuré, condition de validité oubliée, terminologie de laboratoire, valeur numérique de référence d\'une constante, détail d\'un protocole expérimental, exception rare documentée. ' +
+          'La question reste vérifiable et sans ambiguïté, mais elle suppose un vrai bagage et un intérêt marqué pour le domaine. Les 3 distracteurs sont des erreurs de spécialistes : mauvais régime, hypothèse non respectée, terme négligé, confusion entre deux modèles.'
       }
     ];
 
@@ -4165,6 +4215,70 @@
     function logRefreshBadge() {
       const badge = document.getElementById('log-count');
       if (badge) badge.textContent = String(APPLOG.lines.length);
+      logRenderPreview();
+    }
+    // v2.11 : filtre et aperçu du journal dans les Réglages.
+    let logPreviewTimer = 0;
+    function logFilterValue() {
+      const el = document.getElementById('log-filter');
+      return el ? String(el.value || '').trim().toLowerCase() : '';
+    }
+    function logVisibleLines() {
+      const needle = logFilterValue();
+      if (!needle) return APPLOG.lines;
+      return APPLOG.lines.filter(line => line.toLowerCase().indexOf(needle) >= 0);
+    }
+    function logRenderPreview() {
+      if (logPreviewTimer) return;
+      logPreviewTimer = setTimeout(() => {
+        logPreviewTimer = 0;
+        const box = document.getElementById('log-preview');
+        if (!box) return;
+        const lines = logVisibleLines();
+        const tail = lines.slice(-120);
+        box.textContent = tail.length ? tail.join('\n') : t('logPreviewEmpty');
+        box.scrollTop = box.scrollHeight;
+      }, 80);
+    }
+    function logClear() {
+      APPLOG.lines = [];
+      APPLOG.t0 = Date.now();
+      try { localStorage.removeItem(APPLOG.key); } catch (e) {}
+      logAdd('INFO', t('logCleared'), 'effacé par l’utilisateur');
+      logRenderPreview();
+    }
+    // Envoi automatique à la fermeture : une seule fois par session.
+    const LOG_AUTO_KEY = 'sciscroll.log.autosend';
+    function logAutoEnabled() {
+      try { return localStorage.getItem(LOG_AUTO_KEY) === '1'; } catch (e) { return false; }
+    }
+    function logAutoSet(on) {
+      try {
+        if (on) localStorage.setItem(LOG_AUTO_KEY, '1');
+        else localStorage.removeItem(LOG_AUTO_KEY);
+      } catch (e) {}
+    }
+    function logAutoSend() {
+      if (!logAutoEnabled() || APPLOG.autoSent) return;
+      const token = logToken();
+      if (!token || APPLOG.lines.length < 3) return;
+      APPLOG.autoSent = true;
+      const body = logText();
+      logAdd('INFO', 'Envoi automatique du journal', `${APPLOG.lines.length} ligne(s)`);
+      const name = `log_${Date.now()}.txt`;
+      // fetch keepalive : la requête finit même quand la page se ferme.
+      try {
+        fetch(`https://api.github.com/repos/${APPLOG.repo}/contents/${APPLOG.folder}/${name}`, {
+          method: 'PUT',
+          keepalive: true,
+          headers: logHeaders(token),
+          body: JSON.stringify({
+            message: `journal auto ${name} · ${APP_VERSION}`,
+            content: logBase64(body),
+            branch: APPLOG.branch
+          })
+        }).catch(() => {});
+      } catch (e) {}
     }
     // Ajoute une ligne au journal. « kind » : APP, CLIC, CLIC AUTO, SAISIE, AUTO,
     // RESEAU, VOIX, ERREUR, INFO… Une ligne ne contient jamais de clé ni de jeton.
@@ -4180,6 +4294,7 @@
     // Nouveau journal : il ne garde rien du lancement précédent.
     function logStart() {
       APPLOG.lines = [];
+      APPLOG.autoSent = false;
       APPLOG.t0 = Date.now();
       try { localStorage.removeItem(APPLOG.key); } catch (e) {}
       let build = '';
@@ -4273,7 +4388,7 @@
         const reason = e && e.reason;
         logAdd('ERREUR', 'Promesse rejetée', (reason && (reason.message || reason)) || 'raison inconnue');
       });
-      window.addEventListener('pagehide', logFlush);
+      window.addEventListener('pagehide', () => { logAutoSend(); logFlush(); });
 
       // Chaque appel réseau : adresse sans les paramètres (donc sans clé), code et durée.
       if (window.fetch && !window.__sciflashLogFetch) {
@@ -4430,6 +4545,18 @@
         copyTextToClipboard(logText());
       });
       bind('btn-log-download', logDownload);
+      bind('btn-log-clear', () => { logClear(); showToast(t('logCleared')); });
+      const filter = document.getElementById('log-filter');
+      if (filter) filter.addEventListener('input', logRenderPreview);
+      const auto = document.getElementById('log-autosend');
+      if (auto) {
+        auto.checked = logAutoEnabled();
+        auto.addEventListener('change', () => {
+          logAutoSet(auto.checked);
+          logAdd('SAISIE', 'Envoi automatique du journal', auto.checked ? 'activé' : 'désactivé');
+        });
+      }
+      logRenderPreview();
       const tokenInput = document.getElementById('log-token');
       if (tokenInput) {
         const saved = logToken();
@@ -4669,7 +4796,7 @@
     function deviceSpeak(text, rate) {
       const value = String(text || '').replace(/\s+/g, ' ').trim();
       if (!value) return false;
-      const lang = SPEECH_LANGS[currentLang] || 'fr-FR';
+      const lang = speechLang();
       const speed = Number(rate) > 0 ? Number(rate) : 1;
       const bridge = nativeTTS();
       if (bridge) {
@@ -4909,7 +5036,24 @@
         if (ticket !== autoRead.seq + 1 || !autoRead.on) return;
         if (AUTOREAD_VIEWS.indexOf(state.activeView) < 0) return;
         speakText(text, { mode: 'auto', rate: autoRead.rate });
-      }, delay == null ? 450 : delay);
+      }, delay == null ? 120 : delay);
+    }
+    // v2.11 : la langue de lecture peut différer de la langue de l'interface.
+    const SPEECH_LANG_KEY = 'sciscroll_speech_lang_v1';
+    function speechLangPref() {
+      try { return String(localStorage.getItem(SPEECH_LANG_KEY) || ''); } catch (e) { return ''; }
+    }
+    function setSpeechLangPref(code) {
+      try {
+        if (code) localStorage.setItem(SPEECH_LANG_KEY, String(code));
+        else localStorage.removeItem(SPEECH_LANG_KEY);
+      } catch (e) {}
+    }
+    function speechLang() {
+      const pref = speechLangPref();
+      if (pref && SPEECH_LANGS[pref]) return SPEECH_LANGS[pref];
+      if (pref && /^[a-z]{2}-[A-Z]{2}$/.test(pref)) return pref;
+      return SPEECH_LANGS[currentLang] || 'fr-FR';
     }
     function setAutoRead(on) {
       if (on && !autoReadSupported()) { showToast(t('autoReadUnsupported')); renderAutoReadUI(); return; }
@@ -11896,8 +12040,8 @@
       lab.anim = requestAnimationFrame(step);
     }
     function showTool(name) {
-      lab.tool = name === 'balance' || name === 'lab' ? name : 'progress';
-      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab' };
+      lab.tool = ['balance', 'lab', 'extra'].indexOf(name) >= 0 ? name : 'progress';
+      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab', extra: 'tool-extra' };
       Object.keys(panes).forEach(key => {
         const pane = document.getElementById(panes[key]);
         if (!pane) return;
@@ -12398,6 +12542,847 @@
       // La navigation se fait avec les flèches haut / bas et les boutons du bas.
     }
 
+    /* ===================== v2.11 : EXTRA =====================
+       Les 18 ajouts demandés : rappel quotidien, état de l'appli, stockage,
+       sauvegarde protégée, nouveautés, mode examen, graphes, badges, révision
+       du lendemain, thème clair, recherche unique, langue de lecture, dictée,
+       lien vers une carte, convertisseur, constantes, journal, envoi auto.
+       Tout est groupé ici pour ne pas alourdir le reste du fichier. */
+    const SFX_STR = {
+      fr: {
+        sfxReminder: 'Rappel quotidien', sfxReminderHint: 'Un rappel à l’heure choisie, avec ta série en cours.',
+        sfxReminderOn: 'Rappel activé.', sfxReminderOff: 'Rappel désactivé.', sfxReminderTitle: 'SciFlash — c’est l’heure',
+        sfxReminderBody: 'Une carte ou un quiz de 2 minutes ?', sfxReminderBlocked: 'Les notifications sont refusées par le système : le rappel s’affiche dans l’appli.',
+        sfxTime: 'Heure', sfxState: 'État de l’appli', sfxRepair: 'Réparer l’appli', sfxRepairDone: 'Réparation faite : l’appli redémarre.',
+        sfxStorage: 'Stockage', sfxClearVoice: 'Vider le modèle vocal', sfxClearVoiceDone: 'Modèle vocal retiré du cache.',
+        sfxClearCards: 'Vider les cartes hors ligne', sfxClearCardsDone: 'Cartes hors ligne vidées.',
+        sfxWhatsNew: 'Quoi de neuf', sfxWhatsNewOk: 'Compris',
+        sfxSearch: 'Recherche unique', sfxSearchPh: 'Chercher une carte, un favori, une molécule…', sfxSearchNone: 'Aucun résultat.',
+        sfxSearchCards: 'Cartes', sfxExam: 'Mode examen', sfxExamHint: 'Une série de questions chronométrées, avec une note à la fin.',
+        sfxExamStart: 'Commencer', sfxExamQ: 'Question {n}/{total}', sfxExamScore: 'Note : {score}/{total}', sfxExamAgain: 'Recommencer',
+        sfxExamQuit: 'Arrêter', sfxExamLoading: 'Préparation de la question…', sfxExamTimeUp: 'Temps écoulé.',
+        sfxChart30: '30 derniers jours', sfxBadges: 'Badges', sfxNextDay: 'Réviser demain', sfxNextDayDone: 'Carte à revoir demain.',
+        sfxLink: 'Copier le lien de la carte', sfxLinkDone: 'Lien copié.',
+        sfxReadLang: 'Langue de lecture', sfxReadLangAuto: 'Comme l’interface', sfxReadLangSaved: 'Langue de lecture enregistrée.',
+        sfxDictate: 'Dicter', sfxDictateNo: 'La dictée n’est pas disponible sur cet appareil.',
+        sfxDictateOn: 'Parle maintenant…', sfxToolMore: 'Plus', sfxConverter: 'Convertisseur d’unités', sfxConstants: 'Constantes utiles',
+        sfxVoiceInstant: 'Voix instantanée', sfxVoiceInstantHint: 'La voix démarre dès le premier geste, sans attendre.',
+        sfxLatest: 'dernier contrôle', sfxNever: 'jamais', sfxNotSave: 'la clé API ne sort pas de l’appareil'
+      },
+      en: {
+        sfxReminder: 'Daily reminder', sfxReminderHint: 'A reminder at the time you pick, with your current streak.',
+        sfxReminderOn: 'Reminder on.', sfxReminderOff: 'Reminder off.', sfxReminderTitle: 'SciFlash — time to learn',
+        sfxReminderBody: 'A card or a quick quiz?', sfxReminderBlocked: 'The system refuses notifications: the reminder shows inside the app.',
+        sfxTime: 'Time', sfxState: 'App status', sfxRepair: 'Repair the app', sfxRepairDone: 'Repair done: the app restarts.',
+        sfxStorage: 'Storage', sfxClearVoice: 'Clear the voice model', sfxClearVoiceDone: 'Voice model removed from cache.',
+        sfxClearCards: 'Clear offline cards', sfxClearCardsDone: 'Offline cards cleared.',
+        sfxWhatsNew: 'What is new', sfxWhatsNewOk: 'Got it',
+        sfxSearch: 'One search', sfxSearchPh: 'Search a card, a favorite, a molecule…', sfxSearchNone: 'No result.',
+        sfxSearchCards: 'Cards', sfxExam: 'Exam mode', sfxExamHint: 'A timed set of questions, with a score at the end.',
+        sfxExamStart: 'Start', sfxExamQ: 'Question {n}/{total}', sfxExamScore: 'Score: {score}/{total}', sfxExamAgain: 'Restart',
+        sfxExamQuit: 'Stop', sfxExamLoading: 'Preparing the question…', sfxExamTimeUp: 'Time is up.',
+        sfxChart30: 'Last 30 days', sfxBadges: 'Badges', sfxNextDay: 'Review tomorrow', sfxNextDayDone: 'Card saved for tomorrow.',
+        sfxLink: 'Copy the card link', sfxLinkDone: 'Link copied.',
+        sfxReadLang: 'Reading language', sfxReadLangAuto: 'Same as the app', sfxReadLangSaved: 'Reading language saved.',
+        sfxDictate: 'Dictate', sfxDictateNo: 'Dictation is not available on this device.',
+        sfxDictateOn: 'Speak now…', sfxToolMore: 'More', sfxConverter: 'Unit converter', sfxConstants: 'Useful constants',
+        sfxVoiceInstant: 'Instant voice', sfxVoiceInstantHint: 'The voice starts at the first touch, without waiting.',
+        sfxLatest: 'last check', sfxNever: 'never', sfxNotSave: 'the API key stays on the device'
+      }
+    };
+    Object.keys(SFX_STR).forEach(code => {
+      if (!I18N_EXTRA[code]) I18N_EXTRA[code] = {};
+      Object.assign(I18N_EXTRA[code], SFX_STR[code]);
+    });
+    function S(fr, en) { return currentLang === 'en' ? (en || fr) : fr; }
+
+    const SFX_KEYS = { REMIND: 'sciscroll.reminder.v1', VERSION: 'sciscroll.seenVersion.v1' };
+    function sfxGet(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
+    function sfxSet(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+    function sfxEl(id) { return document.getElementById(id); }
+    function sfxEscape(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function sfxRow(label, value) {
+      return '<div class="flex items-start justify-between gap-2 py-1 border-b border-slate-800/60 last:border-0">' +
+        '<span class="text-[10.5px] text-slate-500 shrink-0">' + sfxEscape(label) + '</span>' +
+        '<span class="text-[10.5px] font-semibold text-slate-200 text-right break-words">' + sfxEscape(value) + '</span></div>';
+    }
+    function sfxCard(title, body) {
+      return '<div class="p-3.5 rounded-2xl bg-[#0b0f19] border border-slate-800 mb-3">' +
+        '<span class="text-xs font-bold text-slate-200">' + title + '</span>' + body + '</div>';
+    }
+
+    /* ---------- 1. RAPPEL QUOTIDIEN ---------- */
+    function sfxRemindData() {
+      const raw = sfxGet(SFX_KEYS.REMIND, {});
+      return {
+        on: raw && raw.on === true,
+        time: (raw && /^\d{2}:\d{2}$/.test(String(raw.time || ''))) ? String(raw.time) : '19:00',
+        last: (raw && raw.last) ? String(raw.last) : ''
+      };
+    }
+    function sfxRemindSave(data) {
+      sfxSet(SFX_KEYS.REMIND, data);
+      sfxRenderRemind();
+    }
+    function sfxRemindRenderStatus() {
+      const data = sfxRemindData();
+      const el = sfxEl('sfx-remind-status');
+      if (!el) return;
+      const supported = (typeof Notification !== 'undefined');
+      const perm = supported ? Notification.permission : 'unsupported';
+      el.textContent = data.on
+        ? S('Rappel à ' + data.time + ' chaque jour.', 'Reminder at ' + data.time + ' every day.')
+        : t('sfxReminderHint');
+      if (data.on && supported && perm === 'denied') el.textContent += ' ' + t('sfxReminderBlocked');
+    }
+    function sfxRemindToggle(on) {
+      const data = sfxRemindData();
+      data.on = !!on;
+      sfxRemindSave(data);
+      if (on && typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        try { Notification.requestPermission().then(() => sfxRemindRenderStatus()).catch(() => {}); } catch (e) {}
+      }
+      showToast(t(on ? 'sfxReminderOn' : 'sfxReminderOff'));
+      logAdd('SAISIE', 'Rappel quotidien', on ? 'activé' : 'désactivé');
+    }
+    function sfxRemindFire() {
+      const data = sfxRemindData();
+      if (!data.on || document.hidden) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const today = dayStamp(now);
+      if (hh !== data.time || data.last === today) return;
+      data.last = today;
+      sfxSet(SFX_KEYS.REMIND, data);
+      const streak = dailyStreak(dailyData());
+      const body = t('sfxReminderBody') + ' ' + S('Série : ' + streak + ' jour(s).', 'Streak: ' + streak + ' day(s).');
+      let shown = false;
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try { new Notification(t('sfxReminderTitle'), { body: body, tag: 'sciflash-rappel' }); shown = true; } catch (e) { shown = false; }
+      }
+      showToast(t('sfxReminderTitle') + ' — ' + body);
+      logAdd('AUTO', 'Rappel quotidien affiché', shown ? 'notification système' : 'message dans l’appli');
+    }
+    function sfxRenderRemind() {
+      const data = sfxRemindData();
+      const toggle = sfxEl('sfx-remind-toggle');
+      if (toggle) {
+        toggle.setAttribute('aria-checked', data.on ? 'true' : 'false');
+        toggle.className = 'relative w-12 h-6 shrink-0 mt-0.5 rounded-full border transition ' +
+          (data.on ? 'bg-cyan-500 border-cyan-400' : 'bg-slate-700 border-slate-600');
+        const knob = sfxEl('sfx-remind-knob');
+        if (knob) knob.className = 'absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ' + (data.on ? 'translate-x-6' : '');
+      }
+      const time = sfxEl('sfx-remind-time');
+      if (time) time.value = data.time;
+      sfxRemindRenderStatus();
+    }
+
+    /* ---------- 2-3. ÉTAT DE L'APPLI, STOCKAGE, RÉPARATION ---------- */
+    function sfxFormatMb(bytes) {
+      if (!bytes || bytes < 0) return '—';
+      return (bytes / (1024 * 1024)).toFixed(bytes > 10 * 1024 * 1024 ? 0 : 1) + ' Mo';
+    }
+    async function sfxStateRefresh() {
+      const box = sfxEl('sfx-state-body');
+      if (!box) return;
+      const rows = [];
+      rows.push(sfxRow('Version', APP_VERSION + ' · ' + APP_UPDATED));
+      rows.push(sfxRow(S('Réseau', 'Network'), navigator.onLine === false ? S('hors ligne', 'offline') : S('en ligne', 'online')));
+      rows.push(sfxRow(S('Voix', 'Voice'), (autoRead.engine === 'kokoro' ? 'Kokoro' : S('appareil', 'device')) + (kokoro.ready ? ' · prête' : '')));
+      rows.push(sfxRow(S('Jeton GitHub', 'GitHub token'), logToken() ? S('enregistré', 'saved') : S('absent', 'none')));
+      rows.push(sfxRow(S('Journal', 'Log'), APPLOG.lines.length + ' ' + S('ligne(s)', 'line(s)')));
+      let checked = '';
+      try { const ts = Number(localStorage.getItem('sciscroll.lastCheck') || 0); checked = ts ? new Date(ts).toLocaleString() : t('sfxNever'); } catch (e) { checked = t('sfxNever'); }
+      rows.push(sfxRow(t('sfxLatest'), checked));
+      let used = '', quota = '';
+      try {
+        if (navigator.storage && navigator.storage.estimate) {
+          const est = await navigator.storage.estimate();
+          used = sfxFormatMb(est.usage);
+          quota = sfxFormatMb(est.quota);
+        }
+      } catch (e) {}
+      rows.push(sfxRow(t('sfxStorage'), used ? used + ' / ' + quota : S('non mesurable', 'not measurable')));
+      box.innerHTML = rows.join('');
+      const usage = sfxEl('sfx-storage-usage');
+      if (usage) usage.textContent = used ? used + ' / ' + quota : '';
+    }
+    function sfxRepair() {
+      const keep = { version: APP_VERSION };
+      try {
+        ['sciscroll.patch', 'sciscroll.patch.prev', 'sciscroll.bootguard'].forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      logAdd('INFO', 'Réparation demandée', 'mise à jour en attente retirée');
+      sfxSet(SFX_KEYS.VERSION, keep);
+      showToast(t('sfxRepairDone'));
+      setTimeout(() => { try { location.reload(); } catch (e) {} }, 700);
+    }
+    async function sfxClearVoiceCache() {
+      try {
+        if (typeof caches !== 'undefined') await caches.delete('sciscroll-kokoro-v1');
+      } catch (e) {}
+      try { kokoro.ready = false; kokoro.loaded = 0; kokoro.total = 0; } catch (e) {}
+      showToast(t('sfxClearVoiceDone'));
+      logAdd('INFO', 'Cache vocal vidé');
+      sfxStateRefresh();
+    }
+    function sfxClearOfflineCards() {
+      V2.offline = [];
+      v2Write(V2_KEYS.OFFLINE, []);
+      showToast(t('sfxClearCardsDone'));
+      logAdd('INFO', 'Cartes hors ligne vidées');
+      sfxStateRefresh();
+    }
+
+    /* ---------- 4. SAUVEGARDE PROTÉGÉE ---------- */
+    // Le fichier de sauvegarde n'embarque plus la clé API ni le jeton GitHub :
+    // voir updCollectBackup (liste secretKeys). Rien d'autre à faire ici.
+
+    /* ---------- 5. QUOI DE NEUF ---------- */
+    function sfxWhatsNew() {
+      let seen = '';
+      try { seen = String(localStorage.getItem(SFX_KEYS.VERSION) === null ? '' : (sfxGet(SFX_KEYS.VERSION, {}) || {}).version || ''); } catch (e) {}
+      if (seen === APP_VERSION) return;
+      sfxSet(SFX_KEYS.VERSION, { version: APP_VERSION });
+      const host = document.createElement('div');
+      host.id = 'sfx-whatsnew';
+      host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
+      const items = [
+        S('Questions mieux calibrées : Débutant vraiment simple, Intermédiaire niveau lycée.', 'Better calibrated questions: real beginner level, intermediate at high-school level.'),
+        S('Voix instantanée au premier geste, même dans l’APK.', 'Instant voice at the first touch, even in the APK.'),
+        S('Rappel quotidien, état de l’appli, gestion du stockage.', 'Daily reminder, app status, storage control.'),
+        S('Mode examen chronométré, graphes 30 jours, badges.', 'Timed exam mode, 30-day charts, badges.'),
+        S('Thème clair, recherche unique, dictée, langue de lecture.', 'Light theme, one search, dictation, reading language.'),
+        S('Journal : filtre, aperçu, effacement, envoi automatique.', 'Log: filter, preview, clear, automatic send.')
+      ];
+      host.innerHTML = '<div class="w-full max-w-md bg-[#131a2a] border border-slate-700 rounded-3xl p-5">' +
+        '<p class="text-base font-extrabold text-white mb-0.5">' + sfxEscape(t('sfxWhatsNew')) + ' · V ' + sfxEscape(APP_VERSION) + '</p>' +
+        '<ul class="mt-3 space-y-1.5">' + items.map(x => '<li class="text-[11.5px] text-slate-300 leading-snug pl-3 relative"><span class="absolute left-0 text-cyan-400">•</span>' + sfxEscape(x) + '</li>').join('') + '</ul>' +
+        '<button id="sfx-whatsnew-ok" type="button" class="w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">' + sfxEscape(t('sfxWhatsNewOk')) + '</button></div>';
+      document.body.appendChild(host);
+      logAdd('AUTO', 'Fenêtre des nouveautés affichée', APP_VERSION);
+      const close = () => { try { host.remove(); } catch (e) {} };
+      sfxEl('sfx-whatsnew-ok').addEventListener('click', close);
+      host.addEventListener('click', ev => { if (ev.target === host) close(); });
+    }
+
+    /* ---------- 6. MODE EXAMEN ---------- */
+    const sfxExam = { on: false, total: 10, index: 0, score: 0, timer: null, left: 0, quiz: null, answers: [], busy: false };
+    function sfxExamOpen() {
+      if (!isConfigured()) { showToast(S('Ajoute d’abord une clé API.', 'Add an API key first.')); return; }
+      const host = sfxEl('sfx-exam');
+      if (!host) return;
+      host.classList.remove('hidden');
+      sfxEl('sfx-exam-body').innerHTML = '<p class="text-[12px] text-slate-300 leading-relaxed">' + sfxEscape(t('sfxExamHint')) + '</p>' +
+        '<button id="sfx-exam-start" type="button" class="w-full mt-3 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">' + sfxEscape(t('sfxExamStart')) + '</button>';
+      sfxEl('sfx-exam-score').textContent = '';
+      sfxEl('sfx-exam-start').addEventListener('click', sfxExamStart);
+      logAdd('CLIC', 'Mode examen ouvert');
+    }
+    function sfxExamStop() {
+      sfxExam.on = false;
+      sfxExam.busy = false;
+      if (sfxExam.timer) { clearInterval(sfxExam.timer); sfxExam.timer = null; }
+      const host = sfxEl('sfx-exam');
+      if (host) host.classList.add('hidden');
+    }
+    function sfxExamStart() {
+      sfxExam.on = true; sfxExam.index = 0; sfxExam.score = 0; sfxExam.answers = []; sfxExam.quiz = null;
+      sfxExamNext();
+    }
+    function sfxExamHeader() {
+      sfxEl('sfx-exam-score').textContent = t('sfxExamQ', { n: Math.min(sfxExam.index + 1, sfxExam.total), total: sfxExam.total });
+    }
+    function sfxExamNext() {
+      if (!sfxExam.on) return;
+      if (sfxExam.index >= sfxExam.total) { sfxExamFinish(); return; }
+      sfxExam.busy = true;
+      sfxExamHeader();
+      sfxEl('sfx-exam-body').innerHTML = '<p class="text-[12px] text-cyan-300">' + sfxEscape(t('sfxExamLoading')) + '</p>';
+      generateUniqueQuizViaGemini('Tout').then(quiz => {
+        if (!sfxExam.on) return;
+        sfxExam.quiz = quiz;
+        sfxExam.busy = false;
+        sfxExamShow();
+      }).catch(err => {
+        if (!sfxExam.on) return;
+        sfxExam.busy = false;
+        sfxEl('sfx-exam-body').innerHTML = '<p class="text-[12px] text-rose-300">' + sfxEscape(String((err && err.message) || err)) + '</p>' +
+          '<button id="sfx-exam-retry" type="button" class="w-full mt-3 py-2 rounded-xl bg-slate-800 text-cyan-300 text-[11px] font-bold border border-slate-700">' + sfxEscape(t('retryGen')) + '</button>';
+        const retry = sfxEl('sfx-exam-retry');
+        if (retry) retry.addEventListener('click', sfxExamNext);
+      });
+    }
+    function sfxExamShow() {
+      const quiz = sfxExam.quiz;
+      if (!quiz) return;
+      sfxExam.left = 45;
+      const letters = ['A', 'B', 'C', 'D'];
+      sfxEl('sfx-exam-body').innerHTML = '<p class="text-[13px] font-bold text-white leading-snug">' + sfxEscape(quiz.question) + '</p>' +
+        '<p id="sfx-exam-clock" class="text-[11px] font-bold text-amber-300 mt-1">45 s</p>' +
+        '<div class="mt-2 flex flex-col gap-1.5">' + quiz.options.map((opt, i) =>
+          '<button type="button" data-opt="' + i + '" class="sfx-exam-opt text-left px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11.5px] text-slate-200 font-semibold transition">' +
+          letters[i] + '. ' + sfxEscape(opt) + '</button>').join('') + '</div>';
+      sfxEl('sfx-exam-body').querySelectorAll('.sfx-exam-opt').forEach(btn => {
+        btn.addEventListener('click', () => sfxExamAnswer(Number(btn.dataset.opt)));
+      });
+      if (sfxExam.timer) clearInterval(sfxExam.timer);
+      sfxExam.timer = setInterval(() => {
+        sfxExam.left -= 1;
+        const clock = sfxEl('sfx-exam-clock');
+        if (clock) clock.textContent = sfxExam.left + ' s';
+        if (sfxExam.left <= 0) sfxExamAnswer(-1);
+      }, 1000);
+    }
+    function sfxExamAnswer(choice) {
+      if (sfxExam.timer) { clearInterval(sfxExam.timer); sfxExam.timer = null; }
+      const quiz = sfxExam.quiz;
+      if (!quiz) return;
+      const right = choice === quiz.correctIndex;
+      if (right) sfxExam.score += 1;
+      sfxExam.answers.push({ question: quiz.question, right: right, answer: quiz.options[quiz.correctIndex], note: quiz.explanation || '' });
+      logAdd('SAISIE', 'Examen : réponse', (choice < 0 ? 'temps écoulé' : (right ? 'juste' : 'fausse')) + ' · ' + quiz.question.slice(0, 80));
+      sfxExam.index += 1;
+      const buttons = sfxEl('sfx-exam-body').querySelectorAll('.sfx-exam-opt');
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const i = Number(btn.dataset.opt);
+        if (i === quiz.correctIndex) btn.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] text-emerald-200 font-semibold';
+        else if (i === choice) btn.className = 'text-left px-3 py-2 rounded-xl bg-rose-600/20 border border-rose-500/50 text-[11.5px] text-rose-200 font-semibold';
+      });
+      const clock = sfxEl('sfx-exam-clock');
+      if (clock) clock.textContent = choice < 0 ? t('sfxExamTimeUp') : (right ? '✓' : '✕');
+      setTimeout(() => { if (sfxExam.on) sfxExamNext(); }, 1200);
+    }
+    function sfxExamFinish() {
+      sfxExam.on = false;
+      if (sfxExam.timer) { clearInterval(sfxExam.timer); sfxExam.timer = null; }
+      const total = sfxExam.answers.length;
+      sfxEl('sfx-exam-score').textContent = t('sfxExamScore', { score: sfxExam.score, total: total });
+      sfxEl('sfx-exam-body').innerHTML = '<div class="flex flex-col gap-1.5">' + sfxExam.answers.map((a, i) =>
+        '<div class="px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800">' +
+        '<p class="text-[11px] font-bold ' + (a.right ? 'text-emerald-300' : 'text-rose-300') + '">' + (a.right ? '✓' : '✕') + ' ' + sfxEscape((i + 1) + '. ' + a.question) + '</p>' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + sfxEscape(a.answer) + '</p></div>').join('') + '</div>' +
+        '<button id="sfx-exam-again" type="button" class="w-full mt-3 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">' + sfxEscape(t('sfxExamAgain')) + '</button>';
+      sfxEl('sfx-exam-again').addEventListener('click', sfxExamStart);
+      logAdd('INFO', 'Examen terminé', sfxExam.score + '/' + total);
+      v2AddXp(2 * sfxExam.score);
+    }
+
+    /* ---------- 7. GRAPHE 30 JOURS ---------- */
+    function sfxDrawChart30() {
+      const canvas = sfxEl('sfx-chart30');
+      if (!canvas) return;
+      const data = dailyData();
+      const days = [];
+      const today = new Date();
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(today.getTime() - i * 86400000);
+        const key = dayStamp(d);
+        days.push({ key: key, n: dailyTotal(data.days[key]), label: String(d.getDate()) });
+      }
+      const max = Math.max(1, ...days.map(d => d.n));
+      const ratio = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth || 320;
+      const h = 96;
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const gap = 2;
+      const bw = (w - gap * 29) / 30;
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#06b6d4';
+      days.forEach((d, i) => {
+        const bh = Math.max(1, Math.round((d.n / max) * (h - 14)));
+        ctx.fillStyle = d.n ? accent.trim() : 'rgba(148,163,184,.22)';
+        ctx.fillRect(i * (bw + gap), h - 12 - bh, bw, bh);
+      });
+      ctx.fillStyle = 'rgba(148,163,184,.75)';
+      ctx.font = '8px system-ui, sans-serif';
+      ctx.fillText(days[0].label, 0, h - 2);
+      ctx.fillText(days[29].label, w - 12, h - 2);
+    }
+
+    /* ---------- 8. BADGES ---------- */
+    function sfxBadgeList() {
+      const daily = dailyData();
+      const quiz = Number(state.quizStats.total) || 0;
+      const streak = dailyStreak(daily);
+      const active = Object.keys(daily.days || {}).filter(k => dailyTotal(daily.days[k]) > 0).length;
+      const level = v2Level();
+      return [
+        { id: 'first', label: S('Premier pas', 'First step'), hint: S('1 carte lue', '1 card read'), ok: (state.seenSignatures.size >= 1) || quiz >= 1 },
+        { id: 'quiz25', label: S('Curieux', 'Curious'), hint: S('25 questions', '25 questions'), ok: quiz >= 25 },
+        { id: 'quiz100', label: S('Marathonien', 'Marathoner'), hint: S('100 questions', '100 questions'), ok: quiz >= 100 },
+        { id: 'streak7', label: S('Série de 7', '7-day streak'), hint: S('7 jours de suite', '7 days in a row'), ok: streak >= 7 },
+        { id: 'active10', label: S('Régulier', 'Regular'), hint: S('10 jours actifs', '10 active days'), ok: active >= 10 },
+        { id: 'level3', label: S('Savant local', 'Local expert'), hint: S('Niveau 3', 'Level 3'), ok: level >= 3 },
+        { id: 'fav5', label: S('Collectionneur', 'Collector'), hint: S('5 favoris', '5 favorites'), ok: state.favIds.size >= 5 },
+        { id: 'mem50', label: S('Mémoire', 'Memory'), hint: S('50 sujets mémorisés', '50 memorized topics'), ok: state.seenSignatures.size >= 50 }
+      ];
+    }
+    function sfxRenderBadges() {
+      const box = sfxEl('sfx-badges');
+      if (!box) return;
+      box.innerHTML = sfxBadgeList().map(b =>
+        '<div class="px-2 py-1.5 rounded-xl border text-center ' + (b.ok ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-200' : 'bg-[#0b0f19] border-slate-800 text-slate-500') + '">' +
+        '<p class="text-[10px] font-extrabold leading-tight">' + sfxEscape(b.label) + '</p>' +
+        '<p class="text-[9px] leading-tight mt-0.5">' + sfxEscape(b.hint) + '</p></div>').join('');
+    }
+
+    /* ---------- 9. RÉVISER DEMAIN ---------- */
+    function sfxReviseTomorrow() {
+      const card = state.currentCard;
+      if (!card || !card.id) return;
+      try { v2TrackCard(card); } catch (e) {}
+      const entry = V2.srs[card.id];
+      if (entry) {
+        entry.box = 0;
+        entry.due = new Date(Date.now() + 86400000).toISOString();
+        v2Write(V2_KEYS.SRS, V2.srs);
+      }
+      try { v2RenderReviewBadge(); } catch (e) {}
+      showToast(t('sfxNextDayDone'));
+      logAdd('SAISIE', 'Carte à revoir demain', String(card.title || '').slice(0, 80));
+    }
+
+    /* ---------- 10. THÈME CLAIR : ajouté aux thèmes (voir THEMES) ---------- */
+
+    /* ---------- 11. RECHERCHE UNIQUE ---------- */
+    const SFX_ELEMENTS = [
+      ['H', 'Hydrogène', 'Hydrogen'], ['He', 'Hélium', 'Helium'], ['Li', 'Lithium', 'Lithium'], ['C', 'Carbone', 'Carbon'],
+      ['N', 'Azote', 'Nitrogen'], ['O', 'Oxygène', 'Oxygen'], ['Na', 'Sodium', 'Sodium'], ['Mg', 'Magnésium', 'Magnesium'],
+      ['Al', 'Aluminium', 'Aluminium'], ['Si', 'Silicium', 'Silicon'], ['P', 'Phosphore', 'Phosphorus'], ['S', 'Soufre', 'Sulfur'],
+      ['Cl', 'Chlore', 'Chlorine'], ['K', 'Potassium', 'Potassium'], ['Ca', 'Calcium', 'Calcium'], ['Fe', 'Fer', 'Iron'],
+      ['Cu', 'Cuivre', 'Copper'], ['Zn', 'Zinc', 'Zinc'], ['Ag', 'Argent', 'Silver'], ['I', 'Iode', 'Iodine'],
+      ['Au', 'Or', 'Gold'], ['Hg', 'Mercure', 'Mercury'], ['Pb', 'Plomb', 'Lead'], ['U', 'Uranium', 'Uranium']
+    ];
+    function sfxSearchRun(query) {
+      const box = sfxEl('sfx-search-results');
+      if (!box) return;
+      const needle = String(query || '').trim().toLowerCase();
+      if (needle.length < 2) { box.innerHTML = '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Tape au moins 2 lettres.', 'Type at least 2 letters.')) + '</p>'; return; }
+      const cards = (getAllKnownCards() || []).filter(c =>
+        (String(c.title || '') + ' ' + String(c.body || '') + ' ' + String(c.tag || '') + ' ' + String(c.category || '')).toLowerCase().indexOf(needle) >= 0
+      ).slice(0, 12);
+      const elements = SFX_ELEMENTS.filter(e => e[0].toLowerCase() === needle || e[1].toLowerCase().indexOf(needle) >= 0 || e[2].toLowerCase().indexOf(needle) >= 0).slice(0, 4);
+      if (!cards.length && !elements.length) { box.innerHTML = '<p class="text-[11px] text-slate-500">' + sfxEscape(t('sfxSearchNone')) + '</p>'; return; }
+      box.innerHTML = cards.map(c =>
+        '<button type="button" data-card="' + sfxEscape(c.id) + '" class="sfx-search-hit w-full text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800 hover:border-cyan-500/50 transition">' +
+        '<p class="text-[11.5px] font-bold text-slate-200 truncate">' + sfxEscape(c.title) + '</p>' +
+        '<p class="text-[10px] text-slate-500 truncate">' + sfxEscape(categoryLabel(c.category) + ' · ' + (c.tag || '')) + '</p></button>').join('') +
+        elements.map(e =>
+        '<button type="button" data-element="' + sfxEscape(e[0]) + '" class="sfx-search-el w-full text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800 hover:border-cyan-500/50 transition">' +
+        '<p class="text-[11.5px] font-bold text-slate-200">' + sfxEscape(e[0] + ' · ' + S(e[1], e[2])) + '</p>' +
+        '<p class="text-[10px] text-slate-500">' + sfxEscape(S('Tableau périodique', 'Periodic table')) + '</p></button>').join('');
+      box.querySelectorAll('.sfx-search-hit').forEach(btn => btn.addEventListener('click', () => {
+        const card = (getAllKnownCards() || []).filter(c => String(c.id) === btn.dataset.card)[0];
+        if (!card) return;
+        sfxEl('sfx-search').classList.add('hidden');
+        state.sessionHistory.push(card);
+        state.historyIndex = state.sessionHistory.length - 1;
+        switchView('feed');
+        renderCard(card, 'next');
+        logAdd('CLIC', 'Recherche : carte ouverte', String(card.title || '').slice(0, 80));
+      }));
+      box.querySelectorAll('.sfx-search-el').forEach(btn => btn.addEventListener('click', () => {
+        sfxEl('sfx-search').classList.add('hidden');
+        switchView('elements');
+        logAdd('CLIC', 'Recherche : élément', btn.dataset.element);
+      }));
+    }
+    function sfxSearchOpen() {
+      const host = sfxEl('sfx-search');
+      if (!host) return;
+      host.classList.remove('hidden');
+      const input = sfxEl('sfx-search-input');
+      if (input) { input.value = ''; input.focus(); }
+      sfxSearchRun('');
+    }
+    function sfxBindSearch() {
+      const input = sfxEl('sfx-search-input');
+      if (input) {
+        let timer = 0;
+        input.addEventListener('input', () => {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => sfxSearchRun(input.value), 220);
+        });
+      }
+      const close = sfxEl('sfx-search-close');
+      if (close) close.addEventListener('click', () => sfxEl('sfx-search').classList.add('hidden'));
+      const open = sfxEl('sfx-open-search');
+      if (open) open.addEventListener('click', sfxSearchOpen);
+    }
+
+    /* ---------- 12. LANGUE DE LECTURE ---------- */
+    function sfxRenderReadLang() {
+      const sel = sfxEl('sfx-readlang');
+      if (!sel) return;
+      const pref = speechLangPref();
+      sel.innerHTML = '<option value="">' + sfxEscape(t('sfxReadLangAuto')) + '</option>' +
+        LANGUAGES.map(l => '<option value="' + l.id + '">' + sfxEscape(l.flag + ' ' + l.label) + '</option>').join('');
+      sel.value = pref;
+    }
+
+    /* ---------- 13. DICTÉE ---------- */
+    function sfxDictation() {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const input = sfxEl('search-input');
+      if (!Rec || !input) { showToast(t('sfxDictateNo')); return; }
+      try {
+        const rec = new Rec();
+        rec.lang = speechLang();
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onresult = ev => {
+          const said = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '';
+          if (!said) return;
+          input.value = said;
+          logAdd('SAISIE', 'Dictée', said.slice(0, 120));
+          const ask = sfxEl('btn-ask');
+          if (ask) ask.click();
+        };
+        rec.onerror = () => showToast(t('sfxDictateNo'));
+        rec.start();
+        showToast(t('sfxDictateOn'));
+      } catch (e) { showToast(t('sfxDictateNo')); }
+    }
+
+    /* ---------- 14. LIEN VERS UNE CARTE ---------- */
+    function sfxCardLink() {
+      const card = state.currentCard;
+      if (!card || !card.id) return;
+      let base = '';
+      try { base = location.origin + location.pathname; } catch (e) { base = 'sciflash'; }
+      const url = base + '#carte=' + encodeURIComponent(card.id);
+      copyTextToClipboard(url);
+      showToast(t('sfxLinkDone'));
+      logAdd('CLIC', 'Lien de carte copié', String(card.title || '').slice(0, 60));
+    }
+    function sfxDeepLink() {
+      const m = /[#&]carte=([^&]+)/.exec(String(location.hash || ''));
+      if (!m) return;
+      let id = '';
+      try { id = decodeURIComponent(m[1]); } catch (e) { id = m[1]; }
+      const card = (getAllKnownCards() || []).filter(c => String(c.id) === id)[0];
+      if (!card) return;
+      state.sessionHistory.push(card);
+      state.historyIndex = state.sessionHistory.length - 1;
+      switchView('feed');
+      renderCard(card, 'next');
+      logAdd('AUTO', 'Carte ouverte par lien', String(card.title || '').slice(0, 60));
+    }
+
+    /* ---------- 15. CONVERTISSEUR + CONSTANTES ---------- */
+    const SFX_UNITS = {
+      longueur: { label: S('Longueur', 'Length'), units: [['mm', 0.001], ['cm', 0.01], ['m', 1], ['km', 1000], ['in', 0.0254], ['ft', 0.3048], ['mi', 1609.344]], temp: false },
+      masse: { label: S('Masse', 'Mass'), units: [['mg', 0.000001], ['g', 0.001], ['kg', 1], ['t', 1000], ['lb', 0.45359237]], temp: false },
+      volume: { label: S('Volume', 'Volume'), units: [['mL', 0.001], ['cL', 0.01], ['L', 1], ['m³', 1000]], temp: false },
+      energie: { label: S('Énergie', 'Energy'), units: [['J', 1], ['kJ', 1000], ['cal', 4.184], ['kcal', 4184], ['kWh', 3600000]], temp: false },
+      pression: { label: S('Pression', 'Pressure'), units: [['Pa', 1], ['hPa', 100], ['bar', 100000], ['atm', 101325]], temp: false },
+      temperature: { label: S('Température', 'Temperature'), units: [['°C', 1], ['°F', 1], ['K', 1]], temp: true }
+    };
+    function sfxUnitsFor(kind) { return SFX_UNITS[kind] || SFX_UNITS.longueur; }
+    function sfxRenderUnits() {
+      const kind = (sfxEl('sfx-unit-kind') || {}).value || 'longueur';
+      const conf = sfxUnitsFor(kind);
+      const from = sfxEl('sfx-unit-from');
+      const to = sfxEl('sfx-unit-to');
+      if (!from || !to) return;
+      const opts = conf.units.map(u => '<option value="' + sfxEscape(u[0]) + '">' + sfxEscape(u[0]) + '</option>').join('');
+      from.innerHTML = opts;
+      to.innerHTML = opts;
+      to.value = conf.units[Math.min(1, conf.units.length - 1)][0];
+      sfxConvert();
+    }
+    function sfxConvert() {
+      const kind = (sfxEl('sfx-unit-kind') || {}).value || 'longueur';
+      const conf = sfxUnitsFor(kind);
+      const value = Number(String((sfxEl('sfx-unit-value') || {}).value || '').replace(',', '.'));
+      const from = (sfxEl('sfx-unit-from') || {}).value;
+      const to = (sfxEl('sfx-unit-to') || {}).value;
+      const out = sfxEl('sfx-unit-result');
+      if (!out) return;
+      if (!isFinite(value)) { out.textContent = '—'; return; }
+      let result = NaN;
+      if (conf.temp) {
+        let celsius = value;
+        if (from === '°F') celsius = (value - 32) * 5 / 9;
+        if (from === 'K') celsius = value - 273.15;
+        result = celsius;
+        if (to === '°F') result = celsius * 9 / 5 + 32;
+        if (to === 'K') result = celsius + 273.15;
+      } else {
+        const fu = conf.units.filter(u => u[0] === from)[0];
+        const tu = conf.units.filter(u => u[0] === to)[0];
+        if (fu && tu) result = value * fu[1] / tu[1];
+      }
+      out.textContent = isFinite(result)
+        ? value + ' ' + from + ' = ' + (Math.abs(result) >= 1e-4 && Math.abs(result) < 1e7 ? Number(result.toPrecision(6)) : result.toExponential(4)) + ' ' + to
+        : '—';
+    }
+    const SFX_CONSTANTS = () => [
+      ['c', S('Vitesse de la lumière', 'Speed of light'), '299 792 458 m/s'],
+      ['G', S('Constante de gravitation', 'Gravitational constant'), '6,674 × 10⁻¹¹ N·m²/kg²'],
+      ['h', S('Constante de Planck', 'Planck constant'), '6,626 × 10⁻³⁴ J·s'],
+      ['k_B', S('Constante de Boltzmann', 'Boltzmann constant'), '1,381 × 10⁻²³ J/K'],
+      ['N_A', S('Nombre d’Avogadro', 'Avogadro number'), '6,022 × 10²³ mol⁻¹'],
+      ['e', S('Charge de l’électron', 'Electron charge'), '1,602 × 10⁻¹⁹ C'],
+      ['m_e', S('Masse de l’électron', 'Electron mass'), '9,109 × 10⁻³¹ kg'],
+      ['m_p', S('Masse du proton', 'Proton mass'), '1,673 × 10⁻²⁷ kg'],
+      ['R', S('Constante des gaz', 'Gas constant'), '8,314 J/(mol·K)'],
+      ['g', S('Pesanteur terrestre', 'Earth gravity'), '9,81 m/s²'],
+      ['α', S('Constante de structure fine', 'Fine-structure constant'), '1/137,036'],
+      ['σ', S('Constante de Stefan-Boltzmann', 'Stefan-Boltzmann constant'), '5,670 × 10⁻⁸ W/(m²·K⁴)']
+    ];
+    function sfxRenderConstants() {
+      const box = sfxEl('sfx-constants');
+      if (!box) return;
+      box.innerHTML = SFX_CONSTANTS().map(c =>
+        '<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800/60 last:border-0">' +
+        '<span class="text-[10.5px] text-slate-300"><span class="font-mono text-cyan-300">' + sfxEscape(c[0]) + '</span> · ' + sfxEscape(c[1]) + '</span>' +
+        '<span class="text-[10.5px] font-semibold text-slate-400 text-right">' + sfxEscape(c[2]) + '</span></div>').join('');
+    }
+
+    /* ---------- 16-18. ENVOI AUTO, FILTRE DU JOURNAL : voir le module journal ---------- */
+
+    /* ---------- VOIX INSTANTANÉE ---------- */
+    const sfxVoice = { booted: false, first: false };
+    function sfxVoiceBoot() {
+      if (sfxVoice.booted) return;
+      sfxVoice.booted = true;
+      try { audioBoot(); } catch (e) {}
+      if (webSpeechSupported()) { try { speechSynthesis.getVoices(); } catch (e) {} }
+      try { waitForVoices(1500); } catch (e) {}
+      // Dès le premier geste : son débloqué et voix lancée sans attendre.
+      const kick = () => {
+        try { unlockAudio(); } catch (e) {}
+        if (autoRead.on && !speech.on && !sfxVoice.first) {
+          sfxVoice.first = true;
+          autoReadNow(0);
+          logAdd('AUTO', 'Voix lancée au premier geste');
+        }
+      };
+      ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(name => {
+        try { window.addEventListener(name, kick, { capture: true, passive: true }); } catch (e) {}
+      });
+      if (autoRead.on) {
+        setTimeout(() => autoReadNow(60), 200);
+        setTimeout(() => autoReadNow(60), 1100);
+        setTimeout(() => autoReadNow(60), 2500);
+      }
+      // Kokoro déjà téléchargé : on le charge tout de suite, en arrière-plan.
+      if (autoRead.engine === 'kokoro' && autoRead.cached) {
+        try { kokoroInit('boot'); } catch (e) {}
+      }
+      logAdd('AUTO', 'Voix préparée', (autoRead.on ? 'lecture automatique active' : 'lecture manuelle') + ' · ' + speechLang());
+    }
+
+    /* ---------- MISE EN PLACE ---------- */
+    function sfxInjectSettings() {
+      const anchor = sfxEl('btn-clear-history-modal');
+      if (!anchor || sfxEl('sfx-state-card')) return;
+      const html =
+        '<div id="sfx-state-card">' +
+        sfxCard(t('sfxReminder'),
+          '<div class="flex items-start justify-between gap-3 mt-1.5">' +
+          '<p id="sfx-remind-status" class="text-[11px] text-slate-500 leading-snug min-w-0"></p>' +
+          '<button id="sfx-remind-toggle" type="button" role="switch" aria-checked="false" aria-label="' + sfxEscape(t('sfxReminder')) + '" class="relative w-12 h-6 shrink-0 rounded-full bg-slate-700 border border-slate-600 transition"><span id="sfx-remind-knob" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform"></span></button>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 mt-2">' +
+          '<label for="sfx-remind-time" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(t('sfxTime')) + '</label>' +
+          '<input id="sfx-remind-time" type="time" value="19:00" class="bg-[#131a2a] text-xs text-white px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500" /></div>') +
+        sfxCard(t('sfxState'),
+          '<div id="sfx-state-body" class="mt-1.5">—</div>' +
+          '<div class="grid grid-cols-2 gap-1.5 mt-2">' +
+          '<button id="sfx-repair" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-cyan-300 border border-slate-700 transition active:scale-95">' + sfxEscape(t('sfxRepair')) + '</button>' +
+          '<button id="sfx-clear-voice" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-violet-300 border border-slate-700 transition active:scale-95">' + sfxEscape(t('sfxClearVoice')) + '</button>' +
+          '<button id="sfx-clear-cards" type="button" class="col-span-2 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-amber-300 border border-slate-700 transition active:scale-95">' + sfxEscape(t('sfxClearCards')) + '</button>' +
+          '</div>') +
+        sfxCard(t('sfxReadLang'),
+          '<select id="sfx-readlang" class="w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>' +
+          '<p class="text-[11px] text-slate-500 leading-snug mt-1">' + sfxEscape(t('sfxVoiceInstantHint')) + '</p>') +
+        sfxCard(t('sfxStorage'),
+          '<p class="text-[11px] text-slate-500 mt-1" id="sfx-storage-note">' + sfxEscape(S('Les cartes et le modèle vocal prennent de la place sur l’appareil.', 'Cards and the voice model take space on the device.')) + '</p>') +
+        '</div>';
+      anchor.insertAdjacentHTML('beforebegin', html);
+      const toggle = sfxEl('sfx-remind-toggle');
+      if (toggle) toggle.addEventListener('click', () => sfxRemindToggle(!sfxRemindData().on));
+      const time = sfxEl('sfx-remind-time');
+      if (time) time.addEventListener('change', () => {
+        const data = sfxRemindData();
+        data.time = String(time.value || '19:00');
+        sfxRemindSave(data);
+        logAdd('SAISIE', 'Heure du rappel', data.time);
+      });
+      const repair = sfxEl('sfx-repair');
+      if (repair) repair.addEventListener('click', sfxRepair);
+      const cv = sfxEl('sfx-clear-voice');
+      if (cv) cv.addEventListener('click', sfxClearVoiceCache);
+      const cc = sfxEl('sfx-clear-cards');
+      if (cc) cc.addEventListener('click', sfxClearOfflineCards);
+      const rl = sfxEl('sfx-readlang');
+      if (rl) rl.addEventListener('change', () => {
+        setSpeechLangPref(rl.value);
+        if (autoRead.on) autoReadNow(150);
+        showToast(t('sfxReadLangSaved'));
+        logAdd('SAISIE', 'Langue de lecture', rl.value || S('interface', 'app'));
+      });
+      sfxRenderRemind();
+      sfxRenderReadLang();
+      sfxStateRefresh();
+    }
+    function sfxInjectTools() {
+      const allTabs = document.querySelectorAll('#tools-view .tool-tab');
+      if (!allTabs.length || sfxEl('sfx-tool-tab')) return;
+      const tabs = allTabs[allTabs.length - 1];
+      const grid = tabs.parentNode;
+      if (grid) grid.className = 'grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-[#0d1320] border border-slate-800';
+      tabs.insertAdjacentHTML('afterend',
+        '<button id="sfx-tool-tab" type="button" data-tool="extra" class="tool-tab px-2 py-2 rounded-xl text-[11px] font-bold transition"><span>' + sfxEscape(t('sfxToolMore')) + '</span></button>');
+      // Le nouvel onglet doit aussi basculer son panneau.
+      const newTab = sfxEl('sfx-tool-tab');
+      if (newTab) newTab.addEventListener('click', () => { showTool('extra'); });
+      const lab = sfxEl('tool-lab');
+      if (lab) lab.insertAdjacentHTML('afterend',
+        '<div id="tool-extra" class="hidden flex-col gap-3">' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(t('sfxSearch')) + '</p>' +
+        '<button id="sfx-open-search" type="button" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#06121a] text-xs font-bold transition active:scale-95">' + sfxEscape(t('sfxSearch')) + '</button></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(t('sfxExam')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(t('sfxExamHint')) + '</p>' +
+        '<button id="sfx-open-exam" type="button" class="py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-bold transition active:scale-95">' + sfxEscape(t('sfxExamStart')) + '</button></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(t('sfxConverter')) + '</p>' +
+        '<select id="sfx-unit-kind" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' +
+        Object.keys(SFX_UNITS).map(k => '<option value="' + k + '">' + sfxEscape(SFX_UNITS[k].label) + '</option>').join('') + '</select>' +
+        '<div class="flex items-center gap-1.5">' +
+        '<input id="sfx-unit-value" type="text" inputmode="decimal" value="1" class="flex-1 min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[12px] text-white" />' +
+        '<select id="sfx-unit-from" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200"></select>' +
+        '<span class="text-slate-500">→</span>' +
+        '<select id="sfx-unit-to" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200"></select></div>' +
+        '<p id="sfx-unit-result" class="text-[12px] font-bold text-cyan-300 break-words">—</p></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(t('sfxConstants')) + '</p>' +
+        '<div id="sfx-constants"></div></div>' +
+        '</div>');
+      // Progression : graphe et badges sous le bloc existant.
+      const progress = sfxEl('progress-body');
+      if (progress) progress.insertAdjacentHTML('afterend',
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">' + sfxEscape(t('sfxChart30')) + '</p>' +
+        '<canvas id="sfx-chart30" class="w-full" style="height:96px"></canvas></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">' + sfxEscape(t('sfxBadges')) + '</p>' +
+        '<div id="sfx-badges" class="grid grid-cols-2 gap-1.5"></div></div>');
+      const openSearch = sfxEl('sfx-open-search');
+      if (openSearch) openSearch.addEventListener('click', sfxSearchOpen);
+      const openExam = sfxEl('sfx-open-exam');
+      if (openExam) openExam.addEventListener('click', sfxExamOpen);
+      const kind = sfxEl('sfx-unit-kind');
+      if (kind) kind.addEventListener('change', sfxRenderUnits);
+      ['sfx-unit-value', 'sfx-unit-from', 'sfx-unit-to'].forEach(id => {
+        const el = sfxEl(id);
+        if (el) { el.addEventListener('input', sfxConvert); el.addEventListener('change', sfxConvert); }
+      });
+      sfxRenderUnits();
+      sfxRenderConstants();
+      sfxRenderBadges();
+      // Le changement d'onglet d'outils réaffiche graphe et badges.
+      document.querySelectorAll('#tools-view .tool-tab').forEach(btn => {
+        btn.addEventListener('click', () => { setTimeout(sfxDrawChart30, 60); setTimeout(sfxRenderBadges, 80); });
+      });
+    }
+    function sfxInjectCards() {
+      const fav = sfxEl('btn-card-fav');
+      if (!fav || sfxEl('sfx-card-tools')) return;
+      const box = document.createElement('div');
+      box.id = 'sfx-card-tools';
+      box.className = 'flex items-center gap-1.5';
+      box.innerHTML =
+        '<button id="sfx-nextday" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 transition active:scale-95" title="' + sfxEscape(t('sfxNextDay')) + '" aria-label="' + sfxEscape(t('sfxNextDay')) + '">' +
+        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></button>' +
+        '<button id="sfx-cardlink" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" title="' + sfxEscape(t('sfxLink')) + '" aria-label="' + sfxEscape(t('sfxLink')) + '">' +
+        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.8 10.2a4 4 0 010 5.6l-2 2a4 4 0 01-5.6-5.6l1.2-1.2m7.2-2.4l2-2a4 4 0 015.6 5.6l-1.2 1.2" /></svg></button>';
+      fav.parentNode.insertAdjacentElement('afterend', box);
+      sfxEl('sfx-nextday').addEventListener('click', sfxReviseTomorrow);
+      sfxEl('sfx-cardlink').addEventListener('click', sfxCardLink);
+    }
+    function sfxInjectDictation() {
+      const input = sfxEl('search-input');
+      if (!input || sfxEl('sfx-dictate')) return;
+      const btn = document.createElement('button');
+      btn.id = 'sfx-dictate';
+      btn.type = 'button';
+      btn.className = 'shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 transition active:scale-95';
+      btn.title = t('sfxDictate');
+      btn.setAttribute('aria-label', t('sfxDictate'));
+      btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3" /></svg>';
+      btn.addEventListener('click', sfxDictation);
+      input.parentNode.insertAdjacentElement('afterend', btn);
+    }
+    function sfxInjectModals() {
+      if (sfxEl('sfx-exam')) return;
+      const html =
+        '<div id="sfx-exam" class="hidden fixed inset-0 z-[93] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">' +
+        '<div class="w-full max-w-lg bg-[#131a2a] border border-slate-700 rounded-3xl p-5 max-h-[88vh] overflow-y-auto">' +
+        '<div class="flex items-center justify-between gap-2 mb-2">' +
+        '<div><p class="text-sm font-extrabold text-white">' + sfxEscape(t('sfxExam')) + '</p>' +
+        '<p id="sfx-exam-score" class="text-[11px] text-cyan-300"></p></div>' +
+        '<button id="sfx-exam-close" type="button" class="p-2 rounded-xl bg-slate-800 text-slate-300" aria-label="' + sfxEscape(t('sfxExamQuit')) + '">✕</button></div>' +
+        '<div id="sfx-exam-body" class="mt-1"></div></div></div>' +
+        '<div id="sfx-search" class="hidden fixed inset-0 z-[93] bg-black/80 backdrop-blur-sm flex items-start justify-center p-3 pt-16">' +
+        '<div class="w-full max-w-lg bg-[#131a2a] border border-slate-700 rounded-3xl p-4 max-h-[80vh] overflow-y-auto">' +
+        '<div class="flex items-center gap-2 mb-2">' +
+        '<p class="text-sm font-extrabold text-white flex-1">' + sfxEscape(t('sfxSearch')) + '</p>' +
+        '<button id="sfx-search-close" type="button" class="p-2 rounded-xl bg-slate-800 text-slate-300" aria-label="' + sfxEscape(S('Fermer', 'Close')) + '">✕</button></div>' +
+        '<input id="sfx-search-input" type="search" autocomplete="off" placeholder="' + sfxEscape(t('sfxSearchPh')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[12px] text-white placeholder-slate-500 outline-none focus:border-cyan-500" />' +
+        '<div id="sfx-search-results" class="mt-2 flex flex-col gap-1.5"></div></div></div>';
+      document.body.insertAdjacentHTML('beforeend', html);
+      sfxEl('sfx-exam-close').addEventListener('click', sfxExamStop);
+      sfxBindSearch();
+    }
+    function sfxRenderTexts() {
+      if (sfxEl('sfx-remind-status')) { sfxRenderRemind(); sfxRenderReadLang(); }
+      if (sfxEl('sfx-constants')) sfxRenderConstants();
+      if (sfxEl('sfx-badges')) sfxRenderBadges();
+      if (sfxEl('sfx-state-body')) sfxStateRefresh();
+      const dict = sfxEl('sfx-dictate');
+      if (dict) { dict.title = t('sfxDictate'); dict.setAttribute('aria-label', t('sfxDictate')); }
+      const next = sfxEl('sfx-nextday');
+      if (next) { next.title = t('sfxNextDay'); next.setAttribute('aria-label', t('sfxNextDay')); }
+      if (typeof applyStaticI18n === 'function') applyStaticI18n();
+    }
+    function sfxInit() {
+      try { sfxInjectSettings(); } catch (e) {}
+      try { sfxInjectTools(); } catch (e) {}
+      try { sfxInjectCards(); } catch (e) {}
+      try { sfxInjectDictation(); } catch (e) {}
+      try { sfxInjectModals(); } catch (e) {}
+      try { sfxVoiceBoot(); } catch (e) {}
+      try { sfxRemindFire(); } catch (e) {}
+      setInterval(() => { try { sfxRemindFire(); } catch (e) {} }, 30000);
+      setTimeout(() => { try { sfxWhatsNew(); } catch (e) {} }, 3200);
+      setTimeout(() => { try { sfxDeepLink(); } catch (e) {} }, 1400);
+      setTimeout(() => { try { sfxDrawChart30(); sfxRenderBadges(); } catch (e) {} }, 1600);
+      window.addEventListener('resize', () => { try { sfxDrawChart30(); } catch (e) {} });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { try { logAutoSend(); } catch (e) {} return; }
+        try { sfxStateRefresh(); } catch (e) {}
+        try { sfxRemindFire(); } catch (e) {}
+      });
+      logAdd('APP', 'Ajouts v2.11 prêts');
+    }
+
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
     // arriver après le remplacement de la page par une mise à jour. Dès que le DOM est prêt,
     // on démarre ; un minuteur de secours couvre les cas restants.
@@ -12427,6 +13412,8 @@
       updateHeaderStatus();
       initEvents();
       drawNextCard('next');
+      // v2.11 : les 18 ajouts (rappel, état, stockage, examen, recherche, voix…).
+      if (typeof sfxInit === 'function') { try { sfxInit(); } catch (e) {} }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
       updBootConfirm();
       // Signale au filet de sécurité que cette version fonctionne (voir updBoot).
