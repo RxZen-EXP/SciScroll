@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="bbae2e30fe0cb45dbba67e93ed5830f4d4735a1f8f33b97e005e5bb03a42ad42">
+  <meta name="app-build" content="3a9f6c1e7b4d80a25f13c9e6b8d0427a5e1c8f36d9b74a05c2e8f61b3d097a4c">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1459,6 +1459,8 @@
             <option value="device" data-i18n="voiceDevice">Voix de l'appareil</option>
             <option value="kokoro" data-i18n="voiceKokoro">Kokoro (voix neurales)</option>
           </select>
+          <select id="device-voice" class="w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
+          <p id="device-voice-note" class="text-[11px] text-slate-500 leading-snug mt-1"></p>
           <select id="kokoro-voice" class="hidden w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
           <button id="btn-kokoro-load" type="button" class="hidden w-full mt-1.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-[11px] font-bold transition active:scale-95" data-i18n="kokoroDownload">Télécharger le modèle (310 Mo)</button>
           <div id="kokoro-progress" class="hidden mt-1.5 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="kokoro-progress-fill" class="h-full w-0 bg-violet-400 transition-all"></div></div>
@@ -1524,7 +1526,7 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 1.0.6</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.8.1</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
@@ -1556,7 +1558,7 @@
       </div>
       <div id="legal-body" class="legal-doc"></div>
       <p id="legal-lang-note" class="text-[11px] text-slate-500 mt-3"></p>
-      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.3.0 · 2026-12-06</p>
+      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.8.1 · 2026-12-10</p>
     </div>
   </div>
 
@@ -1622,8 +1624,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.8.0';
-    const APP_UPDATED = '2026-12-06';
+    const APP_VERSION = '2.8.1';
+    const APP_UPDATED = '2026-12-10';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2345,6 +2347,9 @@
         autoReadUnsupported: 'Ce navigateur ne fournit pas de voix : la lecture reste désactivée.',
         autoReadSaved: 'Lecture automatique activée.', autoReadVoice: 'Voix : {name}.', autoReadVoiceSystem: 'Voix : celle du système.',
         voiceEngine: 'Voix', voiceDevice: 'Voix de l’appareil', voiceKokoro: 'Kokoro (voix neurales)',
+        deviceVoiceAuto: 'Automatique (voix Samsung si présente)', deviceVoiceSamsung: 'Samsung TTS',
+        deviceVoiceNote: 'Voix utilisée : {name}.', deviceVoiceNone: 'Aucune voix de l’appareil trouvée.',
+        deviceVoiceWaiting: 'Chargement des voix de l’appareil…', deviceVoiceFound: '{n} voix de l’appareil.',
         kokoroHint: 'Le modèle Kokoro fait 310 Mo. Il se télécharge une seule fois, puis reste en cache.',
         kokoroDownload: 'Télécharger le modèle (310 Mo)', kokoroLoading: 'Téléchargement… {n} %',
         kokoroReady: 'Voix Kokoro prête.', kokoroLoaded: 'Modèle Kokoro prêt.',
@@ -2384,6 +2389,9 @@
         autoReadUnsupported: 'This browser gives no voice: reading stays off.',
         autoReadSaved: 'Auto-Read is on.', autoReadVoice: 'Voice: {name}.', autoReadVoiceSystem: 'Voice: the system voice.',
         voiceEngine: 'Voice', voiceDevice: 'Device voice', voiceKokoro: 'Kokoro (neural voices)',
+        deviceVoiceAuto: 'Automatic (Samsung voice when present)', deviceVoiceSamsung: 'Samsung TTS',
+        deviceVoiceNote: 'Voice in use: {name}.', deviceVoiceNone: 'No device voice was found.',
+        deviceVoiceWaiting: 'Loading the device voices…', deviceVoiceFound: '{n} device voices.',
         kokoroHint: 'The Kokoro model is 310 MB. It downloads once, then stays in the cache.',
         kokoroDownload: 'Download the model (310 MB)', kokoroLoading: 'Downloading… {n} %',
         kokoroReady: 'Kokoro voice ready.', kokoroLoaded: 'Kokoro model ready.',
@@ -4081,8 +4089,8 @@
       ar: 'ar-SA', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', nl: 'nl-NL', pl: 'pl-PL',
       tr: 'tr-TR', vi: 'vi-VN', id: 'id-ID', uk: 'uk-UA', sv: 'sv-SE', cs: 'cs-CZ'
     };
-    const speech = { on: false, utter: null, mode: 'manual', watchdog: null };
-    const autoRead = { on: false, rate: 1, timer: null, seq: 0, loaded: false, engine: 'device', voice: '', cached: false, lastError: '' };
+    const speech = { on: false, utter: null, mode: 'manual', watchdog: null, pending: null };
+    const autoRead = { on: false, rate: 1, timer: null, seq: 0, loaded: false, engine: 'device', voice: '', cached: false, lastError: '', deviceVoice: '' };
     // Le son du navigateur reste bloqué tant que l'utilisateur n'a pas touché la page.
     // Le contexte audio est donc créé au démarrage, puis débloqué au premier geste.
     const audio = { ctx: null, unlocked: false, unlockPromise: null, listeners: false };
@@ -4162,6 +4170,7 @@
       autoRead.seq += 1;
       if (autoRead.timer) { clearTimeout(autoRead.timer); autoRead.timer = null; }
       if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
+      if (speech.pending) { clearTimeout(speech.pending); speech.pending = null; }
       kokoroStop();
       const wasOn = speech.on;
       speech.on = false;
@@ -4172,13 +4181,64 @@
       if (wasOn) updateSpeakButton();
     }
     function stopCardSpeech() { stopSpeech(); }
-    function speechVoiceFor(lang) {
-      try {
-        const voices = speechSynthesis.getVoices() || [];
-        const base = String(lang || '').slice(0, 2).toLowerCase();
-        return voices.find(v => v.lang && v.lang.toLowerCase().slice(0, 2) === base) || null;
-      } catch (e) { return null; }
+    /* ---------- choix de la voix de l'appareil ----------
+       Android peut avoir plusieurs moteurs de synthèse : Samsung TTS, Google TTS, etc.
+       La voix Samsung passe en premier, sauf si l'utilisateur en a choisi une autre. */
+    let voicesWaiting = null;
+    function normalizeLang(value) { return String(value || '').replace(/_/g, '-').toLowerCase(); }
+    function isSamsungVoice(voice) {
+      if (!voice) return false;
+      const name = normalizeLang(voice.name) + ' ' + normalizeLang(voice.voiceURI);
+      return /samsung|\bsmt\d|sec-tts|galaxy/.test(name);
     }
+    function deviceVoices() {
+      if (!webSpeechSupported()) return [];
+      try { return speechSynthesis.getVoices() || []; } catch (e) { return []; }
+    }
+    // La liste des voix arrive souvent en retard, après le premier appel.
+    function waitForVoices(timeout) {
+      if (!webSpeechSupported()) return Promise.resolve([]);
+      if (deviceVoices().length) return Promise.resolve(deviceVoices());
+      if (voicesWaiting) return voicesWaiting;
+      voicesWaiting = new Promise(resolve => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          try { speechSynthesis.removeEventListener('voiceschanged', finish); } catch (e) {}
+          voicesWaiting = null;
+          resolve(deviceVoices());
+        };
+        try { speechSynthesis.addEventListener('voiceschanged', finish); } catch (e) {}
+        try { speechSynthesis.getVoices(); } catch (e) {}
+        setTimeout(finish, timeout || 1500);
+      });
+      return voicesWaiting;
+    }
+    // Voix de l'appareil pour une langue : le choix gardé, sinon la voix Samsung, sinon
+    // une voix locale, sinon celle que le système propose par défaut.
+    function deviceVoiceFor(lang) {
+      const voices = deviceVoices().filter(v => v && v.lang);
+      if (!voices.length) return null;
+      const wanted = normalizeLang(lang);
+      const base = wanted.slice(0, 2);
+      const sameLanguage = voices.filter(v => normalizeLang(v.lang).slice(0, 2) === base);
+      const pool = sameLanguage.length ? sameLanguage : voices;
+      if (autoRead.deviceVoice) {
+        const chosen = pool.filter(v => v.voiceURI === autoRead.deviceVoice || v.name === autoRead.deviceVoice)[0];
+        if (chosen) return chosen;
+      }
+      const score = voice => {
+        let n = 0;
+        if (isSamsungVoice(voice)) n += 100;
+        if (voice.localService) n += 30;
+        if (normalizeLang(voice.lang) === wanted) n += 15;
+        if (voice.default) n += 5;
+        return n;
+      };
+      return pool.slice().sort((a, b) => score(b) - score(a))[0] || null;
+    }
+    function speechVoiceFor(lang) { return deviceVoiceFor(lang); }
     // Voix de l'appareil : voix native de l'application si elle existe, sinon
     // synthèse vocale du navigateur. Renvoie false si aucune voix ne démarre.
     function deviceSpeak(text, rate) {
@@ -4203,9 +4263,6 @@
       utter.rate = speed;
       utter.pitch = 1;
       utter.volume = 1;
-      const voice = speechVoiceFor(lang);
-      // Une voix refusée par le système ne doit jamais couper la lecture.
-      if (voice) { try { utter.voice = voice; } catch (e) {} }
       utter.onstart = () => {
         if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
       };
@@ -4223,11 +4280,26 @@
         speechSynthesis.cancel();
         // Chrome perd parfois une phrase envoyée juste après « cancel » :
         // on laisse passer un court instant avant de parler.
-        setTimeout(() => {
+        if (speech.pending) clearTimeout(speech.pending);
+        speech.pending = setTimeout(() => {
+          speech.pending = null;
           if (speech.utter !== utter) return;
-          try { speechSynthesis.speak(utter); } catch (e) {
-            if (speech.utter === utter) { speech.on = false; speech.utter = null; updateSpeakButton(); }
-          }
+          const start = () => {
+            if (speech.utter !== utter) return;
+            const voice = deviceVoiceFor(lang);
+            // Une voix refusée par le système ne doit jamais couper la lecture.
+            if (voice) {
+              try { utter.voice = voice; } catch (e) {}
+              try { if (voice.lang) utter.lang = voice.lang; } catch (e) {}
+            }
+            try { speechSynthesis.speak(utter); } catch (e) {
+              if (speech.utter === utter) { speech.on = false; speech.utter = null; updateSpeakButton(); }
+            }
+          };
+          // Les voix arrivent souvent après le premier appel : on attend la voix
+          // Samsung (ou la voix choisie) au lieu de parler avec la voix par défaut.
+          if (deviceVoices().length) start();
+          else waitForVoices(1500).then(start);
         }, 60);
         // Filet de sécurité : le bouton ne reste jamais bloqué sur « arrêter ».
         if (speech.watchdog) clearTimeout(speech.watchdog);
@@ -4322,12 +4394,19 @@
         autoRead.rate = [0.8, 1, 1.25, 1.5].indexOf(rate) >= 0 ? rate : 1;
         autoRead.engine = raw.engine === 'kokoro' ? 'kokoro' : 'device';
         autoRead.voice = typeof raw.voice === 'string' ? raw.voice : '';
+        autoRead.deviceVoice = typeof raw.deviceVoice === 'string' ? raw.deviceVoice : '';
         autoRead.cached = raw.cached === true;
+      }
+      // v2.8.1 : la voix de l'appareil redevient la voix par défaut (Samsung si présente),
+      // une seule fois, pour les installations qui avaient gardé Kokoro.
+      if (extraRead('sciscroll_voice_device_v1', null) !== true) {
+        autoRead.engine = 'device';
+        extraWrite('sciscroll_voice_device_v1', true);
       }
       autoRead.loaded = true;
     }
     function saveAutoReadPrefs() {
-      extraWrite(AUTOREAD_KEY, { on: autoRead.on, rate: autoRead.rate, engine: autoRead.engine, voice: autoRead.voice, cached: autoRead.cached });
+      extraWrite(AUTOREAD_KEY, { on: autoRead.on, rate: autoRead.rate, engine: autoRead.engine, voice: autoRead.voice, cached: autoRead.cached, deviceVoice: autoRead.deviceVoice });
     }
 
     // Texte lu pour l'écran visible, et pour lui seul.
@@ -4699,6 +4778,52 @@
       if (!kokoro.total) return 0;
       return Math.min(100, Math.round((kokoro.loaded / kokoro.total) * 100));
     }
+    // Liste déroulante des voix de l'appareil : la voix Samsung est proposée en premier.
+    function renderDeviceVoiceUI(visible) {
+      const sel = document.getElementById('device-voice');
+      const note = document.getElementById('device-voice-note');
+      if (!sel) return;
+      sel.classList.toggle('hidden', !visible);
+      if (note) note.classList.toggle('hidden', !visible);
+      if (!visible) return;
+      const voices = deviceVoices();
+      const lang = SPEECH_LANGS[currentLang] || 'fr-FR';
+      const base = normalizeLang(lang).slice(0, 2);
+      const sameLanguage = voices.filter(v => v && v.lang && normalizeLang(v.lang).slice(0, 2) === base);
+      const pool = sameLanguage.length ? sameLanguage : voices.filter(v => v && v.lang);
+      const signature = pool.map(v => (v.voiceURI || '') + '|' + v.name + '|' + v.lang).join(';');
+      if (sel.dataset.signature !== signature) {
+        sel.dataset.signature = signature;
+        sel.innerHTML = '';
+        const auto = document.createElement('option');
+        auto.value = '';
+        auto.textContent = t('deviceVoiceAuto');
+        sel.appendChild(auto);
+        pool.slice().sort((a, b) => {
+          const samsung = (isSamsungVoice(b) ? 1 : 0) - (isSamsungVoice(a) ? 1 : 0);
+          return samsung || String(a.name || '').localeCompare(String(b.name || ''));
+        }).forEach(voice => {
+          const option = document.createElement('option');
+          option.value = voice.voiceURI || voice.name;
+          option.textContent = (isSamsungVoice(voice) ? 'Samsung · ' : '') + (voice.name || voice.voiceURI || '?') + ' — ' + String(voice.lang || '').toUpperCase();
+          sel.appendChild(option);
+        });
+        const chosen = autoRead.deviceVoice || '';
+        const exists = Array.prototype.some.call(sel.options, option => option.value === chosen);
+        sel.value = exists ? chosen : '';
+      }
+      if (note) {
+        const active = deviceVoiceFor(lang);
+        if (active) note.textContent = t('deviceVoiceNote', { name: active.name || active.voiceURI || '' });
+        else if (voices.length) note.textContent = t('deviceVoiceFound', { n: voices.length });
+        else note.textContent = t('deviceVoiceWaiting');
+      }
+      // Les voix arrivent parfois après le premier rendu : un seul nouvel essai.
+      if (!voices.length && !sel.dataset.waiting) {
+        sel.dataset.waiting = '1';
+        waitForVoices(2500).then(() => renderDeviceVoiceUI(true));
+      }
+    }
     function renderVoiceUI() {
       const engineSel = document.getElementById('voice-engine');
       if (!engineSel) return;
@@ -4707,6 +4832,7 @@
       const kokoroChosen = autoRead.engine === 'kokoro' && kokoroPossible;
       const wantedEngine = kokoroChosen ? 'kokoro' : 'device';
       if (engineSel.value !== wantedEngine) engineSel.value = wantedEngine;
+      renderDeviceVoiceUI(wantedEngine === 'device');
       const voiceSel = document.getElementById('kokoro-voice');
       const loadBtn = document.getElementById('btn-kokoro-load');
       const bar = document.getElementById('kokoro-progress');
@@ -4792,6 +4918,18 @@
       });
       const engineSel = document.getElementById('voice-engine');
       if (engineSel) engineSel.addEventListener('change', () => setVoiceEngine(engineSel.value));
+      const deviceSel = document.getElementById('device-voice');
+      if (deviceSel) deviceSel.addEventListener('change', () => {
+        autoRead.deviceVoice = deviceSel.value || '';
+        if (autoRead.engine !== 'device') autoRead.engine = 'device';
+        saveAutoReadPrefs();
+        stopSpeech();
+        renderVoiceUI();
+        renderAutoReadUI();
+        const active = deviceVoiceFor(SPEECH_LANGS[currentLang] || 'fr-FR');
+        if (active) showToast(t('deviceVoiceNote', { name: active.name || active.voiceURI || '' }));
+        if (autoRead.on) autoReadNow(150);
+      });
       const voiceSel = document.getElementById('kokoro-voice');
       if (voiceSel) voiceSel.addEventListener('change', () => {
         autoRead.voice = voiceSel.value;
@@ -4819,7 +4957,7 @@
         if (!speakText(t('voiceTestText'), { mode: 'manual', rate: autoRead.rate })) showToast(t('audioNoVoice'));
       });
       if (webSpeechSupported() && typeof speechSynthesis.addEventListener === 'function') {
-        speechSynthesis.addEventListener('voiceschanged', () => renderAutoReadUI());
+        speechSynthesis.addEventListener('voiceschanged', () => { renderVoiceUI(); renderAutoReadUI(); });
       }
       document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
       renderAutoReadUI();
