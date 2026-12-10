@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="cf809641a288a49979d8691327bb2faf231563a33a2618272da3b33f1af6d45c">
+  <meta name="app-build" content="4b293b68670da62dc2e5006784a86f2edf13a9c74f2f7f0c8c066ed8f6359833">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1526,7 +1526,7 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.9.0</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.9.1</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
@@ -1624,7 +1624,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.9.0';
+    const APP_VERSION = '2.9.1';
     const APP_UPDATED = '2026-12-10';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -4680,7 +4680,7 @@
       });
       kokoro.pending = promise;
       try {
-        worker.postMessage({ type: 'init', reason: reason || 'manual' });
+        worker.postMessage({ type: 'init', reason: reason || 'manual', voice: kokoroVoiceId() });
       } catch (e) {
         kokoro.error = 'worker';
         kokoro.loading = false;
@@ -4717,6 +4717,7 @@
         if (job && job.id === msg.id) { kokoro.job = null; job.resolve(msg.samples); }
         return;
       }
+      if (msg.type === 'warm' || msg.type === 'preloaded') return;
       if (msg.type === 'error') {
         const job = kokoro.job;
         if (!kokoro.ready) {
@@ -4766,11 +4767,44 @@
         });
       });
     }
+    // Voix Kokoro choisie, sous forme d'identifiant (ex. ff_siwis).
+    function kokoroVoiceId() {
+      const voices = kokoroVoiceOptions();
+      if (!voices.length) return '';
+      const pick = voices.filter(v => v[0] === autoRead.voice)[0] || voices[0];
+      return pick[0];
+    }
+    // Les phrases déjà fabriquées restent en mémoire : relire le même texte
+    // démarre tout de suite, sans repasser par le modèle.
+    const kokoroCache = new Map();
+    const KOKORO_CACHE_MAX = 60;
+    function kokoroCacheKey(text) { return kokoroVoiceId() + '|' + (autoRead.rate || 1) + '|' + text; }
+    function kokoroCacheGet(key) {
+      if (!kokoroCache.has(key)) return null;
+      const value = kokoroCache.get(key);
+      kokoroCache.delete(key);
+      kokoroCache.set(key, value);
+      return value;
+    }
+    function kokoroCacheSet(key, value) {
+      if (!value || !value.length) return;
+      kokoroCache.delete(key);
+      kokoroCache.set(key, value);
+      while (kokoroCache.size > KOKORO_CACHE_MAX) kokoroCache.delete(kokoroCache.keys().next().value);
+    }
+    // Demande au moteur de préparer le fichier de voix : la première phrase
+    // n'attend plus son téléchargement.
+    function kokoroPreload(voice) {
+      if (!kokoro.ready || !kokoro.worker) return;
+      try { kokoro.worker.postMessage({ type: 'preload', voice: voice || kokoroVoiceId() }); } catch (e) {}
+    }
     function kokoroRequest(text) {
       if (!kokoro.ready || !kokoro.worker) return Promise.reject(new Error('NOT_READY'));
-      const voices = kokoroVoiceOptions();
-      if (!voices.length) return Promise.reject(new Error('NO_VOICE'));
-      const voice = voices.filter(v => v[0] === autoRead.voice)[0] || voices[0];
+      const voiceId = kokoroVoiceId();
+      if (!voiceId) return Promise.reject(new Error('NO_VOICE'));
+      const key = kokoroCacheKey(text);
+      const hit = kokoroCacheGet(key);
+      if (hit) return Promise.resolve(hit);
       // Une seule demande à la fois : l'ancienne est annulée, jamais laissée en attente.
       if (kokoro.job) { const old = kokoro.job; kokoro.job = null; old.reject(new Error('STOPPED')); }
       kokoro.jobSeq += 1;
@@ -4785,11 +4819,11 @@
         }, 60000);
         kokoro.job = {
           id: id,
-          resolve: value => { if (settled) return; settled = true; clearTimeout(timer); resolve(value); },
+          resolve: value => { if (settled) return; settled = true; clearTimeout(timer); kokoroCacheSet(key, value); resolve(value); },
           reject: err => { if (settled) return; settled = true; clearTimeout(timer); reject(err); }
         };
         try {
-          kokoro.worker.postMessage({ type: 'speak', id: id, text: text, voice: voice[0], speed: autoRead.rate || 1 });
+          kokoro.worker.postMessage({ type: 'speak', id: id, text: text, voice: voiceId, speed: autoRead.rate || 1 });
         } catch (e) {
           kokoro.job = null;
           settled = true;
@@ -4799,29 +4833,41 @@
       });
     }
     // Le modèle lit au plus 510 jetons : on coupe le texte en phrases courtes.
+    // Des morceaux de 110 caractères donnent le premier son plus vite : la
+    // phrase suivante se fabrique pendant que celle-ci se joue.
+    const KOKORO_CHUNK = 110;
     function kokoroChunks(text) {
       const clean = String(text || '').replace(/\s+/g, ' ').trim();
       if (!clean) return [];
-      const parts = clean.match(/[^.!?…]+[.!?…]*/g) || [clean];
+      const sentences = clean.match(/[^.!?…]+[.!?…]*/g) || [clean];
       const out = [];
-      let current = '';
-      parts.forEach(part => {
-        const piece = part.trim();
+      sentences.forEach(sentence => {
+        const piece = sentence.trim();
         if (!piece) return;
-        if (piece.length > 240) {
-          if (current) { out.push(current); current = ''; }
-          for (let i = 0; i < piece.length; i += 240) out.push(piece.slice(i, i + 240));
-          return;
-        }
-        if ((current + ' ' + piece).trim().length > 240) {
-          if (current) out.push(current);
-          current = piece;
-        } else {
-          current = (current + ' ' + piece).trim();
-        }
+        if (piece.length <= KOKORO_CHUNK) { out.push(piece); return; }
+        // Phrase longue : on coupe aux virgules, puis aux espaces.
+        const parts = piece.split(/(?<=[,;:])\s+/);
+        parts.forEach(part => {
+          let rest = String(part || '').trim();
+          while (rest.length > KOKORO_CHUNK) {
+            let cut = rest.lastIndexOf(' ', KOKORO_CHUNK);
+            if (cut < 30) cut = rest.indexOf(' ', KOKORO_CHUNK);
+            if (cut <= 0) cut = KOKORO_CHUNK;
+            const head = rest.slice(0, cut).trim();
+            if (head) out.push(head);
+            rest = rest.slice(cut).trim();
+          }
+          if (rest) out.push(rest);
+        });
       });
-      if (current) out.push(current);
-      return out;
+      return out.filter(Boolean);
+    }
+    // Un morceau en préparation : l'erreur est déjà traitée, pour ne jamais
+    // laisser une promesse rejetée sans réponse quand on arrête la lecture.
+    function kokoroAhead(text) {
+      const promise = kokoroRequest(text);
+      promise.catch(() => {});
+      return promise;
     }
     async function kokoroSpeakText(text) {
       const chunks = kokoroChunks(text);
@@ -4832,11 +4878,17 @@
       updateSpeakButton();
       let played = 0;
       let handedOff = false;
+      // Le son se débloque pendant que le modèle travaille, pas après.
+      unlockAudio();
       try {
-        for (const chunk of chunks) {
+        // Fabrication en avance : le morceau suivant se calcule pendant que le
+        // morceau en cours se joue. Sans cela, un silence sépare chaque phrase.
+        let ahead = kokoroAhead(chunks[0]);
+        for (let i = 0; i < chunks.length; i++) {
           if (kokoro.token !== token) return played > 0;
-          const samples = await kokoroRequest(chunk);
+          const samples = await ahead;
           if (kokoro.token !== token) return played > 0;
+          ahead = i + 1 < chunks.length ? kokoroAhead(chunks[i + 1]) : null;
           const ok = await kokoroPlay(samples);
           if (!ok) throw new Error('AUDIO_BLOCKED');
           played += 1;
@@ -4984,6 +5036,7 @@
         if (!voices.filter(v => v[0] === autoRead.voice)[0] && voices.length) autoRead.voice = kokoroDefaultVoice();
         // Le modèle choisi se charge tout de suite, sans attendre une lecture.
         if (!kokoro.ready && !kokoro.loading) kokoroInit('engine');
+        else kokoroPreload();
       }
       saveAutoReadPrefs();
       renderVoiceUI();
@@ -5021,6 +5074,8 @@
       const voiceSel = document.getElementById('kokoro-voice');
       if (voiceSel) voiceSel.addEventListener('change', () => {
         autoRead.voice = voiceSel.value;
+        // Le fichier de la nouvelle voix se prépare tout de suite.
+        kokoroPreload(autoRead.voice);
         saveAutoReadPrefs();
         renderVoiceUI();
         renderAutoReadUI();
@@ -12026,6 +12081,8 @@
        renvoie le son (Float32Array, 24 kHz) à la page. */
     const BASE = 'https://huggingface.co/Nyxie-AI/KokoroTTS/resolve/main/';
     const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.mjs';
+    // Version du moteur qui sait utiliser la puce graphique du téléphone.
+    const ORT_WEBGPU_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.mjs';
     const ORT_PATH = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
     const ESPEAK_JS = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/espeak.mjs';
     const ESPEAK_WASM = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/wasm/espeak-ng.wasm';
@@ -12039,6 +12096,41 @@
     let espeak = null;
     let vocab = null;
     const voiceBuffers = {};
+    let warmVoice = '';
+    let espeakLang = '';
+    let busy = false;
+    const warmed = {};
+
+    // Fichier de style de la voix, gardé en mémoire après le premier accès.
+    async function voiceSamples(voice) {
+      let data = voiceBuffers[voice];
+      if (!data) {
+        data = new Float32Array(await loadBuffer(BASE + voice + '.bin', 'voice'));
+        voiceBuffers[voice] = data;
+      }
+      return data;
+    }
+    // Une phrase minuscule fait compiler les noyaux du moteur : la première
+    // phrase réelle n'attend plus cette mise en route.
+    async function warm(voice) {
+      if (!session || !ort) return;
+      const name = String(voice || 'ff_siwis');
+      if (warmed[name] || busy) return;
+      warmed[name] = true;
+      try {
+        const data = await voiceSamples(name);
+        // Même découpe que la lecture réelle (longueur 4 et style au même endroit).
+        const style = data.length >= 1280 ? data.slice(1024, 1280) : new Float32Array(256);
+        await session.run({
+          input_ids: new ort.Tensor('int64', BigInt64Array.from([0n, 0n, 0n, 0n]), [1, 4]),
+          style: new ort.Tensor('float32', style, [1, 256]),
+          speed: new ort.Tensor('float32', new Float32Array([1]), [1])
+        });
+        send({ type: 'warm', voice: name });
+      } catch (e) {
+        warmed[name] = false;
+      }
+    }
     
     function send(msg, transfer) { postMessage(msg, transfer || []); }
     
@@ -12103,12 +12195,38 @@
     }
     // Le modèle est donné à ORT sous forme d'URL : il le lit en flux, sans
     // deuxième copie en mémoire (cause principale des arrêts sur téléphone).
+    // La puce graphique calcule plusieurs fois plus vite que le processeur.
+    // Si elle refuse, on revient au processeur : rien ne casse.
+    async function tryGpu(source) {
+      try {
+        if (!(self.navigator && self.navigator.gpu)) return null;
+        // Pas de carte graphique utilisable ? On ne télécharge même pas le moteur.
+        const adapter = await self.navigator.gpu.requestAdapter();
+        if (!adapter) { send({ type: 'progress', stage: 'cpu', loaded: 0, total: 0 }); return null; }
+        const gpuOrt = await import(ORT_WEBGPU_URL);
+        gpuOrt.env.wasm.wasmPaths = ORT_PATH;
+        const made = await gpuOrt.InferenceSession.create(source, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
+        ort = gpuOrt;
+        send({ type: 'progress', stage: 'gpu', loaded: 0, total: 0 });
+        return made;
+      } catch (e) {
+        send({ type: 'progress', stage: 'cpu', loaded: 0, total: 0 });
+        return null;
+      }
+    }
     async function createSession() {
       const url = BASE + 'model.onnx';
       const options = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
       let hit = await cacheGet(url);
       if (!hit) { await fetchToCache(url, 'model'); hit = await cacheGet(url); }
       if (hit) {
+        let gpuUrl = '';
+        try {
+          gpuUrl = URL.createObjectURL(await hit.clone().blob());
+          const gpu = await tryGpu(gpuUrl);
+          URL.revokeObjectURL(gpuUrl);
+          if (gpu) return gpu;
+        } catch (e) { if (gpuUrl) URL.revokeObjectURL(gpuUrl); }
         let objectUrl = '';
         try {
           // clone() : le corps reste lisible pour la seconde tentative.
@@ -12126,11 +12244,19 @@
     }
     
     async function init() {
-      if (session) { send({ type: 'ready' }); return; }
+      if (session) { send({ type: 'ready' }); setTimeout(() => { warm(warmVoice).catch(() => {}); }, 0); return; }
       if (!ort) {
         ort = await import(ORT_URL);
         ort.env.wasm.wasmPaths = ORT_PATH;
-        ort.env.wasm.numThreads = 1;
+        // Plusieurs threads seulement si la page autorise la mémoire partagée
+        // (en-têtes COOP/COEP). Sinon le moteur reste sur un thread.
+        let threads = 1;
+        try {
+          if (typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated) {
+            threads = Math.max(1, Math.min(4, (self.navigator && self.navigator.hardwareConcurrency) || 1));
+          }
+        } catch (e) { threads = 1; }
+        ort.env.wasm.numThreads = threads;
       }
       if (!vocab) {
         const res = await fetch(BASE + 'tokenizer.json');
@@ -12145,13 +12271,20 @@
       send({ type: 'progress', stage: 'model', loaded: 0, total: 0 });
       session = await createSession();
       send({ type: 'ready' });
+      // Mise en route en tâche de fond : le téléchargement de la voix et le
+      // premier calcul ne tombent plus sur le premier clic.
+      setTimeout(() => { warm(warmVoice).catch(() => {}); }, 0);
     }
     
     async function speak(job) {
       await init();
       const voice = String(job.voice || 'ff_siwis');
       const code = LANG[voice.split('_')[0]] || 'en-us';
-      try { espeak.setVoice(code); } catch (e) { espeak.setVoice('en-us'); }
+      // Le convertisseur garde sa langue : on ne la règle que si elle change.
+      if (espeakLang !== code) {
+        try { espeak.setVoice(code); espeakLang = code; }
+        catch (e) { try { espeak.setVoice('en-us'); } catch (err) {} espeakLang = 'en-us'; }
+      }
       const phonemes = espeak.getPhonemes(String(job.text || ''))
         .map(part => part.phonemes)
         .join(' ')
@@ -12164,11 +12297,7 @@
       if (!ids.length) throw new Error('NO_PHONEMES');
       const tokens = [0].concat(ids, [0]).slice(0, 510);
       const n = tokens.length;
-      let voiceData = voiceBuffers[voice];
-      if (!voiceData) {
-        voiceData = new Float32Array(await loadBuffer(BASE + voice + '.bin', 'voice'));
-        voiceBuffers[voice] = voiceData;
-      }
+      const voiceData = await voiceSamples(voice);
       const offset = Math.min(n, 509) * 256;
       const style = voiceData.slice(offset, offset + 256);
       if (style.length !== 256) throw new Error('BAD_VOICE');
@@ -12185,8 +12314,16 @@
     self.onmessage = async (event) => {
       const msg = event.data || {};
       try {
-        if (msg.type === 'init') await init();
-        else if (msg.type === 'speak') await speak(msg);
+        if (msg.type === 'init') { if (msg.voice) warmVoice = String(msg.voice); await init(); }
+        else if (msg.type === 'warm') await warm(msg.voice);
+        else if (msg.type === 'preload') {
+          await voiceSamples(String(msg.voice || warmVoice || 'ff_siwis'));
+          send({ type: 'preloaded', voice: msg.voice || '' });
+        }
+        else if (msg.type === 'speak') {
+          busy = true;
+          try { await speak(msg); } finally { busy = false; }
+        }
       } catch (e) {
         send({ type: 'error', id: msg.id || 0, message: String((e && e.message) || e) });
       }
