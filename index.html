@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="4b293b68670da62dc2e5006784a86f2edf13a9c74f2f7f0c8c066ed8f6359833">
+  <meta name="app-build" content="9183b8debce6de1e73deecdc174d7c3f7709ff26b6afc0489ea7b5d465f5c037">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1526,13 +1526,33 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.9.1</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.10.0</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
           <summary class="text-[11px] font-semibold text-slate-400 cursor-pointer select-none" data-i18n="history">Historique des versions</summary>
           <ul id="about-changelog" class="mt-1.5 space-y-1 text-[11px] text-slate-400 leading-snug"></ul>
         </details>
+      </div>
+
+      <!-- Journal des actions (v2.10) : une action par ligne, avec la date et l’heure -->
+      <div class="p-3.5 rounded-2xl bg-[#0b0f19] border border-slate-800 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="text-xs font-bold text-slate-200" data-i18n="logTitle">Journal des actions</span>
+          <span id="log-count" class="text-xs font-extrabold text-cyan-400">0</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed" data-i18n="logHint">Chaque action (clic, réglage, erreur, action automatique) est écrite sur une ligne, avec la date et l’heure. Le journal repart à zéro à chaque lancement.</p>
+        <div class="grid grid-cols-2 gap-1.5 mt-2">
+          <button id="btn-log-send" type="button" class="col-span-2 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-[11px] font-bold transition active:scale-95" data-i18n="logSend">Envoyer les logs sur GitHub</button>
+          <button id="btn-log-copy" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="logCopy">Copier</button>
+          <button id="btn-log-download" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="logDownload">Télécharger</button>
+        </div>
+        <div class="mt-2">
+          <label for="log-token" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1" data-i18n="logTokenLabel">Jeton GitHub</label>
+          <input id="log-token" type="password" autocomplete="off" spellcheck="false" data-log-skip="1" placeholder="ghp_…" class="w-full bg-[#131a2a] text-xs text-white placeholder-slate-600 px-3 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500" />
+          <p class="text-[11px] text-slate-500 leading-snug mt-1" data-i18n="logTokenHint">Le jeton reste sur cet appareil, jamais dans le fichier publié. Il lui faut le droit « Contents : Read and write » sur le dépôt.</p>
+        </div>
+        <p id="log-status" class="text-[11px] text-cyan-300 leading-snug mt-1.5 min-h-[16px]"></p>
       </div>
 
       <button id="btn-clear-history-modal" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition" data-i18n="clearHistory">
@@ -1624,7 +1644,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.9.1';
+    const APP_VERSION = '2.10.0';
     const APP_UPDATED = '2026-12-10';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -1826,6 +1846,7 @@
       if (!force && updUI.available) return;
       // Plusieurs tentatives espacées : au lancement d'une appli, le réseau met souvent
       // quelques secondes à répondre et un seul essai ne suffisait pas.
+      logAdd('AUTO', 'Recherche d’une mise à jour');
       const attentes = [0, 1500, 4000, 9000, 20000];
       for (let attempt = 0; attempt < attentes.length; attempt++) {
         if (attentes[attempt]) await new Promise(r => setTimeout(r, attentes[attempt]));
@@ -1836,6 +1857,7 @@
           if (!updShouldOffer(res.info)) return;
           updUI.available = res.info;
           updRenderBanner(res.info);
+          logAdd('AUTO', 'Mise à jour proposée', String(res.info.v || ''));
           return;
         }
       }
@@ -2216,6 +2238,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.10.0', d: '2026-12-10', k: 'clNew' },
       { v: '2.8.0', d: '2026-12-09', k: 'cl150' },
       { v: '2.7.0', d: '2026-12-09', k: 'cl149' },
       { v: '2.6.0', d: '2026-12-09', k: 'cl148' },
@@ -2366,7 +2389,13 @@
         deviceVoiceNoLang: 'Aucune voix pour cette langue : le système lit avec sa voix par défaut.',
         recentSearches: 'Recherches récentes', clearHistory: 'Effacer les recherches récentes', copyResult: 'Copier le résultat',
         exportFavsTitle: 'Exporter mes favoris (Markdown)', exportEmpty: 'Aucun favori à exporter.', exportCards: 'cartes', exportSources: 'Sources', exportDone: '{n} favoris exportés.',
-        surpriseTitle: 'Carte surprise', surpriseHint: 'Ouvre une carte déjà enregistrée, au hasard.', surpriseGo: 'Ouvrir', surpriseEmpty: 'Aucune carte en mémoire pour le moment.'
+        surpriseTitle: 'Carte surprise', surpriseHint: 'Ouvre une carte déjà enregistrée, au hasard.', surpriseGo: 'Ouvrir', surpriseEmpty: 'Aucune carte en mémoire pour le moment.',
+        logTitle: 'Journal des actions', logHint: 'Chaque action (clic, réglage, erreur, action automatique) est écrite sur une ligne, avec la date et l’heure. Le journal repart à zéro à chaque lancement.',
+        logSend: 'Envoyer les logs sur GitHub', logSending: 'Envoi en cours…', logSent: 'Logs en ligne : {name}',
+        logSendFail: 'Envoi impossible : {error}', logCopy: 'Copier', logDownload: 'Télécharger', logDownloaded: 'Fichier de log téléchargé.',
+        logTokenLabel: 'Jeton GitHub', logTokenHint: 'Le jeton reste sur cet appareil, jamais dans le fichier publié. Il lui faut le droit « Contents : Read and write » sur le dépôt.',
+        logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
+        clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.'
       },
       en: {
         navTools: 'Tools', toolsTitle: 'Tools & progress', toolProgress: 'Progress', toolBalance: 'Balancer', toolLab: 'Lab',
@@ -2411,7 +2440,13 @@
         deviceVoiceNoLang: 'No voice for this language: the system reads with its default voice.',
         recentSearches: 'Recent searches', clearHistory: 'Clear recent searches', copyResult: 'Copy result',
         exportFavsTitle: 'Export my favorites (Markdown)', exportEmpty: 'No favorite to export.', exportCards: 'cards', exportSources: 'Sources', exportDone: '{n} favorites exported.',
-        surpriseTitle: 'Surprise card', surpriseHint: 'Open a random saved card.', surpriseGo: 'Open', surpriseEmpty: 'No card saved yet.'
+        surpriseTitle: 'Surprise card', surpriseHint: 'Open a random saved card.', surpriseGo: 'Open', surpriseEmpty: 'No card saved yet.',
+        logTitle: 'Action log', logHint: 'Each action (click, setting, error, automatic action) gets one line with the date and the time. The log starts empty at every launch.',
+        logSend: 'Send the logs to GitHub', logSending: 'Sending…', logSent: 'Logs online: {name}',
+        logSendFail: 'Send failed: {error}', logCopy: 'Copy', logDownload: 'Download', logDownloaded: 'Log file downloaded.',
+        logTokenLabel: 'GitHub token', logTokenHint: 'The token stays on this device, never in the published file. It needs the “Contents: Read and write” right on the repository.',
+        logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
+        clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.'
       }
     };
 
@@ -4089,6 +4124,334 @@
       document.body.removeChild(textarea);
     }
 
+    /* ===================== JOURNAL DES ACTIONS (v2.10) =====================
+       Une action = une ligne de texte : « 2026-12-10 14:22:33.412 | CLIC | … ».
+       Tout est noté : les clics, les réglages, les erreurs, le réseau, et les
+       actions qui ne viennent pas de l'utilisateur (CLIC AUTO, AUTO, ERREUR).
+       Le journal repart à zéro à chaque lancement de l'application.
+       Le bouton des Réglages envoie une copie dans « logs » du dépôt GitHub.
+    */
+    const APPLOG = {
+      key: 'sciscroll.log.v1',
+      tokenKey: 'sciscroll.log.token',
+      repo: 'RxZen-EXP/SciScroll',
+      branch: 'main',
+      folder: 'logs',
+      max: 4000,
+      lines: [],
+      t0: 0
+    };
+    let logSaveTimer = 0;
+
+    function logStamp(date) {
+      const d = (date instanceof Date) ? date : new Date();
+      const p = (n, w) => String(n).padStart(w || 2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${p(d.getMilliseconds(), 3)}`;
+    }
+    function logClean(value, max) {
+      return String(value == null ? '' : value).replace(/\s+/g, ' ').replace(/\|/g, '/').trim().slice(0, max || 200);
+    }
+    function logFlush() {
+      if (logSaveTimer) { clearTimeout(logSaveTimer); logSaveTimer = 0; }
+      try { localStorage.setItem(APPLOG.key, APPLOG.lines.join('\n')); } catch (e) {}
+    }
+    function logPersist() {
+      if (logSaveTimer) return;
+      logSaveTimer = setTimeout(() => {
+        logSaveTimer = 0;
+        try { localStorage.setItem(APPLOG.key, APPLOG.lines.join('\n')); } catch (e) {}
+      }, 600);
+    }
+    function logRefreshBadge() {
+      const badge = document.getElementById('log-count');
+      if (badge) badge.textContent = String(APPLOG.lines.length);
+    }
+    // Ajoute une ligne au journal. « kind » : APP, CLIC, CLIC AUTO, SAISIE, AUTO,
+    // RESEAU, VOIX, ERREUR, INFO… Une ligne ne contient jamais de clé ni de jeton.
+    function logAdd(kind, message, detail) {
+      const line = `${logStamp()} | ${logClean(kind, 12) || 'INFO'} | ${logClean(message, 180)}` +
+        (detail ? ` | ${logClean(detail, 240)}` : '');
+      APPLOG.lines.push(line);
+      if (APPLOG.lines.length > APPLOG.max) APPLOG.lines.splice(0, APPLOG.lines.length - APPLOG.max);
+      logPersist();
+      logRefreshBadge();
+      return line;
+    }
+    // Nouveau journal : il ne garde rien du lancement précédent.
+    function logStart() {
+      APPLOG.lines = [];
+      APPLOG.t0 = Date.now();
+      try { localStorage.removeItem(APPLOG.key); } catch (e) {}
+      let build = '';
+      try { build = updBuildHash(); } catch (e) {}
+      logAdd('APP', `Lancement ${APP_NAME} V ${APP_VERSION}`, `build ${String(build).slice(0, 16)} · ${location.protocol}`);
+      logAdd('APP', 'Appareil', navigator.userAgent || 'inconnu');
+      const screenSize = `${(window.screen && screen.width) || 0}×${(window.screen && screen.height) || 0}`;
+      logAdd('APP', 'Écran', `${screenSize} · ${window.devicePixelRatio || 1}× · ${navigator.language || ''} · ${navigator.onLine === false ? 'hors ligne' : 'en ligne'}`);
+      logAdd('APP', 'Voix', `${typeof window.speechSynthesis !== 'undefined' ? 'voix du navigateur présente' : 'pas de voix navigateur'}${window.SciFlashTTS ? ' · pont SciFlashTTS' : ''}`);
+      logRefreshBadge();
+    }
+    function logText() {
+      logFlush();
+      let build = '';
+      try { build = updBuildHash(); } catch (e) {}
+      const head = [
+        `# ${APP_NAME} — journal des actions`,
+        `# version ${APP_VERSION} · mise à jour ${APP_UPDATED} · build ${build}`,
+        `# session ${logStamp(new Date(APPLOG.t0 || Date.now()))} · ${APPLOG.lines.length} ligne(s)`,
+        ''
+      ].join('\n');
+      return head + APPLOG.lines.join('\n') + '\n';
+    }
+    function logDescribe(el) {
+      if (!el || el.nodeType !== 1) return '';
+      const tag = String(el.tagName || '').toLowerCase();
+      const bits = [];
+      if (el.id) bits.push('#' + el.id);
+      if (el.dataset && el.dataset.i18n) bits.push(el.dataset.i18n);
+      const label = (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('title'))) ||
+        (el.innerText || el.textContent || '').trim();
+      if (label) bits.push(logClean(label, 70));
+      return `${tag} ${bits.join(' · ')}`.trim();
+    }
+    // Une clé API, un jeton ou un mot de passe ne sont jamais écrits en clair.
+    function logFieldValue(el) {
+      const type = String(el.type || '').toLowerCase();
+      const name = `${el.id || ''} ${el.name || ''}`;
+      if (type === 'checkbox' || type === 'radio') return el.checked ? 'coché' : 'décoché';
+      const value = String(el.value == null ? '' : el.value);
+      if (type === 'password' || /key|token|jeton|secret|cle/i.test(name)) {
+        return value ? `masquée (${value.length} car.)` : 'vide';
+      }
+      return value ? logClean(value, 80) : 'vide';
+    }
+    function logUrlShort(url) {
+      const raw = String(url || '');
+      try {
+        const u = new URL(raw, location.href);
+        return (u.host + u.pathname).slice(0, 120);
+      } catch (e) {
+        return raw.split('?')[0].slice(0, 120);
+      }
+    }
+
+    // Toutes les actions passent par ici : clic, saisie, touche, erreur, réseau.
+    function logInstallHooks() {
+      if (window.__sciflashLogHooks) return;
+      window.__sciflashLogHooks = 1;
+      const trusted = e => e && e.isTrusted !== false;
+
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target && target.closest && target.closest('[data-log-skip]')) return;
+        const el = (target && target.closest) ? target.closest('button, a, select, input, label, summary, [role="button"], [role="switch"], [role="tab"]') : null;
+        if (!el) { logAdd(trusted(e) ? 'CLIC' : 'CLIC AUTO', 'Page', 'zone sans bouton'); return; }
+        logAdd(trusted(e) ? 'CLIC' : 'CLIC AUTO', logDescribe(el));
+      }, true);
+
+      document.addEventListener('change', (e) => {
+        const el = e.target;
+        if (!el || el.nodeType !== 1) return;
+        if (el.dataset && el.dataset.logSkip) return;
+        logAdd(trusted(e) ? 'SAISIE' : 'SAISIE AUTO', logDescribe(el), 'valeur ' + logFieldValue(el));
+      }, true);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' && e.key !== 'Enter') return;
+        logAdd('TOUCHE', e.key, logDescribe(e.target));
+      }, true);
+
+      document.addEventListener('visibilitychange', () => {
+        logAdd('AUTO', document.hidden ? 'Application en arrière-plan' : 'Application revenue au premier plan');
+      });
+      window.addEventListener('online', () => logAdd('RESEAU', 'Connexion rétablie'));
+      window.addEventListener('offline', () => logAdd('RESEAU', 'Connexion perdue'));
+      window.addEventListener('error', (e) => {
+        logAdd('ERREUR', (e && e.message) || 'Erreur inconnue', `${(e && e.filename) || ''}:${(e && e.lineno) || 0}`);
+      });
+      window.addEventListener('unhandledrejection', (e) => {
+        const reason = e && e.reason;
+        logAdd('ERREUR', 'Promesse rejetée', (reason && (reason.message || reason)) || 'raison inconnue');
+      });
+      window.addEventListener('pagehide', logFlush);
+
+      // Chaque appel réseau : adresse sans les paramètres (donc sans clé), code et durée.
+      if (window.fetch && !window.__sciflashLogFetch) {
+        window.__sciflashLogFetch = 1;
+        const originalFetch = window.fetch;
+        window.fetch = function (input, init) {
+          const startedAt = Date.now();
+          const options = init || {};
+          const raw = (typeof input === 'string') ? input : ((input && input.url) || '');
+          const method = String(options.method || (input && input.method) || 'GET').toUpperCase();
+          const target = logUrlShort(raw);
+          return originalFetch.apply(this, arguments).then((res) => {
+            logAdd('RESEAU', `${method} ${target} → ${res.status}`, `${Date.now() - startedAt} ms`);
+            return res;
+          }, (err) => {
+            logAdd('RESEAU', `${method} ${target} → ÉCHEC`, `${(err && err.message) || err} · ${Date.now() - startedAt} ms`);
+            throw err;
+          });
+        };
+      }
+    }
+
+    function logToken() {
+      try { return (localStorage.getItem(APPLOG.tokenKey) || '').trim(); } catch (e) { return ''; }
+    }
+    function logSetToken(value) {
+      try {
+        if (value) localStorage.setItem(APPLOG.tokenKey, value);
+        else localStorage.removeItem(APPLOG.tokenKey);
+      } catch (e) {}
+    }
+    function logBase64(text) {
+      const bytes = new TextEncoder().encode(String(text || ''));
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(binary);
+    }
+    function logHeaders(token) {
+      return {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+    // Numéro suivant : logs/log_1.txt, logs/log_2.txt, etc.
+    async function logNextIndex(token) {
+      const res = await fetch(`https://api.github.com/repos/${APPLOG.repo}/contents/${APPLOG.folder}?ref=${APPLOG.branch}`, {
+        headers: logHeaders(token)
+      });
+      if (res.status === 404) return 1;
+      if (!res.ok) throw new Error(`GitHub ${res.status} (lecture du dossier)`);
+      const list = await res.json();
+      let max = 0;
+      (Array.isArray(list) ? list : []).forEach((item) => {
+        const match = /^log_(\d+)\.txt$/.exec(String((item && item.name) || ''));
+        if (match) max = Math.max(max, Number(match[1]) || 0);
+      });
+      return max + 1;
+    }
+    async function logUpload(token) {
+      const index = await logNextIndex(token);
+      const name = `log_${index}.txt`;
+      const res = await fetch(`https://api.github.com/repos/${APPLOG.repo}/contents/${APPLOG.folder}/${name}`, {
+        method: 'PUT',
+        headers: logHeaders(token),
+        body: JSON.stringify({
+          message: `journal ${name} · ${APP_VERSION}`,
+          content: logBase64(logText()),
+          branch: APPLOG.branch
+        })
+      });
+      if (!res.ok) {
+        let why = '';
+        try { const data = await res.json(); why = (data && data.message) || ''; } catch (e) {}
+        throw new Error(`GitHub ${res.status}${why ? ' — ' + why : ''}`);
+      }
+      return name;
+    }
+    function logStatus(text, tone) {
+      const el = document.getElementById('log-status');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'text-[11px] leading-snug mt-1.5 min-h-[16px] ' +
+        (tone === 'err' ? 'text-rose-300' : tone === 'ok' ? 'text-emerald-300' : 'text-cyan-300');
+    }
+    async function logSend() {
+      const button = document.getElementById('btn-log-send');
+      const token = logToken();
+      if (!token) {
+        logStatus(t('logNoToken'), 'err');
+        showToast(t('logNoToken'));
+        logAdd('ERREUR', 'Envoi des logs refusé', 'jeton GitHub absent');
+        const field = document.getElementById('log-token');
+        if (field) {
+          field.classList.add('border-rose-500');
+          setTimeout(() => field.classList.remove('border-rose-500'), 1600);
+          field.focus();
+        }
+        return;
+      }
+      logAdd('INFO', 'Envoi des logs sur GitHub', `${APPLOG.lines.length} ligne(s)`);
+      logStatus(t('logSending'), 'info');
+      if (button) { button.disabled = true; button.textContent = t('logSending'); }
+      try {
+        const name = await logUpload(token);
+        const message = t('logSent', { name: `${APPLOG.folder}/${name}` });
+        logStatus(message, 'ok');
+        showToast(message);
+        logAdd('INFO', 'Logs en ligne', `${APPLOG.folder}/${name}`);
+      } catch (e) {
+        const why = String((e && e.message) || e);
+        const message = t('logSendFail', { error: why.slice(0, 140) });
+        logStatus(message, 'err');
+        showToast(t('logSendFail', { error: why.slice(0, 60) }));
+        logAdd('ERREUR', 'Envoi des logs impossible', why);
+      } finally {
+        if (button) { button.disabled = false; button.textContent = t('logSend'); }
+        logRefreshBadge();
+      }
+    }
+    function logDownload() {
+      const text = logText();
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      const name = `log_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.txt`;
+      try {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        logAdd('INFO', 'Journal téléchargé', name);
+        showToast(t('logDownloaded'));
+      } catch (e) {
+        copyTextToClipboard(text);
+        logAdd('ERREUR', 'Téléchargement du journal impossible', String((e && e.message) || e));
+      }
+    }
+    function logBindUI() {
+      const bind = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', fn);
+      };
+      bind('btn-log-send', () => { logSend(); });
+      bind('btn-log-copy', () => {
+        logAdd('INFO', 'Journal copié', `${APPLOG.lines.length} ligne(s)`);
+        copyTextToClipboard(logText());
+      });
+      bind('btn-log-download', logDownload);
+      const tokenInput = document.getElementById('log-token');
+      if (tokenInput) {
+        const saved = logToken();
+        tokenInput.value = saved;
+        if (saved) tokenInput.placeholder = t('logTokenSaved');
+        tokenInput.addEventListener('input', () => logSetToken(tokenInput.value.trim()));
+        tokenInput.addEventListener('change', () => {
+          logSetToken(tokenInput.value.trim());
+          logAdd('SAISIE', 'Jeton GitHub', tokenInput.value.trim() ? 'enregistré sur l’appareil' : 'effacé');
+        });
+      }
+      logRefreshBadge();
+    }
+    // Accès direct pour les essais et le diagnostic.
+    window.SciFlashLog = {
+      add: logAdd,
+      text: logText,
+      lines: () => APPLOG.lines.slice(),
+      reset: logStart,
+      send: logSend
+    };
+
     /* ---------- lecture à voix haute ---------- */
     const SPEECH_LANGS = {
       fr: 'fr-FR', en: 'en-US', es: 'es-ES', de: 'de-DE', it: 'it-IT', pt: 'pt-PT', ru: 'ru-RU',
@@ -4704,6 +5067,7 @@
         kokoro.loading = false;
         kokoro.error = '';
         kokoro.stage = '';
+        logAdd('AUTO', 'Modèle Kokoro prêt');
         // Le modèle est maintenant en cache : au prochain démarrage il se recharge
         // tout seul, sans retéléchargement ni clic.
         if (!autoRead.cached) { autoRead.cached = true; saveAutoReadPrefs(); }
@@ -4725,6 +5089,7 @@
           kokoro.loading = false;
           kokoro.stage = '';
           autoRead.lastError = kokoro.error;
+          logAdd('ERREUR', 'Kokoro : ' + String(kokoro.error), 'modèle non chargé');
           if (kokoro.initResolve) { const done = kokoro.initResolve; kokoro.initResolve = null; kokoro.pending = null; done(false); }
         }
         if (job && (!msg.id || job.id === msg.id)) { kokoro.job = null; job.reject(new Error(msg.message || 'KOKORO')); }
@@ -6155,6 +6520,7 @@
       stopCardSpeech();
       hideFeedSetupState();
       state.currentCard = card;
+      logAdd('AUTO', 'Carte affichée', `${card.title || ''} · ${card.category || ''}`);
 
       const cardEl = document.getElementById('science-card');
       cardEl.classList.remove('animate-card-next', 'animate-card-prev', 'animate-skeleton');
@@ -12039,6 +12405,10 @@
     function startApp() {
       if (appStarted) return;
       appStarted = true;
+      // Journal : repart à zéro à chaque lancement, puis note chaque action.
+      logStart();
+      logInstallHooks();
+      logBindUI();
       // Pont de données : garantit que la mise à jour garde toute la progression.
       updInitCarryBridge();
       // Une mise à jour stockée localement remplace le document avant tout le reste.
