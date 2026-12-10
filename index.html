@@ -4231,8 +4231,8 @@
       const score = voice => {
         let n = 0;
         if (isSamsungVoice(voice)) n += 100;
-        if (voice.localService) n += 30;
-        if (normalizeLang(voice.lang) === wanted) n += 15;
+        if (normalizeLang(voice.lang) === wanted) n += 35;
+        if (voice.localService) n += 20;
         if (voice.default) n += 5;
         return n;
       };
