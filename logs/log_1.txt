@@ -1,0 +1,10 @@
+SciFlash — journal des actions
+Version 2.10.0 · essai d envoi reel depuis la machine de test
+
+10/12/2026 11:28:45  APP    Application demarree  version 2.10.0
+10/12/2026 11:28:45  AUTO   Controle de demarrage termine
+10/12/2026 11:28:45  CLIC   Bouton "Reglages"  #btn-settings
+10/12/2026 11:28:45  AUTO   Carte affichee
+10/12/2026 11:28:45  RESEAU GET api.github.com/repos/RxZen-EXP/SciScroll/contents/logs -> 200  300 ms
+10/12/2026 11:28:45  INFO   Envoi des logs sur GitHub  6 ligne(s)
+10/12/2026 11:28:45  INFO   Logs en ligne  logs/log_1.txt
