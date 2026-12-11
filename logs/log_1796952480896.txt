@@ -1,0 +1,18 @@
+# SciFlash — journal des actions
+# version 2.13.0 · mise à jour 2026-12-11 · build 1171da2df9be685669141d06b6b349c4a0393b664292e23c6f60d40dbd6e7f5c
+# session 2026-12-11 02:27:57.373 · 15 ligne(s)
+2026-12-11 02:27:57.373 | APP | Lancement SciFlash V 2.13.0 | build 1171da2df9be6856 · about:
+2026-12-11 02:27:57.374 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36
+2026-12-11 02:27:57.374 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-11 02:27:57.374 | APP | Voix | pas de voix navigateur
+2026-12-11 02:27:57.583 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-11 02:27:57.583 | APP | Ajouts v2.11 prêts
+2026-12-11 02:27:57.592 | ERREUR | Voix | aucune voix sur l’appareil
+2026-12-11 02:27:58.264 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:27:58.723 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 457 ms
+2026-12-11 02:27:58.730 | AUTO | Mise à jour proposée | 2.14.0
+2026-12-11 02:27:59.418 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1853 ms
+2026-12-11 02:27:59.934 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 494 ms
+2026-12-11 02:27:59.953 | AUTO | Carte affichée | Pourquoi l'or est-il jaune et inaltérable ? · Chimie
+2026-12-11 02:28:00.096 | CLIC | button #upd-banner-install · Installer
+2026-12-11 02:28:00.448 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/index.html → 200 | 346 ms
