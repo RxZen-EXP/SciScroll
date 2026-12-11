@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="53e789301ff0d0474117c4db64a6c527055d839b90b4927e7c4ccdacded509fc">
+  <meta name="app-build" content="fbd3b41f3c8584ce4dacd776fee644f72f21a9206eef360f422cfeac96df5706">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
+  <meta name="referrer" content="no-referrer" />
         <title>SciFlash — Feed Scientifique Infini</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1660,7 +1661,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.14.0';
+    const APP_VERSION = '2.15.0';
     const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2257,6 +2258,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.15.0', d: '2026-12-11', k: 'clReferer' },
       { v: '2.14.0', d: '2026-12-11', k: 'clOnline' },
       { v: '2.13.0', d: '2026-12-11', k: 'clNative' },
       { v: '2.12.0', d: '2026-12-11', k: 'clVoice' },
@@ -2421,6 +2423,7 @@
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clReferer: 'Voix en ligne réparée : la page n’envoie plus de referer. Google refusait l’audio (page 404) à cause de lui, d’où le message « injoignable ». Le journal note maintenant le code d’erreur de l’audio.',
         clOnline: 'Voix en ligne : la WebView ne voit aucune voix du téléphone, donc la phrase arrive en audio depuis Internet, découpée par phrase, au même débit. Plus de message « aucune voix » et la lecture automatique s’active.',
         clNative: 'Pont AndroidTTS : voix française du téléphone lue par TextToSpeech, arrêt net avant chaque énoncé, liste des voix Android, retour à la voix de la WebView si le pont manque.',
         clVoice: 'Synthèse vocale native et rapide : voix de l’appareil triée automatiquement, lecture à 1,25× par défaut, la voix neuronale Kokoro est retirée.'
@@ -2476,6 +2479,7 @@
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clReferer: 'Online voice fixed: the page no longer sends a referer. Google refused the audio (404 page) because of it, hence the “unreachable” message. The log now records the audio error code.',
         clOnline: 'Online voice: the WebView sees no phone voice, so each sentence arrives as audio from the Internet, split by sentence, at the same speed. No more “no voice” message, and auto-read can be turned on.',
         clNative: 'AndroidTTS bridge: the phone French voice read by TextToSpeech, hard stop before each sentence, Android voice list, WebView voice kept as fallback.',
         clVoice: 'Fast native speech: device voices sorted automatically, 1.25× reading by default, the Kokoro neural voice is removed.'
@@ -4725,9 +4729,10 @@
           // Deuxième adresse du même service, puis morceau suivant.
           if (error && tries + 1 < ONLINE_VOICE_HOSTS.length) { playAt(index, tries + 1); return; }
           if (error && index === 0) {
+            const code = (el && el.error && el.error.code) || 0;
             resetSpeechState();
             voiceNotice(t('voiceOnlineFailed'));
-            logAdd('ERREUR', 'Voix', 'voix en ligne', 'aucun audio reçu');
+            logAdd('ERREUR', 'Voix', 'voix en ligne', `aucun audio reçu · code ${code}`);
             return;
           }
           playAt(index + 1, 0);
