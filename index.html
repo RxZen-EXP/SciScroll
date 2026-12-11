@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="fbd3b41f3c8584ce4dacd776fee644f72f21a9206eef360f422cfeac96df5706">
+  <meta name="app-build" content="d7db400793fc77e216c882bf63f34192c7b8a17a20decc7f8aba7ad44c5be14e">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -16,6 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
+    // CDN bloqué ou hors ligne : sans cet objet, cette ligne plantait tout le script.
+    window.tailwind = window.tailwind || {};
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -575,6 +577,11 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
                 </svg>
+              </button>
+
+              <!-- Bouton Arrêter (visible pendant la lecture) -->
+              <button id="btn-card-stop" class="hidden p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-rose-300 transition active:scale-95" title="Arrêter la lecture" aria-label="Arrêter la lecture">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
               </button>
 
               <!-- Bouton Partager en image -->
@@ -1661,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.15.0';
+    const APP_VERSION = '2.16.0';
     const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -1858,25 +1865,34 @@
 
     // Au lancement : on interroge le canal. Si une version plus récente existe, le bandeau
     // s'affiche tout seul. On réessaie quelques fois (réseau lent au démarrage).
+    let updBusy = false;
     async function updStartupCheck(force) {
+      if (updBusy) return;
       if (!updChannelUrl()) return;
       if (!force && updUI.available) return;
+      // Inutile d'interroger le réseau en veille ou sans connexion.
+      if (navigator.onLine === false || document.hidden) return;
       // Plusieurs tentatives espacées : au lancement d'une appli, le réseau met souvent
       // quelques secondes à répondre et un seul essai ne suffisait pas.
       logAdd('AUTO', 'Recherche d’une mise à jour');
       const attentes = [0, 1500, 4000, 9000, 20000];
-      for (let attempt = 0; attempt < attentes.length; attempt++) {
-        if (attentes[attempt]) await new Promise(r => setTimeout(r, attentes[attempt]));
-        let res = null;
-        try { res = await updCheckChannel(); } catch (e) { res = null; }
-        if (res && !res.error) {
-          if (!res.available || !res.info) return;
-          if (!updShouldOffer(res.info)) return;
-          updUI.available = res.info;
-          updRenderBanner(res.info);
-          logAdd('AUTO', 'Mise à jour proposée', String(res.info.v || ''));
-          return;
+      updBusy = true;
+      try {
+        for (let attempt = 0; attempt < attentes.length; attempt++) {
+          if (attentes[attempt]) await new Promise(r => setTimeout(r, attentes[attempt]));
+          let res = null;
+          try { res = await updCheckChannel(); } catch (e) { res = null; }
+          if (res && !res.error) {
+            if (!res.available || !res.info) return;
+            if (!updShouldOffer(res.info)) return;
+            updUI.available = res.info;
+            updRenderBanner(res.info);
+            logAdd('AUTO', 'Mise à jour proposée', String(res.info.v || ''));
+            return;
+          }
         }
+      } finally {
+        updBusy = false;
       }
     }
 
@@ -2038,9 +2054,14 @@
     function updApplyBackup(data) {
       if (!data || data.app !== 'SciScroll' || !data.entries) return false;
       try {
+        // Un fichier venu d'ailleurs ne doit jamais poser un jeton ou une clé API.
+        const secretKeys = [STORAGE_KEYS.API_KEY, STORAGE_KEYS.KEYS, 'sciscroll.log.token', 'sciscroll.apikeys_v1'];
         Object.keys(data.entries).forEach(key => {
           const value = data.entries[key];
-          if (typeof value === 'string') localStorage.setItem(key, value);
+          if (typeof value !== 'string') return;
+          if (!/^sciscroll/.test(key)) return;
+          if (secretKeys.indexOf(key) >= 0) return;
+          localStorage.setItem(key, value);
         });
         if (data.patch && data.patch.html) localStorage.setItem(UPD.patchKey, JSON.stringify(data.patch));
         if (data.channel) localStorage.setItem(UPD.channelKey, JSON.stringify(data.channel));
@@ -2258,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.16.0', d: '2026-12-11', k: 'clSpeed' },
       { v: '2.15.0', d: '2026-12-11', k: 'clReferer' },
       { v: '2.14.0', d: '2026-12-11', k: 'clOnline' },
       { v: '2.13.0', d: '2026-12-11', k: 'clNative' },
@@ -2423,6 +2445,7 @@
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clSpeed: 'Écoute plus fluide : la phrase suivante se charge pendant la lecture. Pause et reprise sans perdre le fil, bouton arrêt à part, 5 audios gardés en mémoire. Écoute continue, taille du texte, révision des erreurs, fiche de synthèse et reprise de la dernière carte.',
         clReferer: 'Voix en ligne réparée : la page n’envoie plus de referer. Google refusait l’audio (page 404) à cause de lui, d’où le message « injoignable ». Le journal note maintenant le code d’erreur de l’audio.',
         clOnline: 'Voix en ligne : la WebView ne voit aucune voix du téléphone, donc la phrase arrive en audio depuis Internet, découpée par phrase, au même débit. Plus de message « aucune voix » et la lecture automatique s’active.',
         clNative: 'Pont AndroidTTS : voix française du téléphone lue par TextToSpeech, arrêt net avant chaque énoncé, liste des voix Android, retour à la voix de la WebView si le pont manque.',
@@ -2479,6 +2502,7 @@
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clSpeed: 'Smoother listening: the next sentence loads while the current one plays. Pause and resume without losing the place, a separate stop button, 5 audios kept in memory. Continuous listening, text size, mistake review, summary sheet and last-card resume.',
         clReferer: 'Online voice fixed: the page no longer sends a referer. Google refused the audio (404 page) because of it, hence the “unreachable” message. The log now records the audio error code.',
         clOnline: 'Online voice: the WebView sees no phone voice, so each sentence arrives as audio from the Internet, split by sentence, at the same speed. No more “no voice” message, and auto-read can be turned on.',
         clNative: 'AndroidTTS bridge: the phone French voice read by TextToSpeech, hard stop before each sentence, Android voice list, WebView voice kept as fallback.',
@@ -2876,7 +2900,8 @@
       lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'fr',
       tfStats: (() => {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEYS.TF_STATS) || '{"correct":0,"total":0,"streak":0}');
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.TF_STATS) || '{"correct":0,"total":0,"streak":0}');
+          return (raw && typeof raw.total === 'number') ? raw : { correct: 0, total: 0, streak: 0 };
         } catch {
           return { correct: 0, total: 0, streak: 0 };
         }
@@ -2885,7 +2910,8 @@
       mythLog: loadJsonArray(STORAGE_KEYS.MYTH_LOG),
       quizStats: (() => {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZ_STATS) || '{"correct":0,"total":0,"streak":0}');
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZ_STATS) || '{"correct":0,"total":0,"streak":0}');
+          return (raw && typeof raw.total === 'number') ? raw : { correct: 0, total: 0, streak: 0 };
         } catch {
           return { correct: 0, total: 0, streak: 0 };
         }
@@ -4263,14 +4289,17 @@
       const token = logToken();
       if (!token || APPLOG.lines.length < 3) return;
       APPLOG.autoSent = true;
-      const body = logText();
+      let body = logText();
+      // Chrome refuse un corps « keepalive » de plus de 64 Kio : on garde la fin du journal.
+      if (body.length > 45000) body = body.slice(-45000);
+      const keepAlive = body.length < 60000;
       logAdd('INFO', 'Envoi automatique du journal', `${APPLOG.lines.length} ligne(s)`);
       const name = `log_${Date.now()}.txt`;
       // fetch keepalive : la requête finit même quand la page se ferme.
       try {
         fetch(`https://api.github.com/repos/${APPLOG.repo}/contents/${APPLOG.folder}/${name}`, {
           method: 'PUT',
-          keepalive: true,
+          keepalive: keepAlive,
           headers: logHeaders(token),
           body: JSON.stringify({
             message: `journal auto ${name} · ${APP_VERSION}`,
@@ -4632,7 +4661,23 @@
       'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx',
       'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob'
     ];
-    const onlineVoice = { el: null, ticket: 0, rate: DEFAULT_RATE, timer: null, logged: false };
+    const onlineVoice = { el: null, ticket: 0, rate: DEFAULT_RATE, timer: null, logged: false, paused: false, arm: null, preload: null, recent: [] };
+    // Réutilise un audio déjà chargé (même URL) : la phrase relue ne repart pas du réseau.
+    onlineVoice.take = function (url) {
+      for (let i = 0; i < onlineVoice.recent.length; i++) {
+        if (onlineVoice.recent[i].url === url) {
+          const el = onlineVoice.recent[i].el;
+          onlineVoice.recent.splice(i, 1);
+          return el;
+        }
+      }
+      return null;
+    };
+    onlineVoice.keep = function (url, el) {
+      if (!url || !el) return;
+      onlineVoice.recent.push({ url: url, el: el });
+      while (onlineVoice.recent.length > 5) onlineVoice.recent.shift();
+    };
     function onlineVoiceReady() { return typeof window.Audio === 'function'; }
     // Vrai quand seule la voix en ligne peut parler : pas de pont, aucune voix de WebView.
     function onlineVoiceActive() {
@@ -4674,6 +4719,9 @@
     }
     function onlineVoiceStop() {
       onlineVoice.ticket += 1;
+      onlineVoice.paused = false;
+      onlineVoice.arm = null;
+      onlineVoice.preload = null;
       if (onlineVoice.timer) { clearTimeout(onlineVoice.timer); onlineVoice.timer = null; }
       const el = onlineVoice.el;
       onlineVoice.el = null;
@@ -4702,13 +4750,30 @@
       }
       const playAt = (index, attempt) => {
         if (ticket !== onlineVoice.ticket) return;
-        if (index >= chunks.length) { resetSpeechState(); return; }
+        if (index >= chunks.length) {
+          resetSpeechState();
+          // Toute la carte est lue : l'écoute continue peut enchaîner.
+          if (typeof v3MaybeContinue === 'function') v3MaybeContinue();
+          return;
+        }
         const tries = attempt || 0;
         const host = ONLINE_VOICE_HOSTS[Math.min(tries, ONLINE_VOICE_HOSTS.length - 1)];
-        const el = new Audio(onlineVoiceUrl(chunks[index], host));
+        const url = onlineVoiceUrl(chunks[index], host);
+        // Phrase déjà préchargée pendant la précédente, ou déjà lue : on la réutilise.
+        const ready = onlineVoice.preload;
+        let el = null;
+        if (ready && ready.ticket === ticket && ready.index === index && ready.tries === tries) {
+          el = ready.el;
+          onlineVoice.preload = null;
+        } else {
+          el = onlineVoice.take(url) || new Audio(url);
+        }
         onlineVoice.el = el;
+        onlineVoice.paused = false;
+        onlineVoice.current = index;
         el.preload = 'auto';
         el.volume = 1;
+        try { el.currentTime = 0; } catch (e) {}
         // Le débit se règle sur l’audio ; la hauteur de la voix ne bouge pas.
         try {
           el.playbackRate = Math.min(2, Math.max(1, onlineVoice.rate));
@@ -4716,6 +4781,8 @@
         } catch (e) {}
         let done = false;
         const clearTimer = () => {
+          // Un ancien morceau qui s'arrête ne doit pas annuler la surveillance du nouveau.
+          if (onlineVoice.el !== el) return;
           if (!onlineVoice.timer) return;
           clearTimeout(onlineVoice.timer);
           onlineVoice.timer = null;
@@ -4731,16 +4798,24 @@
           if (error && index === 0) {
             const code = (el && el.error && el.error.code) || 0;
             resetSpeechState();
-            voiceNotice(t('voiceOnlineFailed'));
+            // Une seule ligne d'erreur : le code exact, pas un doublon générique.
+            showToast(t('voiceOnlineFailed'));
             logAdd('ERREUR', 'Voix', 'voix en ligne', `aucun audio reçu · code ${code}`);
             return;
           }
+          if (!error) onlineVoice.keep(url, el);
           playAt(index + 1, 0);
         };
         el.addEventListener('ended', () => end(false));
         el.addEventListener('error', () => end(true));
-        // Un audio qui ne démarre jamais ne bloque pas la phrase suivante.
-        onlineVoice.timer = setTimeout(() => end(true), 15000);
+        // Un audio qui ne démarre jamais ne bloque pas la phrase suivante. La surveillance
+        // reprend après une pause, sinon un morceau muet resterait bloqué pour toujours.
+        const arm = () => {
+          if (onlineVoice.timer) { clearTimeout(onlineVoice.timer); onlineVoice.timer = null; }
+          onlineVoice.timer = setTimeout(() => end(true), 15000);
+        };
+        onlineVoice.arm = arm;
+        arm();
         let started = null;
         try { started = el.play(); } catch (e) { end(true); return; }
         if (started && typeof started.catch === 'function') {
@@ -4757,8 +4832,41 @@
             end(true);
           });
         }
+        // Charge la phrase suivante pendant celle-ci : le trou entre deux phrases disparaît.
+        if (index + 1 < chunks.length && !onlineVoice.preload) {
+          try {
+            const nextHost = ONLINE_VOICE_HOSTS[Math.min(tries, ONLINE_VOICE_HOSTS.length - 1)];
+            const next = new Audio(onlineVoiceUrl(chunks[index + 1], nextHost));
+            next.preload = 'auto';
+            onlineVoice.preload = { index: index + 1, tries: tries, ticket: ticket, el: next };
+          } catch (e) {}
+        }
       };
       playAt(0, 0);
+      return true;
+    }
+    // Pause et reprise de la voix en ligne, sans perdre la phrase en cours.
+    function onlineVoicePause() {
+      const el = onlineVoice.el;
+      if (!el || onlineVoice.paused) return false;
+      try { el.pause(); } catch (e) { return false; }
+      onlineVoice.paused = true;
+      if (onlineVoice.timer) { clearTimeout(onlineVoice.timer); onlineVoice.timer = null; }
+      speech.on = true;
+      updateSpeakButton();
+      return true;
+    }
+    function onlineVoiceResume() {
+      const el = onlineVoice.el;
+      if (!el || !onlineVoice.paused) return false;
+      onlineVoice.paused = false;
+      if (typeof onlineVoice.arm === 'function') onlineVoice.arm();
+      try {
+        const playing = el.play();
+        if (playing && typeof playing.catch === 'function') playing.catch(() => {});
+      } catch (e) { return false; }
+      speech.on = true;
+      updateSpeakButton();
       return true;
     }
     function speechSupported() { return webSpeechSupported() || !!nativeTTS() || onlineVoiceReady(); }
@@ -4818,9 +4926,11 @@
       btn.classList.toggle('border-cyan-500/40', speech.on);
       btn.classList.toggle('text-cyan-300', speech.on);
       btn.setAttribute('aria-pressed', speech.on ? 'true' : 'false');
-      const label = t(speech.on ? 'stopListen' : 'listenTitle');
+      const label = onlineVoice.paused ? S('Reprendre la lecture', 'Resume reading') : t(speech.on ? 'stopListen' : 'listenTitle');
       btn.title = label;
       btn.setAttribute('aria-label', label);
+      const stopBtn = document.getElementById('btn-card-stop');
+      if (stopBtn) stopBtn.classList.toggle('hidden', !speech.on && !onlineVoice.paused);
     }
     // Arrêt unique : coupe la voix en cours et annule toute lecture automatique en attente.
     function stopSpeech() {
@@ -4909,6 +5019,7 @@
       return n;
     }
     function deviceVoiceFor(lang) {
+      // La voix gardée, sinon la meilleure de la langue demandée, sinon rien.
       const voices = deviceVoices().filter(v => v && v.lang);
       if (!voices.length) return null;
       const wanted = normalizeLang(lang) || 'fr-fr';
@@ -4919,7 +5030,7 @@
       }
       const pool = voices.filter(v => sameSpeechLang(v.lang, wanted));
       if (!pool.length) return null;
-      return pool.slice().sort((a, b) => voiceScore(b, wanted) - voiceScore(a, wanted))[0] || null;      return pool.slice().sort((a, b) => score(b) - score(a))[0] || null;
+      return pool.slice().sort((a, b) => voiceScore(b, wanted) - voiceScore(a, wanted))[0] || null;
     }
     // Au démarrage : on demande les voix tout de suite et on refait l'affichage
     // dès qu'elles arrivent, pour que le premier clic trouve déjà la bonne voix.
@@ -5041,7 +5152,19 @@
           if (speech.utter !== utter || !speech.on) return;
           let busy = false;
           try { busy = speechSynthesis.speaking || speechSynthesis.pending || speechSynthesis.paused; } catch (e) {}
-          if (busy) return;
+          if (busy) {
+            // Le moteur affirme qu'il parle encore : on redonne 4 s au lieu d'abandonner
+            // la surveillance (sinon un moteur bloqué laisse le bouton sur « stop »).
+            try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+            speech.watchdog = setTimeout(() => {
+              speech.watchdog = null;
+              if (speech.utter !== utter || !speech.on) return;
+              finishDeviceSpeech(utter);
+              if (onlineVoiceSpeak(value, speed)) return;
+              speechErrorNotice('silent');
+            }, 4000);
+            return;
+          }
           finishDeviceSpeech(utter);
           // Dernier recours : la voix en ligne, si le navigateur reste muet.
           if (onlineVoiceSpeak(value, speed)) return;
@@ -5092,6 +5215,11 @@
     }
     function toggleCardSpeech() {
       if (!speechSupported()) { showToast(t('listenUnsupported')); return; }
+      // Voix en ligne : le premier appui met en pause, le second reprend.
+      if (onlineVoice.el) {
+        if (onlineVoice.paused) { onlineVoiceResume(); return; }
+        if (speech.on && onlineVoicePause()) { logAdd('CLIC', 'Voix', 'pause'); return; }
+      }
       if (speech.on) { stopCardSpeech(); return; }
       const card = state.currentCard;
       if (!card) return;
@@ -5099,7 +5227,11 @@
       const deepOpen = deepBox && !deepBox.classList.contains('hidden');
       const text = [card.title, card.body, deepOpen ? card.deep : ''].filter(Boolean).join('. ');
       if (!text) return;
-      if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) showToast(t('listenUnsupported'));
+      v3ContinueArmed = true;
+      if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) {
+        v3ContinueArmed = false;
+        showToast(t('listenUnsupported'));
+      }
     }
 
     /* ---------- lecture automatique (Auto-Read) ---------- */
@@ -5235,11 +5367,12 @@
     // Message discret, au plus une fois toutes les 8 secondes.
     let voiceNoticeAt = 0;
     function voiceNotice(message) {
+      // Le journal garde toujours la trace ; seul le message à l'écran est limité.
+      logAdd('ERREUR', 'Voix', message);
       const now = Date.now();
       if (now - voiceNoticeAt < 8000) return;
       voiceNoticeAt = now;
       showToast(message);
-      logAdd('ERREUR', 'Voix', message);
     }
     function voiceLabel(voice) {
       const name = (voice && (voice.name || voice.voiceURI)) || '?';
@@ -6436,6 +6569,9 @@
       hideFeedSetupState();
       state.currentCard = card;
       logAdd('AUTO', 'Carte affichée', `${card.title || ''} · ${card.category || ''}`);
+      if (state.activeView === 'feed' && typeof v3SaveResume === 'function') {
+        try { v3SaveResume(card); } catch (e) {}
+      }
 
       const cardEl = document.getElementById('science-card');
       cardEl.classList.remove('animate-card-next', 'animate-card-prev', 'animate-skeleton');
@@ -9982,7 +10118,7 @@
         updateReviewFilterCount();
       } else if (viewName === 'favorites') {
         renderFavorites();
-      } else if (viewName === 'quiz' && !state.currentQuiz) {
+      } else if (viewName === 'quiz' && !state.currentQuiz && !state.quizNotice) {
         loadNextQuizQuestion();
       } else if (viewName === 'tf' && !state.currentStatement) {
         loadNextStatement();
@@ -10352,7 +10488,8 @@
           [t('statApplication'), APP_NAME],
           [t('statVersion'), `V ${APP_VERSION}`],
           [t('statUpdated'), formatDate(APP_UPDATED)],
-          [t('statProvider'), configured ? `${currentProvider().short} · ${state.model}` : t('demoLocal')],
+          // Un ancien service retiré de la liste ne doit pas fermer tout le panneau.
+          [t('statProvider'), configured && currentProvider() ? `${currentProvider().short} · ${state.model}` : t('demoLocal')],
           [t('statDifficulty'), diffLabel(diff)],
           [t('theme'), themeLabel(state.theme)],
           [t('language'), langLabel(state.lang)],
@@ -10501,6 +10638,8 @@
     function renderQuizNotice(title, message, actionLabel, action) {
       state.currentQuiz = null;
       state.quizAnswered = false;
+      // Une erreur affichée ne doit pas relancer une génération payante à chaque onglet.
+      state.quizNotice = true;
 
       const badge = document.getElementById('quiz-badge');
       badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-amber-500/20 text-amber-300 border-amber-500/40';
@@ -10535,6 +10674,7 @@
     async function loadNextQuizQuestion() {
       if (state.isGenerating) return;
       stopSpeech();
+      state.quizNotice = false;
       state.quizAnswered = false;
       document.getElementById('quiz-feedback').classList.add('hidden');
       const verifyEl = document.getElementById('quiz-verification');
@@ -10557,6 +10697,16 @@
       document.getElementById('quiz-question').textContent = t('quizLoading');
       document.getElementById('quiz-options').innerHTML = '';
 
+      // Hors ligne : la dernière question enregistrée évite un écran d'erreur.
+      if (navigator.onLine === false) {
+        const cached = v3CachedQuiz();
+        if (cached) {
+          renderQuizQuestion(cached);
+          showToast(S('Question enregistrée utilisée (hors ligne).', 'Saved question used (offline).'));
+          return;
+        }
+      }
+
       state.isGenerating = true;
       try {
         const q = await generateUniqueQuizViaGemini(state.activeCategory);
@@ -10571,6 +10721,14 @@
             retry
           );
         } else {
+          // Réseau ou quota en échec : une question déjà vue reste utilisable.
+          const cached = v3CachedQuiz();
+          if (cached) {
+            renderQuizQuestion(cached);
+            showToast(S('Question enregistrée utilisée (réseau indisponible).', 'Saved question used (network unavailable).'));
+            logAdd('INFO', 'Quiz hors ligne', 'question enregistrée');
+            return;
+          }
           const message = formatGeminiError(err);
           showToast(message);
           renderQuizNotice(t('errorTitle'), message, t('retryGen'), retry);
@@ -10583,6 +10741,9 @@
 
     function renderQuizQuestion(quiz) {
       state.currentQuiz = quiz;
+      state.quizNotice = false;
+      // Garde les 20 dernières questions pour le mode hors ligne.
+      if (typeof v3CacheQuiz === 'function') { try { v3CacheQuiz(quiz); } catch (e) {} }
       const badge = document.getElementById('quiz-badge');
       badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getCategoryStyle(quiz.category)}`;
       badge.textContent = categoryLabel(quiz.category);
@@ -10617,6 +10778,9 @@
     function handleQuizAnswer(selectedIndex) {
       if (state.quizAnswered || !state.currentQuiz) return;
       state.quizAnswered = true;
+      // La question lue ne continue pas par-dessus la correction.
+      stopSpeech();
+      if (typeof v3NoteQuizAnswer === 'function') v3NoteQuizAnswer(state.currentQuiz, selectedIndex === state.currentQuiz.correctIndex);
 
       const isCorrect = selectedIndex === state.currentQuiz.correctIndex;
       state.quizStats.total += 1;
@@ -11336,7 +11500,7 @@
       const day = data.days[today] || { cards: 0, quiz: 0 };
       if (kind === 'cards') {
         if (id) {
-          const seen = data.seen[today] || [];
+          const seen = Array.isArray(data.seen[today]) ? data.seen[today] : [];
           if (seen.indexOf(id) >= 0) return;
           seen.push(id);
           data.seen[today] = seen.slice(-300);
@@ -11369,7 +11533,7 @@
     function renderWeakSpots() {
       const data = domStatsData();
       const rows = Object.keys(data)
-        .filter(k => k && k !== 'Tout' && (Number(data[k].total) || 0) >= 2)
+        .filter(k => k && k !== 'Tout' && data[k] && typeof data[k] === 'object' && (Number(data[k].total) || 0) >= 2)
         .map(k => ({ id: k, total: Number(data[k].total) || 0, correct: Number(data[k].correct) || 0 }))
         .map(r => ({ id: r.id, total: r.total, correct: r.correct, rate: r.correct / Math.max(1, r.total) }))
         .sort((a, b) => a.rate - b.rate)
@@ -13150,6 +13314,259 @@
       logAdd('APP', 'Ajouts v2.11 prêts');
     }
 
+    /* ===================== v2.16 : écoute, taille du texte, erreurs, synthèse ===================== */
+    // Armé seulement quand la lecture part du bouton d'une carte : un test de voix ou une
+    // fiche de synthèse ne doit pas enchaîner sur une nouvelle carte.
+    let v3ContinueArmed = false;
+    const V3_KEYS = {
+      SIZE: 'sciscroll_fontsize_v1',
+      ERRORS: 'sciscroll_errors_v1',
+      QUIZCACHE: 'sciscroll_quizcache_v1',
+      RESUME: 'sciscroll_resume_v1',
+      TEST: 'sciscroll_voicetest_v1',
+      CONT: 'sciscroll_continue_v1'
+    };
+    function v3Read(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+    }
+    function v3Write(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+
+    /* ---------- taille du texte ---------- */
+    function v3FontLevel() {
+      const n = Number(v3Read(V3_KEYS.SIZE, 0));
+      return n === 1 || n === 2 ? n : 0;
+    }
+    function v3ApplyFontSize(level, quiet) {
+      const n = [0, 1, 2].indexOf(Number(level)) >= 0 ? Number(level) : 0;
+      v3Write(V3_KEYS.SIZE, n);
+      const zoom = [1, 1.12, 1.24][n];
+      try { document.documentElement.style.zoom = String(zoom); } catch (e) {}
+      document.querySelectorAll('#v3-size button').forEach(btn => {
+        btn.className = 'flex-1 py-2 rounded-xl border text-[11px] font-bold transition ' + (Number(btn.dataset.level) === n
+          ? 'bg-cyan-500 text-slate-950 border-cyan-400'
+          : 'bg-slate-800/80 text-slate-300 border-slate-700');
+      });
+      if (!quiet) logAdd('CLIC', 'Taille du texte', String(zoom));
+    }
+
+    /* ---------- questions enregistrées (hors ligne) ---------- */
+    function v3CacheQuiz(quiz) {
+      if (!quiz || !quiz.question || !Array.isArray(quiz.options)) return;
+      const list = v3Read(V3_KEYS.QUIZCACHE, []);
+      const arr = Array.isArray(list) ? list.filter(q => q && q.question !== quiz.question) : [];
+      arr.push({
+        question: quiz.question,
+        options: quiz.options.slice(0, 4),
+        correctIndex: quiz.correctIndex,
+        explanation: quiz.explanation || '',
+        category: quiz.category || 'Tout',
+        verification: quiz.verification || '',
+        verifyNotes: quiz.verifyNotes || '',
+        sources: quiz.sources || []
+      });
+      v3Write(V3_KEYS.QUIZCACHE, arr.slice(-20));
+    }
+    function v3CachedQuiz() {
+      const arr = v3Read(V3_KEYS.QUIZCACHE, []);
+      if (!Array.isArray(arr) || !arr.length) return null;
+      const ok = arr.filter(q => q && q.question && Array.isArray(q.options) && q.options.length >= 2);
+      if (!ok.length) return null;
+      return ok[Math.floor(Math.random() * ok.length)];
+    }
+
+    /* ---------- erreurs du quiz ---------- */
+    function v3Errors() {
+      const list = v3Read(V3_KEYS.ERRORS, []);
+      return Array.isArray(list) ? list.filter(e => e && e.q && e.card) : [];
+    }
+    function v3NoteQuizAnswer(quiz, correct) {
+      if (!quiz || !quiz.question) return;
+      const list = v3Errors().filter(e => e.q !== quiz.question);
+      if (!correct) {
+        list.push({
+          q: quiz.question,
+          card: {
+            id: 'err-' + Date.now(),
+            title: quiz.question,
+            body: `${(quiz.options && quiz.options[quiz.correctIndex]) || ''} — ${quiz.explanation || ''}`,
+            deep: '', tag: '#Erreur', category: quiz.category || 'Tout', verification: '', sources: []
+          }
+        });
+      }
+      v3Write(V3_KEYS.ERRORS, list.slice(-60));
+      v3RenderErrors();
+    }
+    function v3RenderErrors() {
+      const el = document.getElementById('v3-err-count');
+      if (el) el.textContent = String(v3Errors().length);
+    }
+    function v3ReviewErrors() {
+      const list = v3Errors();
+      if (!list.length) { showToast(S('Aucune erreur enregistrée.', 'No saved mistake.')); return; }
+      state.sessionHistory = list.map(e => e.card);
+      state.historyIndex = 0;
+      switchView('feed');
+      renderCard(state.sessionHistory[0], 'next');
+      logAdd('CLIC', 'Révision des erreurs', String(list.length));
+    }
+
+    /* ---------- reprise de la dernière carte ---------- */
+    function v3SaveResume(card) {
+      if (!card || !card.title || !card.body) return;
+      v3Write(V3_KEYS.RESUME, { card: card, ts: Date.now() });
+    }
+    function v3ResumeCard() {
+      const raw = v3Read(V3_KEYS.RESUME, null);
+      if (!raw || !raw.card || !raw.card.title || !raw.card.body) return null;
+      return raw.card;
+    }
+
+    /* ---------- écoute continue ---------- */
+    function v3ContinueOn() { return v3Read(V3_KEYS.CONT, false) === true; }
+    function v3SetContinue(on) {
+      v3Write(V3_KEYS.CONT, !!on);
+      const btn = document.getElementById('v3-cont');
+      if (btn) {
+        btn.textContent = on ? S('Activée', 'On') : S('Désactivée', 'Off');
+        btn.className = 'py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ' + (on
+          ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+          : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700');
+      }
+      logAdd('CLIC', 'Écoute continue', on ? 'activée' : 'désactivée');
+    }
+    // Fin de la dernière phrase : la carte suivante arrive et se lit toute seule.
+    function v3MaybeContinue() {
+      if (!v3ContinueOn() || !v3ContinueArmed) return;
+      v3ContinueArmed = false;
+      if (state.activeView !== 'feed' || document.hidden) return;
+      if (!state.currentCard) return;
+      setTimeout(() => {
+        if (state.activeView !== 'feed' || document.hidden) return;
+        if (state.isGenerating) return;
+        drawNextCard('next');
+      }, 700);
+    }
+
+    /* ---------- test de voix au premier lancement ---------- */
+    function v3FirstVoiceTest() {
+      if (v3Read(V3_KEYS.TEST, false) === true) return;
+      // Déjà en lecture automatique : le test ferait parler deux voix ensemble.
+      if (autoRead.on) { v3Write(V3_KEYS.TEST, true); return; }
+      // Uniquement quand seule la voix en ligne peut parler : sur un navigateur avec voix,
+      // ce test n'apprend rien et ferait du bruit pour rien.
+      if (!onlineVoiceReady() || nativeTTS() || deviceVoices().length) { v3Write(V3_KEYS.TEST, true); return; }
+      let done = false;
+      const run = event => {
+        if (done) return;
+        // Ne pas doubler une lecture qui vient de démarrer (bouton Écouter, test…).
+        if (speech.on) return;
+        const target = event && event.target;
+        if (target && target.closest && target.closest('#btn-card-listen, #btn-card-stop, #btn-voice-test, #device-voice-test, .v3-speak')) return;
+        done = true;
+        v3Write(V3_KEYS.TEST, true);
+        const text = S('La voix de SciFlash fonctionne.', 'SciFlash voice works.');
+        logAdd('INFO', 'Voix', 'test du premier lancement');
+        onlineVoiceSpeak(text, 1);
+      };
+      // Le son n'est pas autorisé sans geste : on attend le premier appui.
+      window.addEventListener('pointerdown', run, { capture: true });
+    }
+
+    /* ---------- fiche de synthèse ---------- */
+    async function v3Synthesis() {
+      const input = document.getElementById('v3-theme');
+      const out = document.getElementById('v3-synthesis-out');
+      const btn = document.getElementById('v3-synth-go');
+      const theme = String((input && input.value) || '').trim();
+      if (!out) return;
+      if (!theme) { showToast(S('Écris un thème.', 'Type a topic.')); return; }
+      if (!isConfigured()) { showToast(t('errNoKey')); return; }
+      out.classList.remove('hidden');
+      out.innerHTML = `<p class="text-[11px] text-slate-400">${escapeHtml(t('verifying'))}</p>`;
+      if (btn) btn.disabled = true;
+      try {
+        const reply = await callGeminiAPI({
+          prompt: `Rédige une fiche de révision en 5 points sur : ${theme}. ` +
+            `Chaque point tient en une phrase de 25 mots maximum. Pas de titre, pas de numéro, ` +
+            `une ligne par point, avec un tiret. ${langLine()}`,
+          temperature: 0.4
+        });
+        const points = String(reply || '')
+          .split(/\n+/)
+          .map(line => line.replace(/^[-*•\s]+/, '').replace(/^\d+[.)]\s*/, '').trim())
+          .filter(line => line.length > 3)
+          .slice(0, 5);
+        if (!points.length) throw new Error('EMPTY');
+        out.innerHTML = `<p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-1">${escapeHtml(theme)}</p>` +
+          '<ol class="list-decimal pl-4 flex flex-col gap-1">' +
+          points.map(p => `<li class="text-[12px] text-slate-200 leading-snug">${escapeHtml(p)}</li>`).join('') +
+          '</ol>';
+        logAdd('INFO', 'Fiche de synthèse', theme);
+        speakText(points.join('. '), { mode: 'manual', rate: autoRead.rate });
+      } catch (err) {
+        const message = formatGeminiError(err);
+        out.innerHTML = `<p class="text-[11px] text-rose-300">${escapeHtml(message)}</p>`;
+        logAdd('ERREUR', 'Fiche de synthèse', message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    /* ---------- panneau « Plus » ---------- */
+    function v3Inject() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v3-panel')) return;
+      const on = v3ContinueOn();
+      box.insertAdjacentHTML('beforeend',
+        '<div id="v3-panel" class="flex flex-col gap-3">' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('Écoute continue', 'Continuous listening') + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + S('La carte finie, la suivante se charge et se lit toute seule.', 'When a card ends, the next one loads and reads itself.') + '</p>' +
+        '<button id="v3-cont" type="button" class="py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ' + (on ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700') + '">' + (on ? S('Activée', 'On') : S('Désactivée', 'Off')) + '</button></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('Taille du texte', 'Text size') + '</p>' +
+        '<div id="v3-size" class="flex gap-1.5">' +
+        '<button type="button" data-level="0" class="flex-1 py-2 rounded-xl border text-[11px] font-bold transition">' + S('Normal', 'Normal') + '</button>' +
+        '<button type="button" data-level="1" class="flex-1 py-2 rounded-xl border text-[11px] font-bold transition">' + S('Grand', 'Large') + '</button>' +
+        '<button type="button" data-level="2" class="flex-1 py-2 rounded-xl border text-[11px] font-bold transition">' + S('Très grand', 'Extra large') + '</button></div></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('Mes erreurs', 'My mistakes') + ' <span id="v3-err-count" class="text-cyan-300">0</span></p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + S('Chaque mauvaise réponse au quiz est gardée ici.', 'Every wrong quiz answer is kept here.') + '</p>' +
+        '<button id="v3-err-go" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition active:scale-95">' + S('Réviser mes erreurs', 'Review my mistakes') + '</button></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('Fiche de synthèse', 'Summary sheet') + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + S('Cinq points clés sur un thème, lus à voix haute.', 'Five key points on a topic, read out loud.') + '</p>' +
+        '<input id="v3-theme" type="text" placeholder="' + S('Ex. : photosynthèse', 'E.g. photosynthesis') + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[12px] text-white placeholder-slate-500 outline-none focus:border-cyan-500" />' +
+        '<button id="v3-synth-go" type="button" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition active:scale-95">' + S('Créer la fiche', 'Build the sheet') + '</button>' +
+        '<div id="v3-synthesis-out" class="hidden text-[12px] text-slate-300 leading-relaxed"></div></div>' +
+        '</div>');
+      const cont = document.getElementById('v3-cont');
+      if (cont) cont.addEventListener('click', () => v3SetContinue(!v3ContinueOn()));
+      document.querySelectorAll('#v3-size button').forEach(btn => {
+        btn.addEventListener('click', () => v3ApplyFontSize(btn.dataset.level));
+      });
+      const errBtn = document.getElementById('v3-err-go');
+      if (errBtn) errBtn.addEventListener('click', v3ReviewErrors);
+      const synth = document.getElementById('v3-synth-go');
+      if (synth) synth.addEventListener('click', v3Synthesis);
+      v3RenderErrors();
+      v3ApplyFontSize(v3FontLevel(), true);
+    }
+    function v3Init() {
+      // Le panneau « Plus » est construit par les ajouts v2.11 : on attend son apparition.
+      const boot = tries => {
+        try { v3Inject(); } catch (e) {}
+        if (!document.getElementById('v3-panel') && tries < 10) setTimeout(() => boot(tries + 1), 400);
+      };
+      boot(0);
+      try { v3ApplyFontSize(v3FontLevel(), true); } catch (e) {}
+      const stopBtn = document.getElementById('btn-card-stop');
+      if (stopBtn) stopBtn.addEventListener('click', () => { v3ContinueArmed = false; stopSpeech(); logAdd('CLIC', 'Voix', 'arrêt'); });
+      try { v3FirstVoiceTest(); } catch (e) {}
+    }
+
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
     // arriver après le remplacement de la page par une mise à jour. Dès que le DOM est prêt,
     // on démarre ; un minuteur de secours couvre les cas restants.
@@ -13164,7 +13581,7 @@
       // Pont de données : garantit que la mise à jour garde toute la progression.
       updInitCarryBridge();
       // Une mise à jour stockée localement remplace le document avant tout le reste.
-      if (updBoot()) return;
+      if (updBoot()) { APPLOG.autoSent = true; return; }
       // Préférences d'affichage : thème puis langue (les deux sont déjà appliqués avant le rendu).
       currentLang = state.lang || 'fr';
       loadAutoReadPrefs();
@@ -13178,7 +13595,18 @@
       updateTFStatsUI();
       updateHeaderStatus();
       initEvents();
-      drawNextCard('next');
+      // Reprise : la dernière carte lue revient au lancement, sans nouvel appel à l'IA.
+      const resumed = (typeof v3ResumeCard === 'function') ? v3ResumeCard() : null;
+      if (resumed && isConfigured()) {
+        state.sessionHistory.push(resumed);
+        state.historyIndex = 0;
+        renderCard(resumed, 'next');
+        logAdd('AUTO', 'Reprise de la dernière carte', resumed.title);
+      } else {
+        drawNextCard('next');
+      }
+      // v2.12 : écoute, taille du texte, erreurs, fiche de synthèse.
+      if (typeof v3Init === 'function') { try { v3Init(); } catch (e) {} }
       // v2.11 : les 18 ajouts (rappel, état, stockage, examen, recherche, voix…).
       if (typeof sfxInit === 'function') { try { sfxInit(); } catch (e) {} }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
@@ -13190,6 +13618,12 @@
     const bootToken = (window.__sciscrollBoot = (window.__sciscrollBoot || 0) + 1);
     function startAppOnce() {
       if (window.__sciscrollBoot !== bootToken) return;
+      // Le minuteur de secours peut se déclencher pendant l'analyse du HTML (CDN lent).
+      // Démarrer sans DOM casse initEvents et bloque l'appli pour de bon : on attend.
+      if (document.readyState === 'loading' || !document.getElementById('nav-tab-feed')) {
+        setTimeout(startAppOnce, 200);
+        return;
+      }
       startApp();
     }
     if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', startAppOnce);
