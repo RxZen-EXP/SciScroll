@@ -1,0 +1,82 @@
+# SciFlash — journal des actions
+# version 2.14.0 · mise à jour 2026-12-11 · build 53e789301ff0d0474117c4db64a6c527055d839b90b4927e7c4ccdacded509fc
+# session 2026-12-11 02:28:02.171 · 79 ligne(s)
+2026-12-11 02:28:02.172 | APP | Lancement SciFlash V 2.14.0 | build 53e789301ff0d047 · about:
+2026-12-11 02:28:02.172 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36
+2026-12-11 02:28:02.172 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-11 02:28:02.172 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-11 02:28:02.281 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-11 02:28:02.281 | APP | Ajouts v2.11 prêts
+2026-12-11 02:28:02.293 | INFO | Voix | voix en ligne
+2026-12-11 02:28:02.967 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:28:03.060 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:28:05.485 | AUTO | Fenêtre des nouveautés affichée | 2.14.0
+2026-12-11 02:28:06.225 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 3958 ms
+2026-12-11 02:28:06.686 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 442 ms
+2026-12-11 02:28:07.083 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 379 ms
+2026-12-11 02:28:09.086 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1983 ms
+2026-12-11 02:28:09.277 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-11 02:28:10.453 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1357 ms
+2026-12-11 02:28:10.858 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 391 ms
+2026-12-11 02:28:11.410 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 538 ms
+2026-12-11 02:28:11.431 | AUTO | Carte affichée | Le paradoxe de l'effet Zeno quantique : surveiller l'impossible · Physique Quantique
+2026-12-11 02:28:16.361 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 91 ms
+2026-12-11 02:28:16.835 | CLIC | button #btn-open-settings · API
+2026-12-11 02:28:20.017 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:20.026 | INFO | Voix | voix en ligne
+2026-12-11 02:28:20.540 | ERREUR | Voix | Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.
+2026-12-11 02:28:20.541 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:21.449 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-11 02:28:23.881 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:24.103 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:26.272 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:26.477 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:26.521 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 46 ms
+2026-12-11 02:28:26.915 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:27.087 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:27.149 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:27.298 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:27.442 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:27.472 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:27.646 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:27.672 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:27.852 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:27.969 | CLIC | select #device-voice · Automatique (meilleure voix trouvée)
+2026-12-11 02:28:29.151 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:29.345 | ERREUR | Voix | Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.
+2026-12-11 02:28:29.345 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:29.573 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:29.772 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:31.612 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-11 02:28:34.723 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:34.892 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:35.365 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:35.524 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:35.766 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:35.963 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:36.236 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:36.402 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:36.558 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:36.731 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:36.736 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-11 02:28:36.914 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:37.088 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:41.834 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-11 02:28:46.000 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:46.166 | ERREUR | Voix | Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.
+2026-12-11 02:28:46.166 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:46.922 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 46 ms
+2026-12-11 02:28:51.985 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-11 02:28:52.004 | CLIC | button #toggle-autoread · Lecture automatique
+2026-12-11 02:28:52.365 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:52.989 | AUTO | Voix lancée au premier geste
+2026-12-11 02:28:53.185 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:53.770 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:53.956 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:55.258 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:28:55.440 | ERREUR | Voix | Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.
+2026-12-11 02:28:55.441 | ERREUR | Voix | voix en ligne
+2026-12-11 02:28:57.221 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-11 02:28:59.610 | CLIC | button #btn-log-send · logSend · Envoyer les logs sur GitHub
+2026-12-11 02:28:59.619 | INFO | Envoi des logs sur GitHub | 77 ligne(s)
+2026-12-11 02:29:00.455 | RESEAU | GET api.github.com/repos/RxZen-EXP/SciScroll/contents/logs → 200 | 834 ms
