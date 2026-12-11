@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="28c1a22ed8f42f087916648baa9f913deea455e4b364b2d3599d3e9af1c52632">
+  <meta name="app-build" content="8108c23213c2627c5143cac593385f886ca3508f0c0bc1ef4292f35e4fdf583e">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1463,25 +1463,16 @@
         <div class="flex items-center justify-between gap-2 mt-2.5">
           <label for="autoread-rate" class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="autoReadSpeed">Vitesse</label>
           <select id="autoread-rate" class="bg-[#131a2a] text-xs text-white px-2 py-1.5 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500">
-            <option value="0.8">0,8×</option>
             <option value="1">1×</option>
-            <option value="1.25">1,25×</option>
+            <option value="1.25" selected>1,25×</option>
             <option value="1.5">1,5×</option>
           </select>
         </div>
         <p id="autoread-status" class="text-[11px] text-slate-500 leading-snug mt-2"></p>
         <div class="mt-3 pt-3 border-t border-slate-800">
-          <label for="voice-engine" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="voiceEngine">Voix</label>
-          <select id="voice-engine" class="w-full bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500">
-            <option value="device" data-i18n="voiceDevice">Voix de l'appareil</option>
-            <option value="kokoro" data-i18n="voiceKokoro">Kokoro (voix neurales)</option>
-          </select>
+          <label for="device-voice" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="voiceEngine">Voix</label>
           <select id="device-voice" class="w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
           <p id="device-voice-note" class="text-[11px] text-slate-500 leading-snug mt-1"></p>
-          <select id="kokoro-voice" class="hidden w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
-          <button id="btn-kokoro-load" type="button" class="hidden w-full mt-1.5 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-[11px] font-bold transition active:scale-95" data-i18n="kokoroDownload">Télécharger le modèle (310 Mo)</button>
-          <div id="kokoro-progress" class="hidden mt-1.5 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="kokoro-progress-fill" class="h-full w-0 bg-violet-400 transition-all"></div></div>
-          <p id="kokoro-note" class="text-[11px] text-slate-500 leading-snug mt-1.5"></p>
           <button id="btn-voice-test" type="button" class="w-full mt-1.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-bold border border-slate-700 transition active:scale-95" data-i18n="voiceTest">Tester la voix</button>
         </div>
       </div>
@@ -1543,7 +1534,7 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.11.0</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.12.0</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
@@ -1603,7 +1594,7 @@
       </div>
       <div id="legal-body" class="legal-doc"></div>
       <p id="legal-lang-note" class="text-[11px] text-slate-500 mt-3"></p>
-      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.11.0 · 2026-12-10</p>
+      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.12.0 · 2026-12-11</p>
     </div>
   </div>
 
@@ -1669,8 +1660,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.11.0';
-    const APP_UPDATED = '2026-12-10';
+    const APP_VERSION = '2.12.0';
+    const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2266,6 +2257,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.12.0', d: '2026-12-11', k: 'clVoice' },
       { v: '2.11.0', d: '2026-12-10', k: 'clNext' },
       { v: '2.10.0', d: '2026-12-10', k: 'clNew' },
       { v: '2.8.0', d: '2026-12-09', k: 'cl150' },
@@ -2399,21 +2391,13 @@
         autoReadOff: 'Inactive : le bouton haut-parleur lit une carte quand tu veux.',
         autoReadUnsupported: 'Ce navigateur ne fournit pas de voix : la lecture reste désactivée.',
         autoReadSaved: 'Lecture automatique activée.', autoReadVoice: 'Voix : {name}.', autoReadVoiceSystem: 'Voix : celle du système.',
-        voiceEngine: 'Voix', voiceDevice: 'Voix de l’appareil', voiceKokoro: 'Kokoro (voix neurales)',
-        deviceVoiceAuto: 'Automatique (voix Samsung si présente)', deviceVoiceSamsung: 'Samsung TTS',
-        deviceVoiceNote: 'Voix utilisée : {name}.', deviceVoiceNone: 'Aucune voix de l’appareil trouvée.',
+        voiceEngine: 'Voix', voiceDevice: 'Voix de l’appareil',
+        deviceVoiceAuto: 'Automatique (meilleure voix trouvée)', deviceVoiceSamsung: 'Samsung TTS',
+        deviceVoiceNote: 'Voix utilisée : {name}.', deviceVoiceNone: 'Aucune voix trouvée sur cet appareil.',
         deviceVoiceWaiting: 'Chargement des voix de l’appareil…', deviceVoiceFound: '{n} voix de l’appareil.',
-        kokoroHint: 'Le modèle Kokoro fait 310 Mo. Il se télécharge une seule fois, puis reste en cache.',
-        kokoroDownload: 'Télécharger le modèle (310 Mo)', kokoroLoading: 'Téléchargement… {n} %',
-        kokoroReady: 'Voix Kokoro prête.', kokoroLoaded: 'Modèle Kokoro prêt.',
-        kokoroNoLang: 'Aucune voix Kokoro pour cette langue : la voix de l’appareil est utilisée.',
-        kokoroError: 'Modèle Kokoro indisponible : la voix de l’appareil est utilisée.',
-        kokoroFailed: 'La voix Kokoro a échoué : retour à la voix de l’appareil.',
-        autoReadKokoro: 'Voix : Kokoro {name}.',
+        voiceNoneHint: 'Pour ajouter une voix : Paramètres Android → Synthèse vocale, installe une voix française, puis rouvre l’appli.',
         voiceTest: 'Tester la voix', voiceTestText: 'Bonjour. La lecture à voix haute fonctionne.',
-        kokoroPreparing: 'Préparation de la voix Kokoro…', kokoroBlocked: 'Le son est bloqué. Touche l’écran, puis réessaie.',
-        kokoroTimeout: 'Le modèle Kokoro ne répond pas. Touche « Télécharger » pour réessayer.',
-        audioNoVoice: 'Aucune voix disponible sur cet appareil.',
+                audioNoVoice: 'Aucune voix disponible sur cet appareil.',
         voiceBlocked: 'Le son est bloqué. Touche la page, puis relance la lecture.',
         voiceFailed: 'La voix n’a pas démarré. Réessaie, ou choisis une autre voix dans les Réglages.',
         deviceVoiceNoLang: 'Aucune voix pour cette langue : le système lit avec sa voix par défaut.',
@@ -2428,7 +2412,8 @@
         logTokenLabel: 'Jeton GitHub', logTokenHint: 'Le jeton reste sur cet appareil, jamais dans le fichier publié. Il lui faut le droit « Contents : Read and write » sur le dépôt.',
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
-        clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.'
+        clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clVoice: 'Synthèse vocale native et rapide : voix de l’appareil triée automatiquement, lecture à 1,25× par défaut, la voix neuronale Kokoro est retirée.'
       },
       en: {
         navTools: 'Tools', toolsTitle: 'Tools & progress', toolProgress: 'Progress', toolBalance: 'Balancer', toolLab: 'Lab',
@@ -2453,21 +2438,13 @@
         autoReadOff: 'Off: the speaker button reads a card when you ask.',
         autoReadUnsupported: 'This browser gives no voice: reading stays off.',
         autoReadSaved: 'Auto-Read is on.', autoReadVoice: 'Voice: {name}.', autoReadVoiceSystem: 'Voice: the system voice.',
-        voiceEngine: 'Voice', voiceDevice: 'Device voice', voiceKokoro: 'Kokoro (neural voices)',
-        deviceVoiceAuto: 'Automatic (Samsung voice when present)', deviceVoiceSamsung: 'Samsung TTS',
-        deviceVoiceNote: 'Voice in use: {name}.', deviceVoiceNone: 'No device voice was found.',
+        voiceEngine: 'Voice', voiceDevice: 'Device voice',
+        deviceVoiceAuto: 'Automatic (best voice found)', deviceVoiceSamsung: 'Samsung TTS',
+        deviceVoiceNote: 'Voice in use: {name}.', deviceVoiceNone: 'No voice found on this device.',
         deviceVoiceWaiting: 'Loading the device voices…', deviceVoiceFound: '{n} device voices.',
-        kokoroHint: 'The Kokoro model is 310 MB. It downloads once, then stays in the cache.',
-        kokoroDownload: 'Download the model (310 MB)', kokoroLoading: 'Downloading… {n} %',
-        kokoroReady: 'Kokoro voice ready.', kokoroLoaded: 'Kokoro model ready.',
-        kokoroNoLang: 'No Kokoro voice for this language: the device voice is used.',
-        kokoroError: 'Kokoro model unavailable: the device voice is used.',
-        kokoroFailed: 'The Kokoro voice failed: back to the device voice.',
-        autoReadKokoro: 'Voice: Kokoro {name}.',
+        voiceNoneHint: 'To add a voice: Android Settings → Text-to-speech, install a voice, then reopen the app.',
         voiceTest: 'Test the voice', voiceTestText: 'Hello. The read-aloud works.',
-        kokoroPreparing: 'Preparing the Kokoro voice…', kokoroBlocked: 'The sound is blocked. Tap the screen, then try again.',
-        kokoroTimeout: 'The Kokoro model does not answer. Tap “Download” to try again.',
-        audioNoVoice: 'No voice is available on this device.',
+                audioNoVoice: 'No voice is available on this device.',
         voiceBlocked: 'The sound is blocked. Tap the page, then start the reading again.',
         voiceFailed: 'The voice did not start. Try again, or pick another voice in Settings.',
         deviceVoiceNoLang: 'No voice for this language: the system reads with its default voice.',
@@ -2482,7 +2459,8 @@
         logTokenLabel: 'GitHub token', logTokenHint: 'The token stays on this device, never in the published file. It needs the “Contents: Read and write” right on the repository.',
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
-        clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.'
+        clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clVoice: 'Fast native speech: device voices sorted automatically, 1.25× reading by default, the Kokoro neural voice is removed.'
       }
     };
 
@@ -4586,7 +4564,10 @@
       tr: 'tr-TR', vi: 'vi-VN', id: 'id-ID', uk: 'uk-UA', sv: 'sv-SE', cs: 'cs-CZ'
     };
     const speech = { on: false, utter: null, mode: 'manual', watchdog: null, pending: null, keepAlive: null, ticket: 0 };
-    const autoRead = { on: false, rate: 1, timer: null, seq: 0, loaded: false, engine: 'device', voice: '', cached: false, lastError: '', deviceVoice: '' };
+    // Débit rapide par défaut, sans dépasser 1,5× pour rester compréhensible.
+    const SPEECH_RATES = [1, 1.25, 1.5];
+    const DEFAULT_RATE = 1.25;
+    const autoRead = { on: false, rate: DEFAULT_RATE, timer: null, seq: 0, loaded: false, lastError: '', deviceVoice: '' };
     // Le son du navigateur reste bloqué tant que l'utilisateur n'a pas touché la page.
     // Le contexte audio est donc créé au démarrage, puis débloqué au premier geste.
     const audio = { ctx: null, unlocked: false, unlockPromise: null, listeners: false };
@@ -4670,7 +4651,6 @@
       if (speech.keepAlive) { clearInterval(speech.keepAlive); speech.keepAlive = null; }
       // Une lecture annulée ne doit jamais reprendre la main, même en retard.
       speech.ticket += 1;
-      kokoroStop();
       const wasOn = speech.on;
       speech.on = false;
       speech.utter = null;
@@ -4732,6 +4712,20 @@
     // une voix locale, sinon celle que le système propose par défaut.
     // Aucune voix pour cette langue : on renvoie null. Sans voix imposée, le système
     // lit alors avec sa voix par défaut, sans planter ni couper la lecture.
+    // Tri des voix : voix locale d’abord (aucun réseau, démarrage immédiat), puis
+    // la langue exacte demandée (fr-FR avant fr-CA), puis les voix de qualité.
+    function voiceScore(voice, lang) {
+      const wanted = normalizeLang(lang) || 'fr-fr';
+      const code = normalizeLang(voice.lang);
+      let n = 0;
+      if (code === wanted) n += 60;
+      else if (code.slice(0, 2) === wanted.slice(0, 2)) n += 20;
+      if (voice.localService) n += 50; else n -= 20;
+      if (/(neural|enhanced|premium|improved|natural|hd|studio)/.test(normalizeLang(voice.name))) n += 30;
+      if (isSamsungVoice(voice)) n += 15;
+      if (voice.default) n += 5;
+      return n;
+    }
     function deviceVoiceFor(lang) {
       const voices = deviceVoices().filter(v => v && v.lang);
       if (!voices.length) return null;
@@ -4743,15 +4737,7 @@
       }
       const pool = voices.filter(v => sameSpeechLang(v.lang, wanted));
       if (!pool.length) return null;
-      const score = voice => {
-        let n = 0;
-        if (isSamsungVoice(voice)) n += 100;
-        if (normalizeLang(voice.lang) === wanted) n += 35;
-        if (voice.localService) n += 20;
-        if (voice.default) n += 5;
-        return n;
-      };
-      return pool.slice().sort((a, b) => score(b) - score(a))[0] || null;
+      return pool.slice().sort((a, b) => voiceScore(b, wanted) - voiceScore(a, wanted))[0] || null;      return pool.slice().sort((a, b) => score(b) - score(a))[0] || null;
     }
     // Au démarrage : on demande les voix tout de suite et on refait l'affichage
     // dès qu'elles arrivent, pour que le premier clic trouve déjà la bonne voix.
@@ -4797,7 +4783,7 @@
       const value = String(text || '').replace(/\s+/g, ' ').trim();
       if (!value) return false;
       const lang = speechLang();
-      const speed = Number(rate) > 0 ? Number(rate) : 1;
+      const speed = Number(rate) > 0 ? Number(rate) : DEFAULT_RATE;
       const bridge = nativeTTS();
       if (bridge) {
         try {
@@ -4903,32 +4889,13 @@
       const value = String(text || '').replace(/\s+/g, ' ').trim();
       if (!value) return false;
       const opts = options || {};
-      const rate = Number(opts.rate) > 0 ? Number(opts.rate) : (autoRead.rate || 1);
-      const mode = opts.mode || 'manual';
+      const rate = Number(opts.rate) > 0 ? Number(opts.rate) : (autoRead.rate || DEFAULT_RATE);
+      // Toujours couper la file en cours : jamais deux phrases en même temps,
+      // et jamais une attente de trois secondes avant le premier mot.
       stopSpeech();
-      speech.mode = mode;
-      const wantsKokoro = autoRead.engine === 'kokoro' && kokoroVoiceOptions().length > 0;
-      // Voix neuronale prête : elle lit le texte.
-      if (wantsKokoro && kokoro.ready) {
-        kokoroSpeakText(value).catch(() => {});
-        return true;
-      }
-      // Voix de l'appareil tout de suite, et le modèle se prépare pour la suite.
-      if (deviceSpeak(value, rate)) {
-        if (wantsKokoro && !kokoro.ready && !kokoro.loading) kokoroInit('speak');
-        return true;
-      }
-      if (wantsKokoro) {
-        // Aucune voix sur l'appareil : on attend le modèle, puis on lit.
-        const ticket = autoRead.seq;
-        showToast(t('kokoroPreparing'));
-        kokoroInit('speak').then(ok => {
-          if (!ok || autoRead.seq !== ticket) return;
-          if (mode === 'auto' && !autoRead.on) return;
-          kokoroSpeakText(value).catch(() => {});
-        });
-        return true;
-      }
+      speech.mode = opts.mode || 'manual';
+      if (deviceSpeak(value, rate)) return true;
+      voiceNotice(t('audioNoVoice'));
       return false;
     }
     function toggleCardSpeech() {
@@ -4948,20 +4915,6 @@
     // Seuls ces écrans se lisent tout seuls. Tableau périodique, molécules, outils,
     // statistiques et menus ne déclenchent jamais de voix.
     const AUTOREAD_VIEWS = ['feed', 'quiz', 'tf', 'myths'];
-    const KOKORO_BASE = 'https://huggingface.co/Nyxie-AI/KokoroTTS/resolve/main/';
-    // Voix proposées par langue d'interface. Le japonais et le chinois ne sont pas
-    // listés : le convertisseur de phonèmes embarqué ne connaît pas ces langues.
-    const KOKORO_VOICES = {
-      fr: [['ff_siwis', 'Siwis']],
-      en: [['af', 'Af (défaut)'], ['af_heart', 'Heart'], ['af_bella', 'Bella'], ['af_nicole', 'Nicole'], ['af_sarah', 'Sarah'], ['af_sky', 'Sky'], ['af_alloy', 'Alloy'], ['af_aoede', 'Aoede'], ['af_jessica', 'Jessica'], ['af_kore', 'Kore'], ['af_nova', 'Nova'], ['af_river', 'River'], ['am_adam', 'Adam'], ['am_echo', 'Echo'], ['am_eric', 'Eric'], ['am_fenrir', 'Fenrir'], ['am_liam', 'Liam'], ['am_michael', 'Michael'], ['am_onyx', 'Onyx'], ['am_puck', 'Puck'], ['am_santa', 'Santa'], ['bf_alice', 'Alice'], ['bf_emma', 'Emma'], ['bf_isabella', 'Isabella'], ['bf_lily', 'Lily'], ['bm_daniel', 'Daniel'], ['bm_fable', 'Fable'], ['bm_george', 'George'], ['bm_lewis', 'Lewis']],
-      es: [['ef_dora', 'Dora'], ['em_alex', 'Alex'], ['em_santa', 'Santa']],
-      it: [['if_sara', 'Sara'], ['im_nicola', 'Nicola']],
-      pt: [['pf_dora', 'Dora'], ['pm_alex', 'Alex'], ['pm_santa', 'Santa']],
-      hi: [['hf_alpha', 'Alpha'], ['hf_beta', 'Beta'], ['hm_omega', 'Omega'], ['hm_psi', 'Psi']]
-    };
-    const KOKORO_GROUPS = { fr: 'Français', en: 'English', es: 'Español', it: 'Italiano', pt: 'Português', hi: 'हिन्दी' };
-    const kokoro = { worker: null, ready: false, loading: false, loaded: 0, total: 0, error: '', stage: '', token: 0, jobSeq: 0, source: null, job: null, pending: null, initResolve: null };
-
     function autoReadSupported() { return speechSupported(); }
 
     function loadAutoReadPrefs() {
@@ -4969,22 +4922,13 @@
       if (raw && typeof raw === 'object') {
         autoRead.on = raw.on === true;
         const rate = Number(raw.rate);
-        autoRead.rate = [0.8, 1, 1.25, 1.5].indexOf(rate) >= 0 ? rate : 1;
-        autoRead.engine = raw.engine === 'kokoro' ? 'kokoro' : 'device';
-        autoRead.voice = typeof raw.voice === 'string' ? raw.voice : '';
+        autoRead.rate = SPEECH_RATES.indexOf(rate) >= 0 ? rate : DEFAULT_RATE;
         autoRead.deviceVoice = typeof raw.deviceVoice === 'string' ? raw.deviceVoice : '';
-        autoRead.cached = raw.cached === true;
-      }
-      // v2.8.1 : la voix de l'appareil redevient la voix par défaut (Samsung si présente),
-      // une seule fois, pour les installations qui avaient gardé Kokoro.
-      if (extraRead('sciscroll_voice_device_v1', null) !== true) {
-        autoRead.engine = 'device';
-        extraWrite('sciscroll_voice_device_v1', true);
       }
       autoRead.loaded = true;
     }
     function saveAutoReadPrefs() {
-      extraWrite(AUTOREAD_KEY, { on: autoRead.on, rate: autoRead.rate, engine: autoRead.engine, voice: autoRead.voice, cached: autoRead.cached, deviceVoice: autoRead.deviceVoice });
+      extraWrite(AUTOREAD_KEY, { on: autoRead.on, rate: autoRead.rate, deviceVoice: autoRead.deviceVoice });
     }
 
     // Texte lu pour l'écran visible, et pour lui seul.
@@ -5070,16 +5014,9 @@
     }
     function autoReadStatusText() {
       if (!autoReadSupported()) return t('autoReadUnsupported');
-      const parts = [autoRead.on ? t('autoReadOn') : t('autoReadOff')];
-      const voices = kokoroVoiceOptions();
-      if (autoRead.engine === 'kokoro' && voices.length) {
-        const current = voices.filter(v => v[0] === autoRead.voice)[0] || voices[0];
-        parts.push(kokoro.ready ? t('autoReadKokoro', { name: current[1] }) : (kokoro.loading ? t('kokoroLoading', { n: kokoroPercent() }) : t('kokoroHint')));
-      } else {
-        const name = autoReadVoiceName();
-        parts.push(name ? t('autoReadVoice', { name: name }) : t('autoReadVoiceSystem'));
-      }
-      return parts.join(' ');
+      const name = autoReadVoiceName();
+      const voice = name ? t('autoReadVoice', { name: name }) : t('autoReadVoiceSystem');
+      return (autoRead.on ? t('autoReadOn') : t('autoReadOff')) + ' ' + voice;
     }
     function renderAutoReadUI() {
       const toggle = document.getElementById('toggle-autoread');
@@ -5100,334 +5037,21 @@
       if (status) status.textContent = autoReadStatusText();
     }
 
-    /* ---------- KokoroTTS : voix neuronales ---------- */
-    // Le modèle ONNX, la voix choisie et le convertisseur de phonèmes (espeak-ng)
-    // tournent dans un Worker. Le modèle (310 Mo) et chaque voix (510 Ko) restent
-    // dans le cache du navigateur. Le moindre échec rend la voix de l'appareil.
-    // Toutes les voix utilisables, dans l'ordre des langues : [nom, libellé, langue].
-    function kokoroVoiceOptions() {
-      const out = [];
-      Object.keys(KOKORO_VOICES).forEach(code => {
-        KOKORO_VOICES[code].forEach(voice => out.push([voice[0], voice[1], code]));
-      });
-      return out;
+    // Message discret, au plus une fois toutes les 8 secondes.
+    let voiceNoticeAt = 0;
+    function voiceNotice(message) {
+      const now = Date.now();
+      if (now - voiceNoticeAt < 8000) return;
+      voiceNoticeAt = now;
+      showToast(message);
+      logAdd('ERREUR', 'Voix', message);
     }
-    // Voix proposée d'abord : celle de la langue de l'interface.
-    function kokoroDefaultVoice() {
-      const code = String(currentLang || 'fr').slice(0, 2);
-      const list = KOKORO_VOICES[code];
-      if (list && list.length) return list[0][0];
-      const all = kokoroVoiceOptions();
-      return all.length ? all[0][0] : '';
+    function voiceLabel(voice) {
+      const name = (voice && (voice.name || voice.voiceURI)) || '?';
+      const code = String((voice && voice.lang) || '').toUpperCase();
+      return (isSamsungVoice(voice) ? 'Samsung · ' : '') + name + (code ? ' — ' + code : '');
     }
-    function kokoroWorker() {
-      if (kokoro.worker) return kokoro.worker;
-      const node = document.getElementById('kokoro-worker-src');
-      const src = node ? node.textContent : '';
-      if (!src) { kokoro.error = 'no-source'; return null; }
-      let worker = null;
-      try {
-        const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
-        // Worker « module » d'abord ; un worker classique en secours si le
-        // navigateur refuse les modules dans un worker.
-        try { worker = new Worker(url, { type: 'module' }); }
-        catch (e) { worker = new Worker(url); }
-      } catch (e) {
-        kokoro.error = 'worker';
-        return null;
-      }
-      worker.onmessage = kokoroOnMessage;
-      worker.onerror = event => {
-        kokoro.error = 'worker';
-        kokoro.loading = false;
-        kokoro.stage = '';
-        if (event && event.message) autoRead.lastError = String(event.message);
-        if (kokoro.initResolve) { const done = kokoro.initResolve; kokoro.initResolve = null; kokoro.pending = null; done(false); }
-        renderVoiceUI();
-        renderAutoReadUI();
-      };
-      kokoro.worker = worker;
-      return worker;
-    }
-    function kokoroInit(reason) {
-      if (kokoro.ready) return Promise.resolve(true);
-      if (kokoro.pending) return kokoro.pending;
-      const worker = kokoroWorker();
-      if (!worker) { kokoro.error = 'worker'; renderVoiceUI(); return Promise.resolve(false); }
-      kokoro.loading = true;
-      kokoro.error = '';
-      kokoro.loaded = 0;
-      kokoro.total = 0;
-      kokoro.stage = 'model';
-      renderVoiceUI();
-      renderAutoReadUI();
-      const promise = new Promise(resolve => {
-        let settled = false;
-        let timer = null;
-        const finish = ok => {
-          if (settled) return;
-          settled = true;
-          if (timer) clearTimeout(timer);
-          kokoro.initResolve = null;
-          kokoro.pending = null;
-          resolve(ok);
-        };
-        kokoro.initResolve = finish;
-        // Un réseau lent ou bloqué ne doit jamais laisser l'application en attente.
-        timer = setTimeout(() => {
-          kokoro.loading = false;
-          kokoro.stage = '';
-          kokoro.error = 'timeout';
-          try { if (kokoro.worker) kokoro.worker.terminate(); } catch (e) {}
-          kokoro.worker = null;
-          renderVoiceUI();
-          renderAutoReadUI();
-          finish(false);
-        }, 180000);
-      });
-      kokoro.pending = promise;
-      try {
-        worker.postMessage({ type: 'init', reason: reason || 'manual', voice: kokoroVoiceId() });
-      } catch (e) {
-        kokoro.error = 'worker';
-        kokoro.loading = false;
-        if (kokoro.initResolve) kokoro.initResolve(false);
-      }
-      return promise;
-    }
-    function kokoroOnMessage(event) {
-      const msg = event.data || {};
-      if (msg.type === 'progress') {
-        const before = kokoroPercent();
-        kokoro.loaded = msg.loaded || 0;
-        kokoro.total = msg.total || kokoro.total || 0;
-        if (msg.stage) kokoro.stage = msg.stage;
-        // Un rendu par pour cent, pas un rendu par paquet reçu.
-        if (kokoroPercent() !== before) renderVoiceUI();
-        return;
-      }
-      if (msg.type === 'ready') {
-        kokoro.ready = true;
-        kokoro.loading = false;
-        kokoro.error = '';
-        kokoro.stage = '';
-        logAdd('AUTO', 'Modèle Kokoro prêt');
-        // Le modèle est maintenant en cache : au prochain démarrage il se recharge
-        // tout seul, sans retéléchargement ni clic.
-        if (!autoRead.cached) { autoRead.cached = true; saveAutoReadPrefs(); }
-        if (kokoro.initResolve) { const done = kokoro.initResolve; kokoro.initResolve = null; kokoro.pending = null; done(true); }
-        renderVoiceUI();
-        renderAutoReadUI();
-        return;
-      }
-      if (msg.type === 'audio') {
-        const job = kokoro.job;
-        if (job && job.id === msg.id) { kokoro.job = null; job.resolve(msg.samples); }
-        return;
-      }
-      if (msg.type === 'warm' || msg.type === 'preloaded') return;
-      if (msg.type === 'error') {
-        const job = kokoro.job;
-        if (!kokoro.ready) {
-          kokoro.error = msg.message || 'error';
-          kokoro.loading = false;
-          kokoro.stage = '';
-          autoRead.lastError = kokoro.error;
-          logAdd('ERREUR', 'Kokoro : ' + String(kokoro.error), 'modèle non chargé');
-          if (kokoro.initResolve) { const done = kokoro.initResolve; kokoro.initResolve = null; kokoro.pending = null; done(false); }
-        }
-        if (job && (!msg.id || job.id === msg.id)) { kokoro.job = null; job.reject(new Error(msg.message || 'KOKORO')); }
-        renderVoiceUI();
-      }
-    }
-    // Joue le son renvoyé par le modèle. Renvoie false si le navigateur garde
-    // le son bloqué : l'appelant peut alors passer à la voix de l'appareil.
-    function kokoroPlay(samples) {
-      const ctx = audioContext();
-      if (!ctx || !samples || !samples.length) return Promise.resolve(false);
-      return unlockAudio().then(unlocked => {
-        if (!unlocked || ctx.state !== 'running') return false;
-        return new Promise(resolve => {
-          let done = false;
-          let guard = null;
-          const finish = ok => {
-            if (done) return;
-            done = true;
-            if (guard) clearTimeout(guard);
-            resolve(ok);
-          };
-          try {
-            const buffer = ctx.createBuffer(1, samples.length, 24000);
-            buffer.copyToChannel(samples, 0);
-            const source = ctx.createBufferSource();
-            source.buffer = buffer;
-            source.connect(ctx.destination);
-            kokoro.source = source;
-            // Le son ne dure jamais plus que le buffer : on ne reste pas bloqué.
-            guard = setTimeout(() => finish(true), Math.max(2000, buffer.duration * 1000 + 2000));
-            source.onended = () => {
-              if (kokoro.source === source) kokoro.source = null;
-              finish(true);
-            };
-            source.start(0);
-          } catch (e) {
-            finish(false);
-          }
-        });
-      });
-    }
-    // Voix Kokoro choisie, sous forme d'identifiant (ex. ff_siwis).
-    function kokoroVoiceId() {
-      const voices = kokoroVoiceOptions();
-      if (!voices.length) return '';
-      const pick = voices.filter(v => v[0] === autoRead.voice)[0] || voices[0];
-      return pick[0];
-    }
-    // Les phrases déjà fabriquées restent en mémoire : relire le même texte
-    // démarre tout de suite, sans repasser par le modèle.
-    const kokoroCache = new Map();
-    const KOKORO_CACHE_MAX = 60;
-    function kokoroCacheKey(text) { return kokoroVoiceId() + '|' + (autoRead.rate || 1) + '|' + text; }
-    function kokoroCacheGet(key) {
-      if (!kokoroCache.has(key)) return null;
-      const value = kokoroCache.get(key);
-      kokoroCache.delete(key);
-      kokoroCache.set(key, value);
-      return value;
-    }
-    function kokoroCacheSet(key, value) {
-      if (!value || !value.length) return;
-      kokoroCache.delete(key);
-      kokoroCache.set(key, value);
-      while (kokoroCache.size > KOKORO_CACHE_MAX) kokoroCache.delete(kokoroCache.keys().next().value);
-    }
-    // Demande au moteur de préparer le fichier de voix : la première phrase
-    // n'attend plus son téléchargement.
-    function kokoroPreload(voice) {
-      if (!kokoro.ready || !kokoro.worker) return;
-      try { kokoro.worker.postMessage({ type: 'preload', voice: voice || kokoroVoiceId() }); } catch (e) {}
-    }
-    function kokoroRequest(text) {
-      if (!kokoro.ready || !kokoro.worker) return Promise.reject(new Error('NOT_READY'));
-      const voiceId = kokoroVoiceId();
-      if (!voiceId) return Promise.reject(new Error('NO_VOICE'));
-      const key = kokoroCacheKey(text);
-      const hit = kokoroCacheGet(key);
-      if (hit) return Promise.resolve(hit);
-      // Une seule demande à la fois : l'ancienne est annulée, jamais laissée en attente.
-      if (kokoro.job) { const old = kokoro.job; kokoro.job = null; old.reject(new Error('STOPPED')); }
-      kokoro.jobSeq += 1;
-      const id = kokoro.jobSeq;
-      return new Promise((resolve, reject) => {
-        let settled = false;
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          if (kokoro.job && kokoro.job.id === id) kokoro.job = null;
-          reject(new Error('TIMEOUT'));
-        }, 60000);
-        kokoro.job = {
-          id: id,
-          resolve: value => { if (settled) return; settled = true; clearTimeout(timer); kokoroCacheSet(key, value); resolve(value); },
-          reject: err => { if (settled) return; settled = true; clearTimeout(timer); reject(err); }
-        };
-        try {
-          kokoro.worker.postMessage({ type: 'speak', id: id, text: text, voice: voiceId, speed: autoRead.rate || 1 });
-        } catch (e) {
-          kokoro.job = null;
-          settled = true;
-          clearTimeout(timer);
-          reject(new Error('WORKER'));
-        }
-      });
-    }
-    // Le modèle lit au plus 510 jetons : on coupe le texte en phrases courtes.
-    // Des morceaux de 110 caractères donnent le premier son plus vite : la
-    // phrase suivante se fabrique pendant que celle-ci se joue.
-    const KOKORO_CHUNK = 110;
-    function kokoroChunks(text) {
-      const clean = String(text || '').replace(/\s+/g, ' ').trim();
-      if (!clean) return [];
-      const sentences = clean.match(/[^.!?…]+[.!?…]*/g) || [clean];
-      const out = [];
-      sentences.forEach(sentence => {
-        const piece = sentence.trim();
-        if (!piece) return;
-        if (piece.length <= KOKORO_CHUNK) { out.push(piece); return; }
-        // Phrase longue : on coupe aux virgules, puis aux espaces.
-        const parts = piece.split(/(?<=[,;:])\s+/);
-        parts.forEach(part => {
-          let rest = String(part || '').trim();
-          while (rest.length > KOKORO_CHUNK) {
-            let cut = rest.lastIndexOf(' ', KOKORO_CHUNK);
-            if (cut < 30) cut = rest.indexOf(' ', KOKORO_CHUNK);
-            if (cut <= 0) cut = KOKORO_CHUNK;
-            const head = rest.slice(0, cut).trim();
-            if (head) out.push(head);
-            rest = rest.slice(cut).trim();
-          }
-          if (rest) out.push(rest);
-        });
-      });
-      return out.filter(Boolean);
-    }
-    // Un morceau en préparation : l'erreur est déjà traitée, pour ne jamais
-    // laisser une promesse rejetée sans réponse quand on arrête la lecture.
-    function kokoroAhead(text) {
-      const promise = kokoroRequest(text);
-      promise.catch(() => {});
-      return promise;
-    }
-    async function kokoroSpeakText(text) {
-      const chunks = kokoroChunks(text);
-      if (!chunks.length) return false;
-      const token = kokoro.token + 1;
-      kokoro.token = token;
-      speech.on = true;
-      updateSpeakButton();
-      let played = 0;
-      let handedOff = false;
-      // Le son se débloque pendant que le modèle travaille, pas après.
-      unlockAudio();
-      try {
-        // Fabrication en avance : le morceau suivant se calcule pendant que le
-        // morceau en cours se joue. Sans cela, un silence sépare chaque phrase.
-        let ahead = kokoroAhead(chunks[0]);
-        for (let i = 0; i < chunks.length; i++) {
-          if (kokoro.token !== token) return played > 0;
-          const samples = await ahead;
-          if (kokoro.token !== token) return played > 0;
-          ahead = i + 1 < chunks.length ? kokoroAhead(chunks[i + 1]) : null;
-          const ok = await kokoroPlay(samples);
-          if (!ok) throw new Error('AUDIO_BLOCKED');
-          played += 1;
-        }
-        return true;
-      } catch (e) {
-        const message = String((e && e.message) || e);
-        if (kokoro.token !== token || message === 'STOPPED') return played > 0;
-        autoRead.lastError = message;
-        // Le moteur choisi ne change pas : la voix de l'appareil lit cette phrase.
-        handedOff = deviceSpeak(text, autoRead.rate);
-        showToast(t(handedOff ? 'kokoroFailed' : (message === 'AUDIO_BLOCKED' ? 'kokoroBlocked' : 'kokoroError')));
-        return handedOff;
-      } finally {
-        if (!handedOff && kokoro.token === token) {
-          speech.on = false;
-          updateSpeakButton();
-        }
-      }
-    }
-    function kokoroStop() {
-      kokoro.token += 1;
-      if (kokoro.job) { const job = kokoro.job; kokoro.job = null; job.reject(new Error('STOPPED')); }
-      if (kokoro.source) { try { kokoro.source.stop(); } catch (e) {} kokoro.source = null; }
-    }
-    function kokoroPercent() {
-      if (!kokoro.total) return 0;
-      return Math.min(100, Math.round((kokoro.loaded / kokoro.total) * 100));
-    }
-    // Liste déroulante des voix de l'appareil : la voix Samsung est proposée en premier.
+    // Liste des voix de l’appareil : la meilleure voix en premier.
     function renderDeviceVoiceUI(visible) {
       const sel = document.getElementById('device-voice');
       const note = document.getElementById('device-voice-note');
@@ -5448,13 +5072,10 @@
         auto.value = '';
         auto.textContent = t('deviceVoiceAuto');
         sel.appendChild(auto);
-        pool.slice().sort((a, b) => {
-          const samsung = (isSamsungVoice(b) ? 1 : 0) - (isSamsungVoice(a) ? 1 : 0);
-          return samsung || String(a.name || '').localeCompare(String(b.name || ''));
-        }).forEach(voice => {
+        pool.slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang)).forEach(voice => {
           const option = document.createElement('option');
           option.value = voice.voiceURI || voice.name;
-          option.textContent = (isSamsungVoice(voice) ? 'Samsung · ' : '') + (voice.name || voice.voiceURI || '?') + ' — ' + String(voice.lang || '').toUpperCase();
+          option.textContent = voiceLabel(voice);
           sel.appendChild(option);
         });
         const chosen = autoRead.deviceVoice || '';
@@ -5463,96 +5084,22 @@
       }
       if (note) {
         const active = deviceVoiceFor(lang);
-        if (active) note.textContent = t('deviceVoiceNote', { name: active.name || active.voiceURI || '' });
+        if (active) note.textContent = t('deviceVoiceNote', { name: voiceLabel(active) });
         else if (voices.length) note.textContent = t('deviceVoiceNoLang') + ' ' + t('deviceVoiceFound', { n: voices.length });
+        else if (sel.dataset.waiting === '2') note.textContent = t('deviceVoiceNone') + ' ' + t('voiceNoneHint');
         else note.textContent = t('deviceVoiceWaiting');
       }
       // Les voix arrivent parfois après le premier rendu : un seul nouvel essai.
-      if (!voices.length && !sel.dataset.waiting) {
+      if (!voices.length && sel.dataset.waiting !== '1' && sel.dataset.waiting !== '2') {
         sel.dataset.waiting = '1';
-        waitForVoices(2500).then(() => renderDeviceVoiceUI(true));
+        waitForVoices(3000).then(found => {
+          sel.dataset.waiting = '2';
+          renderDeviceVoiceUI(true);
+          if (!found.length) logAdd('ERREUR', 'Voix', 'aucune voix sur l’appareil');
+        });
       }
     }
-    function renderVoiceUI() {
-      const engineSel = document.getElementById('voice-engine');
-      if (!engineSel) return;
-      const voices = kokoroVoiceOptions();
-      const kokoroPossible = voices.length > 0;
-      const kokoroChosen = autoRead.engine === 'kokoro' && kokoroPossible;
-      const wantedEngine = kokoroChosen ? 'kokoro' : 'device';
-      if (engineSel.value !== wantedEngine) engineSel.value = wantedEngine;
-      renderDeviceVoiceUI(wantedEngine === 'device');
-      const voiceSel = document.getElementById('kokoro-voice');
-      const loadBtn = document.getElementById('btn-kokoro-load');
-      const bar = document.getElementById('kokoro-progress');
-      const fill = document.getElementById('kokoro-progress-fill');
-      const note = document.getElementById('kokoro-note');
-      if (voiceSel) {
-        voiceSel.classList.toggle('hidden', !kokoroChosen);
-        // La liste est construite une seule fois : un rendu ne la reconstruit pas.
-        if (!voiceSel.dataset.built) {
-          voiceSel.innerHTML = '';
-          Object.keys(KOKORO_VOICES).forEach(code => {
-            const group = document.createElement('optgroup');
-            group.label = KOKORO_GROUPS[code] || code;
-            KOKORO_VOICES[code].forEach(voice => {
-              const option = document.createElement('option');
-              option.value = voice[0];
-              option.textContent = voice[1];
-              group.appendChild(option);
-            });
-            voiceSel.appendChild(group);
-          });
-          voiceSel.dataset.built = '1';
-        }
-        if (voices.length) {
-          const known = voices.filter(v => v[0] === autoRead.voice)[0];
-          const wanted = known ? known[0] : kokoroDefaultVoice();
-          if (voiceSel.value !== wanted) voiceSel.value = wanted;
-          // La voix gardée doit exister, sinon on prend celle de la langue affichée.
-          // Jamais avant le chargement des préférences : on écraserait le choix gardé.
-          if (!known) { autoRead.voice = wanted; if (autoRead.loaded) saveAutoReadPrefs(); }
-        }
-      }
-      if (loadBtn) {
-        loadBtn.classList.toggle('hidden', !kokoroChosen || kokoro.ready);
-        loadBtn.disabled = kokoro.loading;
-        loadBtn.textContent = kokoro.loading ? t('kokoroLoading', { n: kokoroPercent() }) : t('kokoroDownload');
-      }
-      if (bar) bar.classList.toggle('hidden', !kokoroChosen || !kokoro.loading || !kokoro.total);
-      if (fill) fill.style.width = kokoroPercent() + '%';
-      if (note) {
-        const hasLangVoice = Boolean(KOKORO_VOICES[String(currentLang || 'fr').slice(0, 2)]);
-        let text = '';
-        if (kokoroChosen && !hasLangVoice) text = t('kokoroNoLang');
-        else if (kokoro.error) text = kokoro.error === 'timeout' ? t('kokoroTimeout') : t('kokoroError');
-        else if (kokoro.ready) text = t('kokoroReady');
-        else if (kokoro.loading) text = t('kokoroLoading', { n: kokoroPercent() });
-        else text = t('kokoroHint');
-        note.textContent = text;
-      }
-    }
-    function setVoiceEngine(value) {
-      const wanted = value === 'kokoro' ? 'kokoro' : 'device';
-      if (wanted === 'kokoro' && !kokoroVoiceOptions().length) {
-        autoRead.engine = 'device';
-        showToast(t('kokoroNoLang'));
-      } else {
-        autoRead.engine = wanted;
-      }
-      if (autoRead.engine === 'kokoro') {
-        const voices = kokoroVoiceOptions();
-        if (!voices.filter(v => v[0] === autoRead.voice)[0] && voices.length) autoRead.voice = kokoroDefaultVoice();
-        // Le modèle choisi se charge tout de suite, sans attendre une lecture.
-        if (!kokoro.ready && !kokoro.loading) kokoroInit('engine');
-        else kokoroPreload();
-      }
-      saveAutoReadPrefs();
-      renderVoiceUI();
-      renderAutoReadUI();
-      stopSpeech();
-      if (autoRead.on) autoReadNow(300);
-    }
+    function renderVoiceUI() { renderDeviceVoiceUI(true); }
     function initAutoReadUI() {
       if (!autoRead.loaded) loadAutoReadPrefs();
       // Le son se prépare au démarrage, pas au premier clic de lecture.
@@ -5562,16 +5109,13 @@
       const rate = document.getElementById('autoread-rate');
       if (rate) rate.addEventListener('change', () => {
         const value = Number(rate.value);
-        autoRead.rate = [0.8, 1, 1.25, 1.5].indexOf(value) >= 0 ? value : 1;
+        autoRead.rate = SPEECH_RATES.indexOf(value) >= 0 ? value : DEFAULT_RATE;
         saveAutoReadPrefs();
         if (autoRead.on) autoReadNow(150);
       });
-      const engineSel = document.getElementById('voice-engine');
-      if (engineSel) engineSel.addEventListener('change', () => setVoiceEngine(engineSel.value));
       const deviceSel = document.getElementById('device-voice');
       if (deviceSel) deviceSel.addEventListener('change', () => {
         autoRead.deviceVoice = deviceSel.value || '';
-        if (autoRead.engine !== 'device') autoRead.engine = 'device';
         saveAutoReadPrefs();
         stopSpeech();
         renderVoiceUI();
@@ -5580,33 +5124,10 @@
         if (active) showToast(t('deviceVoiceNote', { name: active.name || active.voiceURI || '' }));
         if (autoRead.on) autoReadNow(150);
       });
-      const voiceSel = document.getElementById('kokoro-voice');
-      if (voiceSel) voiceSel.addEventListener('change', () => {
-        autoRead.voice = voiceSel.value;
-        // Le fichier de la nouvelle voix se prépare tout de suite.
-        kokoroPreload(autoRead.voice);
-        saveAutoReadPrefs();
-        renderVoiceUI();
-        renderAutoReadUI();
-        if (autoRead.on) autoReadNow(150);
-      });
-      const loadBtn = document.getElementById('btn-kokoro-load');
-      if (loadBtn) loadBtn.addEventListener('click', () => {
-        kokoroInit().then(ok => {
-          renderVoiceUI();
-          renderAutoReadUI();
-          if (ok) {
-            showToast(t('kokoroLoaded'));
-            if (autoRead.on) autoReadNow(200);
-          } else {
-            showToast(t('kokoroError'));
-          }
-        });
-      });
       const testBtn = document.getElementById('btn-voice-test');
       if (testBtn) testBtn.addEventListener('click', () => {
         unlockAudio();
-        if (!speakText(t('voiceTestText'), { mode: 'manual', rate: autoRead.rate })) showToast(t('audioNoVoice'));
+        speakText(t('voiceTestText'), { mode: 'manual', rate: autoRead.rate });
       });
       // Les voix arrivent souvent après le premier rendu : on les prépare tôt.
       voiceBoot();
@@ -5616,17 +5137,13 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
       renderAutoReadUI();
       renderVoiceUI();
-      // Voix neuronale choisie : le modèle se charge dès le démarrage, en tâche de fond,
-      // sans bloquer l'affichage. S'il est déjà en cache, aucun téléchargement n'a lieu.
-      if (autoRead.engine === 'kokoro' && kokoroVoiceOptions().length) setTimeout(() => { kokoroInit('boot'); }, 900);
       // Diagnostic simple depuis la console : SciFlashAudio.state() et SciFlashAudio.test().
       window.SciFlashAudio = {
         state: () => ({
-          engine: autoRead.engine, voice: autoRead.voice, autoReadOn: autoRead.on, rate: autoRead.rate,
-          deviceVoice: speechSupported(), webSpeech: webSpeechSupported(), nativeBridge: !!nativeTTS(),
+          autoReadOn: autoRead.on, rate: autoRead.rate, deviceVoice: autoRead.deviceVoice,
+          voiceName: autoReadVoiceName(), webSpeech: webSpeechSupported(), nativeBridge: !!nativeTTS(),
           audioState: audio.ctx ? audio.ctx.state : 'none', unlocked: audio.unlocked,
-          kokoroReady: kokoro.ready, kokoroLoading: kokoro.loading, kokoroError: kokoro.error,
-          kokoroPercent: kokoroPercent(), lastError: autoRead.lastError
+          lastError: autoRead.lastError
         }),
         test: () => speakText(t('voiceTestText'), { mode: 'manual', rate: autoRead.rate }),
         unlock: () => unlockAudio()
@@ -12554,7 +12071,7 @@
         sfxReminderOn: 'Rappel activé.', sfxReminderOff: 'Rappel désactivé.', sfxReminderTitle: 'SciFlash — c’est l’heure',
         sfxReminderBody: 'Une carte ou un quiz de 2 minutes ?', sfxReminderBlocked: 'Les notifications sont refusées par le système : le rappel s’affiche dans l’appli.',
         sfxTime: 'Heure', sfxState: 'État de l’appli', sfxRepair: 'Réparer l’appli', sfxRepairDone: 'Réparation faite : l’appli redémarre.',
-        sfxStorage: 'Stockage', sfxClearVoice: 'Vider le modèle vocal', sfxClearVoiceDone: 'Modèle vocal retiré du cache.',
+        sfxStorage: 'Stockage', sfxClearVoice: 'Voix automatique', sfxClearVoiceDone: 'Voix remise en automatique.',
         sfxClearCards: 'Vider les cartes hors ligne', sfxClearCardsDone: 'Cartes hors ligne vidées.',
         sfxWhatsNew: 'Quoi de neuf', sfxWhatsNewOk: 'Compris',
         sfxSearch: 'Recherche unique', sfxSearchPh: 'Chercher une carte, un favori, une molécule…', sfxSearchNone: 'Aucun résultat.',
@@ -12574,7 +12091,7 @@
         sfxReminderOn: 'Reminder on.', sfxReminderOff: 'Reminder off.', sfxReminderTitle: 'SciFlash — time to learn',
         sfxReminderBody: 'A card or a quick quiz?', sfxReminderBlocked: 'The system refuses notifications: the reminder shows inside the app.',
         sfxTime: 'Time', sfxState: 'App status', sfxRepair: 'Repair the app', sfxRepairDone: 'Repair done: the app restarts.',
-        sfxStorage: 'Storage', sfxClearVoice: 'Clear the voice model', sfxClearVoiceDone: 'Voice model removed from cache.',
+        sfxStorage: 'Storage', sfxClearVoice: 'Automatic voice', sfxClearVoiceDone: 'Voice set back to automatic.',
         sfxClearCards: 'Clear offline cards', sfxClearCardsDone: 'Offline cards cleared.',
         sfxWhatsNew: 'What is new', sfxWhatsNewOk: 'Got it',
         sfxSearch: 'One search', sfxSearchPh: 'Search a card, a favorite, a molecule…', sfxSearchNone: 'No result.',
@@ -12695,7 +12212,7 @@
       const rows = [];
       rows.push(sfxRow('Version', APP_VERSION + ' · ' + APP_UPDATED));
       rows.push(sfxRow(S('Réseau', 'Network'), navigator.onLine === false ? S('hors ligne', 'offline') : S('en ligne', 'online')));
-      rows.push(sfxRow(S('Voix', 'Voice'), (autoRead.engine === 'kokoro' ? 'Kokoro' : S('appareil', 'device')) + (kokoro.ready ? ' · prête' : '')));
+      rows.push(sfxRow(S('Voix', 'Voice'), (autoReadVoiceName() || S('celle du système', 'system voice')) + ' · ' + autoRead.rate + '×'));
       rows.push(sfxRow(S('Jeton GitHub', 'GitHub token'), logToken() ? S('enregistré', 'saved') : S('absent', 'none')));
       rows.push(sfxRow(S('Journal', 'Log'), APPLOG.lines.length + ' ' + S('ligne(s)', 'line(s)')));
       let checked = '';
@@ -12724,13 +12241,13 @@
       showToast(t('sfxRepairDone'));
       setTimeout(() => { try { location.reload(); } catch (e) {} }, 700);
     }
-    async function sfxClearVoiceCache() {
-      try {
-        if (typeof caches !== 'undefined') await caches.delete('sciscroll-kokoro-v1');
-      } catch (e) {}
-      try { kokoro.ready = false; kokoro.loaded = 0; kokoro.total = 0; } catch (e) {}
+    function sfxClearVoiceCache() {
+      autoRead.deviceVoice = '';
+      saveAutoReadPrefs();
+      stopSpeech();
+      renderVoiceUI();
       showToast(t('sfxClearVoiceDone'));
-      logAdd('INFO', 'Cache vocal vidé');
+      logAdd('INFO', 'Voix remise en automatique');
       sfxStateRefresh();
     }
     function sfxClearOfflineCards() {
@@ -13179,10 +12696,6 @@
         setTimeout(() => autoReadNow(60), 1100);
         setTimeout(() => autoReadNow(60), 2500);
       }
-      // Kokoro déjà téléchargé : on le charge tout de suite, en arrière-plan.
-      if (autoRead.engine === 'kokoro' && autoRead.cached) {
-        try { kokoroInit('boot'); } catch (e) {}
-      }
       logAdd('AUTO', 'Voix préparée', (autoRead.on ? 'lecture automatique active' : 'lecture manuelle') + ' · ' + speechLang());
     }
 
@@ -13430,261 +12943,5 @@
     setTimeout(startAppOnce, 1200);
   </script>
 
-  <!-- Code du Worker Kokoro : modele ONNX, voix et phonemes, hors thread principal -->
-  <script type="text/js-worker" id="kokoro-worker-src">
-    /* SciFlash — moteur KokoroTTS hors thread principal.
-       Lit le modèle ONNX et les voix depuis Nyxie-AI/KokoroTTS, les garde dans le
-       cache du navigateur, convertit le texte en phonèmes avec espeak-ng, et
-       renvoie le son (Float32Array, 24 kHz) à la page. */
-    const BASE = 'https://huggingface.co/Nyxie-AI/KokoroTTS/resolve/main/';
-    const ORT_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.mjs';
-    // Version du moteur qui sait utiliser la puce graphique du téléphone.
-    const ORT_WEBGPU_URL = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.mjs';
-    const ORT_PATH = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
-    const ESPEAK_JS = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/espeak.mjs';
-    const ESPEAK_WASM = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/wasm/espeak-ng.wasm';
-    const ESPEAK_DATA = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/data/data.data';
-    const ESPEAK_MANIFEST = 'https://cdn.jsdelivr.net/npm/espeak-phonemizer@0.2.0/dist/data/manifest.json';
-    const CACHE_NAME = 'sciscroll-kokoro-v1';
-    const LANG = { ff: 'fr', af: 'en-us', am: 'en-us', bf: 'en-gb', bm: 'en-gb', ef: 'es', em: 'es', if: 'it', im: 'it', pf: 'pt', pm: 'pt', hf: 'hi', hm: 'hi' };
-    
-    let ort = null;
-    let session = null;
-    let espeak = null;
-    let vocab = null;
-    const voiceBuffers = {};
-    let warmVoice = '';
-    let espeakLang = '';
-    let busy = false;
-    const warmed = {};
-
-    // Fichier de style de la voix, gardé en mémoire après le premier accès.
-    async function voiceSamples(voice) {
-      let data = voiceBuffers[voice];
-      if (!data) {
-        data = new Float32Array(await loadBuffer(BASE + voice + '.bin', 'voice'));
-        voiceBuffers[voice] = data;
-      }
-      return data;
-    }
-    // Une phrase minuscule fait compiler les noyaux du moteur : la première
-    // phrase réelle n'attend plus cette mise en route.
-    async function warm(voice) {
-      if (!session || !ort) return;
-      const name = String(voice || 'ff_siwis');
-      if (warmed[name] || busy) return;
-      warmed[name] = true;
-      try {
-        const data = await voiceSamples(name);
-        // Même découpe que la lecture réelle (longueur 4 et style au même endroit).
-        const style = data.length >= 1280 ? data.slice(1024, 1280) : new Float32Array(256);
-        await session.run({
-          input_ids: new ort.Tensor('int64', BigInt64Array.from([0n, 0n, 0n, 0n]), [1, 4]),
-          style: new ort.Tensor('float32', style, [1, 256]),
-          speed: new ort.Tensor('float32', new Float32Array([1]), [1])
-        });
-        send({ type: 'warm', voice: name });
-      } catch (e) {
-        warmed[name] = false;
-      }
-    }
-    
-    function send(msg, transfer) { postMessage(msg, transfer || []); }
-    
-    async function cacheOpen() {
-      if (typeof caches === 'undefined') return null;
-      try { return await caches.open(CACHE_NAME); } catch (e) { return null; }
-    }
-    async function cacheGet(url) {
-      const cache = await cacheOpen();
-      if (!cache) return null;
-      try { return (await cache.match(url)) || null; } catch (e) { return null; }
-    }
-    // Télécharge un fichier en flux vers le cache : le modèle de 310 Mo ne
-    // traverse jamais entièrement la mémoire de la page.
-    async function fetchToCache(url, stage) {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const total = Number(res.headers.get('content-length') || 0);
-      const cache = await cacheOpen();
-      if (!res.body || typeof ReadableStream === 'undefined') {
-        const buf = await res.arrayBuffer();
-        send({ type: 'progress', stage: stage, loaded: buf.byteLength, total: total || buf.byteLength });
-        if (cache) { try { await cache.put(url, new Response(buf)); } catch (e) {} }
-        return buf;
-      }
-      let got = 0;
-      let last = 0;
-      const reader = res.body.getReader();
-      const stream = new ReadableStream({
-        async pull(controller) {
-          const step = await reader.read();
-          if (step.done) { controller.close(); return; }
-          got += step.value.length;
-          if (got - last >= 4 * 1024 * 1024) {
-            last = got;
-            send({ type: 'progress', stage: stage, loaded: got, total: total });
-          }
-          controller.enqueue(step.value);
-        },
-        cancel(reason) { try { reader.cancel(reason); } catch (e) {} }
-      });
-      const response = new Response(stream);
-      if (cache) {
-        try {
-          await cache.put(url, response);
-          const hit = await cacheGet(url);
-          if (hit) return hit.arrayBuffer();
-        } catch (e) { /* cache plein ou refusé : on retélécharge */ }
-        // Le flux a été lu par le cache : on reprend le fichier à la source.
-        const again = await fetch(url);
-        if (!again.ok) throw new Error('HTTP ' + again.status);
-        return again.arrayBuffer();
-      }
-      return response.arrayBuffer();
-    }
-    async function loadBuffer(url, stage) {
-      const hit = await cacheGet(url);
-      if (hit) {
-        try { return await hit.arrayBuffer(); } catch (e) {}
-      }
-      return fetchToCache(url, stage || 'file');
-    }
-    // Le modèle est donné à ORT sous forme d'URL : il le lit en flux, sans
-    // deuxième copie en mémoire (cause principale des arrêts sur téléphone).
-    // La puce graphique calcule plusieurs fois plus vite que le processeur.
-    // Si elle refuse, on revient au processeur : rien ne casse.
-    async function tryGpu(source) {
-      try {
-        if (!(self.navigator && self.navigator.gpu)) return null;
-        // Pas de carte graphique utilisable ? On ne télécharge même pas le moteur.
-        const adapter = await self.navigator.gpu.requestAdapter();
-        if (!adapter) { send({ type: 'progress', stage: 'cpu', loaded: 0, total: 0 }); return null; }
-        const gpuOrt = await import(ORT_WEBGPU_URL);
-        gpuOrt.env.wasm.wasmPaths = ORT_PATH;
-        const made = await gpuOrt.InferenceSession.create(source, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
-        ort = gpuOrt;
-        send({ type: 'progress', stage: 'gpu', loaded: 0, total: 0 });
-        return made;
-      } catch (e) {
-        send({ type: 'progress', stage: 'cpu', loaded: 0, total: 0 });
-        return null;
-      }
-    }
-    async function createSession() {
-      const url = BASE + 'model.onnx';
-      const options = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
-      let hit = await cacheGet(url);
-      if (!hit) { await fetchToCache(url, 'model'); hit = await cacheGet(url); }
-      if (hit) {
-        let gpuUrl = '';
-        try {
-          gpuUrl = URL.createObjectURL(await hit.clone().blob());
-          const gpu = await tryGpu(gpuUrl);
-          URL.revokeObjectURL(gpuUrl);
-          if (gpu) return gpu;
-        } catch (e) { if (gpuUrl) URL.revokeObjectURL(gpuUrl); }
-        let objectUrl = '';
-        try {
-          // clone() : le corps reste lisible pour la seconde tentative.
-          objectUrl = URL.createObjectURL(await hit.clone().blob());
-          const made = await ort.InferenceSession.create(objectUrl, options);
-          URL.revokeObjectURL(objectUrl);
-          return made;
-        } catch (e) {
-          if (objectUrl) URL.revokeObjectURL(objectUrl);
-          send({ type: 'progress', stage: 'retry', loaded: 0, total: 0 });
-        }
-        return ort.InferenceSession.create(await hit.arrayBuffer(), options);
-      }
-      return ort.InferenceSession.create(url, options);
-    }
-    
-    async function init() {
-      if (session) { send({ type: 'ready' }); setTimeout(() => { warm(warmVoice).catch(() => {}); }, 0); return; }
-      if (!ort) {
-        ort = await import(ORT_URL);
-        ort.env.wasm.wasmPaths = ORT_PATH;
-        // Plusieurs threads seulement si la page autorise la mémoire partagée
-        // (en-têtes COOP/COEP). Sinon le moteur reste sur un thread.
-        let threads = 1;
-        try {
-          if (typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated) {
-            threads = Math.max(1, Math.min(4, (self.navigator && self.navigator.hardwareConcurrency) || 1));
-          }
-        } catch (e) { threads = 1; }
-        ort.env.wasm.numThreads = threads;
-      }
-      if (!vocab) {
-        const res = await fetch(BASE + 'tokenizer.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        vocab = (data && data.model && data.model.vocab) || {};
-      }
-      if (!espeak) {
-        espeak = await import(ESPEAK_JS);
-        await espeak.initialize({ wasm: ESPEAK_WASM, data: ESPEAK_DATA, manifest: ESPEAK_MANIFEST });
-      }
-      send({ type: 'progress', stage: 'model', loaded: 0, total: 0 });
-      session = await createSession();
-      send({ type: 'ready' });
-      // Mise en route en tâche de fond : le téléchargement de la voix et le
-      // premier calcul ne tombent plus sur le premier clic.
-      setTimeout(() => { warm(warmVoice).catch(() => {}); }, 0);
-    }
-    
-    async function speak(job) {
-      await init();
-      const voice = String(job.voice || 'ff_siwis');
-      const code = LANG[voice.split('_')[0]] || 'en-us';
-      // Le convertisseur garde sa langue : on ne la règle que si elle change.
-      if (espeakLang !== code) {
-        try { espeak.setVoice(code); espeakLang = code; }
-        catch (e) { try { espeak.setVoice('en-us'); } catch (err) {} espeakLang = 'en-us'; }
-      }
-      const phonemes = espeak.getPhonemes(String(job.text || ''))
-        .map(part => part.phonemes)
-        .join(' ')
-        .trim();
-      const ids = [];
-      for (const ch of phonemes) {
-        const id = vocab[ch];
-        if (id != null) ids.push(id);
-      }
-      if (!ids.length) throw new Error('NO_PHONEMES');
-      const tokens = [0].concat(ids, [0]).slice(0, 510);
-      const n = tokens.length;
-      const voiceData = await voiceSamples(voice);
-      const offset = Math.min(n, 509) * 256;
-      const style = voiceData.slice(offset, offset + 256);
-      if (style.length !== 256) throw new Error('BAD_VOICE');
-      const result = await session.run({
-        input_ids: new ort.Tensor('int64', BigInt64Array.from(tokens.map(BigInt)), [1, n]),
-        style: new ort.Tensor('float32', style, [1, 256]),
-        speed: new ort.Tensor('float32', new Float32Array([Number(job.speed) > 0 ? Number(job.speed) : 1]), [1])
-      });
-      const audio = result.waveform.data;
-      if (!audio || !audio.length) throw new Error('NO_AUDIO');
-      send({ type: 'audio', id: job.id, sampleRate: 24000, phonemes: phonemes.slice(0, 120), samples: audio }, [audio.buffer]);
-    }
-    
-    self.onmessage = async (event) => {
-      const msg = event.data || {};
-      try {
-        if (msg.type === 'init') { if (msg.voice) warmVoice = String(msg.voice); await init(); }
-        else if (msg.type === 'warm') await warm(msg.voice);
-        else if (msg.type === 'preload') {
-          await voiceSamples(String(msg.voice || warmVoice || 'ff_siwis'));
-          send({ type: 'preloaded', voice: msg.voice || '' });
-        }
-        else if (msg.type === 'speak') {
-          busy = true;
-          try { await speak(msg); } finally { busy = false; }
-        }
-      } catch (e) {
-        send({ type: 'error', id: msg.id || 0, message: String((e && e.message) || e) });
-      }
-    };
-  </script>
 </body>
 </html>

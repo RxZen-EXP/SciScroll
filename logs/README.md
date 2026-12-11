@@ -16,7 +16,7 @@ Types de lignes :
 | `CLIC AUTO` | Appui déclenché par le code, sans l'utilisateur |
 | `SAISIE` | Champ ou liste modifié (les clés et jetons sont masqués) |
 | `TOUCHE` | Touche Entrée ou Échap |
-| `AUTO` | Action automatique : mise à jour, carte affichée, moteur Kokoro |
+| `AUTO` | Action automatique : mise à jour, carte affichée, voix lancée |
 | `RESEAU` | Appel réseau : adresse sans paramètres, code, durée |
 | `ERREUR` | Erreur JavaScript, promesse rejetée, échec du moteur |
 
