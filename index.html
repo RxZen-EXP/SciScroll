@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="8108c23213c2627c5143cac593385f886ca3508f0c0bc1ef4292f35e4fdf583e">
+  <meta name="app-build" content="1171da2df9be685669141d06b6b349c4a0393b664292e23c6f60d40dbd6e7f5c">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1534,7 +1534,7 @@
             <p class="text-xs font-bold text-slate-200"><span data-i18n="about">À propos de</span> <span id="about-name">SciFlash</span></p>
             <p class="text-[11px] text-slate-500 leading-snug" data-i18n="aboutDesc">Feed scientifique infini, Q&amp;R sourcées et quiz vérifiés.</p>
           </div>
-          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.12.0</span>
+          <span id="about-version" class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40">V 2.13.0</span>
         </div>
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
@@ -1594,7 +1594,7 @@
       </div>
       <div id="legal-body" class="legal-doc"></div>
       <p id="legal-lang-note" class="text-[11px] text-slate-500 mt-3"></p>
-      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.12.0 · 2026-12-11</p>
+      <p class="text-[11px] text-slate-600 mt-1">SciFlash v2.13.0 · 2026-12-11</p>
     </div>
   </div>
 
@@ -1660,7 +1660,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.12.0';
+    const APP_VERSION = '2.13.0';
     const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2257,6 +2257,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.13.0', d: '2026-12-11', k: 'clNative' },
       { v: '2.12.0', d: '2026-12-11', k: 'clVoice' },
       { v: '2.11.0', d: '2026-12-10', k: 'clNext' },
       { v: '2.10.0', d: '2026-12-10', k: 'clNew' },
@@ -2397,6 +2398,8 @@
         deviceVoiceWaiting: 'Chargement des voix de l’appareil…', deviceVoiceFound: '{n} voix de l’appareil.',
         voiceNoneHint: 'Pour ajouter une voix : Paramètres Android → Synthèse vocale, installe une voix française, puis rouvre l’appli.',
         voiceTest: 'Tester la voix', voiceTestText: 'Bonjour. La lecture à voix haute fonctionne.',
+        nativeVoiceNote: 'Voix du téléphone (Android) : {name}.', nativeVoiceDefault: 'voix française du système',
+        nativeNotReady: 'Le moteur vocal Android n’est pas prêt. Active une voix française dans Android → Synthèse vocale, puis rouvre l’appli.',
                 audioNoVoice: 'Aucune voix disponible sur cet appareil.',
         voiceBlocked: 'Le son est bloqué. Touche la page, puis relance la lecture.',
         voiceFailed: 'La voix n’a pas démarré. Réessaie, ou choisis une autre voix dans les Réglages.',
@@ -2413,6 +2416,7 @@
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clNative: 'Pont AndroidTTS : voix française du téléphone lue par TextToSpeech, arrêt net avant chaque énoncé, liste des voix Android, retour à la voix de la WebView si le pont manque.',
         clVoice: 'Synthèse vocale native et rapide : voix de l’appareil triée automatiquement, lecture à 1,25× par défaut, la voix neuronale Kokoro est retirée.'
       },
       en: {
@@ -2444,6 +2448,8 @@
         deviceVoiceWaiting: 'Loading the device voices…', deviceVoiceFound: '{n} device voices.',
         voiceNoneHint: 'To add a voice: Android Settings → Text-to-speech, install a voice, then reopen the app.',
         voiceTest: 'Test the voice', voiceTestText: 'Hello. The read-aloud works.',
+        nativeVoiceNote: 'Phone voice (Android): {name}.', nativeVoiceDefault: 'system French voice',
+        nativeNotReady: 'The Android speech engine is not ready. Turn on a French voice in Android → Text-to-speech, then reopen the app.',
                 audioNoVoice: 'No voice is available on this device.',
         voiceBlocked: 'The sound is blocked. Tap the page, then start the reading again.',
         voiceFailed: 'The voice did not start. Try again, or pick another voice in Settings.',
@@ -2460,6 +2466,7 @@
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clNative: 'AndroidTTS bridge: the phone French voice read by TextToSpeech, hard stop before each sentence, Android voice list, WebView voice kept as fallback.',
         clVoice: 'Fast native speech: device voices sorted automatically, 1.25× reading by default, the Kokoro neural voice is removed.'
       }
     };
@@ -4281,7 +4288,7 @@
       logAdd('APP', 'Appareil', navigator.userAgent || 'inconnu');
       const screenSize = `${(window.screen && screen.width) || 0}×${(window.screen && screen.height) || 0}`;
       logAdd('APP', 'Écran', `${screenSize} · ${window.devicePixelRatio || 1}× · ${navigator.language || ''} · ${navigator.onLine === false ? 'hors ligne' : 'en ligne'}`);
-      logAdd('APP', 'Voix', `${typeof window.speechSynthesis !== 'undefined' ? 'voix du navigateur présente' : 'pas de voix navigateur'}${window.SciFlashTTS ? ' · pont SciFlashTTS' : ''}`);
+      logAdd('APP', 'Voix', `${typeof window.speechSynthesis !== 'undefined' ? 'voix du navigateur présente' : 'pas de voix navigateur'}${window.AndroidTTS ? ' · pont AndroidTTS' : ''}${window.SciFlashTTS ? ' · pont SciFlashTTS' : ''}`);
       logRefreshBadge();
     }
     function logText() {
@@ -4576,10 +4583,31 @@
     }
     // Certaines WebView (Android) n'ont pas la synthèse vocale du navigateur.
     // L'application peut alors fournir une voix native sous window.SciFlashTTS.
+    // Pont natif : AndroidTTS (interface ajoutée par l'APK), puis l'ancien pont
+    // SciFlashTTS. Sans pont, la synthèse de la WebView prend le relais.
+    const NATIVE_PITCH = 1;
     function nativeTTS() {
-      const bridge = window.SciFlashTTS;
-      if (!bridge) return null;
-      try { return typeof bridge.speak === 'function' ? bridge : null; } catch (e) { return null; }
+      const android = window.AndroidTTS;
+      if (android && typeof android.speak === 'function') return android;
+      const legacy = window.SciFlashTTS;
+      if (legacy && typeof legacy.speak === 'function') return legacy;
+      return null;
+    }
+    // Android signale la fin de l'énoncé (UtteranceProgressListener).
+    window.sciflashNativeDone = function () {
+      if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
+      resetSpeechState();
+    };
+    // AndroidTTS attend (texte, vitesse, hauteur) ; l'ancien pont attendait la langue.
+    function nativeBridgeSpeak(bridge, text, rate) {
+      try {
+        if (bridge === window.AndroidTTS) {
+          const result = bridge.speak(text, String(rate), String(NATIVE_PITCH));
+          return result !== false && result !== 'false' && result !== 0 && result !== '0';
+        }
+        bridge.speak(text, speechLang(), String(rate));
+        return true;
+      } catch (e) { return false; }
     }
     function speechSupported() { return webSpeechSupported() || !!nativeTTS(); }
     function audioContext() {
@@ -4654,8 +4682,9 @@
       const wasOn = speech.on;
       speech.on = false;
       speech.utter = null;
-      const bridge = nativeTTS();
-      if (bridge) { try { bridge.stop(); } catch (e) {} }
+      [window.AndroidTTS, window.SciFlashTTS].forEach(bridge => {
+        if (bridge && typeof bridge.stop === 'function') { try { bridge.stop(); } catch (e) {} }
+      });
       if (webSpeechSupported()) { try { speechSynthesis.cancel(); } catch (e) {} }
       if (wasOn) updateSpeakButton();
     }
@@ -4784,15 +4813,18 @@
       if (!value) return false;
       const lang = speechLang();
       const speed = Number(rate) > 0 ? Number(rate) : DEFAULT_RATE;
+      // Voix native du téléphone : immédiate, sans réseau.
       const bridge = nativeTTS();
-      if (bridge) {
-        try {
-          bridge.speak(value, lang, String(speed));
-          speech.on = true;
-          speech.utter = null;
-          updateSpeakButton();
-          return true;
-        } catch (e) { /* on essaie la voix du navigateur */ }
+      if (bridge && nativeBridgeSpeak(bridge, value, speed)) {
+        speech.on = true;
+        speech.utter = null;
+        updateSpeakButton();
+        if (speech.watchdog) clearTimeout(speech.watchdog);
+        speech.watchdog = setTimeout(() => {
+          speech.watchdog = null;
+          if (speech.on) resetSpeechState();
+        }, Math.min(180000, 6000 + value.length * 90));
+        return true;
       }
       if (!webSpeechSupported()) return false;
       // Une synthèse restée en pause (Chrome) bloque toutes les phrases suivantes.
@@ -4880,8 +4912,10 @@
             try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
           }, 4000);
         };
+        // Voix déjà là : lecture immédiate. Sinon on démarre quand même vite avec
+        // la voix par défaut du système : une WebView sans voix ne doit pas attendre.
         if (deviceVoices().length) start();
-        else waitForVoices(2000).then(start);
+        else setTimeout(start, 300);
       }, 80);
       return true;
     }
@@ -5009,6 +5043,8 @@
       if (autoRead.on) showToast(t('autoReadSaved'));
     }
     function autoReadVoiceName() {
+      const native = nativeVoiceLabel();
+      if (native) return native;
       const voice = speechVoiceFor(SPEECH_LANGS[currentLang] || 'fr-FR');
       return voice && voice.name ? voice.name : '';
     }
@@ -5051,7 +5087,26 @@
       const code = String((voice && voice.lang) || '').toUpperCase();
       return (isSamsungVoice(voice) ? 'Samsung · ' : '') + name + (code ? ' — ' + code : '');
     }
-    // Liste des voix de l’appareil : la meilleure voix en premier.
+    // Pont Android : voix installées sur le téléphone, en JSON.
+    function nativeVoiceList() {
+      const bridge = window.AndroidTTS;
+      if (!bridge || typeof bridge.listVoices !== 'function') return null;
+      try {
+        const data = JSON.parse(String(bridge.listVoices() || '[]'));
+        return Array.isArray(data) ? data : null;
+      } catch (e) { return null; }
+    }
+    function nativeVoiceLabel() {
+      const bridge = window.AndroidTTS;
+      if (!bridge || typeof bridge.voiceName !== 'function') return '';
+      try { return String(bridge.voiceName() || ''); } catch (e) { return ''; }
+    }
+    function nativeReady() {
+      const bridge = window.AndroidTTS;
+      if (!bridge || typeof bridge.isReady !== 'function') return false;
+      try { return bridge.isReady() === true; } catch (e) { return false; }
+    }
+    // Liste des voix : Android natif d'abord, voix de la WebView sinon.
     function renderDeviceVoiceUI(visible) {
       const sel = document.getElementById('device-voice');
       const note = document.getElementById('device-voice-note');
@@ -5059,12 +5114,20 @@
       sel.classList.toggle('hidden', !visible);
       if (note) note.classList.toggle('hidden', !visible);
       if (!visible) return;
-      const voices = deviceVoices();
+      const native = nativeVoiceList();
       const lang = SPEECH_LANGS[currentLang] || 'fr-FR';
-      const base = normalizeLang(lang).slice(0, 2);
-      const sameLanguage = voices.filter(v => v && v.lang && normalizeLang(v.lang).slice(0, 2) === base);
-      const pool = sameLanguage.length ? sameLanguage : voices.filter(v => v && v.lang);
-      const signature = pool.map(v => (v.voiceURI || '') + '|' + v.name + '|' + v.lang).join(';');
+      let pool = [];
+      let signature = '';
+      if (native) {
+        pool = native;
+        signature = 'native|' + (nativeReady() ? '1' : '0') + '|' + pool.map(v => v.name).join(';');
+      } else {
+        const voices = deviceVoices();
+        const base = normalizeLang(lang).slice(0, 2);
+        const sameLanguage = voices.filter(v => v && v.lang && normalizeLang(v.lang).slice(0, 2) === base);
+        pool = sameLanguage.length ? sameLanguage : voices.filter(v => v && v.lang);
+        signature = pool.map(v => (v.voiceURI || '') + '|' + v.name + '|' + v.lang).join(';');
+      }
       if (sel.dataset.signature !== signature) {
         sel.dataset.signature = signature;
         sel.innerHTML = '';
@@ -5072,10 +5135,16 @@
         auto.value = '';
         auto.textContent = t('deviceVoiceAuto');
         sel.appendChild(auto);
-        pool.slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang)).forEach(voice => {
+        const ordered = native ? pool.slice() : pool.slice().sort((a, b) => voiceScore(b, lang) - voiceScore(a, lang));
+        ordered.forEach(voice => {
           const option = document.createElement('option');
-          option.value = voice.voiceURI || voice.name;
-          option.textContent = voiceLabel(voice);
+          if (native) {
+            option.value = voice.name;
+            option.textContent = (voice.label || voice.name) + (voice.lang ? ' — ' + String(voice.lang).toUpperCase() : '');
+          } else {
+            option.value = voice.voiceURI || voice.name;
+            option.textContent = voiceLabel(voice);
+          }
           sel.appendChild(option);
         });
         const chosen = autoRead.deviceVoice || '';
@@ -5083,14 +5152,34 @@
         sel.value = exists ? chosen : '';
       }
       if (note) {
-        const active = deviceVoiceFor(lang);
-        if (active) note.textContent = t('deviceVoiceNote', { name: voiceLabel(active) });
-        else if (voices.length) note.textContent = t('deviceVoiceNoLang') + ' ' + t('deviceVoiceFound', { n: voices.length });
-        else if (sel.dataset.waiting === '2') note.textContent = t('deviceVoiceNone') + ' ' + t('voiceNoneHint');
-        else note.textContent = t('deviceVoiceWaiting');
+        if (native) {
+          if (!nativeReady()) note.textContent = t('nativeNotReady');
+          else note.textContent = t('nativeVoiceNote', { name: nativeVoiceLabel() || t('nativeVoiceDefault') });
+        } else {
+          const voices = deviceVoices();
+          const active = deviceVoiceFor(lang);
+          if (active) note.textContent = t('deviceVoiceNote', { name: voiceLabel(active) });
+          else if (voices.length) note.textContent = t('deviceVoiceNoLang') + ' ' + t('deviceVoiceFound', { n: voices.length });
+          else if (sel.dataset.waiting === '2') note.textContent = t('deviceVoiceNone') + ' ' + t('voiceNoneHint');
+          else note.textContent = t('deviceVoiceWaiting');
+        }
       }
-      // Les voix arrivent parfois après le premier rendu : un seul nouvel essai.
-      if (!voices.length && sel.dataset.waiting !== '1' && sel.dataset.waiting !== '2') {
+      // Voix choisie : on la redonne à Android une seule fois.
+      if (native && nativeReady() && autoRead.deviceVoice && sel.dataset.applied !== autoRead.deviceVoice) {
+        sel.dataset.applied = autoRead.deviceVoice;
+        try { window.AndroidTTS.setVoice(autoRead.deviceVoice); } catch (e) {}
+      }
+      // Moteur Android encore en route : un nouvel essai, au plus dix fois.
+      if (native && !nativeReady()) {
+        const tries = Number(sel.dataset.tries || 0);
+        if (tries < 10 && !sel.dataset.retry) {
+          sel.dataset.retry = '1';
+          sel.dataset.tries = String(tries + 1);
+          setTimeout(() => { delete sel.dataset.retry; renderDeviceVoiceUI(true); }, 700);
+        }
+      }
+      // Voix de la WebView : elles arrivent parfois après le premier rendu.
+      if (!native && !pool.length && sel.dataset.waiting !== '1' && sel.dataset.waiting !== '2') {
         sel.dataset.waiting = '1';
         waitForVoices(3000).then(found => {
           sel.dataset.waiting = '2';
@@ -5116,6 +5205,9 @@
       const deviceSel = document.getElementById('device-voice');
       if (deviceSel) deviceSel.addEventListener('change', () => {
         autoRead.deviceVoice = deviceSel.value || '';
+        if (window.AndroidTTS && typeof window.AndroidTTS.setVoice === 'function') {
+          try { window.AndroidTTS.setVoice(autoRead.deviceVoice); } catch (e) {}
+        }
         saveAutoReadPrefs();
         stopSpeech();
         renderVoiceUI();
@@ -12212,7 +12304,7 @@
       const rows = [];
       rows.push(sfxRow('Version', APP_VERSION + ' · ' + APP_UPDATED));
       rows.push(sfxRow(S('Réseau', 'Network'), navigator.onLine === false ? S('hors ligne', 'offline') : S('en ligne', 'online')));
-      rows.push(sfxRow(S('Voix', 'Voice'), (autoReadVoiceName() || S('celle du système', 'system voice')) + ' · ' + autoRead.rate + '×'));
+      rows.push(sfxRow(S('Voix', 'Voice'), (autoReadVoiceName() || S('celle du système', 'system voice')) + ' · ' + autoRead.rate + '×' + (nativeReady() ? ' · ' + S('natif Android', 'Android native') : '')));
       rows.push(sfxRow(S('Jeton GitHub', 'GitHub token'), logToken() ? S('enregistré', 'saved') : S('absent', 'none')));
       rows.push(sfxRow(S('Journal', 'Log'), APPLOG.lines.length + ' ' + S('ligne(s)', 'line(s)')));
       let checked = '';
