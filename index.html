@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="d7db400793fc77e216c882bf63f34192c7b8a17a20decc7f8aba7ad44c5be14e">
+  <meta name="app-build" content="72d580ae971060e1a8c1ea85f8b9ea379ab13203b838c8bd4ebc2c15f158a745">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.16.0';
+    const APP_VERSION = '2.17.0';
     const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.17.0', d: '2026-12-11', k: 'clQuick' },
       { v: '2.16.0', d: '2026-12-11', k: 'clSpeed' },
       { v: '2.15.0', d: '2026-12-11', k: 'clReferer' },
       { v: '2.14.0', d: '2026-12-11', k: 'clOnline' },
@@ -2445,6 +2446,7 @@
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
         clSpeed: 'Écoute plus fluide : la phrase suivante se charge pendant la lecture. Pause et reprise sans perdre le fil, bouton arrêt à part, 5 audios gardés en mémoire. Écoute continue, taille du texte, révision des erreurs, fiche de synthèse et reprise de la dernière carte.',
         clReferer: 'Voix en ligne réparée : la page n’envoie plus de referer. Google refusait l’audio (page 404) à cause de lui, d’où le message « injoignable ». Le journal note maintenant le code d’erreur de l’audio.',
         clOnline: 'Voix en ligne : la WebView ne voit aucune voix du téléphone, donc la phrase arrive en audio depuis Internet, découpée par phrase, au même débit. Plus de message « aucune voix » et la lecture automatique s’active.',
@@ -2502,6 +2504,7 @@
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
         clSpeed: 'Smoother listening: the next sentence loads while the current one plays. Pause and resume without losing the place, a separate stop button, 5 audios kept in memory. Continuous listening, text size, mistake review, summary sheet and last-card resume.',
         clReferer: 'Online voice fixed: the page no longer sends a referer. Google refused the audio (404 page) because of it, hence the “unreachable” message. The log now records the audio error code.',
         clOnline: 'Online voice: the WebView sees no phone voice, so each sentence arrives as audio from the Internet, split by sentence, at the same speed. No more “no voice” message, and auto-read can be turned on.',
@@ -2925,6 +2928,8 @@
       tfAnswered: false,
       currentMyth: null,
       isGenerating: false,
+      // Une génération par écran : le quiz ne bloque plus Vrai/Faux ni les idées reçues.
+      viewBusy: { quiz: false, tf: false, myths: false },
       activeView: 'feed' // 'feed' | 'search' | 'quiz' | 'tf' | 'molecules' | 'favorites' | 'elements'
     };
 
@@ -3090,6 +3095,24 @@
         .join(' | ');
     }
 
+    // Bibliothèque locale : les cartes favorites ne comptent pas dans la limite de 150,
+    // sinon elles sortiraient des favoris dès que la bibliothèque grandit.
+    const CARD_LIBRARY_MAX = 150;
+    const FAV_CARDS_MAX = 500;
+    function cardsForLibrary(list) {
+      const favs = state.favIds instanceof Set ? state.favIds : new Set(state.favIds || []);
+      const kept = [];
+      const rest = [];
+      (Array.isArray(list) ? list : []).forEach(card => {
+        if (!card || !card.id) return;
+        if (favs.has(card.id)) kept.push(card);
+        else rest.push(card);
+      });
+      const keep = kept.slice(-FAV_CARDS_MAX);
+      const keepIds = new Set(keep.map(c => c.id));
+      return keep.concat(rest.filter(c => !keepIds.has(c.id)).slice(-CARD_LIBRARY_MAX));
+    }
+
     // Toutes les données persistantes, sous la forme exacte à écrire dans le stockage.
     // Une seule source de vérité : la sauvegarde et le passage de relais lors d'une mise à
     // jour écrivent ainsi toujours l'intégralité des clés, sans en oublier aucune.
@@ -3101,7 +3124,7 @@
         [STORAGE_KEYS.SEEN_SIGNATURES]: JSON.stringify([...state.seenSignatures]),
         [STORAGE_KEYS.QUESTION_LOG]: JSON.stringify(state.questionLog.slice(-QUESTION_LOG_MAX)),
         [STORAGE_KEYS.FAVS]: JSON.stringify([...state.favIds]),
-        [STORAGE_KEYS.CUSTOM_CARDS]: JSON.stringify(state.customCards.slice(-150)),
+        [STORAGE_KEYS.CUSTOM_CARDS]: JSON.stringify(cardsForLibrary(state.customCards)),
         [STORAGE_KEYS.QUIZ_STATS]: JSON.stringify(state.quizStats),
         [STORAGE_KEYS.DIFFICULTY]: state.difficulty,
         [STORAGE_KEYS.THEME]: state.theme || 'ocean',
@@ -10672,7 +10695,7 @@
     }
 
     async function loadNextQuizQuestion() {
-      if (state.isGenerating) return;
+      if (state.viewBusy.quiz) return;
       stopSpeech();
       state.quizNotice = false;
       state.quizAnswered = false;
@@ -10707,7 +10730,7 @@
         }
       }
 
-      state.isGenerating = true;
+      state.viewBusy.quiz = true;
       try {
         const q = await generateUniqueQuizViaGemini(state.activeCategory);
         renderQuizQuestion(q);
@@ -10734,7 +10757,7 @@
           renderQuizNotice(t('errorTitle'), message, t('retryGen'), retry);
         }
       } finally {
-        state.isGenerating = false;
+        state.viewBusy.quiz = false;
         document.getElementById('btn-quiz-next').disabled = false;
       }
     }
@@ -10980,8 +11003,10 @@
     }
 
     async function loadNextStatement() {
-      if (state.isGenerating) return;
+      if (state.viewBusy.tf) return;
       stopSpeech();
+      // L’ancienne affirmation ne doit plus pouvoir être validée pendant le chargement.
+      state.currentStatement = null;
       state.tfAnswered = false;
       document.getElementById('tf-feedback').classList.add('hidden');
       const verifyEl = document.getElementById('tf-verification');
@@ -10999,7 +11024,7 @@
       document.getElementById('tf-statement').textContent = t('tfLoading');
       document.getElementById('tf-options').innerHTML = '';
 
-      state.isGenerating = true;
+      state.viewBusy.tf = true;
       try {
         const statement = await generateUniqueTrueFalseViaGemini(state.activeCategory);
         renderStatement(statement);
@@ -11018,7 +11043,7 @@
           renderTFNotice(t('errorTitle'), message, t('retryGen'), retry);
         }
       } finally {
-        state.isGenerating = false;
+        state.viewBusy.tf = false;
         nextBtn.disabled = false;
       }
     }
@@ -11061,6 +11086,8 @@
     function handleTrueFalseAnswer(answer) {
       if (state.tfAnswered || !state.currentStatement) return;
       state.tfAnswered = true;
+      // La réponse coupe la voix : elle ne parle pas par-dessus la correction.
+      stopSpeech();
 
       const isCorrect = answer === state.currentStatement.isTrue;
       state.tfStats.total += 1;
@@ -11282,8 +11309,10 @@
     }
 
     async function loadNextMyth() {
-      if (state.isGenerating) return;
+      if (state.viewBusy.myths) return;
       stopSpeech();
+      // L’ancienne idée reçue ne doit plus s’afficher pendant le chargement.
+      state.currentMyth = null;
 
       const verifyEl = document.getElementById('myth-verification');
       verifyEl.innerHTML = '';
@@ -11303,7 +11332,7 @@
       document.getElementById('myth-reality').textContent = '';
       document.getElementById('myth-why').textContent = '';
 
-      state.isGenerating = true;
+      state.viewBusy.myths = true;
       try {
         const myth = await generateUniqueMythViaGemini(state.activeCategory);
         renderMyth(myth);
@@ -11317,7 +11346,7 @@
           renderMythNotice(t('errorTitle'), message, t('retryGen'), retry);
         }
       } finally {
-        state.isGenerating = false;
+        state.viewBusy.myths = false;
         nextBtn.disabled = false;
       }
     }
@@ -11360,7 +11389,7 @@
         // qu'elle reste visible dans « Favoris » après un redémarrage.
         if (state.currentCard && !state.customCards.some(c => c.id === id)) {
           state.customCards.push(state.currentCard);
-          if (state.customCards.length > 150) state.customCards = state.customCards.slice(-150);
+          state.customCards = cardsForLibrary(state.customCards);
         }
         showToast(t('toastFavAdded'));
       }
@@ -11803,6 +11832,17 @@
     function formulaHtml(formula) {
       return escapeHtml(formula).replace(/(\d+)/g, '<sub>$1</sub>');
     }
+    const BALANCE_REASONS = {
+      empty: S('équation vide', 'empty equation'),
+      arrow: S('il manque la flèche →', 'the → arrow is missing'),
+      sides: S('un côté de la flèche est vide', 'one side of the arrow is empty'),
+      many: S('trop de molécules (12 au maximum)', 'too many formulas (12 maximum)'),
+      nosolution: S('aucun coefficient entier ne convient', 'no whole-number coefficient fits'),
+      zero: S('les coefficients sont tous nuls', 'all coefficients are zero'),
+      negative: S('coefficients négatifs : vérifie le sens de la flèche', 'negative coefficients: check the arrow direction'),
+      div0: S('division par zéro : vérifie la formule', 'division by zero: check the formula'),
+      paren: S('parenthèses mal fermées', 'unclosed parentheses')
+    };
     function renderBalanceResult() {
       const input = document.getElementById('balance-input');
       const out = document.getElementById('balance-result');
@@ -11848,8 +11888,12 @@
             ${masses}
           </div>`;
       } catch (err) {
-        const reason = err && err.message ? err.message : '';
-        out.innerHTML = `<p class="text-[11px] text-rose-300 leading-snug">${escapeHtml(t('balanceError'))}${reason ? ' (' + escapeHtml(reason) + ')' : ''}</p>`;
+        // Codes internes traduits : l’utilisateur ne doit pas lire « div0 » ou « paren ».
+        const reason = err && err.message ? String(err.message) : '';
+        const label = BALANCE_REASONS[reason] || (reason.indexOf('element:') === 0
+          ? S('élément inconnu : ' + reason.slice(8), 'unknown element: ' + reason.slice(8))
+          : '');
+        out.innerHTML = `<p class="text-[11px] text-rose-300 leading-snug">${escapeHtml(t('balanceError'))}${label ? ' — ' + escapeHtml(label) : ''}</p>`;
       }
     }
 
@@ -13243,10 +13287,14 @@
         '<button id="sfx-nextday" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 transition active:scale-95" title="' + sfxEscape(t('sfxNextDay')) + '" aria-label="' + sfxEscape(t('sfxNextDay')) + '">' +
         '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></button>' +
         '<button id="sfx-cardlink" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" title="' + sfxEscape(t('sfxLink')) + '" aria-label="' + sfxEscape(t('sfxLink')) + '">' +
-        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.8 10.2a4 4 0 010 5.6l-2 2a4 4 0 01-5.6-5.6l1.2-1.2m7.2-2.4l2-2a4 4 0 015.6 5.6l-1.2 1.2" /></svg></button>';
+        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.8 10.2a4 4 0 010 5.6l-2 2a4 4 0 01-5.6-5.6l1.2-1.2m7.2-2.4l2-2a4 4 0 015.6 5.6l-1.2 1.2" /></svg></button>' +
+        '<button id="sfx-queue-add" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 transition active:scale-95" title="' + sfxEscape(S('Ajouter à la file d’écoute', 'Add to the listening queue')) + '" aria-label="' + sfxEscape(S('Ajouter à la file d’écoute', 'Add to the listening queue')) + '">' +
+        '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h11M4 12h11M4 18h7M17 14v6M14 17h6" /></svg></button>';
       fav.parentNode.insertAdjacentElement('afterend', box);
       sfxEl('sfx-nextday').addEventListener('click', sfxReviseTomorrow);
       sfxEl('sfx-cardlink').addEventListener('click', sfxCardLink);
+      const qadd = sfxEl('sfx-queue-add');
+      if (qadd) qadd.addEventListener('click', () => { if (typeof v3QueueAdd === 'function') v3QueueAdd(); });
     }
     function sfxInjectDictation() {
       const input = sfxEl('search-input');
@@ -13324,7 +13372,8 @@
       QUIZCACHE: 'sciscroll_quizcache_v1',
       RESUME: 'sciscroll_resume_v1',
       TEST: 'sciscroll_voicetest_v1',
-      CONT: 'sciscroll_continue_v1'
+      CONT: 'sciscroll_continue_v1',
+      QUEUE: 'sciscroll_queue_v1'
     };
     function v3Read(key, fallback) {
       try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -13438,6 +13487,9 @@
     }
     // Fin de la dernière phrase : la carte suivante arrive et se lit toute seule.
     function v3MaybeContinue() {
+      // Révision express et file d’écoute : la suite est déjà prête, on enchaîne.
+      if (typeof v3Express !== 'undefined' && v3Express.on) { v3ExpressStep(); return; }
+      if (typeof v3QueuePlaying !== 'undefined' && v3QueuePlaying) { v3QueueStep(); return; }
       if (!v3ContinueOn() || !v3ContinueArmed) return;
       v3ContinueArmed = false;
       if (state.activeView !== 'feed' || document.hidden) return;
@@ -13541,6 +13593,18 @@
         '<input id="v3-theme" type="text" placeholder="' + S('Ex. : photosynthèse', 'E.g. photosynthesis') + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[12px] text-white placeholder-slate-500 outline-none focus:border-cyan-500" />' +
         '<button id="v3-synth-go" type="button" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition active:scale-95">' + S('Créer la fiche', 'Build the sheet') + '</button>' +
         '<div id="v3-synthesis-out" class="hidden text-[12px] text-slate-300 leading-relaxed"></div></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('Révision express', 'Quick review') + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + S('Cinq cartes à revoir, tes erreurs du quiz, puis les questions. La voix lit tout.', 'Five cards to review, your quiz mistakes, then questions. The voice reads all.') + '</p>' +
+        '<button id="v3-express-go" type="button" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition active:scale-95">' + S('Lancer la révision express', 'Start quick review') + '</button>' +
+        '<p id="v3-express-state" class="text-[10.5px] text-cyan-300"></p></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + S('File d’écoute', 'Listening queue') + ' <span id="v3-queue-count" class="text-cyan-300">0</span></p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + S('Ajoute des cartes avec le bouton + de la carte, puis écoute-les à la suite.', 'Add cards with the card + button, then listen to them in a row.') + '</p>' +
+        '<p id="v3-queue-now" class="text-[10.5px] text-slate-400"></p>' +
+        '<div class="flex gap-1.5">' +
+        '<button id="v3-queue-play" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition active:scale-95">' + S('Écouter', 'Listen') + '</button>' +
+        '<button id="v3-queue-clear" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold transition active:scale-95">' + S('Vider', 'Clear') + '</button></div></div>' +
         '</div>');
       const cont = document.getElementById('v3-cont');
       if (cont) cont.addEventListener('click', () => v3SetContinue(!v3ContinueOn()));
@@ -13551,6 +13615,14 @@
       if (errBtn) errBtn.addEventListener('click', v3ReviewErrors);
       const synth = document.getElementById('v3-synth-go');
       if (synth) synth.addEventListener('click', v3Synthesis);
+      const exBtn = document.getElementById('v3-express-go');
+      if (exBtn) exBtn.addEventListener('click', () => { if (v3Express.on) v3ExpressStop(); else v3ExpressStart(); });
+      const qPlay = document.getElementById('v3-queue-play');
+      if (qPlay) qPlay.addEventListener('click', v3QueueToggle);
+      const qClear = document.getElementById('v3-queue-clear');
+      if (qClear) qClear.addEventListener('click', () => { v3QueueStop(); v3QueueSave([]); });
+      v3QueueRender();
+      v3ExpressRender();
       v3RenderErrors();
       v3ApplyFontSize(v3FontLevel(), true);
     }
@@ -13565,6 +13637,179 @@
       const stopBtn = document.getElementById('btn-card-stop');
       if (stopBtn) stopBtn.addEventListener('click', () => { v3ContinueArmed = false; stopSpeech(); logAdd('CLIC', 'Voix', 'arrêt'); });
       try { v3FirstVoiceTest(); } catch (e) {}
+    }
+
+    /* ===================== v2.17 : révision express + file d’écoute ===================== */
+    // Cartes uniques et complètes, dans l’ordre reçu.
+    function v3UniqueCards(list, max) {
+      const seen = {};
+      const out = [];
+      (Array.isArray(list) ? list : []).forEach(card => {
+        if (!card || !card.id || !card.title || !card.body || seen[card.id]) return;
+        seen[card.id] = true;
+        out.push(card);
+      });
+      return max ? out.slice(0, max) : out;
+    }
+
+    /* ---------- révision express ---------- */
+    const v3Express = { on: false, queue: [], index: 0 };
+    function v3ExpressQueue() {
+      const due = v2DueCards().slice()
+        .sort((a, b) => Number(a.due) - Number(b.due))
+        .map(entry => entry && entry.card)
+        .filter(Boolean);
+      const errors = v3Errors().map(e => e.card).filter(Boolean).reverse();
+      const cards = v3UniqueCards(due, 5).concat(v3UniqueCards(errors, 3));
+      if (cards.length) return v3UniqueCards(cards, 8);
+      // Rien à revoir : les dernières cartes vues font une bonne révision.
+      return v3UniqueCards(V2.offline, 5);
+    }
+    function v3ExpressRender() {
+      const btn = document.getElementById('v3-express-go');
+      const label = document.getElementById('v3-express-state');
+      if (btn) {
+        btn.textContent = v3Express.on ? S('Arrêter la révision', 'Stop the review') : S('Lancer la révision express', 'Start quick review');
+        btn.className = 'py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ' + (v3Express.on
+          ? 'bg-rose-600 hover:bg-rose-500 text-white'
+          : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950');
+      }
+      if (label) {
+        label.textContent = v3Express.on
+          ? S('Carte ' + Math.min(v3Express.index, v3Express.queue.length) + ' sur ' + v3Express.queue.length + ' — puis le quiz.', 'Card ' + Math.min(v3Express.index, v3Express.queue.length) + ' of ' + v3Express.queue.length + ' — then the quiz.')
+          : '';
+      }
+    }
+    function v3ExpressStart() {
+      const queue = v3ExpressQueue();
+      if (!queue.length) { showToast(S('Rien à réviser pour le moment.', 'Nothing to review yet.')); return; }
+      v3Express.on = true;
+      v3Express.queue = queue;
+      v3Express.index = 0;
+      logAdd('CLIC', 'Révision express', String(queue.length));
+      v3ExpressStep();
+    }
+    function v3ExpressStop() {
+      v3Express.on = false;
+      v3Express.index = 0;
+      v3ContinueArmed = false;
+      stopSpeech();
+      v3ExpressRender();
+      logAdd('CLIC', 'Révision express', 'arrêt');
+    }
+    function v3ExpressStep() {
+      if (!v3Express.on) return;
+      if (v3Express.index >= v3Express.queue.length) {
+        // Cartes finies : les questions prennent la suite.
+        v3Express.on = false;
+        v3Express.index = 0;
+        v3ContinueArmed = false;
+        v3ExpressRender();
+        switchView('quiz');
+        showToast(S('Cartes terminées. Place au quiz !', 'Cards done. Quiz time!'));
+        logAdd('INFO', 'Révision express', 'quiz');
+        return;
+      }
+      const card = v3Express.queue[v3Express.index];
+      v3Express.index += 1;
+      if (state.activeView !== 'feed') switchView('feed');
+      state.sessionHistory.push(card);
+      state.historyIndex = state.sessionHistory.length - 1;
+      renderCard(card, 'next');
+      v3ExpressRender();
+      v3ContinueArmed = true;
+      if (autoRead.on) { autoReadNow(500); return; }
+      const text = [card.title, card.body].filter(Boolean).join('. ');
+      setTimeout(() => {
+        if (!v3Express.on) return;
+        if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) v3ContinueArmed = false;
+      }, 450);
+    }
+
+    /* ---------- file d’écoute ---------- */
+    let v3QueuePlaying = false;
+    let v3QueueIndex = 0;
+    function v3Queue() {
+      const raw = v3Read(V3_KEYS.QUEUE, []);
+      return Array.isArray(raw) ? raw.filter(c => c && c.id && c.title && c.body) : [];
+    }
+    function v3QueueSave(list) {
+      v3Write(V3_KEYS.QUEUE, (Array.isArray(list) ? list : []).filter(c => c && c.id).slice(-30));
+      v3QueueRender();
+    }
+    function v3QueueRender() {
+      const list = v3Queue();
+      const count = document.getElementById('v3-queue-count');
+      if (count) count.textContent = String(list.length);
+      const now = document.getElementById('v3-queue-now');
+      if (now) {
+        now.textContent = v3QueuePlaying
+          ? S('Lecture en cours : carte ' + Math.min(v3QueueIndex, list.length) + ' sur ' + list.length + '.', 'Playing: card ' + Math.min(v3QueueIndex, list.length) + ' of ' + list.length + '.')
+          : (list.length
+            ? S(list.length + ' carte(s) prête(s) à écouter.', list.length + ' card(s) ready to play.')
+            : S('Aucune carte dans la file.', 'No card in the queue.'));
+      }
+      const play = document.getElementById('v3-queue-play');
+      if (play) {
+        play.textContent = v3QueuePlaying ? S('Arrêter', 'Stop') : S('Écouter', 'Listen');
+        play.className = 'flex-1 py-2.5 rounded-xl text-white text-xs font-bold transition active:scale-95 ' + (v3QueuePlaying
+          ? 'bg-rose-600 hover:bg-rose-500'
+          : 'bg-emerald-600 hover:bg-emerald-500');
+      }
+    }
+    function v3QueueAdd() {
+      const card = state.currentCard;
+      if (!card || !card.id) { showToast(S('Aucune carte à ajouter.', 'No card to add.')); return; }
+      const list = v3Queue();
+      if (list.some(c => c.id === card.id)) { showToast(S('Carte déjà dans la file.', 'Card already in the queue.')); return; }
+      list.push({
+        id: card.id, title: card.title, body: card.body, deep: card.deep || '',
+        category: card.category, tag: card.tag || '', sources: card.sources || [],
+        verification: card.verification || null, verifyNotes: card.verifyNotes || null
+      });
+      v3QueueSave(list);
+      showToast(S('Carte ajoutée à la file.', 'Card added to the queue.'));
+      logAdd('CLIC', 'File d’écoute', card.title || '');
+    }
+    function v3QueueToggle() {
+      if (v3QueuePlaying) { v3QueueStop(); return; }
+      const list = v3Queue();
+      if (!list.length) { showToast(S('La file est vide.', 'The queue is empty.')); return; }
+      v3QueuePlaying = true;
+      v3QueueIndex = 0;
+      v3QueueStep();
+    }
+    function v3QueueStop() {
+      v3QueuePlaying = false;
+      v3QueueIndex = 0;
+      v3ContinueArmed = false;
+      stopSpeech();
+      v3QueueRender();
+    }
+    function v3QueueStep() {
+      if (!v3QueuePlaying) return;
+      const list = v3Queue();
+      if (v3QueueIndex >= list.length) {
+        v3QueuePlaying = false;
+        v3QueueIndex = 0;
+        v3QueueRender();
+        showToast(S('Fin de la file.', 'End of the queue.'));
+        logAdd('INFO', 'File d’écoute', 'fin');
+        return;
+      }
+      const card = list[v3QueueIndex];
+      v3QueueIndex += 1;
+      if (state.activeView !== 'feed') switchView('feed');
+      state.sessionHistory.push(card);
+      state.historyIndex = state.sessionHistory.length - 1;
+      renderCard(card, 'next');
+      v3QueueRender();
+      v3ContinueArmed = true;
+      const text = [card.title, card.body, card.deep].filter(Boolean).join('. ');
+      setTimeout(() => {
+        if (!v3QueuePlaying) return;
+        if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) v3ContinueArmed = false;
+      }, 450);
     }
 
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
