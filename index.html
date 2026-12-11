@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="1171da2df9be685669141d06b6b349c4a0393b664292e23c6f60d40dbd6e7f5c">
+  <meta name="app-build" content="53e789301ff0d0474117c4db64a6c527055d839b90b4927e7c4ccdacded509fc">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1660,7 +1660,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.13.0';
+    const APP_VERSION = '2.14.0';
     const APP_UPDATED = '2026-12-11';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2257,6 +2257,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.14.0', d: '2026-12-11', k: 'clOnline' },
       { v: '2.13.0', d: '2026-12-11', k: 'clNative' },
       { v: '2.12.0', d: '2026-12-11', k: 'clVoice' },
       { v: '2.11.0', d: '2026-12-10', k: 'clNext' },
@@ -2397,10 +2398,14 @@
         deviceVoiceNote: 'Voix utilisée : {name}.', deviceVoiceNone: 'Aucune voix trouvée sur cet appareil.',
         deviceVoiceWaiting: 'Chargement des voix de l’appareil…', deviceVoiceFound: '{n} voix de l’appareil.',
         voiceNoneHint: 'Pour ajouter une voix : Paramètres Android → Synthèse vocale, installe une voix française, puis rouvre l’appli.',
+        voiceOnlineNote: 'Voix en ligne : la WebView du téléphone ne voit aucune voix. La phrase arrive donc par Internet, en audio. Une connexion est nécessaire.',
+        voiceOnlineName: 'voix en ligne',
+        voiceOnlineFailed: 'Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.',
+        voiceTapToStart: 'Touche la page une fois, puis relance la lecture.',
         voiceTest: 'Tester la voix', voiceTestText: 'Bonjour. La lecture à voix haute fonctionne.',
         nativeVoiceNote: 'Voix du téléphone (Android) : {name}.', nativeVoiceDefault: 'voix française du système',
         nativeNotReady: 'Le moteur vocal Android n’est pas prêt. Active une voix française dans Android → Synthèse vocale, puis rouvre l’appli.',
-                audioNoVoice: 'Aucune voix disponible sur cet appareil.',
+        audioNoVoice: 'Aucune voix disponible sur cet appareil.',
         voiceBlocked: 'Le son est bloqué. Touche la page, puis relance la lecture.',
         voiceFailed: 'La voix n’a pas démarré. Réessaie, ou choisis une autre voix dans les Réglages.',
         deviceVoiceNoLang: 'Aucune voix pour cette langue : le système lit avec sa voix par défaut.',
@@ -2416,6 +2421,7 @@
         logTokenSaved: 'Jeton enregistré', logNoToken: 'Colle d’abord un jeton GitHub.',
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
+        clOnline: 'Voix en ligne : la WebView ne voit aucune voix du téléphone, donc la phrase arrive en audio depuis Internet, découpée par phrase, au même débit. Plus de message « aucune voix » et la lecture automatique s’active.',
         clNative: 'Pont AndroidTTS : voix française du téléphone lue par TextToSpeech, arrêt net avant chaque énoncé, liste des voix Android, retour à la voix de la WebView si le pont manque.',
         clVoice: 'Synthèse vocale native et rapide : voix de l’appareil triée automatiquement, lecture à 1,25× par défaut, la voix neuronale Kokoro est retirée.'
       },
@@ -2447,10 +2453,14 @@
         deviceVoiceNote: 'Voice in use: {name}.', deviceVoiceNone: 'No voice found on this device.',
         deviceVoiceWaiting: 'Loading the device voices…', deviceVoiceFound: '{n} device voices.',
         voiceNoneHint: 'To add a voice: Android Settings → Text-to-speech, install a voice, then reopen the app.',
+        voiceOnlineNote: 'Online voice: the phone WebView sees no voice. The sentence comes from the Internet as audio. A connection is needed.',
+        voiceOnlineName: 'online voice',
+        voiceOnlineFailed: 'Online voice unreachable. Check your Internet connection, then try again.',
+        voiceTapToStart: 'Tap the page once, then start the reading again.',
         voiceTest: 'Test the voice', voiceTestText: 'Hello. The read-aloud works.',
         nativeVoiceNote: 'Phone voice (Android): {name}.', nativeVoiceDefault: 'system French voice',
         nativeNotReady: 'The Android speech engine is not ready. Turn on a French voice in Android → Text-to-speech, then reopen the app.',
-                audioNoVoice: 'No voice is available on this device.',
+        audioNoVoice: 'No voice is available on this device.',
         voiceBlocked: 'The sound is blocked. Tap the page, then start the reading again.',
         voiceFailed: 'The voice did not start. Try again, or pick another voice in Settings.',
         deviceVoiceNoLang: 'No voice for this language: the system reads with its default voice.',
@@ -2466,6 +2476,7 @@
         logTokenSaved: 'Token saved', logNoToken: 'Paste a GitHub token first.',
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
+        clOnline: 'Online voice: the WebView sees no phone voice, so each sentence arrives as audio from the Internet, split by sentence, at the same speed. No more “no voice” message, and auto-read can be turned on.',
         clNative: 'AndroidTTS bridge: the phone French voice read by TextToSpeech, hard stop before each sentence, Android voice list, WebView voice kept as fallback.',
         clVoice: 'Fast native speech: device voices sorted automatically, 1.25× reading by default, the Kokoro neural voice is removed.'
       }
@@ -4288,7 +4299,7 @@
       logAdd('APP', 'Appareil', navigator.userAgent || 'inconnu');
       const screenSize = `${(window.screen && screen.width) || 0}×${(window.screen && screen.height) || 0}`;
       logAdd('APP', 'Écran', `${screenSize} · ${window.devicePixelRatio || 1}× · ${navigator.language || ''} · ${navigator.onLine === false ? 'hors ligne' : 'en ligne'}`);
-      logAdd('APP', 'Voix', `${typeof window.speechSynthesis !== 'undefined' ? 'voix du navigateur présente' : 'pas de voix navigateur'}${window.AndroidTTS ? ' · pont AndroidTTS' : ''}${window.SciFlashTTS ? ' · pont SciFlashTTS' : ''}`);
+      logAdd('APP', 'Voix', `${typeof window.speechSynthesis !== 'undefined' ? 'voix du navigateur présente' : 'pas de voix navigateur'}${window.AndroidTTS ? ' · pont AndroidTTS' : ''}${window.SciFlashTTS ? ' · pont SciFlashTTS' : ''}${typeof window.Audio === 'function' ? ' · voix en ligne' : ''}`);
       logRefreshBadge();
     }
     function logText() {
@@ -4609,7 +4620,143 @@
         return true;
       } catch (e) { return false; }
     }
-    function speechSupported() { return webSpeechSupported() || !!nativeTTS(); }
+    /* ---------- voix en ligne (WebView du téléphone) ----------
+       La WebView n’a aucun moteur vocal : speechSynthesis existe, mais sa liste de
+       voix est vide et aucune phrase ne sort. La phrase part donc sur Internet en
+       MP3 et se joue dans un élément audio. Aucune librairie, aucun réglage. */
+    const ONLINE_VOICE_HOSTS = [
+      'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx',
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob'
+    ];
+    const onlineVoice = { el: null, ticket: 0, rate: DEFAULT_RATE, timer: null, logged: false };
+    function onlineVoiceReady() { return typeof window.Audio === 'function'; }
+    // Vrai quand seule la voix en ligne peut parler : pas de pont, aucune voix de WebView.
+    function onlineVoiceActive() {
+      return onlineVoiceReady() && !nativeTTS() && !deviceVoices().length;
+    }
+    // Coupe le texte en morceaux courts : le premier mot arrive tout de suite.
+    function speechChunks(text, max) {
+      const limit = Math.max(60, Number(max) || 180);
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const parts = clean.match(/[^.!?…:;]+[.!?…:;]*/g) || [clean];
+      const out = [];
+      let buf = '';
+      const flush = () => { if (buf) { out.push(buf); buf = ''; } };
+      parts.forEach(part => {
+        let piece = String(part).trim();
+        while (piece) {
+          let head = piece;
+          if (head.length > limit) {
+            let cut = head.lastIndexOf(' ', limit);
+            if (cut < 40) cut = limit;
+            head = head.slice(0, cut).trim();
+            piece = piece.slice(cut).trim();
+          } else {
+            piece = '';
+          }
+          if (!head) continue;
+          if (!buf) buf = head;
+          else if ((buf + ' ' + head).length <= limit) buf += ' ' + head;
+          else { flush(); buf = head; }
+        }
+      });
+      flush();
+      return out;
+    }
+    function onlineVoiceUrl(text, host) {
+      const code = String(speechLang() || 'fr-FR').slice(0, 2).toLowerCase() || 'fr';
+      return (host || ONLINE_VOICE_HOSTS[0]) + '&tl=' + encodeURIComponent(code) + '&q=' + encodeURIComponent(text);
+    }
+    function onlineVoiceStop() {
+      onlineVoice.ticket += 1;
+      if (onlineVoice.timer) { clearTimeout(onlineVoice.timer); onlineVoice.timer = null; }
+      const el = onlineVoice.el;
+      onlineVoice.el = null;
+      if (!el) return;
+      try {
+        el.onended = null;
+        el.onerror = null;
+        el.pause();
+        el.removeAttribute('src');
+        el.load();
+      } catch (e) {}
+    }
+    function onlineVoiceSpeak(text, rate) {
+      if (!onlineVoiceReady()) return false;
+      const chunks = speechChunks(text, 180);
+      if (!chunks.length) return false;
+      onlineVoiceStop();
+      const ticket = onlineVoice.ticket;
+      onlineVoice.rate = Number(rate) > 0 ? Number(rate) : DEFAULT_RATE;
+      speech.on = true;
+      speech.utter = null;
+      updateSpeakButton();
+      if (!onlineVoice.logged) {
+        onlineVoice.logged = true;
+        logAdd('INFO', 'Voix', 'voix en ligne', `${chunks.length} morceau(x) · ${speechLang()}`);
+      }
+      const playAt = (index, attempt) => {
+        if (ticket !== onlineVoice.ticket) return;
+        if (index >= chunks.length) { resetSpeechState(); return; }
+        const tries = attempt || 0;
+        const host = ONLINE_VOICE_HOSTS[Math.min(tries, ONLINE_VOICE_HOSTS.length - 1)];
+        const el = new Audio(onlineVoiceUrl(chunks[index], host));
+        onlineVoice.el = el;
+        el.preload = 'auto';
+        el.volume = 1;
+        // Le débit se règle sur l’audio ; la hauteur de la voix ne bouge pas.
+        try {
+          el.playbackRate = Math.min(2, Math.max(1, onlineVoice.rate));
+          el.preservesPitch = true;
+        } catch (e) {}
+        let done = false;
+        const clearTimer = () => {
+          if (!onlineVoice.timer) return;
+          clearTimeout(onlineVoice.timer);
+          onlineVoice.timer = null;
+        };
+        const end = error => {
+          if (done) return;
+          done = true;
+          clearTimer();
+          if (ticket !== onlineVoice.ticket) return;
+          onlineVoice.el = null;
+          // Deuxième adresse du même service, puis morceau suivant.
+          if (error && tries + 1 < ONLINE_VOICE_HOSTS.length) { playAt(index, tries + 1); return; }
+          if (error && index === 0) {
+            resetSpeechState();
+            voiceNotice(t('voiceOnlineFailed'));
+            logAdd('ERREUR', 'Voix', 'voix en ligne', 'aucun audio reçu');
+            return;
+          }
+          playAt(index + 1, 0);
+        };
+        el.addEventListener('ended', () => end(false));
+        el.addEventListener('error', () => end(true));
+        // Un audio qui ne démarre jamais ne bloque pas la phrase suivante.
+        onlineVoice.timer = setTimeout(() => end(true), 15000);
+        let started = null;
+        try { started = el.play(); } catch (e) { end(true); return; }
+        if (started && typeof started.catch === 'function') {
+          started.catch(err => {
+            // Sans geste de l’utilisateur, la WebView refuse le son.
+            if (String((err && err.name) || '') === 'NotAllowedError') {
+              done = true;
+              clearTimer();
+              onlineVoice.el = null;
+              resetSpeechState();
+              showToast(t('voiceTapToStart'));
+              return;
+            }
+            end(true);
+          });
+        }
+      };
+      playAt(0, 0);
+      return true;
+    }
+    function speechSupported() { return webSpeechSupported() || !!nativeTTS() || onlineVoiceReady(); }
     function audioContext() {
       if (audio.ctx) return audio.ctx;
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -4685,6 +4832,7 @@
       [window.AndroidTTS, window.SciFlashTTS].forEach(bridge => {
         if (bridge && typeof bridge.stop === 'function') { try { bridge.stop(); } catch (e) {} }
       });
+      onlineVoiceStop();
       if (webSpeechSupported()) { try { speechSynthesis.cancel(); } catch (e) {} }
       if (wasOn) updateSpeakButton();
     }
@@ -4826,7 +4974,9 @@
         }, Math.min(180000, 6000 + value.length * 90));
         return true;
       }
-      if (!webSpeechSupported()) return false;
+      // La WebView du téléphone n’a aucune voix : speechSynthesis existe mais reste
+      // muet. La voix en ligne prend le relais tout de suite, sans attente.
+      if (!webSpeechSupported() || !deviceVoices().length) return onlineVoiceSpeak(value, speed);
       // Une synthèse restée en pause (Chrome) bloque toutes les phrases suivantes.
       try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
       // cancel() propre avant toute nouvelle lecture : jamais deux phrases à la fois.
@@ -4859,6 +5009,7 @@
             launch(false, true);
             return;
           }
+          if (onlineVoiceSpeak(value, speed)) return;
           speechErrorNotice(code);
         };
         const voice = keepVoice ? deviceVoiceFor(lang) : null;
@@ -4886,8 +5037,10 @@
           let busy = false;
           try { busy = speechSynthesis.speaking || speechSynthesis.pending || speechSynthesis.paused; } catch (e) {}
           if (busy) return;
-          speechErrorNotice('silent');
           finishDeviceSpeech(utter);
+          // Dernier recours : la voix en ligne, si le navigateur reste muet.
+          if (onlineVoiceSpeak(value, speed)) return;
+          speechErrorNotice('silent');
         }, 4000);
       };
       // Chrome perd parfois une phrase envoyée juste après « cancel » :
@@ -5046,7 +5199,8 @@
       const native = nativeVoiceLabel();
       if (native) return native;
       const voice = speechVoiceFor(SPEECH_LANGS[currentLang] || 'fr-FR');
-      return voice && voice.name ? voice.name : '';
+      if (voice && voice.name) return voice.name;
+      return onlineVoiceActive() ? t('voiceOnlineName') : '';
     }
     function autoReadStatusText() {
       if (!autoReadSupported()) return t('autoReadUnsupported');
@@ -5160,6 +5314,7 @@
           const active = deviceVoiceFor(lang);
           if (active) note.textContent = t('deviceVoiceNote', { name: voiceLabel(active) });
           else if (voices.length) note.textContent = t('deviceVoiceNoLang') + ' ' + t('deviceVoiceFound', { n: voices.length });
+          else if (onlineVoiceActive()) note.textContent = t('voiceOnlineNote');
           else if (sel.dataset.waiting === '2') note.textContent = t('deviceVoiceNone') + ' ' + t('voiceNoneHint');
           else note.textContent = t('deviceVoiceWaiting');
         }
@@ -5184,7 +5339,9 @@
         waitForVoices(3000).then(found => {
           sel.dataset.waiting = '2';
           renderDeviceVoiceUI(true);
-          if (!found.length) logAdd('ERREUR', 'Voix', 'aucune voix sur l’appareil');
+          if (found.length) return;
+          if (onlineVoiceActive()) logAdd('INFO', 'Voix', 'voix en ligne', 'aucune voix dans la WebView');
+          else logAdd('ERREUR', 'Voix', 'aucune voix sur l’appareil');
         });
       }
     }
