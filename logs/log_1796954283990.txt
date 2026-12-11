@@ -1,0 +1,472 @@
+# SciFlash — journal des actions
+# version 2.15.0 · mise à jour 2026-12-11 · build fbd3b41f3c8584ce4dacd776fee644f72f21a9206eef360f422cfeac96df5706
+# session 2026-12-11 02:42:32.526 · 469 ligne(s)
+2026-12-11 02:42:32.527 | APP | Lancement SciFlash V 2.15.0 | build fbd3b41f3c8584ce · about:
+2026-12-11 02:42:32.528 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36
+2026-12-11 02:42:32.528 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-11 02:42:32.528 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-11 02:42:32.654 | AUTO | Voix préparée | lecture automatique active · fr-FR
+2026-12-11 02:42:32.654 | APP | Ajouts v2.11 prêts
+2026-12-11 02:42:32.662 | INFO | Voix | voix en ligne
+2026-12-11 02:42:33.332 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:42:33.400 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:42:34.230 | AUTO | Voix lancée au premier geste
+2026-12-11 02:42:34.293 | CLIC | Page | zone sans bouton
+2026-12-11 02:42:34.491 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1858 ms
+2026-12-11 02:42:34.899 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 397 ms
+2026-12-11 02:42:34.921 | AUTO | Carte affichée | La révolution silencieuse des batteries tout-solide · Technologie
+2026-12-11 02:42:35.217 | INFO | Voix | voix en ligne
+2026-12-11 02:42:35.857 | AUTO | Fenêtre des nouveautés affichée | 2.15.0
+2026-12-11 02:42:37.230 | CLIC | Page | zone sans bouton
+2026-12-11 02:42:41.861 | CLIC | Page | zone sans bouton
+2026-12-11 02:42:42.631 | CLIC | button #btn-open-settings · API
+2026-12-11 02:42:46.696 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-11 02:42:48.169 | CLIC | select #autoread-rate · 1× 1,25× 1,5×
+2026-12-11 02:42:49.454 | SAISIE | select #autoread-rate · 1× 1,25× 1,5× | valeur 1.5
+2026-12-11 02:42:49.485 | CLIC | select #autoread-rate · 1× 1,25× 1,5×
+2026-12-11 02:42:51.763 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:42:52.617 | CLIC | Page | zone sans bouton
+2026-12-11 02:42:53.314 | CLIC | button #btn-close-settings
+2026-12-11 02:42:56.841 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:43:01.920 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-11 02:43:07.004 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:43:12.098 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:43:17.215 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 99 ms
+2026-12-11 02:43:22.315 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:43:27.400 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-11 02:43:31.243 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-11 02:43:32.466 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 57 ms
+2026-12-11 02:43:32.605 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1351 ms
+2026-12-11 02:43:33.130 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 506 ms
+2026-12-11 02:43:33.536 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 390 ms
+2026-12-11 02:43:37.550 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-11 02:43:42.632 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:43:47.723 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-11 02:43:52.832 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:43:54.896 | CLIC | button D Parce que l'espace entre les galaxies s'étire, ce qui étire les onde
+2026-12-11 02:43:57.935 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-11 02:44:00.648 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:44:03.036 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-11 02:44:05.453 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 4793 ms
+2026-12-11 02:44:05.861 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 389 ms
+2026-12-11 02:44:06.337 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 461 ms
+2026-12-11 02:44:08.129 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-11 02:44:13.219 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-11 02:44:15.617 | CLIC | button C Le disque SSD (Solid State Drive)
+2026-12-11 02:44:17.638 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:44:18.306 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-11 02:44:18.895 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1245 ms
+2026-12-11 02:44:19.455 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 544 ms
+2026-12-11 02:44:19.943 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 471 ms
+2026-12-11 02:44:23.451 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 127 ms
+2026-12-11 02:44:28.540 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 61 ms
+2026-12-11 02:44:29.883 | CLIC | button A Une atténuation du signal beaucoup plus faible, permettant de transp
+2026-12-11 02:44:31.633 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:44:32.808 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1162 ms
+2026-12-11 02:44:33.529 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 701 ms
+2026-12-11 02:44:33.735 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 61 ms
+2026-12-11 02:44:38.822 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:44:43.906 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:44:45.511 | CLIC | button D La force gravitationnelle exercée par les planètes géantes du systèm
+2026-12-11 02:44:48.986 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:44:51.683 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:44:53.292 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1598 ms
+2026-12-11 02:44:53.691 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 378 ms
+2026-12-11 02:44:54.078 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:44:54.134 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 427 ms
+2026-12-11 02:44:59.163 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:45:04.257 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:45:09.332 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-11 02:45:14.407 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-11 02:45:19.472 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 49 ms
+2026-12-11 02:45:20.431 | CLIC | button D Chaque pixel produit sa propre lumière et peut s'éteindre complèteme
+2026-12-11 02:45:22.680 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:45:24.333 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1640 ms
+2026-12-11 02:45:24.571 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 87 ms
+2026-12-11 02:45:24.975 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 614 ms
+2026-12-11 02:45:29.665 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-11 02:45:34.777 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:45:36.784 | CLIC | button B La composition chimique de son atmosphère externe
+2026-12-11 02:45:39.201 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:45:39.851 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-11 02:45:40.410 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1200 ms
+2026-12-11 02:45:40.982 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 556 ms
+2026-12-11 02:45:44.918 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:45:49.035 | CLIC | button D Stocker temporairement les données des programmes en cours d'exécuti
+2026-12-11 02:45:49.984 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 50 ms
+2026-12-11 02:45:50.357 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:45:52.416 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2042 ms
+2026-12-11 02:45:53.065 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 619 ms
+2026-12-11 02:45:53.534 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 454 ms
+2026-12-11 02:45:55.062 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-11 02:46:00.134 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 44 ms
+2026-12-11 02:46:02.726 | CLIC | button C La force centrifuge exercée par le trou noir supermassif central qui
+2026-12-11 02:46:05.204 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:46:10.286 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-11 02:46:15.405 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 110 ms
+2026-12-11 02:46:17.411 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:46:18.891 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1469 ms
+2026-12-11 02:46:20.523 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 105 ms
+2026-12-11 02:46:22.092 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 3174 ms
+2026-12-11 02:46:25.653 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 106 ms
+2026-12-11 02:46:26.409 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 3695 ms
+2026-12-11 02:46:29.213 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1587 ms
+2026-12-11 02:46:29.707 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 461 ms
+2026-12-11 02:46:30.172 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 449 ms
+2026-12-11 02:46:30.779 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 101 ms
+2026-12-11 02:46:35.895 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 99 ms
+2026-12-11 02:46:40.987 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:46:46.083 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:46:51.179 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-11 02:46:51.911 | CLIC | button D Une immense structure en réseau de type mousse ou toile cosmique, co
+2026-12-11 02:46:53.756 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:46:56.285 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-11 02:46:58.399 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 4635 ms
+2026-12-11 02:47:03.444 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 2128 ms
+2026-12-11 02:47:03.549 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 5126 ms
+2026-12-11 02:47:04.163 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 599 ms
+2026-12-11 02:47:07.599 | CLIC | button A La matière noire
+2026-12-11 02:47:08.540 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:47:09.535 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:47:10.638 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1092 ms
+2026-12-11 02:47:11.125 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 467 ms
+2026-12-11 02:47:11.528 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 388 ms
+2026-12-11 02:47:13.643 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:47:18.164 | CLIC | button A HTTP
+2026-12-11 02:47:18.760 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-11 02:47:21.013 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:47:22.638 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1612 ms
+2026-12-11 02:47:23.038 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 374 ms
+2026-12-11 02:47:23.438 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 385 ms
+2026-12-11 02:47:23.876 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 95 ms
+2026-12-11 02:47:29.004 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 110 ms
+2026-12-11 02:47:34.309 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 278 ms
+2026-12-11 02:47:34.335 | CLIC | button C Les qubits peuvent exister dans une superposition d'états à la fois
+2026-12-11 02:47:36.188 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:47:39.400 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-11 02:47:43.519 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 7321 ms
+2026-12-11 02:47:43.921 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 371 ms
+2026-12-11 02:47:44.399 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 463 ms
+2026-12-11 02:47:44.517 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-11 02:47:49.606 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:47:54.695 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:47:58.038 | CLIC | button A Permettre de transmettre simultanément plusieurs signaux de données
+2026-12-11 02:47:59.430 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:47:59.770 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-11 02:48:01.438 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1996 ms
+2026-12-11 02:48:04.574 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 3115 ms
+2026-12-11 02:48:04.837 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 55 ms
+2026-12-11 02:48:09.926 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-11 02:48:13.815 | CLIC | button D La superposition quantique
+2026-12-11 02:48:14.993 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 51 ms
+2026-12-11 02:48:15.727 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:48:16.552 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 814 ms
+2026-12-11 02:48:18.719 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1550 ms
+2026-12-11 02:48:19.362 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 618 ms
+2026-12-11 02:48:19.763 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 384 ms
+2026-12-11 02:48:20.085 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:48:25.158 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 57 ms
+2026-12-11 02:48:27.859 | CLIC | button B Elles vont fusionner pour former une seule grande galaxie elliptique
+2026-12-11 02:48:30.017 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:48:30.228 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:48:31.361 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1332 ms
+2026-12-11 02:48:32.156 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 775 ms
+2026-12-11 02:48:35.322 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 83 ms
+2026-12-11 02:48:40.416 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-11 02:48:42.409 | CLIC | button A Une baisse périodique de la luminosité de l'étoile hôte lorsque la p
+2026-12-11 02:48:44.184 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:48:45.273 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1077 ms
+2026-12-11 02:48:45.473 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 43 ms
+2026-12-11 02:48:47.475 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 2184 ms
+2026-12-11 02:48:47.919 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 421 ms
+2026-12-11 02:48:50.554 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:48:54.903 | CLIC | button A Le processeur ou CPU
+2026-12-11 02:48:56.050 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 467 ms
+2026-12-11 02:48:56.269 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:48:58.067 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1786 ms
+2026-12-11 02:48:58.619 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 525 ms
+2026-12-11 02:48:58.978 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 343 ms
+2026-12-11 02:49:01.170 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 110 ms
+2026-12-11 02:49:06.290 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 95 ms
+2026-12-11 02:49:06.871 | CLIC | button B Le Feu, la Terre, l'Air et l'Eau
+2026-12-11 02:49:09.185 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:49:11.405 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 85 ms
+2026-12-11 02:49:11.986 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2791 ms
+2026-12-11 02:49:12.344 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 343 ms
+2026-12-11 02:49:12.860 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 499 ms
+2026-12-11 02:49:16.523 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 91 ms
+2026-12-11 02:49:21.654 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 103 ms
+2026-12-11 02:49:23.496 | CLIC | button B Une dissolution exothermique libérant de l'azote liquide
+2026-12-11 02:49:25.856 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:49:26.763 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 103 ms
+2026-12-11 02:49:27.174 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1306 ms
+2026-12-11 02:49:27.543 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 352 ms
+2026-12-11 02:49:27.991 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 432 ms
+2026-12-11 02:49:31.901 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 121 ms
+2026-12-11 02:49:33.785 | CLIC | button A Un système de refroidissement liquide ou ventirad à caloducs
+2026-12-11 02:49:35.063 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:49:36.140 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1064 ms
+2026-12-11 02:49:36.618 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 459 ms
+2026-12-11 02:49:37.002 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:49:37.058 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 425 ms
+2026-12-11 02:49:42.122 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 102 ms
+2026-12-11 02:49:44.448 | CLIC | button A Une conjonction
+2026-12-11 02:49:47.237 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-11 02:49:51.590 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:49:52.356 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-11 02:49:52.773 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1172 ms
+2026-12-11 02:49:53.346 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 554 ms
+2026-12-11 02:49:53.734 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 371 ms
+2026-12-11 02:49:57.481 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 107 ms
+2026-12-11 02:50:00.166 | CLIC | button C L'effet tunnel
+2026-12-11 02:50:01.503 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:50:02.597 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-11 02:50:03.500 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1987 ms
+2026-12-11 02:50:03.984 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 460 ms
+2026-12-11 02:50:04.620 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 621 ms
+2026-12-11 02:50:07.719 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 107 ms
+2026-12-11 02:50:13.139 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 392 ms
+2026-12-11 02:50:18.252 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:50:19.435 | CLIC | button C Parce que les qubits peuvent exploiter la superposition pour explore
+2026-12-11 02:50:21.616 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:50:23.341 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:50:28.443 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-11 02:50:30.819 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 9193 ms
+2026-12-11 02:50:31.938 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1099 ms
+2026-12-11 02:50:33.305 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 1348 ms
+2026-12-11 02:50:33.539 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:50:38.619 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-11 02:50:41.920 | CLIC | button D 2
+2026-12-11 02:50:43.715 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:50:46.046 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:50:47.375 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1318 ms
+2026-12-11 02:50:48.825 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:50:50.674 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 3279 ms
+2026-12-11 02:50:53.928 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:50:59.017 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-11 02:50:59.048 | CLIC | button A Son état quantique est déterminé instantanément, quel que soit l'élo
+2026-12-11 02:51:01.219 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:51:04.106 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-11 02:51:06.611 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 5380 ms
+2026-12-11 02:51:07.301 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 677 ms
+2026-12-11 02:51:07.943 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 627 ms
+2026-12-11 02:51:09.215 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-11 02:51:14.304 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:51:18.057 | CLIC | button A Les étoiles produisent une lumière pulsée naturelle en raison de réa
+2026-12-11 02:51:19.431 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 100 ms
+2026-12-11 02:51:24.518 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-11 02:51:25.183 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:51:26.333 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1138 ms
+2026-12-11 02:51:26.828 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 475 ms
+2026-12-11 02:51:27.299 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 456 ms
+2026-12-11 02:51:29.658 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 129 ms
+2026-12-11 02:51:34.753 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-11 02:51:35.654 | CLIC | button A Filtrer le trafic entrant et sortant en fonction de règles de sécuri
+2026-12-11 02:51:37.058 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:51:38.423 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1351 ms
+2026-12-11 02:51:39.848 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 87 ms
+2026-12-11 02:51:40.023 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1582 ms
+2026-12-11 02:51:40.307 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 263 ms
+2026-12-11 02:51:40.579 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 257 ms
+2026-12-11 02:51:44.933 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 61 ms
+2026-12-11 02:51:49.998 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:51:52.460 | CLIC | button B Leurs ondes électromagnétiques et leurs fortes pressions peuvent pro
+2026-12-11 02:51:53.975 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:51:55.076 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-11 02:51:55.380 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1396 ms
+2026-12-11 02:51:56.982 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1584 ms
+2026-12-11 02:51:57.382 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 379 ms
+2026-12-11 02:51:57.778 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 381 ms
+2026-12-11 02:52:00.186 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 88 ms
+2026-12-11 02:52:05.273 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:52:10.366 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:52:12.096 | CLIC | button A La dualité onde-particule
+2026-12-11 02:52:13.539 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:52:15.490 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:52:16.256 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2705 ms
+2026-12-11 02:52:16.659 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 382 ms
+2026-12-11 02:52:17.061 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 385 ms
+2026-12-11 02:52:20.601 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:52:20.851 | CLIC | button A La photosynthèse
+2026-12-11 02:52:21.922 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:52:23.052 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1117 ms
+2026-12-11 02:52:24.180 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 1110 ms
+2026-12-11 02:52:24.539 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 343 ms
+2026-12-11 02:52:25.701 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-11 02:52:30.821 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 91 ms
+2026-12-11 02:52:31.472 | CLIC | button B Les signes du zodiaque
+2026-12-11 02:52:33.216 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:52:34.581 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1348 ms
+2026-12-11 02:52:34.981 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 380 ms
+2026-12-11 02:52:35.339 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 349 ms
+2026-12-11 02:52:36.097 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 250 ms
+2026-12-11 02:52:41.183 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:52:43.999 | CLIC | button B L'exocytose
+2026-12-11 02:52:46.129 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-11 02:52:46.251 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 45 ms
+2026-12-11 02:52:47.707 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1566 ms
+2026-12-11 02:52:48.821 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1090 ms
+2026-12-11 02:52:51.340 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-11 02:52:52.741 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 3899 ms
+2026-12-11 02:52:53.217 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 453 ms
+2026-12-11 02:52:56.446 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 89 ms
+2026-12-11 02:53:00.660 | CLIC | button C La Nouvelle Lune
+2026-12-11 02:53:01.534 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 61 ms
+2026-12-11 02:53:03.357 | CLIC | button #nav-tab-tf · Vrai/Faux
+2026-12-11 02:53:04.337 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 968 ms
+2026-12-11 02:53:06.627 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 83 ms
+2026-12-11 02:53:07.069 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 2720 ms
+2026-12-11 02:53:11.748 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 94 ms
+2026-12-11 02:53:15.481 | CLIC | button ✕ FAUX
+2026-12-11 02:53:16.833 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2026-12-11 02:53:19.895 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:53:20.736 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 830 ms
+2026-12-11 02:53:21.908 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 558 ms
+2026-12-11 02:53:21.938 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 91 ms
+2026-12-11 02:53:23.936 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 811 ms
+2026-12-11 02:53:27.052 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 95 ms
+2026-12-11 02:53:32.160 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-11 02:53:32.189 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 8235 ms
+2026-12-11 02:53:37.288 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:53:38.837 | CLIC | button ✕ FAUX
+2026-12-11 02:53:40.237 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:53:41.533 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1285 ms
+2026-12-11 02:53:41.936 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 376 ms
+2026-12-11 02:53:42.300 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 351 ms
+2026-12-11 02:53:42.371 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 55 ms
+2026-12-11 02:53:47.464 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:53:52.566 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-11 02:53:52.649 | CLIC | button ✓ VRAI
+2026-12-11 02:53:54.948 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:53:55.855 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 893 ms
+2026-12-11 02:53:56.304 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 437 ms
+2026-12-11 02:53:56.660 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 340 ms
+2026-12-11 02:53:57.652 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-11 02:54:01.216 | CLIC | button ✕ FAUX
+2026-12-11 02:54:02.557 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:54:02.731 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-11 02:54:03.615 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1046 ms
+2026-12-11 02:54:04.023 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 389 ms
+2026-12-11 02:54:04.663 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 623 ms
+2026-12-11 02:54:07.825 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:54:12.365 | CLIC | button ✕ FAUX
+2026-12-11 02:54:12.912 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-11 02:54:16.052 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:54:16.892 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 827 ms
+2026-12-11 02:54:17.989 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1084 ms
+2026-12-11 02:54:18.008 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-11 02:54:18.417 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 394 ms
+2026-12-11 02:54:18.897 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 463 ms
+2026-12-11 02:54:23.098 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:54:28.200 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-11 02:54:29.919 | CLIC | button ✓ VRAI
+2026-12-11 02:54:32.327 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:54:33.301 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 963 ms
+2026-12-11 02:54:33.313 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 85 ms
+2026-12-11 02:54:33.786 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 473 ms
+2026-12-11 02:54:34.145 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 343 ms
+2026-12-11 02:54:38.377 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-11 02:54:41.256 | CLIC | button ✓ VRAI
+2026-12-11 02:54:43.463 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-11 02:54:48.583 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-11 02:54:52.743 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:54:53.674 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:54:54.257 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1503 ms
+2026-12-11 02:54:54.902 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 622 ms
+2026-12-11 02:54:55.259 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 342 ms
+2026-12-11 02:54:58.781 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 88 ms
+2026-12-11 02:55:02.455 | CLIC | button ✓ VRAI
+2026-12-11 02:55:03.808 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:55:03.863 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-11 02:55:05.214 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1394 ms
+2026-12-11 02:55:05.785 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 557 ms
+2026-12-11 02:55:06.178 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 378 ms
+2026-12-11 02:55:08.940 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-11 02:55:14.042 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-11 02:55:14.598 | CLIC | button ✓ VRAI
+2026-12-11 02:55:19.134 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-11 02:55:22.608 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:55:23.854 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1235 ms
+2026-12-11 02:55:24.219 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-11 02:55:25.073 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 1202 ms
+2026-12-11 02:55:25.458 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 364 ms
+2026-12-11 02:55:29.379 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 143 ms
+2026-12-11 02:55:34.487 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 85 ms
+2026-12-11 02:55:36.700 | CLIC | button ✕ FAUX
+2026-12-11 02:55:39.573 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-11 02:55:44.681 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-11 02:55:47.159 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:55:49.061 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1893 ms
+2026-12-11 02:55:49.461 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 372 ms
+2026-12-11 02:55:49.836 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 360 ms
+2026-12-11 02:55:49.900 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 190 ms
+2026-12-11 02:55:55.007 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-11 02:56:00.120 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-11 02:56:00.268 | CLIC | button ✕ FAUX
+2026-12-11 02:56:02.369 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:56:03.462 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1082 ms
+2026-12-11 02:56:04.028 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 547 ms
+2026-12-11 02:56:04.504 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 458 ms
+2026-12-11 02:56:05.208 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-11 02:56:10.308 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-11 02:56:14.137 | CLIC | button ✓ VRAI
+2026-12-11 02:56:15.398 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-11 02:56:15.452 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:56:17.379 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1916 ms
+2026-12-11 02:56:17.864 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 456 ms
+2026-12-11 02:56:18.258 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 379 ms
+2026-12-11 02:56:20.508 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 101 ms
+2026-12-11 02:56:23.248 | CLIC | button ✓ VRAI
+2026-12-11 02:56:24.332 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:56:25.375 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1032 ms
+2026-12-11 02:56:25.761 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 366 ms
+2026-12-11 02:56:25.769 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 235 ms
+2026-12-11 02:56:26.176 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 400 ms
+2026-12-11 02:56:30.866 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 89 ms
+2026-12-11 02:56:34.690 | CLIC | button ✕ FAUX
+2026-12-11 02:56:35.950 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 48 ms
+2026-12-11 02:56:36.772 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:56:37.929 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1147 ms
+2026-12-11 02:56:40.429 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 2486 ms
+2026-12-11 02:56:40.818 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 369 ms
+2026-12-11 02:56:41.026 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-11 02:56:46.135 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 85 ms
+2026-12-11 02:56:48.508 | CLIC | button ✓ VRAI
+2026-12-11 02:56:49.578 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:56:50.894 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1308 ms
+2026-12-11 02:56:51.258 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-11 02:56:56.387 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 111 ms
+2026-12-11 02:56:58.922 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 8007 ms
+2026-12-11 02:56:59.298 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 360 ms
+2026-12-11 02:57:01.507 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:57:06.675 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 139 ms
+2026-12-11 02:57:08.693 | CLIC | button ✕ FAUX
+2026-12-11 02:57:10.368 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:57:11.788 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 86 ms
+2026-12-11 02:57:14.817 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 4438 ms
+2026-12-11 02:57:15.621 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 779 ms
+2026-12-11 02:57:16.878 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-11 02:57:18.585 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2347 ms
+2026-12-11 02:57:21.996 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 101 ms
+2026-12-11 02:57:22.656 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2851 ms
+2026-12-11 02:57:24.108 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 1432 ms
+2026-12-11 02:57:27.106 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:57:28.786 | CLIC | button ✓ VRAI
+2026-12-11 02:57:30.065 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:57:31.063 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 989 ms
+2026-12-11 02:57:32.210 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-11 02:57:35.874 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 4794 ms
+2026-12-11 02:57:37.503 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 268 ms
+2026-12-11 02:57:42.021 | CLIC | button ✕ FAUX
+2026-12-11 02:57:42.591 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-11 02:57:43.580 | CLIC | button #btn-tf-next · Nouvelle affirmation inédite
+2026-12-11 02:57:44.652 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1061 ms
+2026-12-11 02:57:45.013 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 339 ms
+2026-12-11 02:57:45.377 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 348 ms
+2026-12-11 02:57:47.681 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-11 02:57:52.788 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-11 02:57:57.911 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2026-12-11 02:57:59.364 | CLIC | button ✓ VRAI
+2026-12-11 02:58:01.986 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-11 02:58:02.994 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-11 02:58:03.925 | AUTO | Application en arrière-plan
