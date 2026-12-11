@@ -1,0 +1,54 @@
+# SciFlash — journal des actions
+# version 2.13.0 · mise à jour 2026-12-11 · build 1171da2df9be685669141d06b6b349c4a0393b664292e23c6f60d40dbd6e7f5c
+# session 2026-12-11 02:11:04.895 · 51 ligne(s)
+2026-12-11 02:11:04.895 | APP | Lancement SciFlash V 2.13.0 | build 1171da2df9be6856 · about:
+2026-12-11 02:11:04.896 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.7499.192 Mobile Safari/537.36
+2026-12-11 02:11:04.896 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-11 02:11:04.896 | APP | Voix | pas de voix navigateur
+2026-12-11 02:11:05.025 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-11 02:11:05.025 | APP | Ajouts v2.11 prêts
+2026-12-11 02:11:05.034 | ERREUR | Voix | aucune voix sur l’appareil
+2026-12-11 02:11:05.275 | CLIC | button #btn-open-settings · API
+2026-12-11 02:11:05.705 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:11:05.808 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 101 ms
+2026-12-11 02:11:08.227 | AUTO | Fenêtre des nouveautés affichée | 2.13.0
+2026-12-11 02:11:08.508 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 3503 ms
+2026-12-11 02:11:09.105 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 588 ms
+2026-12-11 02:11:09.130 | AUTO | Carte affichée | La force du vide : quand le néant pousse · Physique
+2026-12-11 02:11:13.944 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-11 02:11:19.262 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 257 ms
+2026-12-11 02:11:21.236 | CLIC | select #device-voice · Automatique (meilleure voix trouvée)
+2026-12-11 02:11:23.232 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:23.240 | ERREUR | Voix | Aucune voix disponible sur cet appareil.
+2026-12-11 02:11:24.379 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:24.517 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 232 ms
+2026-12-11 02:11:24.574 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:24.762 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:24.906 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:29.929 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 396 ms
+2026-12-11 02:11:32.286 | CLIC | button #btn-voice-test · voiceTest · Tester la voix
+2026-12-11 02:11:32.295 | ERREUR | Voix | Aucune voix disponible sur cet appareil.
+2026-12-11 02:11:35.162 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 218 ms
+2026-12-11 02:11:37.793 | CLIC | Page | zone sans bouton
+2026-12-11 02:11:39.164 | AUTO | Application en arrière-plan
+2026-12-11 02:12:30.736 | AUTO | Application revenue au premier plan
+2026-12-11 02:12:30.754 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:12:31.455 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 688 ms
+2026-12-11 02:12:36.390 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 616 ms
+2026-12-11 02:12:37.949 | CLIC | button #btn-log-send · logSend · Envoyer les logs sur GitHub
+2026-12-11 02:12:37.961 | ERREUR | Envoi des logs refusé | jeton GitHub absent
+2026-12-11 02:12:41.782 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 368 ms
+2026-12-11 02:12:43.440 | CLIC | label Envoyer le journal tout seul quand je quitte l’appli (jeton requis)
+2026-12-11 02:12:43.452 | SAISIE | Envoi automatique du journal | activé
+2026-12-11 02:12:47.330 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 510 ms
+2026-12-11 02:12:52.657 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 316 ms
+2026-12-11 02:12:53.699 | AUTO | Application en arrière-plan
+2026-12-11 02:20:05.087 | AUTO | Application revenue au premier plan
+2026-12-11 02:20:05.157 | AUTO | Recherche d’une mise à jour
+2026-12-11 02:20:05.977 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 813 ms
+2026-12-11 02:20:10.680 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 496 ms
+2026-12-11 02:20:15.335 | SAISIE | Jeton GitHub | enregistré sur l’appareil
+2026-12-11 02:20:15.347 | CLIC | button #btn-log-send · logSend · Envoyer les logs sur GitHub
+2026-12-11 02:20:15.353 | INFO | Envoi des logs sur GitHub | 48 ligne(s)
+2026-12-11 02:20:15.963 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 274 ms
+2026-12-11 02:20:16.574 | RESEAU | GET api.github.com/repos/RxZen-EXP/SciScroll/contents/logs → 200 | 1216 ms
