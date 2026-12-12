@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="dfd55df4d5266af03d649598494b9f9368deda1773b4ed724de57e71a45811d2">
+  <meta name="app-build" content="2494c07e50d2452ccccf20d8ea73c7de71a4507a6eef7f09fd29e9f5a235b44f">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.18.0';
+    const APP_VERSION = '2.19.0';
     const APP_UPDATED = '2026-12-12';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.19.0', d: '2026-12-12', k: 'clLearn' },
       { v: '2.18.0', d: '2026-12-12', k: 'clAll' },
       { v: '2.17.0', d: '2026-12-11', k: 'clQuick' },
       { v: '2.16.0', d: '2026-12-11', k: 'clSpeed' },
@@ -2448,6 +2449,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clLearn: 'Lot 1 : un tuteur pour poser une question sur la carte, la réponse écrite corrigée par l’IA, le mode « explique avec tes mots » à voix haute, le texte à trous et un cours collé transformé en 5 cartes.',
         clAll: 'Le grand lot : vitesses 0,75× et 2×, titre puis corps, minuterie de sommeil, réécoute hors ligne, reprise de la file à la phrase, phrases gardées. Réglages de révision et d’examen, tags, dossiers, niveaux, tri, PDF, notes et questions cherchables. Calculs, glossaire, formules, frise, parcours, stats, défi, badges, profils, diagnostic, versions et mode avion.',
         clSpeed: 'Écoute plus fluide : la phrase suivante se charge pendant la lecture. Pause et reprise sans perdre le fil, bouton arrêt à part, 5 audios gardés en mémoire. Écoute continue, taille du texte, révision des erreurs, fiche de synthèse et reprise de la dernière carte.',
         clReferer: 'Voix en ligne réparée : la page n’envoie plus de referer. Google refusait l’audio (page 404) à cause de lui, d’où le message « injoignable ». Le journal note maintenant le code d’erreur de l’audio.',
@@ -2507,6 +2509,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clLearn: 'Batch 1: a tutor to ask a question about the card, written answers checked by AI, “explain in your words” by voice, fill-in-the-gap text, and a pasted course turned into 5 cards.',
         clAll: 'The big batch: 0.75× and 2× speeds, title then body, sleep timer, offline replay, queue resume at the phrase, saved phrases. Review and exam settings, tags, folders, levels, sorting, PDF, searchable notes and questions. Calculators, glossary, formulas, timeline, trail, stats, challenge, badges, profiles, diagnostics, versions and airplane mode.',
         clSpeed: 'Smoother listening: the next sentence loads while the current one plays. Pause and resume without losing the place, a separate stop button, 5 audios kept in memory. Continuous listening, text size, mistake review, summary sheet and last-card resume.',
         clReferer: 'Online voice fixed: the page no longer sends a referer. Google refused the audio (404 page) because of it, hence the “unreachable” message. The log now records the audio error code.',
@@ -14535,6 +14538,10 @@
             '<button type="button" id="v4-cache-voice" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + sfxEscape(S('Voix hors ligne', 'Offline voice')) + '</button>' +
             '<button type="button" id="v4-recall" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200">' + sfxEscape(S('Rappel libre', 'Free recall')) + '</button>' +
             '<button type="button" id="v4-dunno" class="py-2.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-[11px] font-bold text-rose-200">' + sfxEscape(S('Je ne savais pas', 'I did not know')) + '</button>' +
+            '<button type="button" id="v5-tutor" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-amber-200">' + sfxEscape(S('Tuteur', 'Tutor')) + '</button>' +
+            '<button type="button" id="v5-write" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200">' + sfxEscape(S('Réponse écrite', 'Written answer')) + '</button>' +
+            '<button type="button" id="v5-feynman" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-fuchsia-200">' + sfxEscape(S('Explique', 'Explain')) + '</button>' +
+            '<button type="button" id="v5-cloze" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-emerald-200">' + sfxEscape(S('Texte à trous', 'Fill the gaps')) + '</button>' +
             '<button type="button" id="v4-listen-mode" class="col-span-2 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-emerald-200">' + sfxEscape(S('Mode écoute plein écran', 'Full-screen listening mode')) + '</button></div>' +
             (v4MissCount(card.id) >= 3 ? '<p class="text-[10.5px] text-rose-300">' + sfxEscape(S('Cette carte est ratée ' + v4MissCount(card.id) + ' fois. Relis-la lentement.', 'This card was missed ' + v4MissCount(card.id) + ' times. Read it slowly.')) + '</p>' : '');
           const levelBtns = body.querySelectorAll('[data-lvl]');
@@ -14587,6 +14594,14 @@
           if (recall) recall.addEventListener('click', () => v4SheetRecall(card));
           const dunno = document.getElementById('v4-dunno');
           if (dunno) dunno.addEventListener('click', () => { v4IDontKnow(card); close(); });
+          const t5 = document.getElementById('v5-tutor');
+          if (t5) t5.addEventListener('click', () => { close(); v5Tutor(card); });
+          const w5 = document.getElementById('v5-write');
+          if (w5) w5.addEventListener('click', () => { close(); v5WriteAnswer(card); });
+          const f5 = document.getElementById('v5-feynman');
+          if (f5) f5.addEventListener('click', () => { close(); v5Feynman(card); });
+          const c5 = document.getElementById('v5-cloze');
+          if (c5) c5.addEventListener('click', () => { close(); v5Cloze(card); });
           const lm = document.getElementById('v4-listen-mode');
           if (lm) lm.addEventListener('click', () => { close(); v4ListenMode(); });
         };
@@ -15592,6 +15607,395 @@
       showToast(S('Carte du jour.', 'Card of the day.'));
     }
 
+    /* ===================== v2.19 : apprendre (lot 1) =====================
+       Tuteur IA, réponse écrite, mode Feynman, texte à trous, cours → cartes.
+       Tout vit dans une feuille modale ; aucune nouvelle vue.
+       Les données sont dans des clés séparées, donc une sauvegarde ne perd rien. */
+    const V5 = {
+      CHAT: 'sciscroll_v5_chat_v1',
+      CLOZE: 'sciscroll_v5_cloze_v1',
+      WRITE: 'sciscroll_v5_write_v1',
+      FEYN: 'sciscroll_v5_feynman_v1'
+    };
+    function v5Ai(prompt, sys, schema) {
+      if (!isConfigured()) return Promise.reject(new Error('NO_API_KEY'));
+      return callGeminiAPI({ prompt: prompt, systemInstruction: sys || '', responseSchema: schema, temperature: 0.4 });
+    }
+    function v5CardText(card) {
+      return String((card && card.title) || '') + '\n' + String((card && card.body) || '') + (card && card.deep ? '\n' + card.deep : '');
+    }
+    function v5NeedCard() {
+      const card = state.currentCard;
+      if (!card) showToast(S('Ouvre d’abord une carte.', 'Open a card first.'));
+      return card || null;
+    }
+    function v5Norm(value) {
+      return String(value == null ? '' : value).toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    function v5SetBusy(btn, on) {
+      if (btn) { btn.disabled = !!on; btn.classList.toggle('opacity-60', !!on); }
+    }
+    function v5ListenInto(targetId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(S('La dictée n’est pas disponible ici. Écris ta réponse.', 'Dictation is not available here. Type your answer.')); return; }
+      let rec = null;
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) { showToast(S('Dictée indisponible.', 'Dictation unavailable.')); return; }
+      rec.lang = (typeof speechLang === 'function') ? speechLang() : 'fr-FR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast(S('Parle maintenant…', 'Speak now…'));
+      rec.onresult = ev => {
+        const text = String((ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '').trim();
+        if (!text) return;
+        const el = document.getElementById(targetId);
+        if (el) { el.value = (el.value ? el.value + ' ' : '') + text; }
+      };
+      rec.onerror = () => showToast(S('Dictée impossible.', 'Dictation failed.'));
+      try { rec.start(); } catch (e) { showToast(S('Dictée impossible.', 'Dictation failed.')); }
+    }
+
+    /* ---------- 1. tuteur IA sur la carte ---------- */
+    function v5ChatMap() { const raw = v4Read(V5.CHAT, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v5ChatSave(cardId, list) {
+      const map = v5ChatMap();
+      map[cardId] = list.slice(-12);
+      const ids = Object.keys(map);
+      if (ids.length > 80) ids.slice(0, ids.length - 80).forEach(id => { delete map[id]; });
+      v4Write(V5.CHAT, map);
+    }
+    function v5ChatHtml(list) {
+      if (!list.length) return '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune question pour le moment.', 'No question yet.')) + '</p>';
+      return list.map(m => '<div class="border rounded-2xl px-2.5 py-2 text-[12px] leading-snug max-w-[92%] whitespace-pre-line ' +
+        (m.r === 'u' ? 'self-end bg-cyan-500/15 border-cyan-500/30 text-cyan-50' : 'self-start bg-slate-800 border-slate-700 text-slate-200') + '">' +
+        sfxEscape(m.t) + '</div>').join('');
+    }
+    function v5Tutor(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      v4Sheet(S('Tuteur', 'Tutor'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Pose une question sur cette carte. Le tuteur répond court.', 'Ask a question about this card. The tutor answers briefly.')) + '</p>' +
+          '<div id="v5-chat" class="flex flex-col gap-1.5 max-h-[46vh] overflow-y-auto"></div>' +
+          '<div class="flex gap-1.5"><input id="v5-chat-in" type="text" maxlength="300" placeholder="' + sfxEscape(S('Ta question…', 'Your question…')) + '" class="flex-1 min-w-0 bg-[#0b0f19] border border-slate-700 rounded-xl px-2.5 py-2 text-[12px] text-white outline-none focus:border-cyan-500" />' +
+          '<button id="v5-chat-send" type="button" class="px-3.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold">➤</button></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' +
+          '<button type="button" id="v5-chat-clear" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300">' + sfxEscape(S('Effacer', 'Clear')) + '</button>' +
+          '<button type="button" id="v5-chat-say" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Écouter la réponse', 'Listen to the answer')) + '</button></div>';
+        const log = document.getElementById('v5-chat');
+        const input = document.getElementById('v5-chat-in');
+        const send = document.getElementById('v5-chat-send');
+        let list = v5ChatMap()[target.id] || [];
+        const paint = () => { if (log) log.innerHTML = v5ChatHtml(list); log.scrollTop = log.scrollHeight; };
+        paint();
+        const ask = () => {
+          const text = input ? input.value.trim() : '';
+          if (!text) return;
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          list = list.concat([{ r: 'u', t: text }]);
+          v5ChatSave(target.id, list);
+          if (input) input.value = '';
+          paint();
+          v5SetBusy(send, true);
+          const past = list.map(m => (m.r === 'u' ? 'Élève : ' : 'Tuteur : ') + m.t).join('\n');
+          const prompt = 'Carte étudiée :\n' + v5CardText(target) + '\n\nÉchange :\n' + past +
+            '\n\nRéponds en tuteur : 3 phrases maximum, mots simples, puis une question courte pour vérifier. N’invente aucun fait absent de la carte.';
+          v5Ai(prompt, 'Tu es un tuteur scientifique patient. Écris dans cette langue : ' + langEnglishName() + '.')
+            .then(res => { list = list.concat([{ r: 'a', t: String(res || '').trim() }]); v5ChatSave(target.id, list); paint(); })
+            .catch(err => { list = list.concat([{ r: 'a', t: formatGeminiError(err) }]); paint(); })
+            .then(() => { v5SetBusy(send, false); });
+        };
+        if (send) send.addEventListener('click', ask);
+        if (input) input.addEventListener('keydown', ev => { if (ev.key === 'Enter') ask(); });
+        const clear = document.getElementById('v5-chat-clear');
+        if (clear) clear.addEventListener('click', () => { list = []; v5ChatSave(target.id, []); paint(); });
+        const say = document.getElementById('v5-chat-say');
+        if (say) say.addEventListener('click', () => {
+          const last = list.filter(m => m.r === 'a').slice(-1)[0];
+          if (last) speakText(last.t, { mode: 'manual', rate: autoRead.rate });
+          else showToast(S('Aucune réponse à lire.', 'No answer to read.'));
+        });
+      });
+    }
+
+    /* ---------- 2. réponse écrite libre, corrigée par l’IA ---------- */
+    function v5WriteMap() { const raw = v4Read(V5.WRITE, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v5WriteAnswer(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      const saved = v5WriteMap()[target.id] || {};
+      v4Sheet(S('Réponse écrite', 'Written answer'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Écris la réponse avec tes mots. L’IA corrige.', 'Write the answer in your own words. AI checks it.')) + '</p>' +
+          '<div id="v5-wq" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12.5px] font-bold text-cyan-200 leading-snug">' +
+          (saved.q ? sfxEscape(saved.q) : sfxEscape(S('Préparation de la question…', 'Preparing the question…'))) + '</div>' +
+          '<textarea id="v5-wa" rows="4" maxlength="700" placeholder="' + sfxEscape(S('Ta réponse…', 'Your answer…')) + '" class="w-full bg-[#0b0f19] text-[12px] text-white p-2.5 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none resize-y"></textarea>' +
+          '<div id="v5-wa-out" class="hidden p-2.5 rounded-xl bg-[#0b0f19] border text-[12px] text-slate-200 leading-relaxed whitespace-pre-line"></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Corriger', 'Check'), 'v5-wa-go') + v4Button(S('Écouter la question', 'Listen to the question'), 'v5-wa-say', 'ghost') + '</div>' +
+          v4Button(S('Autre question', 'Another question'), 'v5-wa-new', 'ghost');
+        const qEl = document.getElementById('v5-wq');
+        const out = document.getElementById('v5-wa-out');
+        const go = document.getElementById('v5-wa-go');
+        let question = saved.q || '';
+        const makeQuestion = () => {
+          v5SetBusy(go, true);
+          v5Ai('À partir de ce texte, écris une seule question ouverte et courte (25 mots maximum) dont la réponse est dans le texte. Pas de choix multiples, pas de numéro. Réponds avec la question seule.\n\n' + v5CardText(target))
+            .then(res => {
+              question = String(res || '').trim().split('\n').filter(Boolean)[0] || '';
+              const map = v5WriteMap(); map[target.id] = { q: question }; v4Write(V5.WRITE, map);
+              if (qEl) qEl.textContent = question;
+            })
+            .catch(err => { if (qEl) qEl.textContent = formatGeminiError(err); })
+            .then(() => { v5SetBusy(go, false); });
+        };
+        if (!question) makeQuestion();
+        if (go) go.addEventListener('click', () => {
+          const answer = (document.getElementById('v5-wa') || {}).value || '';
+          if (answer.trim().length < 3) { showToast(S('Écris d’abord ta réponse.', 'Write your answer first.')); return; }
+          if (!question) { showToast(S('La question arrive…', 'The question is coming…')); return; }
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          v5SetBusy(go, true);
+          if (out) { out.classList.remove('hidden'); out.textContent = S('Correction…', 'Checking…'); }
+          const prompt = 'Question : ' + question + '\nTexte de référence :\n' + v5CardText(target) + '\nRéponse de l’élève : ' + answer.trim() +
+            '\n\nRéponds en 3 lignes exactement, sans titre :\n1) JUSTE, PRESQUE ou FAUX\n2) une phrase d’explication\n3) la réponse attendue en une phrase. Langue : ' + langEnglishName();
+          v5Ai(prompt, 'Tu es un correcteur bienveillant et exact.')
+            .then(res => {
+              const text = String(res || '').trim();
+              const first = (text.split('\n').filter(Boolean)[0] || '').toUpperCase();
+              const color = first.indexOf('PRESQUE') >= 0 ? 'border-amber-500/50' : first.indexOf('JUSTE') >= 0 ? 'border-emerald-500/50' : 'border-rose-500/50';
+              if (out) { out.className = 'p-2.5 rounded-xl bg-[#0b0f19] border text-[12px] text-slate-200 leading-relaxed whitespace-pre-line ' + color; out.textContent = text; }
+              const map = v5WriteMap(); const entry = map[target.id] || { q: question };
+              entry.tries = (Number(entry.tries) || 0) + 1;
+              entry.last = first.indexOf('JUSTE') >= 0 ? 'ok' : 'no';
+              map[target.id] = entry; v4Write(V5.WRITE, map);
+              if (first.indexOf('FAUX') >= 0 && typeof v4SrsAnswer === 'function') v4SrsAnswer(target, false);
+              else if (first.indexOf('JUSTE') >= 0 && typeof v4SrsAnswer === 'function') v4SrsAnswer(target, true);
+            })
+            .catch(err => { if (out) out.textContent = formatGeminiError(err); })
+            .then(() => { v5SetBusy(go, false); });
+        });
+        const say = document.getElementById('v5-wa-say');
+        if (say) say.addEventListener('click', () => { if (question) speakText(question, { mode: 'manual', rate: autoRead.rate }); });
+        const again = document.getElementById('v5-wa-new');
+        if (again) again.addEventListener('click', makeQuestion);
+      });
+    }
+
+    /* ---------- 3. mode Feynman : expliquer à voix haute ---------- */
+    function v5Feynman(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      v4Sheet(S('Explique avec tes mots', 'Explain in your words'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Explique la carte comme à un ami. L’IA dit ce qui est juste, faux ou oublié.', 'Explain the card to a friend. AI says what is right, wrong or missing.')) + '</p>' +
+          '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(target.title) + '</p>' +
+          '<textarea id="v5-feyn-in" rows="6" maxlength="1200" placeholder="' + sfxEscape(S('J’explique que…', 'I explain that…')) + '" class="w-full bg-[#0b0f19] text-[12px] text-white p-2.5 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none resize-y"></textarea>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Parler', 'Speak'), 'v5-feyn-mic', 'ghost') + v4Button(S('Évaluer', 'Evaluate'), 'v5-feyn-go') + '</div>' +
+          '<div id="v5-feyn-out" class="hidden p-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line"></div>';
+        const mic = document.getElementById('v5-feyn-mic');
+        if (mic) mic.addEventListener('click', () => v5ListenInto('v5-feyn-in'));
+        const go = document.getElementById('v5-feyn-go');
+        const out = document.getElementById('v5-feyn-out');
+        if (go) go.addEventListener('click', () => {
+          const text = (document.getElementById('v5-feyn-in') || {}).value || '';
+          if (text.trim().length < 15) { showToast(S('Explique un peu plus.', 'Explain a little more.')); return; }
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          v5SetBusy(go, true);
+          if (out) { out.classList.remove('hidden'); out.textContent = S('Évaluation…', 'Evaluating…'); }
+          const prompt = 'Sujet :\n' + v5CardText(target) + '\n\nExplication de l’élève :\n' + text.trim() +
+            '\n\nRéponds en 3 lignes courtes, sans titre :\n1) JUSTE ou À COMPLÉTER\n2) ce qui est faux ou imprécis (ou « rien »)\n3) le point important oublié. Langue : ' + langEnglishName();
+          v5Ai(prompt, 'Tu es un professeur qui corrige une explication orale, avec bienveillance.')
+            .then(res => {
+              const clean = String(res || '').trim();
+              if (out) out.textContent = clean;
+              const bad = /FAUX|INCORRECT|À COMPLÉTER|A COMPLETER/i.test(clean.split('\n')[0] || '');
+              if (bad && typeof v4SrsAnswer === 'function') v4SrsAnswer(target, false);
+              else if (typeof v4SrsAnswer === 'function') v4SrsAnswer(target, true);
+            })
+            .catch(err => { if (out) out.textContent = formatGeminiError(err); })
+            .then(() => { v5SetBusy(go, false); });
+        });
+      });
+    }
+
+    /* ---------- 4. texte à trous ---------- */
+    function v5ClozeMap() { const raw = v4Read(V5.CLOZE, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v5ClozeHtml(lines) {
+      return '<div class="flex flex-col gap-2.5">' + lines.map((line, li) => {
+        const parts = String(line).split(/(\[\[[^\]]+\]\])/g);
+        let n = 0;
+        let row = '<p class="text-[12.5px] text-slate-200 leading-loose">';
+        parts.forEach(part => {
+          const m = /^\[\[(.+)\]\]$/.exec(part);
+          if (m) {
+            const answer = m[1].trim();
+            row += '<input id="v5-cz-' + li + '-' + (n++) + '" data-ans="' + sfxEscape(v5Norm(answer)) + '" data-show="' + sfxEscape(answer) + '" type="text" autocomplete="off" spellcheck="false" class="mx-0.5 w-24 px-1.5 py-0.5 bg-[#0b0f19] border border-slate-600 rounded-md text-[12px] text-cyan-200 text-center outline-none focus:border-cyan-400" />';
+          } else {
+            row += sfxEscape(part);
+          }
+        });
+        return row + '</p>';
+      }).join('') + '</div>';
+    }
+    function v5Cloze(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      v4Sheet(S('Texte à trous', 'Fill the gaps'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Complète les mots manquants, puis vérifie.', 'Fill the missing words, then check.')) + '</p>' +
+          '<div id="v5-cz-box"></div>' +
+          '<div id="v5-cz-out" class="text-[12px] font-bold text-cyan-300"></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Vérifier', 'Check'), 'v5-cz-go') + v4Button(S('Nouveau texte', 'New text'), 'v5-cz-new', 'ghost') + '</div>';
+        const box = document.getElementById('v5-cz-box');
+        const out = document.getElementById('v5-cz-out');
+        const go = document.getElementById('v5-cz-go');
+        let lines = v5ClozeMap()[target.id] || [];
+        const check = () => {
+          const inputs = body.querySelectorAll('[data-ans]');
+          if (!inputs.length) return;
+          let ok = 0;
+          inputs.forEach(inp => {
+            const good = v5Norm(inp.value) === inp.getAttribute('data-ans');
+            inp.classList.toggle('border-emerald-500', good);
+            inp.classList.toggle('text-emerald-200', good);
+            inp.classList.toggle('border-rose-500', !good);
+            if (good) ok += 1;
+            else inp.value = inp.getAttribute('data-show');
+          });
+          if (out) out.textContent = ok + ' / ' + inputs.length + ' ' + S('juste(s)', 'correct');
+          if (ok === inputs.length && typeof v4SrsAnswer === 'function') v4SrsAnswer(target, true);
+        };
+        const paint = () => { if (box) box.innerHTML = v5ClozeHtml(lines); if (out) out.textContent = ''; };
+        const make = () => {
+          if (!isConfigured()) { if (box) box.innerHTML = '<p class="text-[11px] text-rose-300">' + sfxEscape(t('errNoKey')) + '</p>'; return; }
+          if (box) box.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA prépare les phrases…', 'AI is preparing the sentences…')) + '</p>';
+          v5SetBusy(go, true);
+          v5Ai('À partir de ce texte, écris 3 phrases courtes différentes. Dans chaque phrase, mets entre doubles crochets LE mot le plus important à deviner. Exemple : La Terre tourne autour du [[Soleil]]. Une phrase par ligne, sans numéro, sans explication.\n\n' + v5CardText(target))
+            .then(res => {
+              lines = String(res || '').split('\n').map(x => x.trim()).filter(x => /\[\[[^\]]+\]\]/.test(x)).slice(0, 4);
+              if (!lines.length) throw new Error(S('Pas de texte à trous reçu.', 'No gap text received.'));
+              const map = v5ClozeMap(); map[target.id] = lines; v4Write(V5.CLOZE, map);
+              paint();
+            })
+            .catch(err => { if (box) box.innerHTML = '<p class="text-[11px] text-rose-300">' + sfxEscape(formatGeminiError(err)) + '</p>'; })
+            .then(() => { v5SetBusy(go, false); });
+        };
+        if (lines.length) paint(); else make();
+        if (go) go.addEventListener('click', check);
+        const again = document.getElementById('v5-cz-new');
+        if (again) again.addEventListener('click', make);
+      });
+    }
+
+    /* ---------- 5. cours collé → cartes ---------- */
+    function v5PasteCourse() {
+      v4Sheet(S('Cours → cartes', 'Course → cards'), (body, close) => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Colle un texte de cours. L’IA en fait 5 cartes de révision.', 'Paste a course text. AI turns it into 5 revision cards.')) + '</p>' +
+          '<textarea id="v5-course-in" rows="7" maxlength="8000" placeholder="' + sfxEscape(S('Colle ton cours ici…', 'Paste your course here…')) + '" class="w-full bg-[#0b0f19] text-[12px] text-white p-2.5 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none resize-y"></textarea>' +
+          '<select id="v5-course-dom" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11.5px] text-slate-200">' +
+          CATEGORIES.map(c => '<option value="' + sfxEscape(c.id) + '">' + sfxEscape(c.label) + '</option>').join('') + '</select>' +
+          v4Button(S('Créer 5 cartes', 'Create 5 cards'), 'v5-course-go') +
+          '<div id="v5-course-out" class="flex flex-col gap-1.5"></div>';
+        const input = document.getElementById('v5-course-in');
+        const out = document.getElementById('v5-course-out');
+        const go = document.getElementById('v5-course-go');
+        if (!go) return;
+        go.addEventListener('click', () => {
+          const text = (input ? input.value : '').trim();
+          if (text.length < 150) { showToast(S('Colle au moins 150 caractères.', 'Paste at least 150 characters.')); return; }
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          const domain = (document.getElementById('v5-course-dom') || {}).value || 'Tout';
+          const schema = {
+            type: 'OBJECT',
+            properties: {
+              cards: {
+                type: 'ARRAY', items: {
+                  type: 'OBJECT',
+                  properties: { title: { type: 'STRING' }, body: { type: 'STRING' }, tag: { type: 'STRING' } },
+                  required: ['title', 'body']
+                }
+              }
+            },
+            required: ['cards']
+          };
+          v5SetBusy(go, true);
+          if (out) out.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('Lecture du cours…', 'Reading the course…')) + '</p>';
+          v5Ai('Transforme ce cours en 5 cartes de révision. Chaque carte : un titre court, un texte de 3 à 5 phrases fidèle au cours, et un tag (#Mot). N’invente aucun fait absent du texte.\n\nCOURS :\n' + text,
+            'Tu es un professeur qui fabrique des fiches de révision exactes. Langue : ' + langEnglishName() + '.', schema)
+            .then(res => {
+              const data = parseJsonLoose(res);
+              const made = [];
+              (data && Array.isArray(data.cards) ? data.cards : []).slice(0, 5).forEach((c, i) => {
+                if (!c || !c.title || !c.body) return;
+                const rawTag = String(c.tag || 'Cours').trim().replace(/^#*/, '').slice(0, 20);
+                const card = {
+                  id: 'v5-' + Date.now() + '-' + i,
+                  category: domain,
+                  tag: '#' + (rawTag || 'Cours'),
+                  title: String(c.title).trim().slice(0, 120),
+                  body: String(c.body).trim().slice(0, 1400),
+                  deep: S('Carte créée depuis ton cours.', 'Card created from your course text.'),
+                  verification: 'manuel', verifyNotes: '', sources: []
+                };
+                state.customCards.push(card);
+                made.push(card);
+                try { v2CacheCard(card); } catch (e) {}
+              });
+              state.customCards = cardsForLibrary(state.customCards);
+              saveState();
+              if (!made.length) throw new Error(S('Aucune carte utilisable reçue.', 'No usable card received.'));
+              if (out) out.innerHTML = '<p class="text-[11px] text-emerald-300 font-bold">' + sfxEscape(S(made.length + ' carte(s) créée(s).', made.length + ' card(s) created.')) + '</p>' +
+                made.map(c => '<button type="button" data-open="' + sfxEscape(c.id) + '" class="text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800">' +
+                  '<p class="text-[11.5px] font-bold text-slate-100">' + sfxEscape(c.title) + '</p>' +
+                  '<p class="text-[10px] text-slate-500">' + sfxEscape(c.tag) + '</p></button>').join('');
+              out.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+                const c = made.filter(x => x.id === b.getAttribute('data-open'))[0];
+                if (c) { close(); v4OpenCard(c); }
+              }));
+              logAdd('CLIC', 'Cours vers cartes', String(made.length));
+            })
+            .catch(err => { if (out) out.innerHTML = '<p class="text-[11px] text-rose-300">' + sfxEscape(formatGeminiError(err)) + '</p>'; })
+            .then(() => { v5SetBusy(go, false); });
+        });
+      });
+    }
+
+    /* ---------- panneau Outils → Plus, et démarrage ---------- */
+    function v5InjectPanel() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v5-panel')) return false;
+      const html = '<div id="v5-panel" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Apprendre', 'Learn')) + '</p>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + sfxEscape(S('Cinq outils sur la carte affichée.', 'Five tools on the card you see.')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v5act="tutor" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Tuteur', 'Tutor')) + '</button>' +
+        '<button type="button" data-v5act="write" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Réponse écrite', 'Written answer')) + '</button>' +
+        '<button type="button" data-v5act="feynman" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200">' + sfxEscape(S('Explique', 'Explain')) + '</button>' +
+        '<button type="button" data-v5act="cloze" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Texte à trous', 'Fill the gaps')) + '</button>' +
+        '<button type="button" data-v5act="course" class="col-span-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-sky-200">' + sfxEscape(S('Cours → cartes', 'Course → cards')) + '</button></div></div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v5-panel');
+      if (panel) panel.addEventListener('click', ev => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-v5act]') : null;
+        if (!btn) return;
+        const act = btn.getAttribute('data-v5act');
+        if (act === 'tutor') v5Tutor();
+        else if (act === 'write') v5WriteAnswer();
+        else if (act === 'feynman') v5Feynman();
+        else if (act === 'cloze') v5Cloze();
+        else if (act === 'course') v5PasteCourse();
+      });
+      return true;
+    }
+    function v5Init() {
+      let tries = 0;
+      const boot = () => {
+        tries += 1;
+        try { v5InjectPanel(); } catch (e) {}
+        if (!document.getElementById('v5-panel') && tries < 14) setTimeout(boot, 450);
+      };
+      boot();
+      logAdd('APP', 'v2.19 prêt', '5 ajouts : tuteur, réponse écrite, Feynman, trous, cours');
+    }
+
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
     // arriver après le remplacement de la page par une mise à jour. Dès que le DOM est prêt,
     // on démarre ; un minuteur de secours couvre les cas restants.
@@ -15636,6 +16040,8 @@
       if (typeof sfxInit === 'function') { try { sfxInit(); } catch (e) {} }
       // v2.18 : le grand lot de réglages, fiches, suivi et maintenance.
       if (typeof v4Init === 'function') { try { v4Init(); } catch (e) {} }
+      // v2.19 : apprendre (tuteur, réponse écrite, Feynman, trous, cours → cartes).
+      if (typeof v5Init === 'function') { try { v5Init(); } catch (e) {} }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
       updBootConfirm();
       // Signale au filet de sécurité que cette version fonctionne (voir updBoot).
