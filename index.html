@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="2494c07e50d2452ccccf20d8ea73c7de71a4507a6eef7f09fd29e9f5a235b44f">
+  <meta name="app-build" content="dee62d1027450a703269a4ba4dc02aeda8f7187d7fe69ea50054212c3bb57bd6">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.19.0';
+    const APP_VERSION = '2.20.0';
     const APP_UPDATED = '2026-12-12';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.20.0', d: '2026-12-12', k: 'clTrain' },
       { v: '2.19.0', d: '2026-12-12', k: 'clLearn' },
       { v: '2.18.0', d: '2026-12-12', k: 'clAll' },
       { v: '2.17.0', d: '2026-12-11', k: 'clQuick' },
@@ -2449,6 +2450,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clTrain: 'Lot 2 : cinq paquets de cartes prêts qui marchent sans clé API, création d’une carte à la main, recherche globale, carte en image à partager. Mode survie, duel à deux, quiz à la voix, bulletin d’examen et session guidée de 15 minutes.',
         clLearn: 'Lot 1 : un tuteur pour poser une question sur la carte, la réponse écrite corrigée par l’IA, le mode « explique avec tes mots » à voix haute, le texte à trous et un cours collé transformé en 5 cartes.',
         clAll: 'Le grand lot : vitesses 0,75× et 2×, titre puis corps, minuterie de sommeil, réécoute hors ligne, reprise de la file à la phrase, phrases gardées. Réglages de révision et d’examen, tags, dossiers, niveaux, tri, PDF, notes et questions cherchables. Calculs, glossaire, formules, frise, parcours, stats, défi, badges, profils, diagnostic, versions et mode avion.',
         clSpeed: 'Écoute plus fluide : la phrase suivante se charge pendant la lecture. Pause et reprise sans perdre le fil, bouton arrêt à part, 5 audios gardés en mémoire. Écoute continue, taille du texte, révision des erreurs, fiche de synthèse et reprise de la dernière carte.',
@@ -2509,6 +2511,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clTrain: 'Batch 2: five ready card packs that work without an API key, manual card creation, global search, and a card as a shareable image. Survival mode, two-player duel, voice quiz, exam report and a 15-minute guided session.',
         clLearn: 'Batch 1: a tutor to ask a question about the card, written answers checked by AI, “explain in your words” by voice, fill-in-the-gap text, and a pasted course turned into 5 cards.',
         clAll: 'The big batch: 0.75× and 2× speeds, title then body, sleep timer, offline replay, queue resume at the phrase, saved phrases. Review and exam settings, tags, folders, levels, sorting, PDF, searchable notes and questions. Calculators, glossary, formulas, timeline, trail, stats, challenge, badges, profiles, diagnostics, versions and airplane mode.',
         clSpeed: 'Smoother listening: the next sentence loads while the current one plays. Pause and resume without losing the place, a separate stop button, 5 audios kept in memory. Continuous listening, text size, mistake review, summary sheet and last-card resume.',
@@ -12869,6 +12872,7 @@
         '<p class="text-[10.5px] text-slate-400 leading-snug">' + sfxEscape(a.answer) + '</p></div>').join('') + '</div>' +
         '<button id="sfx-exam-again" type="button" class="w-full mt-3 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">' + sfxEscape(t('sfxExamAgain')) + '</button>';
       sfxEl('sfx-exam-again').addEventListener('click', sfxExamStart);
+      try { if (typeof v5ExamRecord === 'function') v5ExamRecord(); } catch (e) {}
       logAdd('INFO', 'Examen terminé', sfxExam.score + '/' + total);
       v2AddXp(2 * sfxExam.score);
     }
@@ -15990,10 +15994,453 @@
       const boot = () => {
         tries += 1;
         try { v5InjectPanel(); } catch (e) {}
-        if (!document.getElementById('v5-panel') && tries < 14) setTimeout(boot, 450);
+        try { v5InjectPanel2(); } catch (e) {}
+        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2')) && tries < 14) setTimeout(boot, 450);
       };
       boot();
-      logAdd('APP', 'v2.19 prêt', '5 ajouts : tuteur, réponse écrite, Feynman, trous, cours');
+      logAdd('APP', 'v2.20 prêt', '14 ajouts : apprendre, paquets, jeux, bulletin');
+    }
+
+    /* ===================== v2.20 : contenu et entraînement (lot 2) =====================
+       Paquets prêts, carte manuelle, recherche globale, carte en image,
+       survie, duel, quiz mains libres, bulletin d’examen, session guidée. */
+    const V5_BEST = 'sciscroll_v5_best_v1';
+    const V5_EXAMS = 'sciscroll_v5_exams_v1';
+    const V5_PACKS = [
+      { id: 'chimie', cat: 'Chimie', tag: 'Chimie', fr: 'Chimie de base', en: 'Basic chemistry', cards: [
+        ['L’atome', 'Un atome a un noyau fait de protons et de neutrons, entouré d’électrons. Le noyau porte presque toute la masse.'],
+        ['Le nombre d’Avogadro', 'Une mole contient 6,022 × 10²³ particules. Ce nombre relie le monde des atomes à la masse mesurable.'],
+        ['La mole', 'La mole est la quantité de matière qui contient autant de particules que 12 g de carbone 12. Elle sert à compter les atomes par paquets.'],
+        ['Le pH', 'Le pH mesure l’acidité d’une solution : pH = −log[H⁺]. Un pH bas est acide, un pH élevé est basique.'],
+        ['Acide et base', 'Un acide donne un proton H⁺, une base capte un proton. Leur mélange forme un sel et de l’eau.'],
+        ['Liaison covalente', 'Deux atomes partagent une paire d’électrons. Ce partage tient la molécule.'],
+        ['Liaison ionique', 'Un atome cède un électron, l’autre le reçoit. Les deux ions de charges opposées s’attirent.'],
+        ['Le tableau périodique', 'Les éléments sont rangés par numéro atomique croissant. Une colonne regroupe des propriétés chimiques proches.'],
+        ['Réaction exothermique', 'Une réaction exothermique libère de l’énergie sous forme de chaleur. La combustion en est un exemple.'],
+        ['La dilution', 'Diluer, c’est ajouter du solvant sans changer la quantité de soluté. La concentration baisse.'],
+        ['Les isotopes', 'Deux isotopes ont le même nombre de protons mais un nombre de neutrons différent. Leur masse change, leur chimie reste proche.'],
+        ['L’oxydation', 'L’oxydation est une perte d’électrons. La rouille est une oxydation lente du fer par l’oxygène.']
+      ] },
+      { id: 'physique', cat: 'Physique', tag: 'Physique', fr: 'Physique de base', en: 'Basic physics', cards: [
+        ['La vitesse', 'La vitesse est la distance parcourue par unité de temps : v = d / t. Elle s’exprime en mètres par seconde.'],
+        ['L’accélération', 'L’accélération mesure la variation de vitesse par seconde. Elle s’exprime en m/s².'],
+        ['La gravité', 'Deux masses s’attirent avec une force qui augmente avec leur masse et baisse avec la distance.'],
+        ['Énergie cinétique', 'Un objet en mouvement possède une énergie cinétique : Ec = ½ × m × v². Elle double quand la vitesse double quatre fois.'],
+        ['Énergie potentielle', 'Un objet élevé stocke de l’énergie : Ep = m × g × h. Elle se libère quand il descend.'],
+        ['La loi d’Ohm', 'La tension aux bornes d’une résistance vaut U = R × I. Plus la résistance est grande, plus le courant est faible.'],
+        ['La pression', 'La pression est une force répartie sur une surface : P = F / S. Elle se mesure en pascals.'],
+        ['Chaleur et température', 'La température mesure l’agitation des particules. La chaleur est l’énergie qui passe d’un corps chaud à un corps froid.'],
+        ['La réfraction', 'La lumière change de direction en passant d’un milieu à un autre. C’est l’effet d’un crayon qui semble cassé dans l’eau.'],
+        ['Fréquence et longueur d’onde', 'Une onde a une fréquence en hertz et une longueur d’onde en mètres. Leur produit donne la vitesse : v = λ × f.'],
+        ['La force', 'Une force modifie le mouvement ou la forme d’un objet. Elle se mesure en newtons.'],
+        ['La puissance', 'La puissance est l’énergie fournie par seconde : P = E / t. Elle se mesure en watts.']
+      ] },
+      { id: 'bio', cat: 'Biologie', tag: 'Biologie', fr: 'Biologie de base', en: 'Basic biology', cards: [
+        ['La cellule', 'La cellule est la plus petite unité vivante. Elle a une membrane, un cytoplasme et du matériel génétique.'],
+        ['L’ADN', 'L’ADN porte l’information génétique sous forme de quatre bases. Son ordre code les protéines.'],
+        ['Le gène', 'Un gène est un morceau d’ADN qui code une protéine ou un ARN. Les versions différentes d’un gène sont des allèles.'],
+        ['La mitose', 'La mitose fabrique deux cellules filles identiques à la cellule mère. Elle sert à la croissance et au renouvellement.'],
+        ['La photosynthèse', 'Les plantes captent la lumière et transforment l’eau et le CO₂ en sucre, en libérant de l’oxygène.'],
+        ['La respiration cellulaire', 'La cellule utilise l’oxygène pour tirer de l’énergie du glucose. Elle produit du CO₂ et de l’eau.'],
+        ['Le neurone', 'Le neurone transmet un signal électrique puis chimique. Les synapses relient les neurones entre eux.'],
+        ['L’immunité', 'Les globules blancs reconnaissent puis éliminent les intrus. Certains gardent la mémoire de l’infection.'],
+        ['L’évolution', 'Les populations changent au fil des générations. La sélection naturelle garde les caractères utiles.'],
+        ['Les enzymes', 'Une enzyme accélère une réaction chimique sans se consommer. Elle est spécifique d’un substrat.'],
+        ['L’osmose', 'L’eau traverse une membrane du milieu le moins concentré vers le plus concentré. Cela équilibre les concentrations.'],
+        ['Les bactéries', 'Les bactéries sont des cellules sans noyau. Beaucoup sont utiles, certaines provoquent des maladies.']
+      ] },
+      { id: 'maths', cat: 'Maths', tag: 'Maths', fr: 'Maths utiles', en: 'Useful maths', cards: [
+        ['Théorème de Pythagore', 'Dans un triangle rectangle, le carré de l’hypoténuse égale la somme des carrés des deux autres côtés.'],
+        ['Théorème de Thalès', 'Des droites parallèles découpent des segments proportionnels. Cela sert à calculer une longueur inconnue.'],
+        ['Le pourcentage', 'Un pourcentage est une fraction sur 100. Prendre 15 % de 80, c’est calculer 80 × 0,15.'],
+        ['La proportionnalité', 'Deux grandeurs sont proportionnelles si multiplier l’une multiplie l’autre par le même nombre.'],
+        ['Fonction linéaire', 'Une fonction linéaire s’écrit f(x) = a × x. Sa droite passe par l’origine.'],
+        ['La dérivée', 'La dérivée mesure la pente d’une courbe en un point. Elle indique comment la fonction varie.'],
+        ['Probabilité', 'La probabilité d’un événement est le nombre de cas favorables divisé par le nombre de cas possibles.'],
+        ['La moyenne', 'La moyenne s’obtient en additionnant les valeurs puis en divisant par leur nombre.'],
+        ['La médiane', 'La médiane coupe une série en deux : la moitié des valeurs est en dessous, l’autre au-dessus.'],
+        ['Les puissances de 10', '10³ vaut 1 000 et 10⁻³ vaut 0,001. Les puissances simplifient les très grands et très petits nombres.'],
+        ['Équation du premier degré', 'Une équation du premier degré s’écrit ax + b = 0. Sa solution est x = −b / a.'],
+        ['Aire et volume', 'L’aire mesure une surface en unités carrées. Le volume mesure un espace en unités cubes.']
+      ] },
+      { id: 'astro', cat: 'Astronomie', tag: 'Astronomie', fr: 'Astronomie', en: 'Astronomy', cards: [
+        ['Le Système solaire', 'Huit planètes tournent autour du Soleil. Elles sont retenues par la gravité.'],
+        ['L’année-lumière', 'Une année-lumière est la distance parcourue par la lumière en un an : environ 9 460 milliards de kilomètres.'],
+        ['Une étoile', 'Une étoile est une boule de gaz qui brille grâce à la fusion nucléaire. Le Soleil est une étoile moyenne.'],
+        ['Une planète', 'Une planète tourne autour d’une étoile, a une forme ronde et a nettoyé son orbite.'],
+        ['La Lune', 'La Lune tourne autour de la Terre en environ 27 jours. Elle montre toujours la même face.'],
+        ['Une comète', 'Une comète est un bloc de glace et de poussière. Près du Soleil, la glace se transforme en queue de gaz.'],
+        ['Une galaxie', 'Une galaxie est un ensemble de milliards d’étoiles liées par la gravité. La nôtre est la Voie lactée.'],
+        ['Un trou noir', 'Un trou noir est une région où la gravité est si forte que rien ne s’échappe, pas même la lumière.'],
+        ['Le Big Bang', 'L’Univers était très dense et chaud il y a 13,8 milliards d’années. Il s’étend depuis.'],
+        ['Les saisons', 'L’inclinaison de l’axe de la Terre change l’angle des rayons du Soleil. C’est la cause des saisons.'],
+        ['Une éclipse', 'Une éclipse de Soleil arrive quand la Lune passe entre la Terre et le Soleil. La Lune cache alors le Soleil.'],
+        ['Les marées', 'La Lune et le Soleil attirent les océans. Deux marées hautes ont lieu chaque jour.']
+      ] }
+    ];
+    function v5PackInstall(packId) {
+      const pack = V5_PACKS.filter(p => p.id === packId)[0];
+      if (!pack) return 0;
+      let added = 0;
+      pack.cards.forEach((row, i) => {
+        const id = 'v5pack-' + pack.id + '-' + (i + 1);
+        if (state.customCards.some(c => c && c.id === id)) return;
+        state.customCards.push({
+          id: id, category: pack.cat, tag: '#' + pack.tag,
+          title: row[0], body: row[1],
+          deep: S('Carte du paquet « ' + pack.fr + ' ».', 'Card from the “' + pack.en + '” pack.'),
+          verification: 'manuel', verifyNotes: '', sources: []
+        });
+        added += 1;
+      });
+      state.customCards = cardsForLibrary(state.customCards);
+      saveState();
+      if (added) logAdd('CLIC', 'Paquet installé', pack.id + ' · ' + added);
+      return added;
+    }
+    function v5SheetPacks() {
+      v4Sheet(S('Paquets prêts', 'Ready packs'), (body, close) => {
+        const render = () => {
+          body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Des cartes écrites d’avance. Elles marchent sans clé API.', 'Cards written in advance. They work without an API key.')) + '</p>' +
+            V5_PACKS.map(p => {
+              const done = p.cards.filter((r, i) => state.customCards.some(c => c && c.id === 'v5pack-' + p.id + '-' + (i + 1))).length;
+              return '<div class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800"><div class="flex items-center justify-between gap-2">' +
+                '<p class="text-[12px] font-bold text-slate-100">' + sfxEscape(S(p.fr, p.en)) + '</p>' +
+                '<span class="text-[10px] text-slate-500">' + done + ' / ' + p.cards.length + '</span></div>' +
+                '<button type="button" data-pack="' + p.id + '" class="mt-1.5 w-full py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-[10.5px] font-bold"' + (done >= p.cards.length ? ' disabled' : '') + '>' +
+                sfxEscape(done >= p.cards.length ? S('Installé', 'Installed') : S('Installer les cartes', 'Install cards')) + '</button></div>';
+            }).join('');
+          body.querySelectorAll('[data-pack]').forEach(b => b.addEventListener('click', () => {
+            const n = v5PackInstall(b.getAttribute('data-pack'));
+            showToast(n ? S(n + ' carte(s) ajoutée(s).', n + ' card(s) added.') : S('Déjà installé.', 'Already installed.'));
+            render();
+          }));
+        };
+        render();
+      });
+    }
+
+    /* ---------- 7. créer une carte à la main ---------- */
+    function v5ManualCard() {
+      v4Sheet(S('Nouvelle carte', 'New card'), (body, close) => {
+        body.innerHTML = '<input id="v5-mc-title" type="text" maxlength="120" placeholder="' + sfxEscape(S('Titre', 'Title')) + '" class="w-full bg-[#0b0f19] border border-slate-700 rounded-lg px-2.5 py-2 text-[12px] text-white outline-none focus:border-cyan-500" />' +
+          '<textarea id="v5-mc-body" rows="5" maxlength="1400" placeholder="' + sfxEscape(S('Texte de la carte', 'Card text')) + '" class="w-full bg-[#0b0f19] border border-slate-700 rounded-lg px-2.5 py-2 text-[12px] text-white outline-none focus:border-cyan-500 resize-y"></textarea>' +
+          '<div class="grid grid-cols-2 gap-1.5"><select id="v5-mc-cat" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11px] text-slate-200">' +
+          CATEGORIES.map(c => '<option value="' + sfxEscape(c.id) + '">' + sfxEscape(c.label) + '</option>').join('') + '</select>' +
+          '<input id="v5-mc-tag" type="text" maxlength="24" placeholder="' + sfxEscape(S('Tag', 'Tag')) + '" class="bg-[#0b0f19] border border-slate-700 rounded-lg px-2.5 py-2 text-[11px] text-white" /></div>' +
+          v4Button(S('Enregistrer et ouvrir', 'Save and open'), 'v5-mc-go');
+        const go = document.getElementById('v5-mc-go');
+        if (go) go.addEventListener('click', () => {
+          const title = (document.getElementById('v5-mc-title') || {}).value || '';
+          const text = (document.getElementById('v5-mc-body') || {}).value || '';
+          if (title.trim().length < 3 || text.trim().length < 20) { showToast(S('Titre et texte trop courts.', 'Title or text too short.')); return; }
+          const tagRaw = ((document.getElementById('v5-mc-tag') || {}).value || 'Mes cartes').trim().replace(/^#*/, '').slice(0, 20);
+          const card = {
+            id: 'v5m-' + Date.now(), category: (document.getElementById('v5-mc-cat') || {}).value || 'Tout',
+            tag: '#' + (tagRaw || 'Mes cartes'), title: title.trim(), body: text.trim(),
+            deep: S('Carte écrite à la main.', 'Card written by hand.'), verification: 'manuel', verifyNotes: '', sources: []
+          };
+          state.customCards.push(card);
+          state.customCards = cardsForLibrary(state.customCards);
+          saveState();
+          try { v2CacheCard(card); } catch (e) {}
+          close();
+          v4OpenCard(card);
+          showToast(S('Carte ajoutée.', 'Card added.'));
+        });
+      });
+    }
+
+    /* ---------- 8. recherche globale ---------- */
+    function v5SearchRows() {
+      const rows = [];
+      getAllKnownCards().forEach(c => {
+        let note = '';
+        try { note = getCardNote(c.id) || ''; } catch (e) {}
+        rows.push({ kind: S('Carte', 'Card'), title: c.title, sub: (c.category || '') + ' · ' + (c.tag || ''), text: [c.title, c.body, c.tag, note].join(' ').toLowerCase(), card: c });
+      });
+      V4_GLOSSARY.forEach(r => rows.push({ kind: S('Glossaire', 'Glossary'), title: r[0], sub: r[1], text: (r[0] + ' ' + r[1]).toLowerCase() }));
+      V4_FORMULAS.forEach(r => rows.push({ kind: S('Formule', 'Formula'), title: r[1], sub: r[2], text: (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase() }));
+      V4_TIMELINE.forEach(r => rows.push({ kind: S('Frise', 'Timeline'), title: r[0] + ' — ' + r[1], sub: r[2] || '', text: (r[0] + ' ' + r[1] + ' ' + (r[2] || '')).toLowerCase() }));
+      return rows;
+    }
+    function v5SheetSearch() {
+      v4Sheet(S('Recherche globale', 'Global search'), (body, close) => {
+        body.innerHTML = '<input id="v5-gs-q" type="search" placeholder="' + sfxEscape(S('Mot, formule, date, note…', 'Word, formula, date, note…')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[12px] text-white outline-none focus:border-cyan-500" />' +
+          '<div id="v5-gs-out" class="flex flex-col gap-1.5"></div>';
+        const input = document.getElementById('v5-gs-q');
+        const out = document.getElementById('v5-gs-out');
+        const all = v5SearchRows();
+        const run = () => {
+          const q = String(input ? input.value : '').trim().toLowerCase();
+          if (q.length < 2) { out.innerHTML = '<p class="text-[11px] text-slate-500">' + sfxEscape(S(all.length + ' entrées prêtes. Tape 2 lettres.', all.length + ' entries ready. Type 2 letters.')) + '</p>'; return; }
+          const hits = all.filter(r => r.text.indexOf(q) >= 0).slice(0, 40);
+          out.innerHTML = '<p class="text-[10px] text-slate-500">' + sfxEscape(S(hits.length + ' résultat(s).', hits.length + ' result(s).')) + '</p>' +
+            (hits.length ? hits.map((r, i) => '<button type="button" data-hit="' + i + '" class="text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800">' +
+              '<p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">' + sfxEscape(r.kind) + '</p>' +
+              '<p class="text-[11.5px] font-bold text-slate-100">' + sfxEscape(r.title) + '</p>' +
+              '<p class="text-[10px] text-slate-500 leading-snug">' + sfxEscape(String(r.sub || '').slice(0, 120)) + '</p></button>').join('')
+              : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Rien trouvé.', 'Nothing found.')) + '</p>');
+          out.querySelectorAll('[data-hit]').forEach(b => b.addEventListener('click', () => {
+            const r = hits[Number(b.getAttribute('data-hit'))];
+            if (r && r.card) { close(); v4OpenCard(r.card); }
+            else if (r) speakText(r.title + '. ' + String(r.sub || ''), { mode: 'manual', rate: autoRead.rate });
+          }));
+        };
+        if (input) input.addEventListener('input', run);
+        run();
+      });
+    }
+
+    /* ---------- 9. carte en image ---------- */
+    function v5CardImage(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      const canvas = document.createElement('canvas');
+      const w = 1080, h = 1350;
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      if (!ctx) { showToast(S('Image non disponible ici.', 'Image not available here.')); return; }
+      ctx.fillStyle = '#0b0f19'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 4; ctx.strokeRect(36, 36, w - 72, h - 72);
+      ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('SciFlash', 72, 110);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '26px sans-serif';
+      ctx.fillText(String(target.category || '') + '  ' + String(target.tag || ''), 72, 156);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 56px sans-serif';
+      const wrap = (text, x, y, maxWidth, lineHeight, maxLines) => {
+        const words = String(text || '').split(/\s+/);
+        let line = '', lines = 0;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, y); y += lineHeight; lines += 1; line = words[i];
+            if (lines >= maxLines - 1) { line += '…'; break; }
+          } else line = test;
+        }
+        if (line) ctx.fillText(line, x, y);
+      };
+      wrap(target.title, 72, 260, w - 144, 70, 3);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '38px sans-serif';
+      wrap(target.body, 72, 500, w - 144, 56, 12);
+      ctx.fillStyle = '#64748b'; ctx.font = '24px sans-serif';
+      ctx.fillText(S('Carte générée par SciFlash', 'Card made by SciFlash'), 72, h - 80);
+      const name = 'sciflash-' + String(target.id || 'carte').replace(/[^a-z0-9-]/gi, '').slice(0, 24) + '.png';
+      if (!canvas.toBlob) { showToast(S('Image non disponible ici.', 'Image not available here.')); return; }
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        try {
+          const file = (typeof File === 'function') ? new File([blob], name, { type: 'image/png' }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: target.title }).catch(() => {});
+            return;
+          }
+        } catch (e) {}
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name; a.click();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        showToast(S('Image enregistrée.', 'Image saved.'));
+      }, 'image/png');
+    }
+
+    /* ---------- moteur de questions, sans IA ---------- */
+    function v5Pool() {
+      return getAllKnownCards().filter(c => c && c.id && c.title && c.body && String(c.body).length > 40);
+    }
+    function v5Question(card, pool, qIndex) {
+      const others = pool.filter(c => c.id !== card.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [card.title].concat(others.map(c => c.title)).sort(() => Math.random() - 0.5);
+      return {
+        q: String(card.body || '').slice(0, 300),
+        options: options,
+        correct: options.indexOf(card.title),
+        title: card.title,
+        card: card,
+        n: (qIndex || 0) + 1
+      };
+    }
+    function v5QuizRun(mode, presetCards) {
+      const pool = v5Pool();
+      const picked = presetCards && presetCards.length >= 5 ? presetCards.slice(0, 5) : pool.slice().sort(() => Math.random() - 0.5).slice(0, mode === 'duel' ? 10 : 5);
+      if (picked.length < 3) { showToast(S('Lis d’abord quelques cartes, ou installe un paquet.', 'Read a few cards first, or install a pack.')); return; }
+      const duel = mode === 'duel';
+      const survival = mode === 'survival';
+      const voice = mode === 'voice';
+      const total = survival ? picked.length : picked.length;
+      const st = { i: 0, score: 0, lives: 3, misses: 0, turn: 0, p: [0, 0], cards: picked, best: Number(v4Read(V5_BEST, 0)) || 0 };
+      v4Sheet(S(survival ? 'Mode survie' : duel ? 'Duel à deux' : voice ? 'Quiz mains libres' : 'Session guidée',
+        survival ? 'Survival mode' : duel ? 'Two-player duel' : voice ? 'Hands-free quiz' : 'Guided session'), (body, close) => {
+        let q = null;
+        const letters = ['A', 'B', 'C', 'D'];
+        const header = () => survival
+          ? S('Score ' + st.score + ' · vies ' + '❤'.repeat(Math.max(0, st.lives)), 'Score ' + st.score + ' · lives ' + '❤'.repeat(Math.max(0, st.lives)))
+          : duel ? S('Joueur 1 : ' + st.p[0] + ' · Joueur 2 : ' + st.p[1], 'Player 1: ' + st.p[0] + ' · Player 2: ' + st.p[1])
+          : S('Question ' + (st.i + 1) + ' / ' + total, 'Question ' + (st.i + 1) + ' / ' + total);
+        const render = () => {
+          if (st.i >= total || (survival && st.lives <= 0)) return finish();
+          const card = st.cards[st.i % st.cards.length];
+          q = v5Question(card, pool, st.i);
+          body.innerHTML = '<p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">' + sfxEscape(header()) + '</p>' +
+            (duel ? '<p class="text-[11px] font-bold text-amber-200">' + sfxEscape(S('Au tour du joueur ' + (st.turn + 1), 'Player ' + (st.turn + 1) + '’s turn')) + '</p>' : '') +
+            '<p class="text-[10.5px] text-slate-500">' + sfxEscape(S('Quel titre va avec ce texte ?', 'Which title goes with this text?')) + '</p>' +
+            '<p class="text-[12.5px] text-slate-100 leading-snug">' + sfxEscape(q.q) + '…</p>' +
+            '<div class="flex flex-col gap-1.5">' + q.options.map((opt, i) =>
+              '<button type="button" data-opt="' + i + '" class="text-left px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11.5px] font-semibold text-slate-200">' +
+              letters[i] + '. ' + sfxEscape(opt) + '</button>').join('') + '</div>' +
+            '<div id="v5-qz-fb" class="text-[11.5px] font-bold text-slate-400"></div>' +
+            (voice ? '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Écouter', 'Listen'), 'v5-qz-say', 'ghost') + v4Button(S('Répondre à la voix', 'Answer by voice'), 'v5-qz-mic', 'ghost') + '</div>' : '');
+          body.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => answer(Number(b.getAttribute('data-opt')))));
+          if (voice) {
+            const say = document.getElementById('v5-qz-say');
+            if (say) say.addEventListener('click', () => speakText(q.q + '. ' + q.options.map((o, i) => letters[i] + '. ' + o).join('. '), { mode: 'manual', rate: autoRead.rate }));
+            const mic = document.getElementById('v5-qz-mic');
+            if (mic) mic.addEventListener('click', () => v5VoiceAnswer(answer, letters));
+            speakText(q.q + '. ' + q.options.map((o, i) => letters[i] + '. ' + o).join('. '), { mode: 'manual', rate: autoRead.rate });
+          }
+        };
+        const answer = choice => {
+          const btns = body.querySelectorAll('[data-opt]');
+          btns.forEach(b => { b.disabled = true; const i = Number(b.getAttribute('data-opt'));
+            if (i === q.correct) b.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] font-semibold text-emerald-200';
+            else if (i === choice) b.className = 'text-left px-3 py-2 rounded-xl bg-rose-600/20 border border-rose-500/50 text-[11.5px] font-semibold text-rose-200'; });
+          const fb = document.getElementById('v5-qz-fb');
+          const right = choice === q.correct;
+          if (fb) fb.textContent = right ? S('Juste : ' + q.title, 'Right: ' + q.title) : S('La bonne réponse : ' + q.title, 'Correct answer: ' + q.title);
+          if (right) { st.score += 1; if (duel) st.p[st.turn] += 1; }
+          else if (survival) st.lives -= 1;
+          if (duel) st.turn = 1 - st.turn;
+          st.i += 1;
+          setTimeout(() => { if (document.getElementById('v4-sheet')) render(); }, 900);
+        };
+        const finish = () => {
+          if (survival && st.score > st.best) { st.best = st.score; v4Write(V5_BEST, st.best); }
+          let title, text;
+          if (survival) { title = S('Survie terminée', 'Survival over'); text = S('Score : ' + st.score + ' · meilleur : ' + st.best, 'Score: ' + st.score + ' · best: ' + st.best); }
+          else if (duel) { const win = st.p[0] === st.p[1] ? S('Égalité', 'Draw') : S('Joueur ' + (st.p[0] > st.p[1] ? 1 : 2) + ' gagne', 'Player ' + (st.p[0] > st.p[1] ? 1 : 2) + ' wins'); title = win; text = S('Joueur 1 : ' + st.p[0] + ' · Joueur 2 : ' + st.p[1], 'Player 1: ' + st.p[0] + ' · Player 2: ' + st.p[1]); }
+          else { title = S('Bilan', 'Summary'); text = S(st.score + ' / ' + total + ' justes.', st.score + ' / ' + total + ' correct.'); }
+          body.innerHTML = '<p class="text-[14px] font-extrabold text-white">' + sfxEscape(title) + '</p>' +
+            '<p class="text-[12.5px] text-cyan-200 font-bold">' + sfxEscape(text) + '</p>' +
+            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Rejouer', 'Play again'), 'v5-qz-again') + v4Button(S('Fermer', 'Close'), 'v5-qz-close', 'ghost') + '</div>';
+          const again = document.getElementById('v5-qz-again');
+          if (again) again.addEventListener('click', () => { close(); v5QuizRun(mode); });
+          const shut = document.getElementById('v5-qz-close');
+          if (shut) shut.addEventListener('click', close);
+          if (mode === 'guide') speakText(text, { mode: 'manual', rate: autoRead.rate });
+          logAdd('INFO', 'Quiz terminé', mode + ' · ' + st.score + '/' + total);
+        };
+        render();
+      });
+    }
+    function v5VoiceAnswer(answer, letters) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(S('La voix n’est pas disponible. Touche une réponse.', 'Voice is not available. Tap an answer.')); return; }
+      let rec = null;
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) return;
+      rec.lang = (typeof speechLang === 'function') ? speechLang() : 'fr-FR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast(S('Dis « A », « B », « C » ou « D ».', 'Say “A”, “B”, “C” or “D”.'));
+      rec.onresult = ev => {
+        const text = String((ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '').toLowerCase();
+        const idx = letters.findIndex((l, i) => text.indexOf(l.toLowerCase()) >= 0 || text.indexOf(String(i + 1)) >= 0);
+        if (idx >= 0) answer(idx);
+        else showToast(S('Réponse non comprise.', 'Answer not understood.'));
+      };
+      rec.onerror = () => showToast(S('Réponse non comprise.', 'Answer not understood.'));
+      try { rec.start(); } catch (e) {}
+    }
+    function v5GuideStart() {
+      const pool = v5Pool();
+      if (pool.length < 5) { showToast(S('Lis d’abord quelques cartes, ou installe un paquet.', 'Read a few cards first, or install a pack.')); return; }
+      const picked = pool.slice().sort(() => Math.random() - 0.5).slice(0, 5);
+      v4Sheet(S('Session guidée', 'Guided session'), (body, close) => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400">' + sfxEscape(S('1. Écoute 5 cartes. 2. Réponds à 5 questions. 3. Lis le bilan. Environ 15 minutes.', '1. Listen to 5 cards. 2. Answer 5 questions. 3. Read the summary. About 15 minutes.')) + '</p>' +
+          picked.map((c, i) => '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800 flex items-center justify-between gap-2">' +
+            '<p class="text-[11px] font-bold text-slate-100 leading-snug">' + sfxEscape(c.title) + '</p>' +
+            '<button type="button" data-say="' + i + '" class="px-2 py-1 rounded-lg bg-slate-800 text-cyan-300 text-[10px] font-bold">▸</button></div>').join('') +
+          v4Button(S('Passer aux questions', 'Go to questions'), 'v5-gd-go');
+        body.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => {
+          const c = picked[Number(b.getAttribute('data-say'))];
+          if (c) speakText([c.title, c.body].filter(Boolean).join('. '), { mode: 'manual', rate: autoRead.rate });
+        }));
+        const go = document.getElementById('v5-gd-go');
+        if (go) go.addEventListener('click', () => { close(); v5QuizRun('guide', picked); });
+      });
+    }
+
+    /* ---------- 13. bulletin d’examen ---------- */
+    function v5ExamRecord() {
+      const total = (sfxExam.answers || []).length;
+      if (!total) return;
+      const list = v4Read(V5_EXAMS, []);
+      list.push({ t: Date.now(), score: sfxExam.score, total: total, wrong: (sfxExam.answers || []).filter(a => !a.right).map(a => String(a.question || '').slice(0, 120)).slice(0, 5) });
+      v4Write(V5_EXAMS, (Array.isArray(list) ? list : []).slice(-20));
+    }
+    function v5SheetBulletin() {
+      v4Sheet(S('Bulletin', 'Report'), body => {
+        const list = (v4Read(V5_EXAMS, []) || []).slice(-10).reverse();
+        const misses = v4MissMap();
+        const worst = Object.keys(misses).sort((a, b) => Number(misses[b]) - Number(misses[a])).slice(0, 3);
+        const cards = getAllKnownCards();
+        const avg = list.length ? list.reduce((s, e) => s + e.score / Math.max(1, e.total), 0) / list.length : 0;
+        const advice = [];
+        if (!list.length) advice.push(S('Fais un examen pour remplir le bulletin.', 'Take an exam to fill the report.'));
+        if (list.length && avg < 0.5) advice.push(S('Relis les cartes à voix lente avant l’examen.', 'Read cards slowly before the exam.'));
+        if (list.length && avg >= 0.5 && avg < 0.8) advice.push(S('Refais les cartes ratées, puis un examen court.', 'Redo missed cards, then a short exam.'));
+        if (avg >= 0.8) advice.push(S('Bon niveau : passe à un examen de 20 questions.', 'Good level: try a 20-question exam.'));
+        if (worst.length) advice.push(S('Cartes les plus ratées : relis-les ce soir.', 'Most missed cards: read them tonight.'));
+        body.innerHTML = '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(S('Moyenne des examens', 'Exam average')) + '</p>' +
+          '<p class="text-2xl font-extrabold text-cyan-300">' + (list.length ? (Math.round(avg * 200) / 10) : '—') + ' / 20</p>' +
+          '<div class="flex flex-col gap-1">' + (list.length ? list.map(e =>
+            '<div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-[#0b0f19] border border-slate-800">' +
+            '<span class="text-[10.5px] text-slate-400">' + new Date(e.t).toLocaleDateString() + '</span>' +
+            '<span class="text-[11px] font-bold text-slate-200">' + e.score + ' / ' + e.total + ' · ' + (Math.round((e.score / Math.max(1, e.total)) * 200) / 10) + '/20</span></div>').join('')
+            : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucun examen enregistré.', 'No exam recorded.')) + '</p>') + '</div>' +
+          v4Section(S('Conseils', 'Advice'), advice.map(a => '<p class="text-[11px] text-slate-300 leading-snug mb-1">• ' + sfxEscape(a) + '</p>').join('')) +
+          (worst.length ? v4Section(S('À revoir en priorité', 'Review first'), worst.map((id, i) => {
+            const c = cards.filter(x => x.id === id)[0];
+            return '<p class="text-[11px] text-rose-200 leading-snug mb-1">' + (i + 1) + '. ' + sfxEscape(c ? c.title : id) + ' · ' + (Number(misses[id]) || 0) + '×</p>';
+          }).join('')) : '');
+      });
+    }
+
+    /* ---------- panneau 2 et démarrage ---------- */
+    function v5InjectPanel2() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v5-panel2')) return false;
+      const html = '<div id="v5-panel2" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('S’entraîner', 'Train')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v5b="survival" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-rose-200">' + sfxEscape(S('Survie', 'Survival')) + '</button>' +
+        '<button type="button" data-v5b="duel" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Duel', 'Duel')) + '</button>' +
+        '<button type="button" data-v5b="voice" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Mains libres', 'Hands-free')) + '</button>' +
+        '<button type="button" data-v5b="guide" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Session 15 min', '15-min session')) + '</button>' +
+        '<button type="button" data-v5b="bulletin" class="col-span-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-sky-200">' + sfxEscape(S('Bulletin d’examen', 'Exam report')) + '</button></div>' +
+        '<p class="text-sm font-bold text-white mt-1">' + sfxEscape(S('Contenu', 'Content')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v5b="packs" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-lime-200">' + sfxEscape(S('Paquets prêts', 'Ready packs')) + '</button>' +
+        '<button type="button" data-v5b="manual" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200">' + sfxEscape(S('Nouvelle carte', 'New card')) + '</button>' +
+        '<button type="button" data-v5b="search" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Recherche', 'Search')) + '</button>' +
+        '<button type="button" data-v5b="image" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-orange-200">' + sfxEscape(S('Carte en image', 'Card as image')) + '</button></div></div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v5-panel2');
+      if (panel) panel.addEventListener('click', ev => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-v5b]') : null;
+        if (!btn) return;
+        const act = btn.getAttribute('data-v5b');
+        if (act === 'survival') v5QuizRun('survival');
+        else if (act === 'duel') v5QuizRun('duel');
+        else if (act === 'voice') v5QuizRun('voice');
+        else if (act === 'guide') v5GuideStart();
+        else if (act === 'bulletin') v5SheetBulletin();
+        else if (act === 'packs') v5SheetPacks();
+        else if (act === 'manual') v5ManualCard();
+        else if (act === 'search') v5SheetSearch();
+        else if (act === 'image') v5CardImage();
+      });
+      return true;
     }
 
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
