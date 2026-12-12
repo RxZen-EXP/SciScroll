@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="72d580ae971060e1a8c1ea85f8b9ea379ab13203b838c8bd4ebc2c15f158a745">
+  <meta name="app-build" content="dfd55df4d5266af03d649598494b9f9368deda1773b4ed724de57e71a45811d2">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,8 +1668,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.17.0';
-    const APP_UPDATED = '2026-12-11';
+    const APP_VERSION = '2.18.0';
+    const APP_UPDATED = '2026-12-12';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.18.0', d: '2026-12-12', k: 'clAll' },
       { v: '2.17.0', d: '2026-12-11', k: 'clQuick' },
       { v: '2.16.0', d: '2026-12-11', k: 'clSpeed' },
       { v: '2.15.0', d: '2026-12-11', k: 'clReferer' },
@@ -2447,6 +2448,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clAll: 'Le grand lot : vitesses 0,75× et 2×, titre puis corps, minuterie de sommeil, réécoute hors ligne, reprise de la file à la phrase, phrases gardées. Réglages de révision et d’examen, tags, dossiers, niveaux, tri, PDF, notes et questions cherchables. Calculs, glossaire, formules, frise, parcours, stats, défi, badges, profils, diagnostic, versions et mode avion.',
         clSpeed: 'Écoute plus fluide : la phrase suivante se charge pendant la lecture. Pause et reprise sans perdre le fil, bouton arrêt à part, 5 audios gardés en mémoire. Écoute continue, taille du texte, révision des erreurs, fiche de synthèse et reprise de la dernière carte.',
         clReferer: 'Voix en ligne réparée : la page n’envoie plus de referer. Google refusait l’audio (page 404) à cause de lui, d’où le message « injoignable ». Le journal note maintenant le code d’erreur de l’audio.',
         clOnline: 'Voix en ligne : la WebView ne voit aucune voix du téléphone, donc la phrase arrive en audio depuis Internet, découpée par phrase, au même débit. Plus de message « aucune voix » et la lecture automatique s’active.',
@@ -2505,6 +2507,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clAll: 'The big batch: 0.75× and 2× speeds, title then body, sleep timer, offline replay, queue resume at the phrase, saved phrases. Review and exam settings, tags, folders, levels, sorting, PDF, searchable notes and questions. Calculators, glossary, formulas, timeline, trail, stats, challenge, badges, profiles, diagnostics, versions and airplane mode.',
         clSpeed: 'Smoother listening: the next sentence loads while the current one plays. Pause and resume without losing the place, a separate stop button, 5 audios kept in memory. Continuous listening, text size, mistake review, summary sheet and last-card resume.',
         clReferer: 'Online voice fixed: the page no longer sends a referer. Google refused the audio (404 page) because of it, hence the “unreachable” message. The log now records the audio error code.',
         clOnline: 'Online voice: the WebView sees no phone voice, so each sentence arrives as audio from the Internet, split by sentence, at the same speed. No more “no voice” message, and auto-read can be turned on.',
@@ -3388,11 +3391,13 @@
       const stored = entry && entry.id ? V2.srs[entry.id] : null;
       if (stored) {
         if (known) {
-          stored.box = Math.min((Number(stored.box) || 0) + 1, V2_BOX_DAYS.length - 1);
-          stored.due = Date.now() + V2_BOX_DAYS[stored.box] * 86400000;
+          const boxDays = (typeof v4BoxDays === 'function') ? v4BoxDays() : V2_BOX_DAYS;
+          stored.box = Math.min((Number(stored.box) || 0) + 1, boxDays.length - 1);
+          stored.due = Date.now() + boxDays[stored.box] * 86400000;
         } else {
           stored.box = 0;
           stored.due = Date.now() + 8 * 3600000;
+          if (typeof v4NoteMiss === 'function' && entry && entry.id) v4NoteMiss(entry.id);
         }
         stored.seen = (Number(stored.seen) || 0) + 1;
         v2Write(V2_KEYS.SRS, V2.srs);
@@ -3809,7 +3814,7 @@
         category: card.category, tag: card.tag || '', sources: card.sources || [],
         verification: card.verification || null, verifyNotes: card.verifyNotes || null
       };
-      V2.offline = [snapshot].concat(V2.offline.filter(c => c.id !== card.id)).slice(0, 24);
+      V2.offline = [snapshot].concat(V2.offline.filter(c => c.id !== card.id)).slice(0, (typeof v4OfflineCap === 'function' ? v4OfflineCap() : 24));
       v2Write(V2_KEYS.OFFLINE, V2.offline);
     }
     function v2OfflineFallback() {
@@ -4799,7 +4804,7 @@
         try { el.currentTime = 0; } catch (e) {}
         // Le débit se règle sur l’audio ; la hauteur de la voix ne bouge pas.
         try {
-          el.playbackRate = Math.min(2, Math.max(1, onlineVoice.rate));
+          el.playbackRate = Math.min(2, Math.max(0.5, onlineVoice.rate));
           el.preservesPitch = true;
         } catch (e) {}
         let done = false;
@@ -5238,6 +5243,7 @@
     }
     function toggleCardSpeech() {
       if (!speechSupported()) { showToast(t('listenUnsupported')); return; }
+      if (typeof v4ReadWithPause === 'function' && v4ReadWithPause()) return;
       // Voix en ligne : le premier appui met en pause, le second reprend.
       if (onlineVoice.el) {
         if (onlineVoice.paused) { onlineVoiceResume(); return; }
@@ -6514,6 +6520,9 @@
     }
 
     async function drawNextCard(direction = 'next') {
+      if (typeof v4OfflineOnly === 'function' && v4OfflineOnly() && typeof v4OfflineNext === 'function') {
+        if (v4OfflineNext()) { logAdd('AUTO', 'Mode avion', 'carte enregistrée'); return; }
+      }
       if (state.isGenerating) return;
       stopSpeech();
 
@@ -6638,6 +6647,7 @@
       // Une nouvelle carte se lit depuis le haut, même si l’ancienne était longue
       window.scrollTo({ top: 0, behavior: 'smooth' });
       autoReadNow(500);
+      if (typeof v4OnCard === 'function') { try { v4OnCard(card); } catch (e) {} }
     }
 
     // Met à jour les libellés de la carte affichée quand on change de langue.
@@ -12739,7 +12749,10 @@
         S('Rappel quotidien, état de l’appli, gestion du stockage.', 'Daily reminder, app status, storage control.'),
         S('Mode examen chronométré, graphes 30 jours, badges.', 'Timed exam mode, 30-day charts, badges.'),
         S('Thème clair, recherche unique, dictée, langue de lecture.', 'Light theme, one search, dictation, reading language.'),
-        S('Journal : filtre, aperçu, effacement, envoi automatique.', 'Log: filter, preview, clear, automatic send.')
+        S('Journal : filtre, aperçu, effacement, envoi automatique.', 'Log: filter, preview, clear, automatic send.'),
+        S('Vitesses 0,75× et 2×, minuterie de sommeil, réécoute hors ligne, reprise à la phrase.', '0.75× and 2× speeds, sleep timer, offline replay, resume at the phrase.'),
+        S('Tags, dossiers, niveaux, tri, PDF, notes et questions cherchables.', 'Tags, folders, levels, sorting, PDF, searchable notes and questions.'),
+        S('Calculs, glossaire, formules, frise, parcours, stats, défi, profils, diagnostic, mode avion.', 'Calculators, glossary, formulas, timeline, trail, stats, challenge, profiles, diagnostics, airplane mode.')
       ];
       host.innerHTML = '<div class="w-full max-w-md bg-[#131a2a] border border-slate-700 rounded-3xl p-5">' +
         '<p class="text-base font-extrabold text-white mb-0.5">' + sfxEscape(t('sfxWhatsNew')) + ' · V ' + sfxEscape(APP_VERSION) + '</p>' +
@@ -12774,6 +12787,7 @@
     }
     function sfxExamStart() {
       sfxExam.on = true; sfxExam.index = 0; sfxExam.score = 0; sfxExam.answers = []; sfxExam.quiz = null;
+      sfxExam.total = (typeof v4ExamTotal === 'function') ? v4ExamTotal() : 10;
       sfxExamNext();
     }
     function sfxExamHeader() {
@@ -12785,7 +12799,7 @@
       sfxExam.busy = true;
       sfxExamHeader();
       sfxEl('sfx-exam-body').innerHTML = '<p class="text-[12px] text-cyan-300">' + sfxEscape(t('sfxExamLoading')) + '</p>';
-      generateUniqueQuizViaGemini('Tout').then(quiz => {
+      generateUniqueQuizViaGemini((typeof v4ExamDomain === 'function') ? v4ExamDomain() : 'Tout').then(quiz => {
         if (!sfxExam.on) return;
         sfxExam.quiz = quiz;
         sfxExam.busy = false;
@@ -12802,10 +12816,10 @@
     function sfxExamShow() {
       const quiz = sfxExam.quiz;
       if (!quiz) return;
-      sfxExam.left = 45;
+      sfxExam.left = (typeof v4ExamSeconds === 'function') ? v4ExamSeconds() : 45;
       const letters = ['A', 'B', 'C', 'D'];
       sfxEl('sfx-exam-body').innerHTML = '<p class="text-[13px] font-bold text-white leading-snug">' + sfxEscape(quiz.question) + '</p>' +
-        '<p id="sfx-exam-clock" class="text-[11px] font-bold text-amber-300 mt-1">45 s</p>' +
+        '<p id="sfx-exam-clock" class="text-[11px] font-bold text-amber-300 mt-1">' + sfxExam.left + ' s</p>' +
         '<div class="mt-2 flex flex-col gap-1.5">' + quiz.options.map((opt, i) =>
           '<button type="button" data-opt="' + i + '" class="sfx-exam-opt text-left px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11.5px] text-slate-200 font-semibold transition">' +
           letters[i] + '. ' + sfxEscape(opt) + '</button>').join('') + '</div>';
@@ -12844,7 +12858,8 @@
       sfxExam.on = false;
       if (sfxExam.timer) { clearInterval(sfxExam.timer); sfxExam.timer = null; }
       const total = sfxExam.answers.length;
-      sfxEl('sfx-exam-score').textContent = t('sfxExamScore', { score: sfxExam.score, total: total });
+      sfxEl('sfx-exam-score').textContent = t('sfxExamScore', { score: sfxExam.score, total: total }) +
+        ' · ' + (Math.round((sfxExam.score / Math.max(1, total)) * 200) / 10) + '/20';
       sfxEl('sfx-exam-body').innerHTML = '<div class="flex flex-col gap-1.5">' + sfxExam.answers.map((a, i) =>
         '<div class="px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800">' +
         '<p class="text-[11px] font-bold ' + (a.right ? 'text-emerald-300' : 'text-rose-300') + '">' + (a.right ? '✓' : '✕') + ' ' + sfxEscape((i + 1) + '. ' + a.question) + '</p>' +
@@ -13340,6 +13355,7 @@
       const next = sfxEl('sfx-nextday');
       if (next) { next.title = t('sfxNextDay'); next.setAttribute('aria-label', t('sfxNextDay')); }
       if (typeof applyStaticI18n === 'function') applyStaticI18n();
+      if (typeof v4RefreshTexts === 'function') v4RefreshTexts();
     }
     function sfxInit() {
       try { sfxInjectSettings(); } catch (e) {}
@@ -13656,12 +13672,19 @@
     const v3Express = { on: false, queue: [], index: 0 };
     function v3ExpressQueue() {
       const due = v2DueCards().slice()
-        .sort((a, b) => Number(a.due) - Number(b.due))
+        .sort((a, b) => {
+          const ma = (typeof v4MissCount === 'function') ? v4MissCount(a && a.card && a.card.id) : 0;
+          const mb = (typeof v4MissCount === 'function') ? v4MissCount(b && b.card && b.card.id) : 0;
+          if (mb !== ma) return mb - ma;
+          return Number(a.due) - Number(b.due);
+        })
         .map(entry => entry && entry.card)
         .filter(Boolean);
       const errors = v3Errors().map(e => e.card).filter(Boolean).reverse();
-      const cards = v3UniqueCards(due, 5).concat(v3UniqueCards(errors, 3));
-      if (cards.length) return v3UniqueCards(cards, 8);
+      const max = (typeof v4ReviewCount === 'function') ? v4ReviewCount() : 8;
+      const inDomain = due.filter(c => (typeof v4ReviewDomainFilter === 'function') ? v4ReviewDomainFilter(c) : true);
+      const cards = v3UniqueCards(inDomain, max).concat(v3UniqueCards(errors, Math.min(3, max)));
+      if (cards.length) return v3UniqueCards(cards, max);
       // Rien à revoir : les dernières cartes vues font une bonne révision.
       return v3UniqueCards(V2.offline, 5);
     }
@@ -13776,7 +13799,7 @@
       const list = v3Queue();
       if (!list.length) { showToast(S('La file est vide.', 'The queue is empty.')); return; }
       v3QueuePlaying = true;
-      v3QueueIndex = 0;
+      v3QueueIndex = (typeof v4QueueResumeIndex === 'function') ? v4QueueResumeIndex(v3Queue()) : 0;
       v3QueueStep();
     }
     function v3QueueStop() {
@@ -13805,11 +13828,1768 @@
       renderCard(card, 'next');
       v3QueueRender();
       v3ContinueArmed = true;
-      const text = [card.title, card.body, card.deep].filter(Boolean).join('. ');
+      let text = [card.title, card.body, card.deep].filter(Boolean).join('. ');
+      const startAt = (typeof v4QueuePhraseFor === 'function') ? v4QueuePhraseFor(card.id) : 0;
+      if (startAt && typeof v4TextFromPhrase === 'function') text = v4TextFromPhrase(text, startAt);
       setTimeout(() => {
         if (!v3QueuePlaying) return;
         if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) v3ContinueArmed = false;
       }, 450);
+    }
+
+    /* ===================== v2.18 : le grand lot (50 ajouts) =====================
+       Tout est regroupé ici : réglages, lecture, révision, fiches, suivi et maintenance.
+       Les données vivent dans des clés séparées pour qu'une sauvegarde ne perde rien. */
+    const V4 = {
+      CFG: 'sciscroll_v4_settings_v1',
+      TAGS: 'sciscroll_v4_tags_v1',
+      FOLDERS: 'sciscroll_v4_folders_v1',
+      LEVELS: 'sciscroll_v4_levels_v1',
+      PHRASES: 'sciscroll_v4_phrases_v1',
+      OPENS: 'sciscroll_v4_opens_v1',
+      QUEUEPOS: 'sciscroll_v4_queuepos_v1',
+      LISTEN: 'sciscroll_v4_listen_v1',
+      LASTFAV: 'sciscroll_v4_lastfav_v1',
+      GOALNOTICE: 'sciscroll_v4_goalnotice_v1',
+      PROFILES: 'sciscroll_profiles_v1',
+      KEEPALL: 'sciscroll_v4_keepall_v1',
+      CACHE: 'sciscroll-voice-v1'
+    };
+    const V4_DEFAULTS = {
+      rate: 1.25,
+      pauseParts: false,
+      sleepMin: 0,
+      reviewCount: 8,
+      reviewDomain: 'Tout',
+      examCount: 10,
+      examSec: 45,
+      examDomain: 'Tout',
+      boxScale: 1,
+      oneHand: false,
+      loose: false,
+      pureDark: false,
+      haptics: false,
+      swipe: true,
+      offlineOnly: false,
+      autoBackup: true,
+      goalAlert: true,
+      voiceName: ''
+    };
+    function v4Read(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw == null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+    }
+    function v4Write(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+    function v4LoadCfg() {
+      const raw = v4Read(V4.CFG, {});
+      const cfg = {};
+      Object.keys(V4_DEFAULTS).forEach(k => { cfg[k] = (raw && raw[k] !== undefined) ? raw[k] : V4_DEFAULTS[k]; });
+      return cfg;
+    }
+    let v4cfg = v4LoadCfg();
+    function v4SaveCfg() { v4Write(V4.CFG, v4cfg); }
+    function v4Set(key, value, quiet) {
+      v4cfg[key] = value;
+      v4SaveCfg();
+      try { v4ApplyEverything(); } catch (e) {}
+      if (!quiet) logAdd('CLIC', 'Réglage v2.18', key + ' = ' + String(value));
+    }
+
+    /* ---------- vitesses 0,75× et 2× ---------- */
+    [0.75, 2].forEach(r => { if (SPEECH_RATES.indexOf(r) < 0) SPEECH_RATES.push(r); });
+    SPEECH_RATES.sort((a, b) => a - b);
+    function v4AddRateOptions() {
+      const sel = document.getElementById('autoread-rate');
+      if (!sel) return;
+      SPEECH_RATES.forEach(r => {
+        if (!sel.querySelector('option[value="' + r + '"]')) {
+          const opt = document.createElement('option');
+          opt.value = String(r);
+          opt.textContent = String(r).replace('.', ',') + '×';
+          sel.appendChild(opt);
+        }
+      });
+      sel.value = String(autoRead.rate);
+    }
+    function v4SetRate(rate) {
+      const n = Number(rate);
+      autoRead.rate = SPEECH_RATES.indexOf(n) >= 0 ? n : DEFAULT_RATE;
+      saveAutoReadPrefs();
+      v4cfg.rate = autoRead.rate;
+      v4SaveCfg();
+      const sel = document.getElementById('autoread-rate');
+      if (sel) sel.value = String(autoRead.rate);
+      v4RefreshSettings();
+      showToast(S('Vitesse ' + String(autoRead.rate).replace('.', ',') + '×', 'Speed ' + String(autoRead.rate).replace('.', ',') + 'x'));
+      logAdd('CLIC', 'Vitesse de lecture', String(autoRead.rate));
+    }
+
+    /* ---------- lecture en deux temps : titre, pause, corps ---------- */
+    let v4Series = { on: false, ticket: 0 };
+    function v4SpeakSeries(parts, continueAfter) {
+      v4Series.on = true;
+      const ticket = ++v4Series.ticket;
+      const step = i => {
+        if (!v4Series.on || ticket !== v4Series.ticket) return;
+        if (i >= parts.length) { v4Series.on = false; if (continueAfter) v3ContinueArmed = true; return; }
+        v3ContinueArmed = (i === parts.length - 1) && !!continueAfter;
+        if (!speakText(parts[i], { mode: 'manual', rate: autoRead.rate })) { v4Series.on = false; return; }
+        const wait = () => {
+          if (!v4Series.on || ticket !== v4Series.ticket) return;
+          if (onlineVoice.paused) { setTimeout(wait, 400); return; }
+          if (speech.on) { setTimeout(wait, 400); return; }
+          step(i + 1);
+        };
+        setTimeout(wait, 600);
+      };
+      step(0);
+    }
+    function v4StopSeries() { v4Series.on = false; v4Series.ticket += 1; }
+    // Appelée par le bouton « Écouter » : vrai quand le mode deux temps a pris la main.
+    function v4ReadWithPause() {
+      if (!v4cfg.pauseParts) return false;
+      if (!speechSupported()) { showToast(t('listenUnsupported')); return true; }
+      if (v4Series.on || speech.on) { v4StopSeries(); stopCardSpeech(); return true; }
+      const card = state.currentCard;
+      if (!card) return true;
+      const parts = [card.title, card.body].filter(Boolean);
+      if (!parts.length) return true;
+      v4SpeakSeries(parts, true);
+      logAdd('CLIC', 'Voix', 'titre puis corps');
+      return true;
+    }
+
+    /* ---------- minuterie de sommeil ---------- */
+    let v4Sleep = { end: 0, timer: null, tick: null };
+    function v4SleepLeft() { return v4Sleep.end > Date.now() ? Math.ceil((v4Sleep.end - Date.now()) / 60000) : 0; }
+    function v4SleepStop(quiet) {
+      v4Sleep.end = 0;
+      if (v4Sleep.timer) { clearTimeout(v4Sleep.timer); v4Sleep.timer = null; }
+      if (v4Sleep.tick) { clearInterval(v4Sleep.tick); v4Sleep.tick = null; }
+      if (!quiet) { stopSpeech(); showToast(S('Minuterie finie : lecture arrêtée.', 'Timer done: reading stopped.')); }
+      v4RefreshSettings();
+    }
+    function v4SleepSet(min) {
+      v4cfg.sleepMin = Number(min) || 0;
+      v4SaveCfg();
+      v4SleepStop(true);
+      if (v4cfg.sleepMin > 0) {
+        v4Sleep.end = Date.now() + v4cfg.sleepMin * 60000;
+        v4Sleep.timer = setTimeout(() => v4SleepStop(false), v4cfg.sleepMin * 60000);
+        v4Sleep.tick = setInterval(() => v4RefreshSettings(), 20000);
+        showToast(S('Arrêt de la lecture dans ' + v4cfg.sleepMin + ' min.', 'Reading stops in ' + v4cfg.sleepMin + ' min.'));
+      }
+      v4RefreshSettings();
+      logAdd('CLIC', 'Minuterie', String(v4cfg.sleepMin));
+    }
+
+    /* ---------- temps d’écoute ---------- */
+    function v4ListenData() {
+      const raw = v4Read(V4.LISTEN, {});
+      return raw && typeof raw === 'object' ? raw : {};
+    }
+    function v4ListenAdd(sec) {
+      const data = v4ListenData();
+      const day = (typeof dayStamp === 'function') ? dayStamp() : new Date().toISOString().slice(0, 10);
+      data[day] = (Number(data[day]) || 0) + sec;
+      const keys = Object.keys(data).sort();
+      if (keys.length > 120) keys.slice(0, keys.length - 120).forEach(k => { delete data[k]; });
+      v4Write(V4.LISTEN, data);
+    }
+
+    /* ---------- phrase en cours, phrases gardées ---------- */
+    function v4Phrases() {
+      const raw = v4Read(V4.PHRASES, []);
+      return Array.isArray(raw) ? raw.filter(x => x && x.text) : [];
+    }
+    function v4CurrentPhrase() {
+      const card = state.currentCard;
+      if (!card) return '';
+      const text = autoReadText() || [card.title, card.body].filter(Boolean).join('. ');
+      const chunks = speechChunks(text, 180);
+      if (!chunks.length) return String(card.title || '');
+      const i = Number(onlineVoice.current);
+      const at = (speech.on && i >= 0 && i < chunks.length) ? i : 0;
+      return chunks[at];
+    }
+    function v4KeepPhrase(text) {
+      const card = state.currentCard;
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!card || !clean) { showToast(S('Rien à garder pour le moment.', 'Nothing to keep yet.')); return; }
+      const list = v4Phrases().filter(p => p.text !== clean);
+      list.unshift({ cardId: card.id, title: card.title || '', text: clean.slice(0, 300), ts: Date.now() });
+      v4Write(V4.PHRASES, list.slice(0, 200));
+      showToast(S('Phrase gardée.', 'Phrase saved.'));
+      logAdd('CLIC', 'Phrase gardée', clean.slice(0, 80));
+    }
+
+    /* ---------- file d’écoute : reprise à la phrase ---------- */
+    function v4QueuePos() {
+      const raw = v4Read(V4.QUEUEPOS, null);
+      return raw && typeof raw === 'object' ? raw : null;
+    }
+    function v4QueueResumeIndex(list) {
+      const pos = v4QueuePos();
+      if (!pos || !Array.isArray(list) || !list.length) return 0;
+      const i = list.findIndex(c => c && c.id === pos.cardId);
+      return i >= 0 ? i : 0;
+    }
+    function v4QueuePhraseFor(cardId) {
+      const pos = v4QueuePos();
+      return (pos && pos.cardId === cardId) ? Math.max(0, Number(pos.phrase) || 0) : 0;
+    }
+    function v4TextFromPhrase(text, index) {
+      const chunks = speechChunks(text, 180);
+      if (!chunks.length || index <= 0) return text;
+      return chunks.slice(Math.min(index, chunks.length - 1)).join(' ') || text;
+    }
+    let v4QueueTrack = null;
+    function v4StartQueueTrack() {
+      if (v4QueueTrack) return;
+      v4QueueTrack = setInterval(() => {
+        if (typeof v3QueuePlaying === 'undefined' || !v3QueuePlaying) return;
+        const list = v3Queue();
+        const card = list[Math.max(0, v3QueueIndex - 1)];
+        if (!card) return;
+        v4Write(V4.QUEUEPOS, { cardId: card.id, phrase: Number(onlineVoice.current) || 0, ts: Date.now() });
+      }, 2000);
+    }
+
+    /* ---------- cache de la voix pour la réécoute hors ligne ---------- */
+    let v4OfflinePlayer = { audio: null, on: false, ticket: 0 };
+    function v4VoiceCacheOk() { return typeof caches !== 'undefined' && !!caches.open; }
+    async function v4CacheCardVoice(card) {
+      if (!card || !v4VoiceCacheOk()) return 0;
+      const text = [card.title, card.body].filter(Boolean).join('. ');
+      const chunks = speechChunks(text, 180).slice(0, 40);
+      if (!chunks.length) return 0;
+      let added = 0;
+      try {
+        const cache = await caches.open(V4.CACHE);
+        for (let i = 0; i < chunks.length; i++) {
+          const url = onlineVoiceUrl(chunks[i], ONLINE_VOICE_HOSTS[0]);
+          const hit = await cache.match(url);
+          if (hit) continue;
+          try {
+            const res = await fetch(url, { referrerPolicy: 'no-referrer' });
+            if (res && res.ok) { await cache.put(url, res.clone()); added++; }
+          } catch (e) {}
+        }
+      } catch (e) { return 0; }
+      return added;
+    }
+    function v4StopOffline() {
+      v4OfflinePlayer.on = false;
+      v4OfflinePlayer.ticket += 1;
+      const el = v4OfflinePlayer.audio;
+      v4OfflinePlayer.audio = null;
+      if (el) { try { el.pause(); el.removeAttribute('src'); } catch (e) {} }
+    }
+    async function v4PlayCached(card) {
+      if (!card) return;
+      if (!v4VoiceCacheOk()) { showToast(S('Réécoute hors ligne non disponible ici.', 'Offline replay not available here.')); return; }
+      const text = [card.title, card.body].filter(Boolean).join('. ');
+      const chunks = speechChunks(text, 180).slice(0, 40);
+      let cache = null;
+      try { cache = await caches.open(V4.CACHE); } catch (e) { return; }
+      const blobs = [];
+      for (let i = 0; i < chunks.length; i++) {
+        const hit = await cache.match(onlineVoiceUrl(chunks[i], ONLINE_VOICE_HOSTS[0]));
+        if (hit) { try { blobs.push(await hit.blob()); } catch (e) {} }
+      }
+      if (!blobs.length) { showToast(S('Aucune phrase enregistrée. Touche d’abord « Télécharger la voix ».', 'No saved phrase. Tap “Download voice” first.')); return; }
+      stopSpeech();
+      v4StopOffline();
+      v4OfflinePlayer.on = true;
+      const ticket = ++v4OfflinePlayer.ticket;
+      let i = 0;
+      const next = () => {
+        if (!v4OfflinePlayer.on || ticket !== v4OfflinePlayer.ticket) return;
+        if (i >= blobs.length) { v4StopOffline(); showToast(S('Fin de la réécoute.', 'Replay done.')); return; }
+        const url = URL.createObjectURL(blobs[i++]);
+        const el = new Audio(url);
+        v4OfflinePlayer.audio = el;
+        el.addEventListener('ended', () => { URL.revokeObjectURL(url); next(); });
+        el.addEventListener('error', () => { URL.revokeObjectURL(url); next(); });
+        try { el.play().catch(() => next()); } catch (e) { next(); }
+      };
+      next();
+      logAdd('CLIC', 'Réécoute hors ligne', card.title || '');
+    }
+
+    /* ---------- stocks de cartes : tags, dossiers, niveau ---------- */
+    const V4_LEVELS = [
+      { id: 'college', label: S('Collège', 'Middle school'), cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
+      { id: 'lycee', label: S('Lycée', 'High school'), cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40' },
+      { id: 'prepa', label: S('Prépa', 'Advanced'), cls: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40' }
+    ];
+    function v4TagsMap() { const raw = v4Read(V4.TAGS, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v4FoldersMap() { const raw = v4Read(V4.FOLDERS, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v4LevelsMap() { const raw = v4Read(V4.LEVELS, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v4OpensMap() { const raw = v4Read(V4.OPENS, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v4CardTags(id) { const list = v4TagsMap()[id]; return Array.isArray(list) ? list.filter(Boolean) : []; }
+    function v4SetCardTags(id, tags) {
+      if (!id) return;
+      const map = v4TagsMap();
+      const clean = (Array.isArray(tags) ? tags : []).map(x => String(x).trim().replace(/^#/, '')).filter(Boolean).slice(0, 8);
+      if (clean.length) map[id] = clean; else delete map[id];
+      v4Write(V4.TAGS, map);
+    }
+    function v4CardLevel(id) { return v4LevelsMap()[id] || ''; }
+    function v4CardFolder(id) { return v4FoldersMap()[id] || ''; }
+    function v4LevelChip(level) {
+      const found = V4_LEVELS.filter(l => l.id === level)[0];
+      return found ? '<span class="px-1.5 py-0.5 rounded border text-[9.5px] font-bold ' + found.cls + '">' + sfxEscape(found.label) + '</span>' : '';
+    }
+
+    /* ---------- ce qui s’affiche sous la carte ---------- */
+    function v4OnCard(card) {
+      if (!card) return;
+      const opens = v4OpensMap();
+      opens[card.id] = (Number(opens[card.id]) || 0) + 1;
+      v4Write(V4.OPENS, opens);
+      const box = document.getElementById('v4-card-meta');
+      if (!box) return;
+      const tags = v4CardTags(card.id);
+      const folder = v4CardFolder(card.id);
+      const level = v4CardLevel(card.id);
+      const chips = [];
+      if (level) chips.push(v4LevelChip(level));
+      tags.forEach(tag => chips.push('<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[9.5px] font-bold text-amber-200">#' + sfxEscape(tag) + '</span>'));
+      if (folder) chips.push('<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[9.5px] font-bold text-cyan-200">📁 ' + sfxEscape(folder) + '</span>');
+      const miss = v4MissCount(card.id);
+      if (miss >= 3) chips.push('<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-[9.5px] font-bold text-rose-200">⚠ ' + miss + '</span>');
+      box.innerHTML = chips.join(' ');
+      box.classList.toggle('hidden', !chips.length);
+    }
+
+    /* ---------- feuille modale commune ---------- */
+    function v4CloseSheet() {
+      const host = document.getElementById('v4-sheet');
+      if (host) { try { host.remove(); } catch (e) {} }
+    }
+    function v4Sheet(title, build) {
+      v4CloseSheet();
+      const host = document.createElement('div');
+      host.id = 'v4-sheet';
+      host.className = 'fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3';
+      host.innerHTML = '<div class="w-full max-w-lg bg-[#131a2a] border border-slate-700 rounded-3xl p-4 max-h-[88vh] overflow-y-auto">' +
+        '<div class="flex items-center justify-between gap-2 mb-2"><p class="text-sm font-extrabold text-white">' + sfxEscape(title) + '</p>' +
+        '<button id="v4-sheet-close" type="button" class="p-2 rounded-xl bg-slate-800 text-slate-300" aria-label="' + sfxEscape(S('Fermer', 'Close')) + '">✕</button></div>' +
+        '<div id="v4-sheet-body" class="flex flex-col gap-2"></div></div>';
+      document.body.appendChild(host);
+      const close = () => v4CloseSheet();
+      host.addEventListener('click', ev => { if (ev.target === host) close(); });
+      const btn = document.getElementById('v4-sheet-close');
+      if (btn) btn.addEventListener('click', close);
+      const body = document.getElementById('v4-sheet-body');
+      if (typeof build === 'function') { try { build(body, close); } catch (e) { body.innerHTML = '<p class="text-[11px] text-rose-300">' + sfxEscape(String(e && e.message || e)) + '</p>'; } }
+      return body;
+    }
+    function v4Section(title, html) {
+      return '<div class="rounded-2xl border border-slate-800 bg-[#0b0f19] p-3"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">' + sfxEscape(title) + '</p>' + html + '</div>';
+    }
+    function v4Button(label, id, tone) {
+      const cls = tone === 'danger' ? 'bg-rose-600 hover:bg-rose-500 text-white'
+        : tone === 'ok' ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+        : tone === 'ghost' ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+        : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950';
+      return '<button id="' + id + '" type="button" class="py-2.5 rounded-xl text-xs font-bold transition active:scale-95 ' + cls + '">' + sfxEscape(label) + '</button>';
+    }
+    function v4Copy(text) {
+      const value = String(text || '');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(() => showToast(t('copied')), () => showToast(t('copyFail')));
+          return;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); showToast(t('copied'));
+      } catch (e) { showToast(t('copyFail')); }
+    }
+
+    /* ---------- affichage : une main, interligne, noir pur ---------- */
+    function v4ApplyDisplay() {
+      const b = document.body;
+      if (!b) return;
+      b.classList.toggle('v4-onehand', !!v4cfg.oneHand);
+      b.classList.toggle('v4-loose', !!v4cfg.loose);
+      b.classList.toggle('v4-pure-dark', !!v4cfg.pureDark);
+    }
+    function v4ApplyEverything() {
+      v4ApplyDisplay();
+      autoRead.rate = SPEECH_RATES.indexOf(Number(v4cfg.rate)) >= 0 ? Number(v4cfg.rate) : DEFAULT_RATE;
+      const sel = document.getElementById('autoread-rate');
+      if (sel) sel.value = String(autoRead.rate);
+      v4RefreshSettings();
+    }
+
+    /* ---------- balayage, vibration, haut de carte ---------- */
+    function v4BindSwipe() {
+      const zone = document.getElementById('swipe-zone');
+      if (!zone || zone.dataset.v4swipe === '1') return;
+      zone.dataset.v4swipe = '1';
+      let x0 = 0, y0 = 0, t0 = 0, ok = false;
+      zone.addEventListener('touchstart', ev => {
+        if (!v4cfg.swipe || ev.touches.length !== 1) return;
+        if (ev.target && ev.target.closest && ev.target.closest('input,textarea,button,a,select')) { ok = false; return; }
+        ok = true;
+        x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; t0 = Date.now();
+      }, { passive: true });
+      zone.addEventListener('touchend', ev => {
+        if (!ok || !v4cfg.swipe) return;
+        ok = false;
+        const touch = ev.changedTouches && ev.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - x0;
+        const dy = touch.clientY - y0;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - t0 > 700) return;
+        if (state.activeView !== 'feed') return;
+        const btn = document.getElementById(dx < 0 ? 'btn-next' : 'btn-prev');
+        if (btn && !btn.disabled) { try { btn.click(); } catch (e) {} }
+      }, { passive: true });
+    }
+    function v4BindHaptics() {
+      if (document.body.dataset.v4hap === '1') return;
+      document.body.dataset.v4hap = '1';
+      document.addEventListener('click', ev => {
+        if (!v4cfg.haptics || !navigator.vibrate) return;
+        const hit = ev.target && ev.target.closest && ev.target.closest('#quiz-options button, #tf-options button, .sfx-exam-opt');
+        if (hit) { try { navigator.vibrate(15); } catch (e) {} }
+      }, true);
+    }
+    function v4TopButton() {
+      if (document.getElementById('v4-top')) return;
+      const btn = document.createElement('button');
+      btn.id = 'v4-top';
+      btn.type = 'button';
+      btn.className = 'hidden fixed right-3 bottom-24 z-[70] w-10 h-10 rounded-full bg-slate-800/95 border border-slate-700 text-cyan-300 text-lg font-bold shadow-lg';
+      btn.setAttribute('aria-label', S('Haut de la carte', 'Top of card'));
+      btn.textContent = '↑';
+      btn.addEventListener('click', () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} });
+      document.body.appendChild(btn);
+      const onScroll = () => {
+        const on = state.activeView === 'feed' && (window.scrollY || document.documentElement.scrollTop || 0) > 260;
+        btn.classList.toggle('hidden', !on);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    /* ---------- mode avion : le feed reste lisible ---------- */
+    function v4OfflineOnly() { return !!v4cfg.offlineOnly; }
+    function v4OfflineCap() { return (v4cfg.offlineOnly || v4Read(V4.KEEPALL, false) === true) ? 500 : 24; }
+    let v4OffIndex = 0;
+    function v4OfflinePool() {
+      const pool = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+      return v3UniqueCards(pool, 500);
+    }
+    function v4OfflineNext() {
+      const pool = v4OfflinePool();
+      if (!pool.length) return false;
+      const card = pool[v4OffIndex % pool.length];
+      v4OffIndex += 1;
+      state.sessionHistory.push(card);
+      state.historyIndex = state.sessionHistory.length - 1;
+      renderCard(card, 'next');
+      return true;
+    }
+    function v4KeepAllOffline() {
+      const pool = v4OfflinePool();
+      if (!pool.length) { showToast(S('Aucune carte à garder.', 'No card to keep.')); return; }
+      v4Write(V4.KEEPALL, true);
+      V2.offline = pool.slice(-500).reverse();
+      v2Write(V2_KEYS.OFFLINE, V2.offline);
+      showToast(S(pool.length + ' carte(s) gardées hors ligne.', pool.length + ' card(s) kept offline.'));
+      logAdd('CLIC', 'Hors ligne', String(pool.length));
+    }
+
+    /* ---------- panneau de réglages v2.18 (onglet Outils → Plus) ---------- */
+    let v4PanelBound = false;
+    function v4DomainOptions(selected) {
+      const cats = (typeof CATEGORIES !== 'undefined' ? CATEGORIES : []).filter(c => c.id !== 'Tout');
+      return '<option value="Tout">' + sfxEscape(S('Tous les domaines', 'All domains')) + '</option>' +
+        cats.map(c => '<option value="' + sfxEscape(c.id) + '"' + (c.id === selected ? ' selected' : '') + '>' + sfxEscape(categoryLabel(c.id)) + '</option>').join('');
+    }
+    function v4ToggleRow(id, label, hint, on) {
+      return '<div class="flex items-start justify-between gap-3 py-1.5">' +
+        '<div class="min-w-0"><p class="text-[11.5px] font-bold text-slate-200">' + sfxEscape(label) + '</p>' +
+        (hint ? '<p class="text-[10px] text-slate-500 leading-snug">' + sfxEscape(hint) + '</p>' : '') + '</div>' +
+        '<button id="' + id + '" type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-v4act="toggle" data-v4val="' + id.replace('v4-tg-', '') + '" class="relative w-11 h-6 shrink-0 rounded-full border transition ' + (on ? 'bg-cyan-500 border-cyan-400' : 'bg-slate-700 border-slate-600') + '"><span class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ' + (on ? 'translate-x-5' : '') + '"></span></button></div>';
+    }
+    function v4InjectPanel() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v4-panel')) return false;
+      const rates = [0.75, 1, 1.25, 1.5, 2];
+      const levels = [V4_LEVELS[0].label, V4_LEVELS[1].label, V4_LEVELS[2].label];
+      const html =
+        '<div id="v4-panel" class="flex flex-col gap-3">' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Réglages de la lecture', 'Reading settings')) + '</p>' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + sfxEscape(S('Vitesse', 'Speed')) + '</p>' +
+        '<div class="grid grid-cols-5 gap-1">' + rates.map(r =>
+          '<button type="button" data-v4act="rate" data-v4val="' + r + '" class="v4-rate py-2 rounded-lg border text-[10.5px] font-bold transition">' + String(r).replace('.', ',') + '×</button>').join('') + '</div>' +
+        v4ToggleRow('v4-tg-pauseParts', S('Titre puis corps', 'Title then body'), S('Une pause entre le titre et le texte.', 'A pause between title and text.'), v4cfg.pauseParts) +
+        '<div class="flex items-center justify-between gap-2 mt-1">' +
+        '<label for="v4-sleep" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(S('Minuterie', 'Sleep timer')) + '</label>' +
+        '<select id="v4-sleep" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' +
+        [0, 10, 20, 30, 45].map(m => '<option value="' + m + '"' + (Number(v4cfg.sleepMin) === m ? ' selected' : '') + '>' + (m ? m + ' min' : S('Arrêt', 'Off')) + '</option>').join('') + '</select></div>' +
+        '<p id="v4-sleep-left" class="text-[10px] text-cyan-300"></p>' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + sfxEscape(S('Voix de l’appareil', 'Device voice')) + '</p>' +
+        '<select id="v4-voice" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200"></select>' +
+        '<div class="grid grid-cols-2 gap-1.5 mt-1">' +
+        '<button type="button" data-v4act="cachevoice" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-300">' + sfxEscape(S('Télécharger la voix', 'Download voice')) + '</button>' +
+        '<button type="button" data-v4act="offlineplay" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-300">' + sfxEscape(S('Réécouter hors ligne', 'Replay offline')) + '</button></div>' +
+        '<p id="v4-voice-note" class="text-[10px] text-slate-500 leading-snug"></p></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Révision et examen', 'Review and exam')) + '</p>' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(S('Cartes de la révision express', 'Quick review cards')) + '</p>' +
+        '<div class="grid grid-cols-3 gap-1">' + [5, 8, 12, 20].map(n =>
+          '<button type="button" data-v4act="reviewCount" data-v4val="' + n + '" class="v4-rc py-2 rounded-lg border text-[10.5px] font-bold transition">' + n + '</button>').join('') + '</div>' +
+        '<select id="v4-review-domain" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + v4DomainOptions(v4cfg.reviewDomain) + '</select>' +
+        '<button type="button" data-v4act="express" class="py-2 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-bold transition active:scale-95">' + sfxEscape(S('Lancer la révision express', 'Start quick review')) + '</button>' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + sfxEscape(S('Examen', 'Exam')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<select id="v4-exam-count" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + [5, 10, 20, 40].map(n => '<option value="' + n + '"' + (Number(v4cfg.examCount) === n ? ' selected' : '') + '>' + n + ' ' + S('questions', 'questions') + '</option>').join('') + '</select>' +
+        '<select id="v4-exam-sec" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + [20, 30, 45, 60].map(n => '<option value="' + n + '"' + (Number(v4cfg.examSec) === n ? ' selected' : '') + '>' + n + ' s</option>').join('') + '</select></div>' +
+        '<select id="v4-exam-domain" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + v4DomainOptions(v4cfg.examDomain) + '</select>' +
+        '<div class="flex items-center justify-between gap-2 mt-1">' +
+        '<label for="v4-boxscale" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(S('Espacement des révisions', 'Review spacing')) + '</label>' +
+        '<select id="v4-boxscale" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' +
+        '<option value="0.5"' + (Number(v4cfg.boxScale) === 0.5 ? ' selected' : '') + '>' + sfxEscape(S('Court', 'Short')) + '</option>' +
+        '<option value="1"' + (Number(v4cfg.boxScale) === 1 ? ' selected' : '') + '>' + sfxEscape(S('Normal', 'Normal')) + '</option>' +
+        '<option value="2"' + (Number(v4cfg.boxScale) === 2 ? ' selected' : '') + '>' + sfxEscape(S('Long', 'Long')) + '</option></select></div></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-1 card-glow">' +
+        '<p class="text-sm font-bold text-white mb-1">' + sfxEscape(S('Affichage et gestes', 'Display and gestures')) + '</p>' +
+        v4ToggleRow('v4-tg-oneHand', S('Mode une main', 'One-hand mode'), S('Boutons du bas plus grands.', 'Bigger bottom buttons.'), v4cfg.oneHand) +
+        v4ToggleRow('v4-tg-loose', S('Police lisible', 'Readable type'), S('Plus d’espace entre les lignes.', 'More space between lines.'), v4cfg.loose) +
+        v4ToggleRow('v4-tg-pureDark', S('Noir pur', 'Pure black'), S('Fond noir, moins de batterie.', 'Black background, less battery.'), v4cfg.pureDark) +
+        v4ToggleRow('v4-tg-haptics', S('Vibration', 'Vibration'), S('Un petit retour sur chaque réponse.', 'A small buzz on each answer.'), v4cfg.haptics) +
+        v4ToggleRow('v4-tg-swipe', S('Balayage', 'Swipe'), S('Glisse à gauche ou à droite pour changer de carte.', 'Swipe left or right to change card.'), v4cfg.swipe) + '</div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Studio', 'Studio')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v4act="open" data-v4val="cards" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Mes cartes', 'My cards')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="calc" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Calculs', 'Calculators')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="glossary" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Glossaire', 'Glossary')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="formulas" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200">' + sfxEscape(S('Formules', 'Formulas')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="timeline" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-sky-200">' + sfxEscape(S('Frise', 'Timeline')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="parcours" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-lime-200">' + sfxEscape(S('Parcours', 'Trail')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="daily" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-orange-200">' + sfxEscape(S('Carte du jour', 'Card of the day')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="phrases" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-rose-200">' + sfxEscape(S('Mes phrases', 'My phrases')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="notes" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200">' + sfxEscape(S('Mes notes', 'My notes')) + '</button></div></div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Suivi', 'Tracking')) + '</p>' +
+        '<div class="grid grid-cols-3 gap-1.5">' +
+        '<button type="button" data-v4act="open" data-v4val="stats" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Stats', 'Stats')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="challenge" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Défi', 'Challenge')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="badges" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Badges', 'Badges')) + '</button></div>' +
+        v4ToggleRow('v4-tg-goalAlert', S('Rappel d’objectif', 'Goal alert'), S('Un rappel le soir si l’objectif n’est pas atteint.', 'An evening reminder if the goal is not reached.'), v4cfg.goalAlert) + '</div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Données et maintenance', 'Data and maintenance')) + '</p>' +
+        '<div class="flex flex-col gap-1">' +
+        v4ToggleRow('v4-tg-offlineOnly', S('Mode avion', 'Airplane mode'), S('Le feed ne prend que les cartes déjà lues.', 'The feed only uses cards already read.'), v4cfg.offlineOnly) +
+        v4ToggleRow('v4-tg-autoBackup', S('Sauvegarde chaque semaine', 'Weekly backup'), S('Écrite dans le dossier Documents.', 'Written in the Documents folder.'), v4cfg.autoBackup) + '</div>' +
+        '<div class="grid grid-cols-2 gap-1.5 mt-1">' +
+        '<button type="button" data-v4act="keepall" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Tout garder hors ligne', 'Keep all offline')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="diag" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Tout tester', 'Test everything')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="backup" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200">' + sfxEscape(S('Sauvegarde et versions', 'Backup and versions')) + '</button>' +
+        '<button type="button" data-v4act="open" data-v4val="profiles" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-violet-200">' + sfxEscape(S('Profils', 'Profiles')) + '</button></div>' +
+        '<button type="button" data-v4act="open" data-v4val="questions" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-sky-200">' + sfxEscape(S('Historique des questions', 'Question history')) + '</button></div>' +
+        '</div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v4-panel');
+      if (panel && !v4PanelBound) {
+        v4PanelBound = true;
+        panel.addEventListener('click', v4PanelAction);
+        panel.addEventListener('change', v4PanelChange);
+      }
+      v4RefreshSettings();
+      return true;
+    }
+    function v4PanelAction(ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-v4act]') : null;
+      if (!btn) return;
+      const act = btn.getAttribute('data-v4act');
+      const val = btn.getAttribute('data-v4val');
+      if (act === 'rate') v4SetRate(Number(val));
+      else if (act === 'reviewCount') v4Set('reviewCount', Number(val));
+      else if (act === 'toggle') v4Set(val, !v4cfg[val]);
+      else if (act === 'open') v4OpenTool(val);
+      else if (act === 'keepall') v4KeepAllOffline();
+      else if (act === 'express') { v4CloseSheet(); switchView('tools'); v3ExpressStart(); }
+      else if (act === 'cachevoice') v4CacheCurrentCard();
+      else if (act === 'offlineplay') v4PlayCached(state.currentCard);
+    }
+    function v4PanelChange(ev) {
+      const el = ev.target;
+      if (!el || !el.id) return;
+      if (el.id === 'v4-sleep') v4SleepSet(Number(el.value));
+      else if (el.id === 'v4-voice') {
+        autoRead.deviceVoice = el.value || '';
+        saveAutoReadPrefs();
+        stopSpeech();
+        logAdd('CLIC', 'Voix choisie', autoRead.deviceVoice || 'auto');
+        showToast(S('Voix enregistrée.', 'Voice saved.'));
+      }
+      else if (el.id === 'v4-review-domain') v4Set('reviewDomain', el.value);
+      else if (el.id === 'v4-exam-count') v4Set('examCount', Number(el.value));
+      else if (el.id === 'v4-exam-sec') v4Set('examSec', Number(el.value));
+      else if (el.id === 'v4-exam-domain') v4Set('examDomain', el.value);
+      else if (el.id === 'v4-boxscale') v4Set('boxScale', Number(el.value));
+    }
+    async function v4CacheCurrentCard() {
+      const card = state.currentCard;
+      if (!card) { showToast(S('Aucune carte affichée.', 'No card shown.')); return; }
+      showToast(S('Téléchargement de la voix…', 'Downloading voice…'));
+      const n = await v4CacheCardVoice(card);
+      showToast(n ? S(n + ' phrase(s) prête(s) hors ligne.', n + ' phrase(s) ready offline.') : S('Voix déjà prête ou non disponible.', 'Voice already ready or unavailable.'));
+      logAdd('CLIC', 'Voix hors ligne', String(n));
+    }
+    function v4RefreshSettings() {
+      const panel = document.getElementById('v4-panel');
+      if (!panel) return;
+      panel.querySelectorAll('.v4-rate').forEach(btn => {
+        const on = Number(btn.getAttribute('data-v4val')) === Number(autoRead.rate);
+        btn.className = 'v4-rate py-2 rounded-lg border text-[10.5px] font-bold transition ' + (on ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-800/80 text-slate-300 border-slate-700');
+      });
+      panel.querySelectorAll('.v4-rc').forEach(btn => {
+        const on = Number(btn.getAttribute('data-v4val')) === Number(v4cfg.reviewCount);
+        btn.className = 'v4-rc py-2 rounded-lg border text-[10.5px] font-bold transition ' + (on ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-800/80 text-slate-300 border-slate-700');
+      });
+      ['pauseParts', 'oneHand', 'loose', 'pureDark', 'haptics', 'swipe', 'offlineOnly', 'autoBackup', 'goalAlert'].forEach(k => {
+        const btn = document.getElementById('v4-tg-' + k);
+        if (!btn) return;
+        const on = !!v4cfg[k];
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        btn.className = 'relative w-11 h-6 shrink-0 rounded-full border transition ' + (on ? 'bg-cyan-500 border-cyan-400' : 'bg-slate-700 border-slate-600');
+        const knob = btn.querySelector('span');
+        if (knob) knob.className = 'absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ' + (on ? 'translate-x-5' : '');
+      });
+      const left = document.getElementById('v4-sleep-left');
+      if (left) left.textContent = v4SleepLeft() ? S('Arrêt dans ~' + v4SleepLeft() + ' min.', 'Stops in ~' + v4SleepLeft() + ' min.') : '';
+      const sel = document.getElementById('v4-voice');
+      if (sel && !sel.dataset.filled) {
+        sel.dataset.filled = '1';
+        const voices = deviceVoices();
+        sel.innerHTML = '<option value="">' + sfxEscape(S('Voix automatique', 'Automatic voice')) + '</option>' +
+          voices.map(v => '<option value="' + sfxEscape(v.voiceURI || v.name) + '"' + ((autoRead.deviceVoice === (v.voiceURI || v.name)) ? ' selected' : '') + '>' + sfxEscape(v.name || v.voiceURI) + ' · ' + sfxEscape(v.lang) + '</option>').join('');
+        const note = document.getElementById('v4-voice-note');
+        if (note) note.textContent = voices.length
+          ? S(voices.length + ' voix trouvée(s) sur cet appareil.', voices.length + ' voice(s) found on this device.')
+          : S('Aucune voix de l’appareil : la voix en ligne parle seule.', 'No device voice: the online voice speaks alone.');
+      }
+    }
+    function v4RefreshTexts() { try { v4RefreshSettings(); } catch (e) {} }
+
+    /* ---------- bouton « plus » sur la carte ---------- */
+    function v4InjectCardButton() {
+      if (document.getElementById('v4-card-more')) return true;
+      const bar = document.getElementById('sfx-card-tools');
+      if (!bar) return false;
+      const btn = document.createElement('button');
+      btn.id = 'v4-card-more';
+      btn.type = 'button';
+      btn.className = 'p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-amber-200 transition active:scale-95';
+      btn.title = S('Plus d’actions pour cette carte', 'More actions for this card');
+      btn.setAttribute('aria-label', btn.title);
+      btn.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+      btn.addEventListener('click', v4CardMenu);
+      bar.appendChild(btn);
+      const meta = document.createElement('div');
+      meta.id = 'v4-card-meta';
+      meta.className = 'hidden flex flex-wrap items-center gap-1 mt-2';
+      const note = document.getElementById('card-note-box');
+      if (note && note.parentNode) note.parentNode.insertBefore(meta, note);
+      return true;
+    }
+
+    /* ---------- menu de la carte ---------- */
+    function v4CardMenu() {
+      const card = state.currentCard;
+      if (!card) return;
+      v4Sheet(S('Carte : actions', 'Card: actions'), (body, close) => {
+        const render = () => {
+          const tags = v4CardTags(card.id);
+          const level = v4CardLevel(card.id);
+          const folder = v4CardFolder(card.id);
+          body.innerHTML =
+            v4Section(S('Niveau', 'Level'), '<div class="flex gap-1">' + V4_LEVELS.map(l =>
+              '<button type="button" data-lvl="' + l.id + '" class="flex-1 py-2 rounded-lg border text-[10.5px] font-bold ' + (level === l.id ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-800 text-slate-300 border-slate-700') + '">' + sfxEscape(l.label) + '</button>').join('') + '</div>') +
+            v4Section(S('Tags', 'Tags'), '<div class="flex flex-wrap gap-1 mb-1.5">' + (tags.length ? tags.map(tag =>
+              '<button type="button" data-del="' + sfxEscape(tag) + '" class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-[10px] font-bold text-amber-200">#' + sfxEscape(tag) + ' ✕</button>').join('')
+              : '<span class="text-[10.5px] text-slate-500">' + sfxEscape(S('Aucun tag.', 'No tag.')) + '</span>') + '</div>' +
+              '<div class="flex gap-1"><input id="v4-tag-in" type="text" maxlength="24" placeholder="' + sfxEscape(S('Ex. : contrôle', 'E.g. test')) + '" class="flex-1 min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" />' +
+              '<button type="button" id="v4-tag-add" class="px-3 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-bold">+</button></div>') +
+            v4Section(S('Dossier', 'Folder'), '<div class="flex gap-1"><input id="v4-folder-in" type="text" maxlength="30" value="' + sfxEscape(folder) + '" placeholder="' + sfxEscape(S('Ex. : SVT mars', 'E.g. Biology March')) + '" class="flex-1 min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" />' +
+              '<button type="button" id="v4-folder-ok" class="px-3 rounded-lg bg-cyan-500 text-slate-950 text-[11px] font-bold">OK</button></div>') +
+            '<div class="grid grid-cols-2 gap-1.5">' +
+            '<button type="button" id="v4-keep-phrase" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">' + sfxEscape(S('Garder la phrase', 'Keep the phrase')) + '</button>' +
+            '<button type="button" id="v4-simpler" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-bold">' + sfxEscape(S('Plus simple', 'Simpler')) + '</button>' +
+            '<button type="button" id="v4-translate" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-fuchsia-200">' + sfxEscape(S('Traduire', 'Translate')) + '</button>' +
+            '<button type="button" id="v4-seealso" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-sky-200">' + sfxEscape(S('Voir aussi', 'See also')) + '</button>' +
+            '<button type="button" id="v4-dictate-note" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-amber-200">' + sfxEscape(S('Dicter ma note', 'Dictate my note')) + '</button>' +
+            '<button type="button" id="v4-cache-voice" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + sfxEscape(S('Voix hors ligne', 'Offline voice')) + '</button>' +
+            '<button type="button" id="v4-recall" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200">' + sfxEscape(S('Rappel libre', 'Free recall')) + '</button>' +
+            '<button type="button" id="v4-dunno" class="py-2.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-[11px] font-bold text-rose-200">' + sfxEscape(S('Je ne savais pas', 'I did not know')) + '</button>' +
+            '<button type="button" id="v4-listen-mode" class="col-span-2 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-emerald-200">' + sfxEscape(S('Mode écoute plein écran', 'Full-screen listening mode')) + '</button></div>' +
+            (v4MissCount(card.id) >= 3 ? '<p class="text-[10.5px] text-rose-300">' + sfxEscape(S('Cette carte est ratée ' + v4MissCount(card.id) + ' fois. Relis-la lentement.', 'This card was missed ' + v4MissCount(card.id) + ' times. Read it slowly.')) + '</p>' : '');
+          const levelBtns = body.querySelectorAll('[data-lvl]');
+          levelBtns.forEach(b => b.addEventListener('click', () => {
+            const map = v4LevelsMap();
+            const id = b.getAttribute('data-lvl');
+            if (map[card.id] === id) delete map[card.id]; else map[card.id] = id;
+            v4Write(V4.LEVELS, map);
+            v4OnCard(card);
+            render();
+          }));
+          body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+            const tag = b.getAttribute('data-del');
+            v4SetCardTags(card.id, v4CardTags(card.id).filter(x => x !== tag));
+            v4OnCard(card);
+            render();
+          }));
+          const add = document.getElementById('v4-tag-add');
+          if (add) add.addEventListener('click', () => {
+            const input = document.getElementById('v4-tag-in');
+            if (!input || !input.value.trim()) return;
+            v4SetCardTags(card.id, v4CardTags(card.id).concat([input.value.trim()]));
+            v4OnCard(card);
+            render();
+          });
+          const ok = document.getElementById('v4-folder-ok');
+          if (ok) ok.addEventListener('click', () => {
+            const input = document.getElementById('v4-folder-in');
+            const map = v4FoldersMap();
+            const value = input ? input.value.trim().slice(0, 30) : '';
+            if (value) map[card.id] = value; else delete map[card.id];
+            v4Write(V4.FOLDERS, map);
+            v4OnCard(card);
+            showToast(S('Dossier enregistré.', 'Folder saved.'));
+            render();
+          });
+          const keep = document.getElementById('v4-keep-phrase');
+          if (keep) keep.addEventListener('click', () => { v4KeepPhrase(v4CurrentPhrase()); close(); });
+          const simpler = document.getElementById('v4-simpler');
+          if (simpler) simpler.addEventListener('click', () => v4ExplainSimpler(card));
+          const tr = document.getElementById('v4-translate');
+          if (tr) tr.addEventListener('click', () => v4TranslateCard(card));
+          const also = document.getElementById('v4-seealso');
+          if (also) also.addEventListener('click', () => v4SeeAlso(card));
+          const dict = document.getElementById('v4-dictate-note');
+          if (dict) dict.addEventListener('click', () => v4DictateNote());
+          const cv = document.getElementById('v4-cache-voice');
+          if (cv) cv.addEventListener('click', v4CacheCurrentCard);
+          const recall = document.getElementById('v4-recall');
+          if (recall) recall.addEventListener('click', () => v4SheetRecall(card));
+          const dunno = document.getElementById('v4-dunno');
+          if (dunno) dunno.addEventListener('click', () => { v4IDontKnow(card); close(); });
+          const lm = document.getElementById('v4-listen-mode');
+          if (lm) lm.addEventListener('click', () => { close(); v4ListenMode(); });
+        };
+        render();
+      });
+    }
+
+    /* ---------- « mes cartes » : tags, dossiers, niveau, tri ---------- */
+    let v4Lib = { q: '', level: 'all', tag: 'all', folder: 'all', sort: 'recent' };
+    function v4FavCards() {
+      const all = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+      const favs = state.favIds instanceof Set ? state.favIds : new Set(state.favIds || []);
+      return all.filter(c => c && c.id && favs.has(c.id));
+    }
+    function v4OpenTool(id) {
+      if (id === 'cards') return v4SheetCards();
+      if (id === 'daily') return v4OpenDaily();
+      if (id === 'phrases') return v4SheetPhrases();
+      if (id === 'notes') return v4SheetNotes();
+      if (id === 'calc') return v4SheetCalc();
+      if (id === 'glossary') return v4SheetGlossary();
+      if (id === 'formulas') return v4SheetFormulas();
+      if (id === 'timeline') return v4SheetTimeline();
+      if (id === 'parcours') return v4SheetParcours();
+      if (id === 'stats') return v4SheetStats();
+      if (id === 'challenge') return v4SheetChallenge();
+      if (id === 'badges') return v4SheetBadges();
+      if (id === 'diag') return v4SheetDiag();
+      if (id === 'backup') return v4SheetBackup();
+      if (id === 'profiles') return v4SheetProfiles();
+      if (id === 'questions') return v4SheetQuestions();
+    }
+    function v4SheetCards() {
+      v4Sheet(S('Mes cartes', 'My cards'), (body, close) => {
+        const render = () => {
+          const all = v4FavCards();
+          const opens = v4OpensMap();
+          const tagsAll = [];
+          const foldersAll = [];
+          all.forEach(c => {
+            v4CardTags(c.id).forEach(x => { if (tagsAll.indexOf(x) < 0) tagsAll.push(x); });
+            const f = v4CardFolder(c.id); if (f && foldersAll.indexOf(f) < 0) foldersAll.push(f);
+          });
+          const needle = v4Lib.q.toLowerCase();
+          let list = all.filter(c => {
+            if (v4Lib.level !== 'all' && v4CardLevel(c.id) !== v4Lib.level) return false;
+            if (v4Lib.tag !== 'all' && v4CardTags(c.id).indexOf(v4Lib.tag) < 0) return false;
+            if (v4Lib.folder !== 'all' && v4CardFolder(c.id) !== v4Lib.folder) return false;
+            if (needle) {
+              const hay = (String(c.title || '') + ' ' + String(c.body || '') + ' ' + v4CardTags(c.id).join(' ') + ' ' + getCardNote(c.id)).toLowerCase();
+              if (hay.indexOf(needle) < 0) return false;
+            }
+            return true;
+          });
+          if (v4Lib.sort === 'domain') list = list.slice().sort((a, b) => String(a.category).localeCompare(String(b.category)));
+          else if (v4Lib.sort === 'reads') list = list.slice().sort((a, b) => (Number(opens[b.id]) || 0) - (Number(opens[a.id]) || 0));
+          else list = list.slice().reverse();
+          const last = v4Read(V4.LASTFAV, null);
+          const lastCard = last && all.filter(c => c.id === last)[0];
+          body.innerHTML =
+            '<input id="v4-lib-q" type="search" value="' + sfxEscape(v4Lib.q) + '" placeholder="' + sfxEscape(S('Chercher un titre, un tag, une note…', 'Search a title, tag, note…')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[11.5px] text-white placeholder-slate-500 outline-none focus:border-cyan-500" />' +
+            '<div class="grid grid-cols-3 gap-1">' +
+            '<select id="v4-lib-level" class="bg-[#0d1320] border border-slate-700 rounded-lg px-1.5 py-1.5 text-[10.5px] text-slate-200"><option value="all">' + sfxEscape(S('Tous niveaux', 'All levels')) + '</option>' + V4_LEVELS.map(l => '<option value="' + l.id + '"' + (v4Lib.level === l.id ? ' selected' : '') + '>' + sfxEscape(l.label) + '</option>').join('') + '</select>' +
+            '<select id="v4-lib-tag" class="bg-[#0d1320] border border-slate-700 rounded-lg px-1.5 py-1.5 text-[10.5px] text-slate-200"><option value="all">' + sfxEscape(S('Tous tags', 'All tags')) + '</option>' + tagsAll.map(x => '<option value="' + sfxEscape(x) + '"' + (v4Lib.tag === x ? ' selected' : '') + '>#' + sfxEscape(x) + '</option>').join('') + '</select>' +
+            '<select id="v4-lib-folder" class="bg-[#0d1320] border border-slate-700 rounded-lg px-1.5 py-1.5 text-[10.5px] text-slate-200"><option value="all">' + sfxEscape(S('Tous dossiers', 'All folders')) + '</option>' + foldersAll.map(x => '<option value="' + sfxEscape(x) + '"' + (v4Lib.folder === x ? ' selected' : '') + '>' + sfxEscape(x) + '</option>').join('') + '</select></div>' +
+            '<div class="flex items-center gap-1">' +
+            '<select id="v4-lib-sort" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-1.5 py-1.5 text-[10.5px] text-slate-200">' +
+            '<option value="recent"' + (v4Lib.sort === 'recent' ? ' selected' : '') + '>' + sfxEscape(S('Plus récentes', 'Most recent')) + '</option>' +
+            '<option value="domain"' + (v4Lib.sort === 'domain' ? ' selected' : '') + '>' + sfxEscape(S('Par domaine', 'By domain')) + '</option>' +
+            '<option value="reads"' + (v4Lib.sort === 'reads' ? ' selected' : '') + '>' + sfxEscape(S('Plus relues', 'Most read')) + '</option></select>' +
+            '<button type="button" id="v4-lib-pdf" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">PDF</button></div>' +
+            (lastCard ? '<button type="button" id="v4-lib-continue" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">' + sfxEscape(S('Continuer : ', 'Continue: ') + String(lastCard.title || '').slice(0, 40)) + '</button>' : '') +
+            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(list.length + ' carte(s) sur ' + all.length + ' favori(s).', list.length + ' card(s) of ' + all.length + ' favorite(s).')) + '</p>' +
+            '<div class="flex flex-col gap-1.5">' + (list.length ? list.map(c => {
+              const tags = v4CardTags(c.id);
+              return '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5">' +
+                '<div class="flex items-start justify-between gap-2"><button type="button" data-open="' + sfxEscape(c.id) + '" class="text-left text-[12px] font-bold text-slate-100 flex-1">' + sfxEscape(c.title) + '</button>' +
+                '<button type="button" data-del="' + sfxEscape(c.id) + '" class="text-[10px] font-bold text-rose-300">✕</button></div>' +
+                '<div class="flex flex-wrap items-center gap-1 mt-1">' + v4LevelChip(v4CardLevel(c.id)) + tags.map(x => '<span class="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[9px] font-bold text-amber-200">#' + sfxEscape(x) + '</span>').join('') +
+                (v4CardFolder(c.id) ? '<span class="text-[9.5px] text-cyan-300">📁 ' + sfxEscape(v4CardFolder(c.id)) + '</span>' : '') + '</div></div>';
+            }).join('') : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune carte avec ces filtres.', 'No card with these filters.')) + '</p>') + '</div>';
+          const q = document.getElementById('v4-lib-q');
+          if (q) q.addEventListener('input', () => { v4Lib.q = q.value; render(); const again = document.getElementById('v4-lib-q'); if (again) { again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} } });
+          const binds = { 'v4-lib-level': 'level', 'v4-lib-tag': 'tag', 'v4-lib-folder': 'folder', 'v4-lib-sort': 'sort' };
+          Object.keys(binds).forEach(elId => {
+            const el = document.getElementById(elId);
+            if (el) el.addEventListener('change', () => { v4Lib[binds[elId]] = el.value; render(); });
+          });
+          const pdf = document.getElementById('v4-lib-pdf');
+          if (pdf) pdf.addEventListener('click', () => v4PrintCards(list));
+          const cont = document.getElementById('v4-lib-continue');
+          if (cont && lastCard) cont.addEventListener('click', () => { v4OpenCard(lastCard); close(); });
+          body.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+            const card = all.filter(c => c.id === b.getAttribute('data-open'))[0];
+            if (card) { v4OpenCard(card); close(); }
+          }));
+          body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+            state.favIds.delete(b.getAttribute('data-del'));
+            saveState(); updateHeaderStatus(); updateCardFavIcon(); renderFavorites();
+            render();
+          }));
+        };
+        render();
+      });
+    }
+    function v4OpenCard(card) {
+      if (!card) return;
+      v4Write(V4.LASTFAV, card.id);
+      state.sessionHistory.push(card);
+      state.historyIndex = state.sessionHistory.length - 1;
+      switchView('feed');
+      renderCard(card, 'next');
+    }
+    function v4PrintCards(list) {
+      const cards = Array.isArray(list) ? list : [];
+      if (!cards.length) { showToast(S('Rien à imprimer.', 'Nothing to print.')); return; }
+      const win = window.open('', '_blank');
+      if (!win) { v4Copy(cards.map(c => c.title + '\n' + c.body).join('\n\n')); return; }
+      const rows = cards.map((c, i) => '<article><h2>' + (i + 1) + '. ' + sfxEscape(c.title) + '</h2><p>' + sfxEscape(c.body) + '</p>' +
+        (c.deep ? '<p class="deep">' + sfxEscape(c.deep) + '</p>' : '') +
+        (getCardNote(c.id) ? '<p class="note">Note : ' + sfxEscape(getCardNote(c.id)) + '</p>' : '') +
+        (v4CardTags(c.id).length ? '<p class="tag">#' + sfxEscape(v4CardTags(c.id).join(' #')) + '</p>' : '') + '</article>').join('');
+      win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>SciFlash — ' + sfxEscape(S('mes cartes', 'my cards')) + '</title>' +
+        '<style>body{font-family:system-ui,sans-serif;color:#111;margin:24px;line-height:1.5}h1{font-size:18px}h2{font-size:14px;margin:18px 0 4px}p{margin:4px 0;font-size:12px}.deep{color:#444}.note{color:#8a5a00}.tag{color:#0369a1;font-size:11px}</style></head><body>' +
+        '<h1>SciFlash — ' + sfxEscape(S('mes cartes', 'my cards')) + ' · ' + cards.length + '</h1>' + rows + '<script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>');
+      win.document.close();
+      logAdd('CLIC', 'Export PDF', String(cards.length));
+    }
+
+    /* ---------- mes phrases ---------- */
+    function v4SheetPhrases() {
+      v4Sheet(S('Mes phrases', 'My phrases'), (body, close) => {
+        const render = (q) => {
+          const list = v4Phrases().filter(p => !q || (p.text + ' ' + p.title).toLowerCase().indexOf(String(q).toLowerCase()) >= 0);
+          body.innerHTML = '<input id="v4-ph-q" type="search" placeholder="' + sfxEscape(S('Chercher une phrase…', 'Search a phrase…')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[11.5px] text-white" />' +
+            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(list.length + ' phrase(s) gardée(s).', list.length + ' phrase(s) saved.')) + '</p>' +
+            (list.length ? list.map((p, i) => '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5">' +
+              '<p class="text-[11.5px] text-slate-200 leading-snug">' + sfxEscape(p.text) + '</p>' +
+              '<p class="text-[9.5px] text-slate-500 mt-1">' + sfxEscape(String(p.title || '').slice(0, 60)) + '</p>' +
+              '<div class="flex gap-1.5 mt-1.5">' +
+              '<button type="button" data-say="' + i + '" class="px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[10px] font-bold">' + sfxEscape(S('Écouter', 'Listen')) + '</button>' +
+              '<button type="button" data-copy="' + i + '" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">' + sfxEscape(S('Copier', 'Copy')) + '</button>' +
+              '<button type="button" data-delp="' + i + '" class="px-2 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-[10px] font-bold text-rose-200">' + sfxEscape(S('Retirer', 'Remove')) + '</button></div></div>').join('')
+              : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune phrase. Ouvre « Plus » sur une carte pendant l’écoute.', 'No phrase. Open “More” on a card while listening.')) + '</p>');
+          const input = document.getElementById('v4-ph-q');
+          if (input) input.addEventListener('input', () => render(input.value));
+          body.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => {
+            const p = list[Number(b.getAttribute('data-say'))];
+            if (p) speakText(p.text, { mode: 'manual', rate: autoRead.rate });
+          }));
+          body.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+            const p = list[Number(b.getAttribute('data-copy'))];
+            if (p) v4Copy(p.text);
+          }));
+          body.querySelectorAll('[data-delp]').forEach(b => b.addEventListener('click', () => {
+            const p = list[Number(b.getAttribute('data-delp'))];
+            v4Write(V4.PHRASES, v4Phrases().filter(x => x.ts !== p.ts));
+            render(input ? input.value : '');
+          }));
+        };
+        render('');
+      });
+    }
+
+    /* ---------- mes notes ---------- */
+    function v4SheetNotes() {
+      v4Sheet(S('Mes notes', 'My notes'), (body) => {
+        const notes = notesData();
+        const cards = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+        const byId = {};
+        cards.forEach(c => { byId[c.id] = c; });
+        const render = q => {
+          const needle = String(q || '').toLowerCase();
+          const rows = Object.keys(notes).filter(id => {
+            const text = String(notes[id] || '');
+            const title = byId[id] ? byId[id].title : '';
+            return text && (!needle || (text + ' ' + title).toLowerCase().indexOf(needle) >= 0);
+          });
+          body.innerHTML = '<input id="v4-no-q" type="search" placeholder="' + sfxEscape(S('Chercher dans mes notes…', 'Search my notes…')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[11.5px] text-white" />' +
+            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(rows.length + ' note(s).', rows.length + ' note(s).')) + '</p>' +
+            (rows.length ? rows.map(id => '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5">' +
+              '<p class="text-[11px] font-bold text-amber-200">' + sfxEscape(byId[id] ? byId[id].title : id) + '</p>' +
+              '<p class="text-[11.5px] text-slate-300 mt-1 whitespace-pre-line">' + sfxEscape(notes[id]) + '</p>' +
+              (byId[id] ? '<button type="button" data-open="' + sfxEscape(id) + '" class="mt-1.5 px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 text-[10px] font-bold">' + sfxEscape(S('Ouvrir la carte', 'Open card')) + '</button>' : '') + '</div>').join('')
+              : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune note. Ouvre « Ma note » sur une carte.', 'No note. Open “My note” on a card.')) + '</p>');
+          const input = document.getElementById('v4-no-q');
+          if (input) input.addEventListener('input', () => render(input.value));
+          body.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+            const c = byId[b.getAttribute('data-open')];
+            if (c) v4OpenCard(c);
+          }));
+        };
+        render('');
+      });
+    }
+
+    /* ---------- parcours : 5 cartes du même domaine ---------- */
+    function v4SheetParcours() {
+      v4Sheet(S('Parcours', 'Trail'), (body, close) => {
+        body.innerHTML = '<p class="text-[11.5px] text-slate-400 leading-snug">' + sfxEscape(S('Cinq cartes du même domaine, à lire dans l’ordre.', 'Five cards from the same domain, read in order.')) + '</p>' +
+          '<select id="v4-par-cat" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11.5px] text-slate-200">' + v4DomainOptions('Tout') + '</select>' +
+          v4Button(S('Lancer le parcours', 'Start the trail'), 'v4-par-go');
+        const go = document.getElementById('v4-par-go');
+        if (go) go.addEventListener('click', () => {
+          const cat = document.getElementById('v4-par-cat').value;
+          let pool = (typeof getAllKnownCards === 'function' ? getAllKnownCards() : []).filter(c => c && c.id);
+          if (cat !== 'Tout') pool = pool.filter(c => c.category === cat);
+          const cards = v3UniqueCards(pool, 5);
+          if (!cards.length) { showToast(S('Pas assez de cartes pour ce domaine.', 'Not enough cards in this domain.')); return; }
+          state.sessionHistory = cards.slice();
+          state.historyIndex = 0;
+          switchView('feed');
+          renderCard(cards[0], 'next');
+          close();
+          showToast(S('Parcours : carte 1 sur ' + cards.length + '.', 'Trail: card 1 of ' + cards.length + '.'));
+          logAdd('CLIC', 'Parcours', cat + ' · ' + cards.length);
+        });
+      });
+    }
+
+    /* ---------- historique des questions ---------- */
+    function v4SheetQuestions() {
+      v4Sheet(S('Historique des questions', 'Question history'), (body, close) => {
+        const log = Array.isArray(state.questionLog) ? state.questionLog.slice(-40).reverse() : [];
+        if (!log.length) {
+          body.innerHTML = '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune question posée pour le moment.', 'No question asked yet.')) + '</p>';
+          return;
+        }
+        body.innerHTML = '<p class="text-[10px] text-slate-500">' + sfxEscape(S('Appuie sur une question pour la reposer.', 'Tap a question to ask it again.')) + '</p>' +
+          log.map((q, i) => {
+            const text = typeof q === 'string' ? q : String((q && (q.q || q.question || q.text)) || '');
+            return '<button type="button" data-q="' + i + '" class="text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800 text-[11.5px] text-slate-200">' + sfxEscape(text.slice(0, 140)) + '</button>';
+          }).join('');
+        body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+          const q = log[Number(b.getAttribute('data-q'))];
+          const text = typeof q === 'string' ? q : String((q && (q.q || q.question || q.text)) || '');
+          if (!text) return;
+          close();
+          switchView('search');
+          const input = document.getElementById('search-input');
+          const ask = document.getElementById('btn-ask');
+          if (input) { input.value = text; try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+          if (ask) ask.click();
+        }));
+      });
+    }
+
+    /* ---------- actions IA de la carte ---------- */
+    function v4AiText(prompt, systemInstruction) {
+      if (!isConfigured()) return Promise.reject(new Error('NO_API_KEY'));
+      return callGeminiAPI({ prompt: prompt, systemInstruction: systemInstruction || '', temperature: 0.4 });
+    }
+    function v4ExplainSimpler(card) {
+      if (!card) return;
+      v4Sheet(S('Plus simple', 'Simpler'), body => {
+        body.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA reformule…', 'AI is rewriting…')) + '</p>';
+        const prompt = 'Explique ce texte scientifique plus simplement, en 3 phrases courtes, sans jargon, pour un débutant. ' +
+          'Garde le sens exact. Écris dans cette langue : ' + langEnglishName() + '.\n\n' + card.title + '\n' + card.body;
+        v4AiText(prompt).then(text => {
+          const clean = String(text || '').trim();
+          body.innerHTML = '<p id="v4-simple-text" class="text-[12.5px] text-slate-200 leading-relaxed whitespace-pre-line"></p>' +
+            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Lire', 'Read'), 'v4-simple-say') + v4Button(S('Copier', 'Copy'), 'v4-simple-copy', 'ghost') + '</div>' +
+            v4Button(S('Remplacer le texte de la carte', 'Replace the card text'), 'v4-simple-apply', 'ok');
+          document.getElementById('v4-simple-text').textContent = clean;
+          document.getElementById('v4-simple-say').addEventListener('click', () => speakText(clean, { mode: 'manual', rate: autoRead.rate }));
+          document.getElementById('v4-simple-copy').addEventListener('click', () => v4Copy(clean));
+          document.getElementById('v4-simple-apply').addEventListener('click', () => {
+            const next = Object.assign({}, card, { body: clean });
+            state.currentCard = next;
+            const el = document.getElementById('card-body');
+            if (el) el.textContent = clean;
+            showToast(S('Texte remplacé (affichage seulement).', 'Text replaced (display only).'));
+          });
+        }).catch(err => {
+          body.innerHTML = '<p class="text-[11px] text-rose-300">' + sfxEscape(formatGeminiError(err)) + '</p>';
+        });
+      });
+    }
+    function v4TranslateCard(card) {
+      if (!card) return;
+      const langs = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['ar', 'العربية'], ['zh', '中文']];
+      v4Sheet(S('Traduire', 'Translate'), body => {
+        const target = currentLang !== 'fr' ? currentLang : 'en';
+        body.innerHTML = '<select id="v4-tr-lang" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11.5px] text-slate-200">' +
+          langs.map(l => '<option value="' + l[0] + '"' + (l[0] === target ? ' selected' : '') + '>' + sfxEscape(l[1]) + '</option>').join('') + '</select>' +
+          v4Button(S('Traduire la carte', 'Translate the card'), 'v4-tr-go') + '<div id="v4-tr-out" class="text-[12.5px] text-slate-200 leading-relaxed whitespace-pre-line"></div>';
+        document.getElementById('v4-tr-go').addEventListener('click', () => {
+          const out = document.getElementById('v4-tr-out');
+          const code = document.getElementById('v4-tr-lang').value;
+          const found = (typeof LANGUAGES !== 'undefined' ? LANGUAGES : []).filter(l => l.id === code)[0];
+          if (out) out.textContent = S('Traduction en cours…', 'Translating…');
+          v4AiText('Traduis ce texte en ' + ((found && found.ai) || 'English') + ', sans rien ajouter ni résumer. Réponds avec le texte traduit seul.\n\n' + card.title + '\n' + card.body)
+            .then(text => { if (out) out.textContent = String(text || '').trim(); })
+            .catch(err => { if (out) out.textContent = formatGeminiError(err); });
+        });
+      });
+    }
+    function v4SeeAlso(card) {
+      if (!card) return;
+      const list = (typeof getAllKnownCards === 'function' ? getAllKnownCards() : [])
+        .filter(c => c && c.id !== card.id && (c.category === card.category || (card.tag && c.tag === card.tag)))
+        .slice(-12).reverse();
+      v4Sheet(S('Voir aussi', 'See also'), (body, close) => {
+        body.innerHTML = list.length ? list.map(c =>
+          '<button type="button" data-see="' + sfxEscape(c.id) + '" class="text-left px-2.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800">' +
+          '<p class="text-[11.5px] font-bold text-slate-100">' + sfxEscape(c.title) + '</p>' +
+          '<p class="text-[10px] text-slate-500">' + sfxEscape(categoryLabel(c.category)) + ' · ' + sfxEscape(c.tag || '') + '</p></button>').join('')
+          : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune carte voisine pour le moment.', 'No nearby card yet.')) + '</p>';
+        body.querySelectorAll('[data-see]').forEach(b => b.addEventListener('click', () => {
+          const c = list.filter(x => x.id === b.getAttribute('data-see'))[0];
+          if (c) { v4OpenCard(c); close(); }
+        }));
+      });
+    }
+    function v4DictateNote() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(S('La dictée n’est pas disponible ici. Écris ta note.', 'Dictation is not available here. Type your note.')); return; }
+      const card = state.currentCard;
+      if (!card) return;
+      let rec = null;
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) { showToast(S('Dictée indisponible.', 'Dictation unavailable.')); return; }
+      rec.lang = speechLang();
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast(S('Parle maintenant…', 'Speak now…'));
+      rec.onresult = ev => {
+        const text = String((ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '').trim();
+        if (!text) return;
+        const note = (getCardNote(card.id) ? getCardNote(card.id) + ' ' : '') + text;
+        saveCardNote(card.id, note);
+        updateCardNote();
+        const box = document.getElementById('card-note-box');
+        if (box) box.classList.remove('hidden');
+        showToast(S('Note ajoutée.', 'Note added.'));
+      };
+      rec.onerror = () => showToast(S('Dictée impossible.', 'Dictation failed.'));
+      try { rec.start(); } catch (e) { showToast(S('Dictée impossible.', 'Dictation failed.')); }
+    }
+
+    /* ---------- réglages lus par le reste de l’appli ---------- */
+    function v4ReviewCount() {
+      const n = Number(v4cfg.reviewCount);
+      return [5, 8, 12, 20].indexOf(n) >= 0 ? n : 8;
+    }
+    function v4ReviewDomainFilter(card) {
+      const domain = String(v4cfg.reviewDomain || 'Tout');
+      if (domain === 'Tout') return true;
+      return !!card && card.category === domain;
+    }
+    function v4BoxDays() {
+      const scale = Number(v4cfg.boxScale) > 0 ? Number(v4cfg.boxScale) : 1;
+      return V2_BOX_DAYS.map(d => Math.max(1, Math.round(d * scale)));
+    }
+    function v4ExamTotal() {
+      const n = Number(v4cfg.examCount);
+      return [5, 10, 20, 40].indexOf(n) >= 0 ? n : 10;
+    }
+    function v4ExamDomain() {
+      return String(v4cfg.examDomain || 'Tout');
+    }
+    function v4ExamSeconds() {
+      const n = Number(v4cfg.examSec);
+      return [20, 30, 45, 60].indexOf(n) >= 0 ? n : 45;
+    }
+
+    /* ---------- calculs ---------- */
+    const V4_CALCS = [
+      { id: 'moles', label: S('Moles : n = m / M', 'Moles: n = m / M') },
+      { id: 'conc', label: S('Concentration : C = n / V', 'Concentration: C = n / V') },
+      { id: 'dil', label: S('Dilution : C1 × V1 = C2 × V2', 'Dilution: C1 × V1 = C2 × V2') },
+      { id: 'ph', label: S('pH : pH = −log[H⁺]', 'pH: pH = −log[H⁺]') }
+    ];
+    function v4Num(value) {
+      const n = Number(String(value || '').replace(',', '.'));
+      return isFinite(n) ? n : NaN;
+    }
+    function v4SheetCalc() {
+      v4Sheet(S('Calculs', 'Calculators'), body => {
+        body.innerHTML = '<select id="v4-calc-kind" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11.5px] text-slate-200">' +
+          V4_CALCS.map(c => '<option value="' + c.id + '">' + sfxEscape(c.label) + '</option>').join('') + '</select>' +
+          '<div id="v4-calc-fields" class="flex flex-col gap-1.5"></div>' +
+          '<button type="button" id="v4-calc-go" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold">' + sfxEscape(S('Calculer', 'Compute')) + '</button>' +
+          '<div id="v4-calc-out" class="text-[12px] text-cyan-200 leading-relaxed"></div>';
+        const field = (id, label, unit) => '<label class="text-[10.5px] text-slate-400">' + sfxEscape(label) + '</label>' +
+          '<div class="flex gap-1"><input id="' + id + '" type="text" inputmode="decimal" class="flex-1 min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11.5px] text-white" /><span class="px-2 py-1.5 text-[10.5px] text-slate-500">' + sfxEscape(unit) + '</span></div>';
+        const fieldsFor = kind => {
+          if (kind === 'moles') return field('v4-f-mass', S('Masse', 'Mass'), 'g') + field('v4-f-mm', S('Masse molaire', 'Molar mass'), 'g/mol');
+          if (kind === 'conc') return field('v4-f-n', S('Quantité de matière', 'Amount'), 'mol') + field('v4-f-v', S('Volume', 'Volume'), 'mL');
+          if (kind === 'dil') return field('v4-f-c1', S('Concentration mère', 'Stock concentration'), 'mol/L') + field('v4-f-v1', S('Volume prélevé', 'Volume taken'), 'mL') + field('v4-f-v2', S('Volume final', 'Final volume'), 'mL');
+          return field('v4-f-h', S('Concentration en H⁺', 'H⁺ concentration'), 'mol/L');
+        };
+        const box = document.getElementById('v4-calc-fields');
+        const sel = document.getElementById('v4-calc-kind');
+        const redraw = () => { if (box) box.innerHTML = fieldsFor(sel ? sel.value : 'moles'); };
+        if (sel) sel.addEventListener('change', redraw);
+        redraw();
+        const go = document.getElementById('v4-calc-go');
+        if (go) go.addEventListener('click', () => {
+          const kind = sel ? sel.value : 'moles';
+          const out = document.getElementById('v4-calc-out');
+          const show = text => { if (out) out.innerHTML = text; };
+          const fmt = n => (Math.abs(n) >= 1e4 || (Math.abs(n) < 1e-3 && n !== 0)) ? n.toExponential(3) : String(Math.round(n * 1000) / 1000);
+          if (kind === 'moles') {
+            const m = v4Num(document.getElementById('v4-f-mass').value);
+            const M = v4Num(document.getElementById('v4-f-mm').value);
+            if (!isFinite(m) || !isFinite(M) || M <= 0) return show(S('Entre une masse et une masse molaire valides.', 'Enter a valid mass and molar mass.'));
+            const n = m / M;
+            return show('n = ' + fmt(m) + ' / ' + fmt(M) + ' = <b>' + fmt(n) + ' mol</b><br>' +
+              S('Soit environ ', 'About ') + fmt(n * 6.022e23) + S(' particules.', ' particles.'));
+          }
+          if (kind === 'conc') {
+            const n = v4Num(document.getElementById('v4-f-n').value);
+            const v = v4Num(document.getElementById('v4-f-v').value);
+            if (!isFinite(n) || !isFinite(v) || v <= 0) return show(S('Entre une quantité et un volume valides.', 'Enter a valid amount and volume.'));
+            const c = n / (v / 1000);
+            return show('C = ' + fmt(n) + ' / (' + fmt(v) + ' mL = ' + fmt(v / 1000) + ' L) = <b>' + fmt(c) + ' mol/L</b>');
+          }
+          if (kind === 'dil') {
+            const c1 = v4Num(document.getElementById('v4-f-c1').value);
+            const v1 = v4Num(document.getElementById('v4-f-v1').value);
+            const v2 = v4Num(document.getElementById('v4-f-v2').value);
+            if (!isFinite(c1) || !isFinite(v1) || !isFinite(v2) || v1 <= 0 || v2 <= 0) return show(S('Entre des valeurs valides.', 'Enter valid values.'));
+            const c2 = c1 * v1 / v2;
+            return show('C2 = C1 × V1 / V2 = ' + fmt(c1) + ' × ' + fmt(v1) + ' / ' + fmt(v2) + ' = <b>' + fmt(c2) + ' mol/L</b>' +
+              (v2 < v1 ? '<br>' + S('Le volume final est plus petit que le volume prélevé : vérifie les valeurs.', 'Final volume is smaller than the volume taken: check the values.') : ''));
+          }
+          const h = v4Num(document.getElementById('v4-f-h').value);
+          if (!isFinite(h) || h <= 0) return show(S('Entre une concentration en H⁺ supérieure à 0.', 'Enter an H⁺ concentration above 0.'));
+          const ph = -Math.log10(h);
+          return show('pH = −log(' + fmt(h) + ') = <b>' + fmt(ph) + '</b><br>' + S('Solution acide si pH < 7, basique si pH > 7.', 'Acid if pH < 7, basic if pH > 7.'));
+        });
+      });
+    }
+
+    /* ---------- glossaire ---------- */
+    const V4_GLOSSARY = [
+      ['Atome', S('Plus petite unité d’un élément qui garde ses propriétés chimiques.', 'Smallest unit of an element that keeps its chemical properties.')],
+      ['Molécule', S('Groupe d’atomes liés entre eux, comme H₂O ou CO₂.', 'Group of atoms linked together, such as H₂O or CO₂.')],
+      ['Ion', S('Atome ou molécule qui a perdu ou gagné des électrons, donc chargé.', 'Atom or molecule that lost or gained electrons, so it is charged.')],
+      ['Mole', S('Quantité de matière : 6,022 × 10²³ objets.', 'Amount of substance: 6.022 × 10²³ objects.')],
+      ['Masse molaire', S('Masse d’une mole d’une substance, en g/mol.', 'Mass of one mole of a substance, in g/mol.')],
+      ['Concentration', S('Quantité de soluté par litre de solution, en mol/L.', 'Amount of solute per litre of solution, in mol/L.')],
+      ['pH', S('Mesure de l’acidité : pH = −log[H⁺].', 'Measure of acidity: pH = −log[H⁺].')],
+      ['Acide', S('Espèce qui donne un ion H⁺.', 'Species that gives an H⁺ ion.')],
+      ['Base', S('Espèce qui capte un ion H⁺.', 'Species that takes an H⁺ ion.')],
+      ['Oxydation', S('Perte d’électrons par une espèce.', 'Loss of electrons by a species.')],
+      ['Réduction', S('Gain d’électrons par une espèce.', 'Gain of electrons by a species.')],
+      ['Énergie', S('Capacité à produire un travail ou de la chaleur, en joules.', 'Capacity to do work or produce heat, in joules.')],
+      ['Force', S('Action qui modifie le mouvement, en newtons.', 'Action that changes motion, in newtons.')],
+      ['Vitesse', S('Distance parcourue par unité de temps, en m/s.', 'Distance covered per unit of time, in m/s.')],
+      ['Accélération', S('Variation de la vitesse par unité de temps, en m/s².', 'Change of speed per unit of time, in m/s².')],
+      ['Masse', S('Quantité de matière d’un corps, en kilogrammes.', 'Amount of matter in a body, in kilograms.')],
+      ['Poids', S('Force d’attraction gravitationnelle : P = m × g.', 'Gravitational force: P = m × g.')],
+      ['Énergie cinétique', S('Énergie du mouvement : Ec = ½ m v².', 'Energy of motion: Ek = ½ m v².')],
+      ['Énergie potentielle', S('Énergie liée à la position : Ep = m g h.', 'Energy linked to position: Ep = m g h.')],
+      ['Puissance', S('Énergie transférée par seconde, en watts.', 'Energy transferred per second, in watts.')],
+      ['Tension', S('Différence de potentiel électrique, en volts.', 'Difference in electric potential, in volts.')],
+      ['Intensité', S('Débit de charges électriques, en ampères.', 'Flow of electric charge, in amperes.')],
+      ['ADN', S('Molécule qui porte l’information génétique.', 'Molecule that carries genetic information.')],
+      ['Gène', S('Portion d’ADN qui code une information.', 'Part of DNA that codes information.')],
+      ['Cellule', S('Plus petite unité vivante.', 'Smallest living unit.')],
+      ['Mitose', S('Division d’une cellule en deux cellules identiques.', 'Division of one cell into two identical cells.')],
+      ['Photosynthèse', S('Fabrication de sucre à partir de lumière, d’eau et de CO₂.', 'Making sugar from light, water and CO₂.')],
+      ['Enzyme', S('Protéine qui accélère une réaction chimique.', 'Protein that speeds up a chemical reaction.')],
+      ['Écosystème', S('Milieu vivant et êtres vivants qui y interagissent.', 'Living environment and the organisms that interact in it.')],
+      ['Biodiversité', S('Variété des espèces et des milieux.', 'Variety of species and habitats.')],
+      ['Évolution', S('Changement des espèces sur de longues durées.', 'Change of species over long periods.')],
+      ['Gravité', S('Attraction entre des masses.', 'Attraction between masses.')],
+      ['Orbite', S('Trajectoire d’un objet autour d’un autre.', 'Path of an object around another.')],
+      ['Année-lumière', S('Distance parcourue par la lumière en un an.', 'Distance light travels in one year.')],
+      ['Nébuleuse', S('Nuage de gaz et de poussières dans l’espace.', 'Cloud of gas and dust in space.')],
+      ['Trou noir', S('Région où la gravité empêche même la lumière de sortir.', 'Region where gravity stops even light from escaping.')],
+      ['Big Bang', S('Début de l’expansion de l’Univers, il y a 13,8 milliards d’années.', 'Start of the expansion of the Universe, 13.8 billion years ago.')],
+      ['Entropie', S('Mesure du désordre d’un système.', 'Measure of the disorder of a system.')],
+      ['Onde', S('Perturbation qui transporte de l’énergie.', 'Disturbance that carries energy.')],
+      ['Fréquence', S('Nombre d’oscillations par seconde, en hertz.', 'Number of oscillations per second, in hertz.')],
+      ['Longueur d’onde', S('Distance entre deux crêtes d’une onde.', 'Distance between two wave crests.')],
+      ['Électron', S('Particule de charge négative autour du noyau.', 'Negatively charged particle around the nucleus.')],
+      ['Proton', S('Particule positive du noyau.', 'Positive particle in the nucleus.')],
+      ['Neutron', S('Particule neutre du noyau.', 'Neutral particle in the nucleus.')],
+      ['Isotope', S('Même élément, mais nombre de neutrons différent.', 'Same element, but a different number of neutrons.')],
+      ['Radioactivité', S('Émission de particules par un noyau instable.', 'Emission of particles by an unstable nucleus.')]
+    ];
+    function v4SheetGlossary() {
+      v4Sheet(S('Glossaire', 'Glossary'), body => {
+        const render = q => {
+          const needle = String(q || '').toLowerCase();
+          const rows = V4_GLOSSARY.filter(r => !needle || (r[0] + ' ' + r[1]).toLowerCase().indexOf(needle) >= 0);
+          body.innerHTML = '<input id="v4-gl-q" type="search" placeholder="' + sfxEscape(S('Chercher un mot…', 'Search a word…')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-slate-700 text-[11.5px] text-white" />' +
+            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(rows.length + ' mot(s).', rows.length + ' word(s).')) + '</p>' +
+            rows.map(r => '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5"><p class="text-[11.5px] font-bold text-cyan-200">' + sfxEscape(r[0]) + '</p>' +
+              '<p class="text-[11px] text-slate-300 leading-snug mt-0.5">' + sfxEscape(r[1]) + '</p></div>').join('');
+          const input = document.getElementById('v4-gl-q');
+          if (input) input.addEventListener('input', () => render(input.value));
+        };
+        render('');
+      });
+    }
+
+    /* ---------- formules ---------- */
+    const V4_FORMULAS = [
+      [S('Mécanique', 'Mechanics'), 'v = d / t', S('Vitesse moyenne', 'Average speed')],
+      [S('Mécanique', 'Mechanics'), 'a = Δv / Δt', S('Accélération', 'Acceleration')],
+      [S('Mécanique', 'Mechanics'), 'P = m × g', S('Poids (g ≈ 9,81 N/kg)', 'Weight (g ≈ 9.81 N/kg)')],
+      [S('Mécanique', 'Mechanics'), 'Ec = ½ × m × v²', S('Énergie cinétique', 'Kinetic energy')],
+      [S('Mécanique', 'Mechanics'), 'Ep = m × g × h', S('Énergie potentielle', 'Potential energy')],
+      [S('Mécanique', 'Mechanics'), 'W = F × d × cos θ', S('Travail d’une force', 'Work of a force')],
+      [S('Électricité', 'Electricity'), 'U = R × I', S('Loi d’Ohm', 'Ohm law')],
+      [S('Électricité', 'Electricity'), 'P = U × I', S('Puissance électrique', 'Electric power')],
+      [S('Électricité', 'Electricity'), 'E = P × t', S('Énergie consommée', 'Energy used')],
+      [S('Chimie', 'Chemistry'), 'n = m / M', S('Quantité de matière', 'Amount of substance')],
+      [S('Chimie', 'Chemistry'), 'C = n / V', S('Concentration molaire', 'Molar concentration')],
+      [S('Chimie', 'Chemistry'), 'C1 × V1 = C2 × V2', S('Dilution', 'Dilution')],
+      [S('Chimie', 'Chemistry'), 'pH = −log[H⁺]', S('pH d’une solution', 'pH of a solution')],
+      [S('Chimie', 'Chemistry'), 'N = n × 6,022 × 10²³', S('Nombre de particules', 'Number of particles')],
+      [S('Chimie', 'Chemistry'), 'm = n × M', S('Masse d’un échantillon', 'Mass of a sample')],
+      [S('Optique', 'Optics'), 'n = c / v', S('Indice de réfraction', 'Refractive index')],
+      [S('Optique', 'Optics'), '1 / f = 1 / OA + 1 / OA’', S('Lentille mince', 'Thin lens')],
+      [S('Ondes', 'Waves'), 'v = λ × f', S('Vitesse d’une onde', 'Wave speed')],
+      [S('Ondes', 'Waves'), 'T = 1 / f', S('Période', 'Period')],
+      [S('Énergie', 'Energy'), 'E = h × f', S('Énergie d’un photon', 'Photon energy')],
+      [S('Gravitation', 'Gravity'), 'F = G × m1 × m2 / d²', S('Force gravitationnelle', 'Gravitational force')],
+      [S('Gravitation', 'Gravity'), 'T² / a³ = constante', S('Troisième loi de Kepler', 'Kepler third law')],
+      [S('Thermodynamique', 'Thermodynamics'), 'Q = m × c × ΔT', S('Chaleur échangée', 'Heat exchanged')],
+      [S('Thermodynamique', 'Thermodynamics'), 'PV = nRT', S('Gaz parfait', 'Ideal gas')],
+      [S('Statistiques', 'Statistics'), 'moyenne = Σx / n', S('Moyenne simple', 'Simple average')],
+      [S('Maths', 'Maths'), 'a² + b² = c²', S('Pythagore', 'Pythagoras')]
+    ];
+    function v4SheetFormulas() {
+      v4Sheet(S('Formules', 'Formulas'), body => {
+        const groups = [];
+        V4_FORMULAS.forEach(row => { if (groups.indexOf(row[0]) < 0) groups.push(row[0]); });
+        body.innerHTML = groups.map(g => v4Section(g, V4_FORMULAS.filter(r => r[0] === g).map(r =>
+          '<div class="flex items-baseline justify-between gap-2 py-1 border-b border-slate-800/60 last:border-0">' +
+          '<span class="text-[11px] text-slate-400">' + sfxEscape(r[2]) + '</span>' +
+          '<span class="text-[12px] font-bold text-cyan-200 font-mono text-right">' + sfxEscape(r[1]) + '</span></div>').join(''))).join('');
+      });
+    }
+
+    /* ---------- frise ---------- */
+    const V4_TIMELINE = [
+      [-3000, S('Premiers calendriers et observations du ciel en Mésopotamie.', 'First calendars and sky observations in Mesopotamia.')],
+      [-300, S('Euclide écrit « Les Éléments », base de la géométrie.', 'Euclid writes “Elements”, the base of geometry.')],
+      [1543, S('Copernic place le Soleil au centre du système.', 'Copernicus puts the Sun at the centre of the system.')],
+      [1609, S('Galilée observe les reliefs de la Lune et les satellites de Jupiter.', 'Galileo observes the Moon reliefs and Jupiter moons.')],
+      [1666, S('Newton comprend la gravitation et la décomposition de la lumière.', 'Newton understands gravity and light decomposition.')],
+      [1687, S('Newton publie les lois du mouvement.', 'Newton publishes the laws of motion.')],
+      [1785, S('Lavoisier énonce la conservation de la masse.', 'Lavoisier states the conservation of mass.')],
+      [1800, S('Volta invente la pile électrique.', 'Volta invents the electric battery.')],
+      [1859, S('Darwin publie « L’Origine des espèces ».', 'Darwin publishes “On the Origin of Species”.')],
+      [1869, S('Mendeleïev classe les éléments.', 'Mendeleev classifies the elements.')],
+      [1895, S('Röntgen découvre les rayons X.', 'Röntgen discovers X-rays.')],
+      [1898, S('Marie et Pierre Curie isolent le radium et le polonium.', 'Marie and Pierre Curie isolate radium and polonium.')],
+      [1905, S('Einstein publie la relativité restreinte et E = mc².', 'Einstein publishes special relativity and E = mc².')],
+      [1928, S('Fleming découvre la pénicilline.', 'Fleming discovers penicillin.')],
+      [1953, S('Watson, Crick, Franklin et Wilkins décrivent la double hélice de l’ADN.', 'Watson, Crick, Franklin and Wilkins describe the DNA double helix.')],
+      [1957, S('Spoutnik 1 ouvre l’ère spatiale.', 'Sputnik 1 opens the space age.')],
+      [1969, S('Apollo 11 : premiers pas sur la Lune.', 'Apollo 11: first steps on the Moon.')],
+      [1977, S('Première séquence complète d’ADN d’un virus.', 'First complete DNA sequence of a virus.')],
+      [1995, S('Première exoplanète autour d’une étoile de type Soleil.', 'First exoplanet around a Sun-like star.')],
+      [2003, S('Le génome humain est séquencé presque entièrement.', 'The human genome is almost fully sequenced.')],
+      [2012, S('Découverte du boson de Higgs au CERN.', 'Discovery of the Higgs boson at CERN.')],
+      [2015, S('Première détection directe des ondes gravitationnelles.', 'First direct detection of gravitational waves.')],
+      [2019, S('Première image d’un trou noir (M87*).', 'First image of a black hole (M87*).')],
+      [2021, S('Le télescope James-Webb part vers l’espace.', 'The James Webb telescope goes to space.')]
+    ];
+    function v4SheetTimeline() {
+      v4Sheet(S('Frise des découvertes', 'Timeline of discoveries'), body => {
+        body.innerHTML = V4_TIMELINE.map(row =>
+          '<div class="flex gap-2.5"><span class="text-[11px] font-extrabold text-cyan-300 w-14 shrink-0 text-right">' + (row[0] < 0 ? '−' + Math.abs(row[0]) : row[0]) + '</span>' +
+          '<p class="text-[11.5px] text-slate-300 leading-snug border-l border-slate-700 pl-2.5">' + sfxEscape(row[1]) + '</p></div>').join('');
+      });
+    }
+
+    /* ---------- statistiques ---------- */
+    function v4SheetStats() {
+      v4Sheet(S('Statistiques', 'Statistics'), body => {
+        const data = domStatsData();
+        const rows = Object.keys(data).map(k => ({ id: k, total: Number(data[k].total) || 0, correct: Number(data[k].correct) || 0 }))
+          .filter(r => r.total > 0).sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+        const listen = v4ListenData();
+        const totalSec = Object.keys(listen).reduce((sum, k) => sum + (Number(listen[k]) || 0), 0);
+        const today = listen[(typeof dayStamp === 'function') ? dayStamp() : ''] || 0;
+        const all = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+        const opens = v4OpensMap();
+        const readCount = all.filter(c => Number(opens[c.id]) > 0).length;
+        body.innerHTML = v4Section(S('En bref', 'At a glance'),
+          sfxRow(S('Cartes lues', 'Cards read'), String(readCount)) +
+          sfxRow(S('Favoris', 'Favorites'), String(state.favIds ? state.favIds.size : 0)) +
+          sfxRow(S('Notes', 'Notes'), String(Object.keys(notesData()).length)) +
+          sfxRow(S('Phrases gardées', 'Saved phrases'), String(v4Phrases().length)) +
+          sfxRow(S('Niveau', 'Level'), String(v2Level()) + ' · ' + String(V2.xp) + ' XP') +
+          sfxRow(S('Écoute', 'Listening'), S(Math.round(totalSec / 60) + ' min au total · ' + Math.round(today / 60) + ' min aujourd’hui', Math.round(totalSec / 60) + ' min total · ' + Math.round(today / 60) + ' min today'))) +
+          v4Section(S('Précision par domaine', 'Accuracy by domain'), rows.length ? rows.map(r => {
+            const pct = Math.round((r.correct / r.total) * 100);
+            const tone = pct < 50 ? 'bg-rose-500' : pct < 75 ? 'bg-amber-400' : 'bg-emerald-400';
+            return '<div class="flex flex-col gap-1 py-1"><div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[11px] font-semibold text-slate-200 truncate">' + sfxEscape(categoryLabel(r.id)) + '</span>' +
+              '<span class="text-[10px] text-slate-400">' + pct + '% · ' + r.correct + '/' + r.total + '</span></div>' +
+              '<div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ' + tone + '" style="width:' + pct + '%"></div></div></div>';
+          }).join('') : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Réponds à quelques questions pour voir tes points forts.', 'Answer a few questions to see your strengths.')) + '</p>') +
+          (rows.length ? v4Button(S('Réviser mon domaine le plus faible', 'Review my weakest domain'), 'v4-stats-weak', 'ok') : '');
+        const weak = document.getElementById('v4-stats-weak');
+        if (weak && rows.length) weak.addEventListener('click', () => {
+          v4cfg.reviewDomain = rows[0].id;
+          v4SaveCfg();
+          v4CloseSheet();
+          v3ExpressStart();
+        });
+      });
+    }
+
+    /* ---------- défi de la semaine ---------- */
+    function v4WeekStart() {
+      const d = new Date();
+      const day = (d.getDay() + 6) % 7;
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - day);
+      return d;
+    }
+    function v4WeekStats() {
+      const data = dailyData();
+      const start = v4WeekStart();
+      let cards = 0, quiz = 0, days = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start.getTime() + i * 86400000);
+        const key = dayStamp(d);
+        const day = data.days[key];
+        if (!day) continue;
+        const c = Number(day.cards) || 0;
+        const q = Number(day.quiz) || 0;
+        cards += c; quiz += q;
+        if (c + q > 0) days++;
+      }
+      return { cards: cards, quiz: quiz, days: days };
+    }
+    function v4SheetChallenge() {
+      v4Sheet(S('Défi de la semaine', 'Weekly challenge'), body => {
+        const w = v4WeekStats();
+        const goals = [
+          { label: S('Cartes lues', 'Cards read'), now: w.cards, goal: 25 },
+          { label: S('Questions', 'Questions'), now: w.quiz, goal: 20 },
+          { label: S('Jours actifs', 'Active days'), now: w.days, goal: 4 }
+        ];
+        const done = goals.filter(g => g.now >= g.goal).length;
+        const share = S('Mon défi SciFlash cette semaine : ', 'My SciFlash challenge this week: ') +
+          goals.map(g => g.now + '/' + g.goal + ' ' + g.label.toLowerCase()).join(', ') + ' — ' + APP_VERSION;
+        body.innerHTML = '<p class="text-[11.5px] text-slate-400 leading-snug">' + sfxEscape(S('Du lundi au dimanche. Trois objectifs simples.', 'Monday to Sunday. Three simple goals.')) + '</p>' +
+          goals.map(g => {
+            const pct = Math.min(100, Math.round((g.now / g.goal) * 100));
+            const tone = pct >= 100 ? 'bg-emerald-400' : pct >= 50 ? 'bg-cyan-400' : 'bg-amber-400';
+            return '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5"><div class="flex justify-between gap-2">' +
+              '<span class="text-[11px] font-bold text-slate-200">' + sfxEscape(g.label) + '</span>' +
+              '<span class="text-[10.5px] text-slate-400">' + g.now + ' / ' + g.goal + '</span></div>' +
+              '<div class="h-1.5 rounded-full bg-slate-800 overflow-hidden mt-1"><div class="h-full ' + tone + '" style="width:' + pct + '%"></div></div></div>';
+          }).join('') +
+          '<p class="text-[11px] font-bold ' + (done === 3 ? 'text-emerald-300' : 'text-cyan-300') + '">' + sfxEscape(done === 3 ? S('Défi réussi !', 'Challenge complete!') : S(done + '/3 objectifs atteints.', done + '/3 goals reached.')) + '</p>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Partager', 'Share'), 'v4-ch-share') + v4Button(S('Copier', 'Copy'), 'v4-ch-copy', 'ghost') + '</div>';
+        document.getElementById('v4-ch-copy').addEventListener('click', () => v4Copy(share));
+        document.getElementById('v4-ch-share').addEventListener('click', () => {
+          if (navigator.share) navigator.share({ text: share }).catch(() => v4Copy(share));
+          else v4Copy(share);
+        });
+      });
+    }
+
+    /* ---------- badges ---------- */
+    function v4SheetBadges() {
+      v4Sheet(S('Badges', 'Badges'), body => {
+        const list = sfxBadgeList();
+        const got = list.filter(b => b.ok);
+        body.innerHTML = list.map(b =>
+          '<div class="px-2.5 py-2 rounded-xl border ' + (b.ok ? 'bg-cyan-500/15 border-cyan-500/40' : 'bg-[#0b0f19] border-slate-800') + '">' +
+          '<p class="text-[11px] font-extrabold ' + (b.ok ? 'text-cyan-200' : 'text-slate-500') + '">' + sfxEscape(b.label) + '</p>' +
+          '<p class="text-[9.5px] ' + (b.ok ? 'text-cyan-300/80' : 'text-slate-600') + '">' + sfxEscape(b.hint) + '</p></div>').join('') +
+        v4Button(S('Partager mes badges', 'Share my badges'), 'v4-bg-share');
+        const share = S('Mes badges SciFlash (', 'My SciFlash badges (') + got.length + '/' + list.length + ') : ' + got.map(b => b.label).join(', ');
+        document.getElementById('v4-bg-share').addEventListener('click', () => {
+          if (navigator.share) navigator.share({ text: share }).catch(() => v4Copy(share));
+          else v4Copy(share);
+        });
+      });
+    }
+
+    /* ---------- tout tester ---------- */
+    function v4SheetDiag() {
+      v4Sheet(S('Tout tester', 'Test everything'), body => {
+        body.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('Vérification en cours…', 'Checking…')) + '</p>';
+        const lines = [];
+        const add = (ok, label, detail) => lines.push({ ok: ok, label: label, detail: detail || '' });
+        add(true, S('Version', 'Version'), APP_VERSION + ' · ' + APP_UPDATED);
+        add(true, S('Mise à jour en attente', 'Pending update'), (function () { try { const p = updReadJson(UPD.patchKey); return p && p.version ? p.version : S('aucune', 'none'); } catch (e) { return '?'; } })());
+        let storageOk = false;
+        try { localStorage.setItem('sciscroll_v4_diag', '1'); storageOk = localStorage.getItem('sciscroll_v4_diag') === '1'; localStorage.removeItem('sciscroll_v4_diag'); } catch (e) {}
+        add(storageOk, S('Stockage', 'Storage'), storageOk ? S('lecture et écriture OK', 'read and write OK') : S('bloqué ou plein', 'blocked or full'));
+        add(isConfigured(), S('Clé API', 'API key'), isConfigured() ? (state.provider + ' · ' + state.model) : S('aucune clé active', 'no active key'));
+        const voices = deviceVoices();
+        add(voices.length > 0 || onlineVoiceActive() || !!nativeTTS(), S('Voix', 'Voice'), voices.length ? voices.length + S(' voix locale(s)', ' local voice(s)') : (onlineVoiceActive() ? S('voix en ligne', 'online voice') : (nativeTTS() ? S('pont Android', 'Android bridge') : S('aucune voix', 'no voice'))));
+        add(v4VoiceCacheOk(), S('Réécoute hors ligne', 'Offline replay'), v4VoiceCacheOk() ? S('cache disponible', 'cache available') : S('pas de cache ici', 'no cache here'));
+        add(!!(state.favIds && state.favIds.size), S('Favoris', 'Favorites'), String(state.favIds ? state.favIds.size : 0));
+        const all = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+        add(all.length > 0, S('Cartes enregistrées', 'Saved cards'), String(all.length) + S(' dont ', ' including ') + V2.offline.length + S(' hors ligne', ' offline'));
+        const draw = (netOk, netText) => {
+          add(netOk, S('Réseau', 'Network'), netText);
+          body.innerHTML = lines.map(l => '<div class="flex items-start gap-2 px-2.5 py-1.5 rounded-lg bg-[#0b0f19] border border-slate-800">' +
+            '<span class="text-[12px] font-bold ' + (l.ok ? 'text-emerald-400' : 'text-rose-400') + '">' + (l.ok ? '✓' : '✕') + '</span>' +
+            '<div class="min-w-0"><p class="text-[11px] font-bold text-slate-200">' + sfxEscape(l.label) + '</p>' +
+            '<p class="text-[10px] text-slate-500 break-words">' + sfxEscape(l.detail) + '</p></div></div>').join('') +
+            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Copier le rapport', 'Copy report'), 'v4-diag-copy') + v4Button(S('Tester la voix', 'Test voice'), 'v4-diag-voice', 'ghost') + '</div>' +
+            (lines.some(l => !l.ok) ? '<p class="text-[10.5px] text-amber-300 leading-snug">' + sfxEscape(S('Une croix rouge indique ce qu’il faut réparer. Le journal donne le détail.', 'A red cross shows what to fix. The log gives details.')) + '</p>' : '');
+          document.getElementById('v4-diag-copy').addEventListener('click', () => v4Copy('SciFlash ' + APP_VERSION + '\n' + lines.map(l => (l.ok ? '[OK] ' : '[KO] ') + l.label + ' : ' + l.detail).join('\n')));
+          document.getElementById('v4-diag-voice').addEventListener('click', () => speakText(t('voiceTestText'), { mode: 'manual', rate: autoRead.rate }));
+        };
+        if (navigator.onLine === false) { draw(false, S('hors ligne', 'offline')); return; }
+        let done = false;
+        const timer = setTimeout(() => { if (!done) { done = true; draw(false, S('pas de réponse en 6 s', 'no answer in 6 s')); } }, 6000);
+        fetch(updChannelUrl ? updChannelUrl() : UPD.defaultChannel, { method: 'GET', cache: 'no-store', referrerPolicy: 'no-referrer' })
+          .then(res => { if (!done) { done = true; clearTimeout(timer); draw(res.ok, res.ok ? S('canal joignable (HTTP ' + res.status + ')', 'channel reachable (HTTP ' + res.status + ')') : S('erreur HTTP ' + res.status, 'HTTP error ' + res.status)); } })
+          .catch(() => { if (!done) { done = true; clearTimeout(timer); draw(false, S('impossible de joindre le canal', 'cannot reach the channel')); } });
+      });
+    }
+
+    /* ---------- sauvegarde, versions, journal ---------- */
+    function v4SheetBackup() {
+      v4Sheet(S('Sauvegarde et versions', 'Backup and versions'), body => {
+        let last = null;
+        try { last = updReadJson(UPD.lastBackupKey); } catch (e) {}
+        const prev = (function () { try { const p = updReadJson(UPD.prevKey); return p && p.version ? p.version : ''; } catch (e) { return ''; } })();
+        body.innerHTML = v4Section(S('Sauvegarde', 'Backup'),
+          '<p class="text-[11px] text-slate-400 leading-snug mb-1.5">' + sfxEscape(last ? S('Dernière sauvegarde : ', 'Last backup: ') + new Date(last.ts).toLocaleString() : S('Aucune sauvegarde pour le moment.', 'No backup yet.')) + '</p>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Sauvegarder maintenant', 'Back up now'), 'v4-bk-save', 'ok') + v4Button(S('Restaurer', 'Restore'), 'v4-bk-restore', 'ghost') + '</div>') +
+          v4Section(S('Version', 'Version'),
+          '<p class="text-[11px] text-slate-400 leading-snug mb-1.5">' + sfxEscape(prev ? S('Version précédente disponible : ' + prev, 'Previous version available: ' + prev) : S('Aucune version précédente gardée.', 'No previous version kept.')) + '</p>' +
+          v4Button(S('Revenir à la version précédente', 'Go back to the previous version'), 'v4-bk-prev', prev ? 'danger' : 'ghost')) +
+          v4Section(S('Journal', 'Log'),
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Copier le journal', 'Copy the log'), 'v4-bk-copy', 'ghost') + v4Button(S('Enregistrer le fichier', 'Save the file'), 'v4-bk-download', 'ghost') + '</div>');
+        document.getElementById('v4-bk-save').addEventListener('click', async () => {
+          showToast(S('Sauvegarde…', 'Backing up…'));
+          try { await updWriteBackup(); showToast(S('Sauvegarde écrite.', 'Backup written.')); } catch (e) { showToast(S('Sauvegarde impossible.', 'Backup failed.')); }
+        });
+        document.getElementById('v4-bk-restore').addEventListener('click', () => {
+          const input = document.getElementById('upd-restore-file');
+          if (input) input.click(); else showToast(S('Restauration indisponible ici.', 'Restore unavailable here.'));
+        });
+        document.getElementById('v4-bk-prev').addEventListener('click', () => {
+          if (!prev) { showToast(S('Aucune version précédente.', 'No previous version.')); return; }
+          if (!window.confirm(S('Revenir à la version ' + prev + ' ? Les données restent.', 'Go back to version ' + prev + '? Data is kept.'))) return;
+          try { updRollback(); } catch (e) { showToast(S('Retour impossible.', 'Rollback failed.')); }
+        });
+        document.getElementById('v4-bk-copy').addEventListener('click', () => v4Copy(logText()));
+        document.getElementById('v4-bk-download').addEventListener('click', () => { try { logDownload(); } catch (e) { showToast(t('copyFail')); } });
+      });
+    }
+
+    /* ---------- profils séparés ---------- */
+    function v4ProfileData() {
+      const raw = v4Read(V4.PROFILES, null);
+      return (raw && typeof raw === 'object' && raw.slots) ? raw : { active: 'A', slots: {} };
+    }
+    function v4ProfileKeys() {
+      const out = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k.indexOf('sciscroll') !== 0) continue;
+          if (k === V4.PROFILES || k === UPD.patchKey || k === UPD.prevKey || k === UPD.guardKey) continue;
+          out.push(k);
+        }
+      } catch (e) {}
+      return out;
+    }
+    function v4ProfileSnapshot() {
+      const data = {};
+      v4ProfileKeys().forEach(k => { try { data[k] = localStorage.getItem(k); } catch (e) {} });
+      return data;
+    }
+    function v4ProfileSwitch(slot) {
+      const data = v4ProfileData();
+      const target = slot === 'B' ? 'B' : 'A';
+      if (target === data.active) return;
+      const targetKeys = data.slots[target] ? Object.keys(data.slots[target]).length : 0;
+      if (!window.confirm(S(targetKeys ? 'Passer au profil ' + target + ' ? La progression du profil ' + data.active + ' est gardée.' : 'Créer un profil ' + target + ' vide ? Le profil ' + data.active + ' est gardé.', targetKeys ? 'Switch to profile ' + target + '? Profile ' + data.active + ' progress is kept.' : 'Create an empty profile ' + target + '? Profile ' + data.active + ' is kept.'))) return;
+      data.slots[data.active] = v4ProfileSnapshot();
+      const next = data.slots[target] || {};
+      v4ProfileKeys().forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      Object.keys(next).forEach(k => { try { localStorage.setItem(k, next[k]); } catch (e) {} });
+      data.active = target;
+      v4Write(V4.PROFILES, data);
+      try { logAdd('CLIC', 'Profil', target); } catch (e) {}
+      try { location.reload(); } catch (e) {}
+    }
+    function v4SheetProfiles() {
+      v4Sheet(S('Profils', 'Profiles'), body => {
+        const data = v4ProfileData();
+        body.innerHTML = '<p class="text-[11.5px] text-slate-400 leading-snug">' + sfxEscape(S('Deux progressions séparées sur le même téléphone. Tout est gardé pour chaque profil.', 'Two separate progressions on the same phone. Everything is kept for each profile.')) + '</p>' +
+          v4Section(S('Profil actif', 'Active profile'), '<p class="text-[13px] font-extrabold text-cyan-200">' + data.active + '</p>' +
+            '<div class="grid grid-cols-2 gap-1.5 mt-1.5">' + v4Button(S('Profil A', 'Profile A'), 'v4-pr-a', data.active === 'A' ? 'ghost' : 'ok') + v4Button(S('Profil B', 'Profile B'), 'v4-pr-b', data.active === 'B' ? 'ghost' : 'ok') + '</div>');
+        document.getElementById('v4-pr-a').addEventListener('click', () => v4ProfileSwitch('A'));
+        document.getElementById('v4-pr-b').addEventListener('click', () => v4ProfileSwitch('B'));
+      });
+    }
+
+    /* ---------- rappel d’objectif + sauvegarde auto ---------- */
+    function v4GoalAlertCheck() {
+      if (!v4cfg.goalAlert) return;
+      const now = new Date();
+      if (now.getHours() < 20) return;
+      const data = dailyData();
+      const today = data.days[dayStamp()] || { cards: 0, quiz: 0 };
+      if (dailyTotal(today) >= data.goal) return;
+      const stamp = dayStamp();
+      if (v4Read(V4.GOALNOTICE, '') === stamp) return;
+      v4Write(V4.GOALNOTICE, stamp);
+      const missing = Math.max(0, data.goal - dailyTotal(today));
+      const msg = S('Il manque ' + missing + ' action(s) pour atteindre ton objectif du jour.', missing + ' action(s) left to reach today’s goal.');
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification('SciFlash', { body: msg });
+          return;
+        }
+      } catch (e) {}
+      showToast(msg);
+    }
+    function v4AutoBackup() {
+      if (!v4cfg.autoBackup) return;
+      let last = null;
+      try { last = updReadJson(UPD.lastBackupKey); } catch (e) {}
+      const hasBridge = !!(window.Capacitor || (window.cordova && window.cordova.file));
+      if (!hasBridge && !last) return;
+      const age = last ? Date.now() - Number(last.ts || 0) : Infinity;
+      if (age < 7 * 86400000) return;
+      setTimeout(() => { try { updWriteBackup(); logAdd('AUTO', 'Sauvegarde hebdomadaire'); } catch (e) {} }, 4000);
+    }
+    function v4ListenTrack() {
+      setInterval(() => {
+        const playing = speech.on || v4OfflinePlayer.on || (typeof v3QueuePlaying !== 'undefined' && v3QueuePlaying);
+        if (playing) v4ListenAdd(30);
+      }, 30000);
+    }
+
+    /* ---------- démarrage v2.18 ---------- */
+    function v4Init() {
+      // Première fois : la vitesse déjà choisie dans les anciens réglages est gardée.
+      try {
+        if (v4Read(V4.CFG, null) == null && SPEECH_RATES.indexOf(Number(autoRead.rate)) >= 0) {
+          v4cfg.rate = Number(autoRead.rate);
+          v4SaveCfg();
+        }
+      } catch (e) {}
+      try { v4AddRateOptions(); } catch (e) {}
+      try { v4ApplyEverything(); } catch (e) {}
+      let tries = 0;
+      const boot = () => {
+        tries += 1;
+        try { v4InjectPanel(); } catch (e) {}
+        try { v4InjectCardButton(); } catch (e) {}
+        if ((!document.getElementById('v4-panel') || !document.getElementById('v4-card-more')) && tries < 12) setTimeout(boot, 450);
+      };
+      boot();
+      try { v4BindSwipe(); } catch (e) {}
+      try { v4BindHaptics(); } catch (e) {}
+      try { v4TopButton(); } catch (e) {}
+      try { v4StartQueueTrack(); } catch (e) {}
+      try { v4ListenTrack(); } catch (e) {}
+      const stop = document.getElementById('btn-card-stop');
+      if (stop) stop.addEventListener('click', () => { v4StopSeries(); v4StopOffline(); });
+      const oldRate = document.getElementById('autoread-rate');
+      if (oldRate) oldRate.addEventListener('change', () => {
+        const value = Number(oldRate.value);
+        if (SPEECH_RATES.indexOf(value) >= 0) { v4cfg.rate = value; v4SaveCfg(); v4RefreshSettings(); }
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { v4StopSeries(); v4StopOffline(); } });
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape') v4CloseSheet(); });
+      setTimeout(() => { try { v4GoalAlertCheck(); } catch (e) {} }, 2500);
+      setTimeout(() => { try { v4AutoBackup(); } catch (e) {} }, 5000);
+      logAdd('APP', 'v2.18 prêt', '50 ajouts');
+    }
+
+    /* ---------- cartes ratées, rappel libre, mode écoute ---------- */
+    const V4_MISS = 'sciscroll_v4_miss_v1';
+    function v4MissMap() { const raw = v4Read(V4_MISS, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v4MissCount(id) { return Number(v4MissMap()[id]) || 0; }
+    function v4NoteMiss(id) {
+      if (!id) return;
+      const map = v4MissMap();
+      map[id] = (Number(map[id]) || 0) + 1;
+      v4Write(V4_MISS, map);
+    }
+    function v4SrsAnswer(card, known) {
+      if (!card || !card.id) return;
+      try { v2TrackCard(card); } catch (e) {}
+      const entry = V2.srs[card.id];
+      if (!entry) return;
+      const days = v4BoxDays();
+      if (known) {
+        entry.box = Math.min((Number(entry.box) || 0) + 1, days.length - 1);
+        entry.due = Date.now() + days[entry.box] * 86400000;
+      } else {
+        entry.box = 0;
+        entry.due = Date.now() + 8 * 3600000;
+        v4NoteMiss(card.id);
+      }
+      entry.seen = (Number(entry.seen) || 0) + 1;
+      v2Write(V2_KEYS.SRS, V2.srs);
+      try { v2RenderReviewBadge(); } catch (e) {}
+    }
+    function v4SheetRecall(card) {
+      if (!card) return;
+      v4Sheet(S('Rappel libre', 'Free recall'), (body, close) => {
+        body.innerHTML = '<p class="text-[11.5px] text-slate-400 leading-snug">' + sfxEscape(S('Écris ce que tu retiens du titre, puis compare avec la carte.', 'Write what you remember from the title, then compare with the card.')) + '</p>' +
+          '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(card.title) + '</p>' +
+          '<textarea id="v4-recall-in" rows="4" maxlength="600" placeholder="' + sfxEscape(S('Ce que je retiens…', 'What I remember…')) + '" class="w-full bg-[#0b0f19] text-[12px] text-white p-2.5 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none resize-y select-text"></textarea>' +
+          '<div id="v4-recall-out" class="hidden p-2.5 rounded-xl bg-[#0b0f19] border border-emerald-500/30 text-[12px] text-slate-200 leading-relaxed"></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Voir la réponse', 'Show the answer'), 'v4-rec-show', 'ghost') + v4Button(S('Lire', 'Read'), 'v4-rec-say', 'ghost') + '</div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Je savais', 'I knew it'), 'v4-rec-yes', 'ok') + v4Button(S('Je ne savais pas', 'I did not know'), 'v4-rec-no', 'danger') + '</div>';
+        const out = document.getElementById('v4-recall-out');
+        document.getElementById('v4-rec-show').addEventListener('click', () => {
+          out.textContent = card.body || '';
+          out.classList.remove('hidden');
+        });
+        document.getElementById('v4-rec-say').addEventListener('click', () => speakText([card.title, card.body].filter(Boolean).join('. '), { mode: 'manual', rate: autoRead.rate }));
+        document.getElementById('v4-rec-yes').addEventListener('click', () => { v4SrsAnswer(card, true); showToast(S('Notée comme sue. Reviendra plus tard.', 'Marked as known. Comes back later.')); close(); });
+        document.getElementById('v4-rec-no').addEventListener('click', () => { v4SrsAnswer(card, false); showToast(S('Notée à revoir. Reviendra vite.', 'Marked to review. Comes back soon.')); close(); });
+      });
+    }
+    function v4IDontKnow(card) {
+      if (!card) return;
+      v4SrsAnswer(card, false);
+      try { sfxReviseTomorrow(); } catch (e) {}
+      showToast(S('Carte notée « à revoir » et remise à demain.', 'Card marked “to review” and set for tomorrow.'));
+      logAdd('CLIC', 'Je ne savais pas', String(card.title || '').slice(0, 60));
+    }
+
+    /* ---------- mode écoute plein écran ---------- */
+    let v4Wake = null;
+    let v4ListenTimer = null;
+    async function v4WakeOn() {
+      try {
+        if (navigator.wakeLock && navigator.wakeLock.request) v4Wake = await navigator.wakeLock.request('screen');
+      } catch (e) { v4Wake = null; }
+    }
+    function v4WakeOff() {
+      if (!v4Wake) return;
+      try { v4Wake.release(); } catch (e) {}
+      v4Wake = null;
+    }
+    function v4CloseListen() {
+      const host = document.getElementById('v4-listen');
+      if (host) { try { host.remove(); } catch (e) {} }
+      if (v4ListenTimer) { clearInterval(v4ListenTimer); v4ListenTimer = null; }
+      v4WakeOff();
+    }
+    function v4ListenUpdate() {
+      const host = document.getElementById('v4-listen');
+      if (!host) return;
+      const card = state.currentCard;
+      const title = document.getElementById('v4-listen-title');
+      if (title) title.textContent = card ? String(card.title || '') : '';
+      const sub = document.getElementById('v4-listen-sub');
+      if (sub) sub.textContent = card ? String(card.body || '').slice(0, 180) + '…' : '';
+      const toggle = document.getElementById('v4-listen-toggle');
+      if (toggle) {
+        const paused = onlineVoice.paused;
+        toggle.textContent = paused ? '▶' : (speech.on ? '⏸' : '▶');
+        toggle.setAttribute('aria-label', paused ? S('Reprendre', 'Resume') : (speech.on ? S('Pause', 'Pause') : S('Lire', 'Read')));
+      }
+    }
+    function v4ListenMode() {
+      v4CloseListen();
+      const host = document.createElement('div');
+      host.id = 'v4-listen';
+      host.className = 'fixed inset-0 z-[97] bg-[#05070c] flex flex-col items-center justify-between p-6 text-center';
+      host.innerHTML = '<div class="w-full flex items-center justify-between"><p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">' + sfxEscape(S('Mode écoute', 'Listening mode')) + '</p>' +
+        '<button type="button" id="v4-listen-close" class="p-2 rounded-xl bg-slate-800 text-slate-300" aria-label="' + sfxEscape(S('Fermer', 'Close')) + '">✕</button></div>' +
+        '<div class="flex-1 flex flex-col items-center justify-center gap-3 w-full">' +
+        '<p id="v4-listen-title" class="text-xl font-extrabold text-white leading-snug"></p>' +
+        '<p id="v4-listen-sub" class="text-[12px] text-slate-400 leading-snug max-w-sm"></p></div>' +
+        '<div class="flex items-center justify-center gap-4 w-full">' +
+        '<button type="button" id="v4-listen-prev" class="w-14 h-14 rounded-full bg-slate-800 text-cyan-300 text-xl" aria-label="' + sfxEscape(S('Carte précédente', 'Previous card')) + '">⏮</button>' +
+        '<button type="button" id="v4-listen-toggle" class="w-20 h-20 rounded-full bg-cyan-500 text-slate-950 text-3xl font-bold" aria-label="' + sfxEscape(S('Pause', 'Pause')) + '">⏸</button>' +
+        '<button type="button" id="v4-listen-next" class="w-14 h-14 rounded-full bg-slate-800 text-cyan-300 text-xl" aria-label="' + sfxEscape(S('Carte suivante', 'Next card')) + '">⏭</button></div>' +
+        '<p class="text-[10px] text-slate-500">' + sfxEscape(S('L’écran reste allumé. Ferme pour revenir.', 'The screen stays on. Close to go back.')) + '</p>';
+      document.body.appendChild(host);
+      v4WakeOn();
+      v4ListenUpdate();
+      v4ListenTimer = setInterval(v4ListenUpdate, 700);
+      document.getElementById('v4-listen-close').addEventListener('click', v4CloseListen);
+      document.getElementById('v4-listen-toggle').addEventListener('click', () => { toggleCardSpeech(); v4ListenUpdate(); });
+      document.getElementById('v4-listen-next').addEventListener('click', () => { const b = document.getElementById('btn-next'); if (b) b.click(); });
+      document.getElementById('v4-listen-prev').addEventListener('click', () => { const b = document.getElementById('btn-prev'); if (b && !b.disabled) b.click(); });
+      logAdd('CLIC', 'Mode écoute', 'ouvert');
+    }
+
+    /* ---------- carte du jour ---------- */
+    function v4OpenDaily() {
+      const entries = Object.keys(V2.srs).map(k => V2.srs[k]).filter(e => e && e.card);
+      const picks = v2DailyPick(entries);
+      const card = picks.length ? picks[0].card : (v4OfflinePool()[0] || null);
+      if (!card) { showToast(S('Lis d’abord quelques cartes.', 'Read a few cards first.')); return; }
+      v4CloseSheet();
+      v4OpenCard(card);
+      showToast(S('Carte du jour.', 'Card of the day.'));
     }
 
     // Démarrage : on ne s'appuie pas uniquement sur « DOMContentLoaded », qui peut ne jamais
@@ -13854,6 +15634,8 @@
       if (typeof v3Init === 'function') { try { v3Init(); } catch (e) {} }
       // v2.11 : les 18 ajouts (rappel, état, stockage, examen, recherche, voix…).
       if (typeof sfxInit === 'function') { try { sfxInit(); } catch (e) {} }
+      // v2.18 : le grand lot de réglages, fiches, suivi et maintenance.
+      if (typeof v4Init === 'function') { try { v4Init(); } catch (e) {} }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
       updBootConfirm();
       // Signale au filet de sécurité que cette version fonctionne (voir updBoot).
