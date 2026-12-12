@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="dee62d1027450a703269a4ba4dc02aeda8f7187d7fe69ea50054212c3bb57bd6">
+  <meta name="app-build" content="bd38859c7020b42ee22af93e74d5477340eabae50e826b74631b042e4b1e3cef">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.20.0';
+    const APP_VERSION = '2.21.0';
     const APP_UPDATED = '2026-12-12';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.21.0', d: '2026-12-12', k: 'clMedia' },
       { v: '2.20.0', d: '2026-12-12', k: 'clTrain' },
       { v: '2.19.0', d: '2026-12-12', k: 'clLearn' },
       { v: '2.18.0', d: '2026-12-12', k: 'clAll' },
@@ -2450,6 +2451,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clMedia: 'Lot 3 : podcast du jour avec tes cartes, commandes vocales (suivant, répète, arrête, plus lent), résumé audio de fin de session, ambiance d’étude générée sans fichier. Circuit électrique animé et banc d’optique à curseurs.',
         clTrain: 'Lot 2 : cinq paquets de cartes prêts qui marchent sans clé API, création d’une carte à la main, recherche globale, carte en image à partager. Mode survie, duel à deux, quiz à la voix, bulletin d’examen et session guidée de 15 minutes.',
         clLearn: 'Lot 1 : un tuteur pour poser une question sur la carte, la réponse écrite corrigée par l’IA, le mode « explique avec tes mots » à voix haute, le texte à trous et un cours collé transformé en 5 cartes.',
         clAll: 'Le grand lot : vitesses 0,75× et 2×, titre puis corps, minuterie de sommeil, réécoute hors ligne, reprise de la file à la phrase, phrases gardées. Réglages de révision et d’examen, tags, dossiers, niveaux, tri, PDF, notes et questions cherchables. Calculs, glossaire, formules, frise, parcours, stats, défi, badges, profils, diagnostic, versions et mode avion.',
@@ -2511,6 +2513,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clMedia: 'Batch 3: a daily podcast from your cards, voice commands (next, repeat, stop, slower), an audio summary at the end of a session, and a generated study ambience with no files. Animated electric circuit and an optics bench with sliders.',
         clTrain: 'Batch 2: five ready card packs that work without an API key, manual card creation, global search, and a card as a shareable image. Survival mode, two-player duel, voice quiz, exam report and a 15-minute guided session.',
         clLearn: 'Batch 1: a tutor to ask a question about the card, written answers checked by AI, “explain in your words” by voice, fill-in-the-gap text, and a pasted course turned into 5 cards.',
         clAll: 'The big batch: 0.75× and 2× speeds, title then body, sleep timer, offline replay, queue resume at the phrase, saved phrases. Review and exam settings, tags, folders, levels, sorting, PDF, searchable notes and questions. Calculators, glossary, formulas, timeline, trail, stats, challenge, badges, profiles, diagnostics, versions and airplane mode.',
@@ -15995,10 +15998,11 @@
         tries += 1;
         try { v5InjectPanel(); } catch (e) {}
         try { v5InjectPanel2(); } catch (e) {}
-        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2')) && tries < 14) setTimeout(boot, 450);
+        try { v5InjectPanel3(); } catch (e) {}
+        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2') || !document.getElementById('v5-panel3')) && tries < 14) setTimeout(boot, 450);
       };
       boot();
-      logAdd('APP', 'v2.20 prêt', '14 ajouts : apprendre, paquets, jeux, bulletin');
+      logAdd('APP', 'v2.21 prêt', '20 ajouts livrés');
     }
 
     /* ===================== v2.20 : contenu et entraînement (lot 2) =====================
@@ -16439,6 +16443,294 @@
         else if (act === 'manual') v5ManualCard();
         else if (act === 'search') v5SheetSearch();
         else if (act === 'image') v5CardImage();
+      });
+      return true;
+    }
+
+    /* ===================== v2.21 : écouter et labo (lot 3) =====================
+       Podcast quotidien, commandes vocales, résumé audio, ambiance d’étude,
+       circuit électrique et banc d’optique. */
+    function v5PickCards(n) {
+      const pool = v5Pool();
+      const misses = v4MissMap();
+      const sorted = pool.slice().sort((a, b) => (Number(misses[b.id]) || 0) - (Number(misses[a.id]) || 0) || Math.random() - 0.5);
+      return sorted.slice(0, n);
+    }
+
+    /* ---------- 15. podcast quotidien ---------- */
+    function v5PodcastParts(cards) {
+      const intro = S('Bienvenue dans SciFlash, la séance du jour. ' + cards.length + ' cartes à retenir, sans rien avoir à toucher.',
+        'Welcome to SciFlash, today’s show. ' + cards.length + ' cards to remember, hands free.');
+      const parts = [intro];
+      cards.forEach((c, i) => {
+        const lead = S('Carte ' + (i + 1) + '. ', 'Card ' + (i + 1) + '. ');
+        parts.push(lead + String(c.title || '') + '. ' + String(c.body || ''));
+      });
+      parts.push(S('Fin de la séance. Tu peux réécouter ou passer un quiz.', 'End of the show. You can replay or take a quiz.'));
+      return parts;
+    }
+    function v5SheetPodcast() {
+      const cards = v5PickCards(4);
+      if (!cards.length) { showToast(S('Lis d’abord quelques cartes, ou installe un paquet.', 'Read a few cards first, or install a pack.')); return; }
+      const parts = v5PodcastParts(cards);
+      const words = parts.join(' ').split(/\s+/).length;
+      v4Sheet(S('Podcast du jour', 'Daily podcast'), (body, close) => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Une mini-émission avec tes cartes du jour.', 'A short show with your cards of the day.')) + '</p>' +
+          '<p class="text-[11px] text-cyan-300 font-bold">' + sfxEscape(S(Math.max(1, Math.round(words / 160)) + ' min · ' + cards.length + ' cartes', Math.max(1, Math.round(words / 160)) + ' min · ' + cards.length + ' cards')) + '</p>' +
+          cards.map((c, i) => '<div class="px-2.5 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-[11.5px] font-bold text-slate-100">' + (i + 1) + '. ' + sfxEscape(c.title) + '</p></div>').join('') +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Écouter', 'Play'), 'v5-pc-play') + v4Button(S('Arrêter', 'Stop'), 'v5-pc-stop', 'ghost') + '</div>' +
+          v4Button(S('Créer un quiz sur ces cartes', 'Quiz on these cards'), 'v5-pc-quiz', 'ok');
+        document.getElementById('v5-pc-play').addEventListener('click', () => {
+          speakText(parts.join(' '), { mode: 'manual', rate: autoRead.rate });
+          logAdd('CLIC', 'Podcast', cards.length + ' cartes');
+        });
+        document.getElementById('v5-pc-stop').addEventListener('click', () => stopSpeech());
+        document.getElementById('v5-pc-quiz').addEventListener('click', () => { close(); v5QuizRun('guide', cards); });
+      });
+    }
+
+    /* ---------- 16. commandes vocales ---------- */
+    const v5Cmd = { rec: null, on: false };
+    function v5VoiceCommandsStop(quiet) {
+      v5Cmd.on = false;
+      if (v5Cmd.rec) { try { v5Cmd.rec.stop(); } catch (e) {} v5Cmd.rec = null; }
+      if (!quiet) showToast(S('Commandes vocales arrêtées.', 'Voice commands stopped.'));
+    }
+    function v5Command(text) {
+      const t = v5Norm(text);
+      if (!t) return;
+      if (/\b(stop|arrete|arrête|silence|coupe)\b/.test(t)) { stopSpeech(); showToast(S('Lecture arrêtée.', 'Reading stopped.')); return; }
+      if (/\b(suivant|next|carte suivante)\b/.test(t)) { const b = document.getElementById('btn-next'); if (b) b.click(); showToast(S('Carte suivante.', 'Next card.')); return; }
+      if (/\b(precedent|précédent|retour)\b/.test(t)) { const b = document.getElementById('btn-prev'); if (b && !b.disabled) b.click(); return; }
+      if (/\b(repete|répète|encore|relis)\b/.test(t)) { toggleCardSpeech(); setTimeout(toggleCardSpeech, 700); showToast(S('Je répète.', 'Repeating.')); return; }
+      if (/\b(plus lent|lentement|moins vite)\b/.test(t)) {
+        const idx = SPEECH_RATES.indexOf(Number(autoRead.rate));
+        v4SetRate(SPEECH_RATES[Math.max(0, idx - 1)]);
+        showToast(S('Plus lent.', 'Slower.')); return;
+      }
+      if (/\b(plus vite|accelere|accélère)\b/.test(t)) {
+        const idx = SPEECH_RATES.indexOf(Number(autoRead.rate));
+        v4SetRate(SPEECH_RATES[Math.min(SPEECH_RATES.length - 1, idx + 1)]);
+        showToast(S('Plus vite.', 'Faster.')); return;
+      }
+      showToast(S('Commande non comprise : « ' + text + ' ».', 'Command not understood: “' + text + '”.'));
+    }
+    function v5VoiceCommands() {
+      if (v5Cmd.on) { v5VoiceCommandsStop(); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(S('La voix n’est pas disponible. Utilise les boutons.', 'Voice is not available. Use the buttons.')); return; }
+      let rec = null;
+      try { rec = new SR(); } catch (e) { rec = null; }
+      if (!rec) return;
+      rec.lang = (typeof speechLang === 'function') ? speechLang() : 'fr-FR';
+      rec.continuous = true;
+      rec.interimResults = false;
+      rec.onresult = ev => {
+        const last = ev.results && ev.results[ev.results.length - 1];
+        if (last && last[0]) v5Command(last[0].transcript);
+      };
+      rec.onerror = () => {};
+      rec.onend = () => { if (v5Cmd.on) { try { rec.start(); } catch (e) {} } };
+      v5Cmd.rec = rec;
+      v5Cmd.on = true;
+      try { rec.start(); } catch (e) { v5Cmd.on = false; showToast(S('Commandes vocales indisponibles.', 'Voice commands unavailable.')); return; }
+      showToast(S('Commandes actives : suivant, répète, arrête, plus lent.', 'Commands on: next, repeat, stop, slower.'));
+      logAdd('CLIC', 'Commandes vocales', 'on');
+    }
+
+    /* ---------- 17. résumé audio de fin de session ---------- */
+    function v5SheetSummary() {
+      const cards = state.sessionHistory.slice(-5).filter(Boolean);
+      if (!cards.length) { showToast(S('Aucune carte lue pour le moment.', 'No card read yet.')); return; }
+      v4Sheet(S('Résumé audio', 'Audio summary'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Trois points à retenir des cartes lues.', 'Three points from the cards you read.')) + '</p>' +
+          '<div id="v5-sum-out" class="text-[12px] text-slate-200 leading-relaxed whitespace-pre-line">' + sfxEscape(S('Préparation…', 'Preparing…')) + '</div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Écouter', 'Listen'), 'v5-sum-say') + v4Button(S('Fermer', 'Close'), 'v5-sum-close', 'ghost') + '</div>';
+        const out = document.getElementById('v5-sum-out');
+        let text = S('À retenir : ', 'To remember: ') + cards.map(c => c.title).join('. ') + '.';
+        const paint = () => { if (out) out.textContent = text; };
+        if (isConfigured()) {
+          const source = cards.map(c => c.title + ' : ' + c.body).join('\n');
+          v5Ai('À partir de ces cartes, écris 3 points à retenir, un par ligne, sans numéro, 20 mots maximum par ligne. Langue : ' + langEnglishName() + '.\n\n' + source)
+            .then(res => { const clean = String(res || '').trim(); if (clean) { text = clean; paint(); } })
+            .catch(() => paint());
+        } else paint();
+        document.getElementById('v5-sum-say').addEventListener('click', () => speakText(text, { mode: 'manual', rate: autoRead.rate }));
+        document.getElementById('v5-sum-close').addEventListener('click', v4CloseSheet);
+      });
+    }
+
+    /* ---------- 18. ambiance d’étude (bruit généré, aucun fichier) ---------- */
+    const v5Amb = { ctx: null, src: null, gain: null, filter: null, type: 'rain', on: false };
+    function v5AmbStop(quiet) {
+      v5Amb.on = false;
+      if (v5Amb.src) { try { v5Amb.src.stop(); } catch (e) {} v5Amb.src = null; }
+      if (v5Amb.ctx) { try { v5Amb.ctx.close(); } catch (e) {} v5Amb.ctx = null; }
+      if (!quiet) showToast(S('Ambiance arrêtée.', 'Ambience stopped.'));
+    }
+    function v5AmbStart(type) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { showToast(S('Le son d’ambiance n’est pas disponible ici.', 'Background sound is not available here.')); return; }
+      v5AmbStop(true);
+      try {
+        const ctx = new AC();
+        const len = Math.floor(ctx.sampleRate * 2);
+        const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === 'brown') { last = (last + 0.02 * white) / 1.02; data[i] = last * 3.5; }
+          else data[i] = white;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer; src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = type === 'white' ? 12000 : type === 'brown' ? 420 : 1500;
+        const gain = ctx.createGain();
+        gain.gain.value = Math.max(0.02, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100));
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        src.start(0);
+        v5Amb.ctx = ctx; v5Amb.src = src; v5Amb.gain = gain; v5Amb.filter = filter;
+        v5Amb.type = type; v5Amb.on = true;
+        showToast(S('Ambiance : ' + (type === 'rain' ? 'pluie' : type === 'brown' ? 'bourdon' : 'bruit blanc'), 'Ambience: ' + type));
+      } catch (e) { showToast(S('Ambiance indisponible.', 'Ambience unavailable.')); }
+    }
+    function v5SheetAmbience() {
+      v4Sheet(S('Ambiance d’étude', 'Study ambience'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Un fond sonore doux, fabriqué par le téléphone.', 'A soft background sound made by the phone.')) + '</p>' +
+          '<div class="grid grid-cols-3 gap-1.5">' +
+          '<button type="button" data-amb="rain" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Pluie', 'Rain')) + '</button>' +
+          '<button type="button" data-amb="white" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200">' + sfxEscape(S('Bruit blanc', 'White noise')) + '</button>' +
+          '<button type="button" data-amb="brown" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Bourdon', 'Brown noise')) + '</button></div>' +
+          '<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + sfxEscape(S('Volume', 'Volume')) + '</label>' +
+          '<input id="v5-amb-vol" type="range" min="2" max="100" value="' + (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) + '" class="w-full accent-cyan-500" />' +
+          v4Button(S('Arrêter le son', 'Stop the sound'), 'v5-amb-stop', 'ghost');
+        body.querySelectorAll('[data-amb]').forEach(b => b.addEventListener('click', () => v5AmbStart(b.getAttribute('data-amb'))));
+        const vol = document.getElementById('v5-amb-vol');
+        if (vol) vol.addEventListener('input', () => {
+          const v = Number(vol.value) || 0;
+          v4Write('sciscroll_v5_amb_vol', v);
+          if (v5Amb.gain) v5Amb.gain.gain.value = Math.max(0.01, v / 100);
+        });
+        document.getElementById('v5-amb-stop').addEventListener('click', () => v5AmbStop());
+      });
+    }
+
+    /* ---------- 19. circuit électrique ---------- */
+    function v5SheetCircuit() {
+      v4Sheet(S('Circuit électrique', 'Electric circuit'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Règle la tension et la résistance. Le courant se dessine.', 'Set voltage and resistance. The current is drawn.')) + '</p>' +
+          '<label class="text-[10px] font-bold text-slate-400">' + sfxEscape(S('Tension', 'Voltage')) + ' : <span id="v5-ci-u">6</span> V</label>' +
+          '<input id="v5-ci-uu" type="range" min="1" max="24" step="0.5" value="6" class="w-full accent-cyan-500" />' +
+          '<label class="text-[10px] font-bold text-slate-400">' + sfxEscape(S('Résistance', 'Resistance')) + ' : <span id="v5-ci-r">12</span> Ω</label>' +
+          '<input id="v5-ci-rr" type="range" min="1" max="120" step="1" value="12" class="w-full accent-cyan-500" />' +
+          '<div id="v5-ci-out" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12px] text-slate-200"></div>' +
+          '<svg viewBox="0 0 320 150" class="w-full h-36"><rect x="10" y="10" width="300" height="130" rx="8" fill="none" stroke="#334155" stroke-width="4" />' +
+          '<line id="v5-ci-wire" x1="10" y1="10" x2="310" y2="140" stroke="#22d3ee" stroke-width="5" stroke-dasharray="10 14" />' +
+          '<rect x="140" y="4" width="40" height="164" fill="none" />' +
+          '<rect x="150" y="4" width="26" height="14" fill="#f59e0b" />' +
+          '<rect x="152" y="132" width="22" height="14" fill="#f59e0b" />' +
+          '<rect x="286" y="50" width="26" height="50" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />' +
+          '<text x="296" y="80" fill="#94a3b8" font-size="12" text-anchor="middle">R</text></svg>';
+        const out = document.getElementById('v5-ci-out');
+        const svgWire = document.getElementById('v5-ci-wire');
+        const upd = () => {
+          const U = Number(document.getElementById('v5-ci-uu').value);
+          const R = Number(document.getElementById('v5-ci-rr').value);
+          const I = U / R;
+          document.getElementById('v5-ci-u').textContent = String(U).replace('.', ',');
+          document.getElementById('v5-ci-r').textContent = String(R);
+          out.innerHTML = '<span class="font-bold text-cyan-200">I = ' + (I < 1 ? (Math.round(I * 1000) + ' mA') : (Math.round(I * 100) / 100 + ' A')) +
+            '</span> · <span class="text-slate-400">U = R × I · P = ' + (Math.round(U * I * 100) / 100) + ' W</span>';
+          if (svgWire) svgWire.style.animation = 'none';
+          if (svgWire) {
+            void svgWire.getBoundingClientRect();
+            svgWire.style.animation = 'v5flow ' + Math.max(0.25, 2.4 - Math.min(2, I) * 1.1).toFixed(2) + 's linear infinite';
+          }
+        };
+        document.getElementById('v5-ci-uu').addEventListener('input', upd);
+        document.getElementById('v5-ci-rr').addEventListener('input', upd);
+        upd();
+      });
+    }
+
+    /* ---------- 20. banc d’optique ---------- */
+    function v5SheetOptics() {
+      v4Sheet(S('Banc d’optique', 'Optics bench'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Une lentille mince : règle la distance et la focale.', 'A thin lens: set distance and focal length.')) + '</p>' +
+          '<label class="text-[10px] font-bold text-slate-400">' + sfxEscape(S('Distance objet', 'Object distance')) + ' : <span id="v5-op-oa">30</span> cm</label>' +
+          '<input id="v5-op-a" type="range" min="8" max="70" step="1" value="30" class="w-full accent-cyan-500" />' +
+          '<label class="text-[10px] font-bold text-slate-400">' + sfxEscape(S('Focale', 'Focal length')) + ' : <span id="v5-op-f">15</span> cm</label>' +
+          '<input id="v5-op-ff" type="range" min="5" max="40" step="1" value="15" class="w-full accent-cyan-500" />' +
+          '<div id="v5-op-out" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12px] text-slate-200 leading-snug"></div>' +
+          '<svg viewBox="0 0 320 160" class="w-full h-40"><line x1="0" y1="80" x2="320" y2="80" stroke="#334155" stroke-width="1" />' +
+          '<line x1="160" y1="10" x2="160" y2="150" stroke="#22d3ee" stroke-width="3" />' +
+          '<line id="v5-op-obj" x1="130" y1="80" x2="130" y2="50" stroke="#f59e0b" stroke-width="4" />' +
+          '<line id="v5-op-img" x1="220" y1="80" x2="220" y2="110" stroke="#a78bfa" stroke-width="4" />' +
+          '<text x="160" y="158" fill="#64748b" font-size="9" text-anchor="middle">' + sfxEscape(S('lentille', 'lens')) + '</text></svg>';
+        const scale = 1.7;
+        const upd = () => {
+          const OA = Number(document.getElementById('v5-op-a').value);
+          const f = Number(document.getElementById('v5-op-ff').value);
+          document.getElementById('v5-op-oa').textContent = String(OA);
+          document.getElementById('v5-op-f').textContent = String(f);
+          const inv = 1 / f - 1 / OA;
+          const oa2 = inv === 0 ? 0 : 1 / inv;
+          const mag = oa2 ? -oa2 / OA : 0;
+          const obj = document.getElementById('v5-op-obj');
+          const img = document.getElementById('v5-op-img');
+          const ox = Math.max(6, Math.min(154, 160 - OA * scale));
+          obj.setAttribute('x1', ox); obj.setAttribute('x2', ox);
+          const ix = Math.max(6, Math.min(314, 160 + oa2 * scale));
+          const h = Math.max(6, Math.min(70, Math.abs(mag) * 30));
+          img.setAttribute('x1', ix); img.setAttribute('x2', ix);
+          img.setAttribute('y2', String(mag < 0 ? 80 + h : 80 - h));
+          img.setAttribute('stroke', oa2 < 0 ? '#64748b' : '#a78bfa');
+          img.setAttribute('stroke-dasharray', oa2 < 0 ? '6 4' : '0');
+          document.getElementById('v5-op-out').innerHTML =
+            '<span class="font-bold text-cyan-200">OA’ = ' + (Math.round(oa2 * 10) / 10) + ' cm</span> · ' +
+            '<span class="text-slate-400">' + sfxEscape(S('grandissement', 'magnification')) + ' = ' + (Math.round(mag * 100) / 100) + ' · ' +
+            sfxEscape(oa2 < 0 ? S('image virtuelle', 'virtual image') : S('image réelle', 'real image')) + '</span>';
+        };
+        document.getElementById('v5-op-a').addEventListener('input', upd);
+        document.getElementById('v5-op-ff').addEventListener('input', upd);
+        upd();
+      });
+    }
+
+    /* ---------- panneau 3 ---------- */
+    function v5InjectPanel3() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v5-panel3')) return false;
+      if (!document.getElementById('v5-style')) {
+        const st = document.createElement('style');
+        st.id = 'v5-style';
+        st.textContent = '@keyframes v5flow{to{stroke-dashoffset:-48;}}';
+        document.head.appendChild(st);
+      }
+      const html = '<div id="v5-panel3" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Écouter et labo', 'Listen and lab')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v5c="podcast" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Podcast', 'Podcast')) + '</button>' +
+        '<button type="button" data-v5c="commands" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Commandes vocales', 'Voice commands')) + '</button>' +
+        '<button type="button" data-v5c="summary" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Résumé audio', 'Audio summary')) + '</button>' +
+        '<button type="button" data-v5c="ambience" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-sky-200">' + sfxEscape(S('Ambiance', 'Ambience')) + '</button>' +
+        '<button type="button" data-v5c="circuit" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-orange-200">' + sfxEscape(S('Circuit', 'Circuit')) + '</button>' +
+        '<button type="button" data-v5c="optics" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200">' + sfxEscape(S('Optique', 'Optics')) + '</button></div></div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v5-panel3');
+      if (panel) panel.addEventListener('click', ev => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-v5c]') : null;
+        if (!btn) return;
+        const act = btn.getAttribute('data-v5c');
+        if (act === 'podcast') v5SheetPodcast();
+        else if (act === 'commands') v5VoiceCommands();
+        else if (act === 'summary') v5SheetSummary();
+        else if (act === 'ambience') v5SheetAmbience();
+        else if (act === 'circuit') v5SheetCircuit();
+        else if (act === 'optics') v5SheetOptics();
       });
       return true;
     }
