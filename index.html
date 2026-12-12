@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="bd38859c7020b42ee22af93e74d5477340eabae50e826b74631b042e4b1e3cef">
+  <meta name="app-build" content="113be057f60ff13189748ad18a6495c83f54c25620823321d0f370852af1e4ab">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1668,7 +1668,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.21.0';
+    const APP_VERSION = '2.22.0';
     const APP_UPDATED = '2026-12-12';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2279,6 +2279,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.22.0', d: '2026-12-12', k: 'clDash' },
       { v: '2.21.0', d: '2026-12-12', k: 'clMedia' },
       { v: '2.20.0', d: '2026-12-12', k: 'clTrain' },
       { v: '2.19.0', d: '2026-12-12', k: 'clLearn' },
@@ -2451,6 +2452,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clDash: 'Lot 4 : écran Aujourd’hui avec série, objectif et cartes à revoir, plan d’examen avec date, calendrier de chaleur sur 70 jours et courbes par domaine, bilan de la semaine écrit par l’IA et défi à partager par lien.',
         clMedia: 'Lot 3 : podcast du jour avec tes cartes, commandes vocales (suivant, répète, arrête, plus lent), résumé audio de fin de session, ambiance d’étude générée sans fichier. Circuit électrique animé et banc d’optique à curseurs.',
         clTrain: 'Lot 2 : cinq paquets de cartes prêts qui marchent sans clé API, création d’une carte à la main, recherche globale, carte en image à partager. Mode survie, duel à deux, quiz à la voix, bulletin d’examen et session guidée de 15 minutes.',
         clLearn: 'Lot 1 : un tuteur pour poser une question sur la carte, la réponse écrite corrigée par l’IA, le mode « explique avec tes mots » à voix haute, le texte à trous et un cours collé transformé en 5 cartes.',
@@ -2513,6 +2515,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clDash: 'Batch 4: a Today screen with streak, goal and cards to review, an exam plan with a date, a 70-day heat calendar and domain curves, a weekly report written by AI, and a challenge you share as a link.',
         clMedia: 'Batch 3: a daily podcast from your cards, voice commands (next, repeat, stop, slower), an audio summary at the end of a session, and a generated study ambience with no files. Animated electric circuit and an optics bench with sliders.',
         clTrain: 'Batch 2: five ready card packs that work without an API key, manual card creation, global search, and a card as a shareable image. Survival mode, two-player duel, voice quiz, exam report and a 15-minute guided session.',
         clLearn: 'Batch 1: a tutor to ask a question about the card, written answers checked by AI, “explain in your words” by voice, fill-in-the-gap text, and a pasted course turned into 5 cards.',
@@ -15999,10 +16002,12 @@
         try { v5InjectPanel(); } catch (e) {}
         try { v5InjectPanel2(); } catch (e) {}
         try { v5InjectPanel3(); } catch (e) {}
-        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2') || !document.getElementById('v5-panel3')) && tries < 14) setTimeout(boot, 450);
+        try { v5InjectPanel4(); } catch (e) {}
+        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2') || !document.getElementById('v5-panel3') || !document.getElementById('v5-panel4')) && tries < 14) setTimeout(boot, 450);
       };
       boot();
-      logAdd('APP', 'v2.21 prêt', '20 ajouts livrés');
+      try { v5DefiBoot(); } catch (e) {}
+      logAdd('APP', 'v2.22 prêt', '25 ajouts livrés');
     }
 
     /* ===================== v2.20 : contenu et entraînement (lot 2) =====================
@@ -16266,15 +16271,16 @@
     }
     function v5QuizRun(mode, presetCards) {
       const pool = v5Pool();
-      const picked = presetCards && presetCards.length >= 5 ? presetCards.slice(0, 5) : pool.slice().sort(() => Math.random() - 0.5).slice(0, mode === 'duel' ? 10 : 5);
+      const want = (mode === 'duel' || mode === 'challenge' || mode === 'defi') ? 10 : 5;
+      const picked = presetCards && presetCards.length >= 5 ? presetCards.slice(0, want) : pool.slice().sort(() => Math.random() - 0.5).slice(0, want);
       if (picked.length < 3) { showToast(S('Lis d’abord quelques cartes, ou installe un paquet.', 'Read a few cards first, or install a pack.')); return; }
       const duel = mode === 'duel';
       const survival = mode === 'survival';
       const voice = mode === 'voice';
       const total = survival ? picked.length : picked.length;
       const st = { i: 0, score: 0, lives: 3, misses: 0, turn: 0, p: [0, 0], cards: picked, best: Number(v4Read(V5_BEST, 0)) || 0 };
-      v4Sheet(S(survival ? 'Mode survie' : duel ? 'Duel à deux' : voice ? 'Quiz mains libres' : 'Session guidée',
-        survival ? 'Survival mode' : duel ? 'Two-player duel' : voice ? 'Hands-free quiz' : 'Guided session'), (body, close) => {
+      v4Sheet(S(survival ? 'Mode survie' : duel ? 'Duel à deux' : voice ? 'Quiz mains libres' : mode === 'challenge' ? 'Défi' : mode === 'defi' ? 'Défi reçu' : 'Session guidée',
+        survival ? 'Survival mode' : duel ? 'Two-player duel' : voice ? 'Hands-free quiz' : mode === 'challenge' ? 'Challenge' : mode === 'defi' ? 'Challenge received' : 'Guided session'), (body, close) => {
         let q = null;
         const letters = ['A', 'B', 'C', 'D'];
         const header = () => survival
@@ -16323,13 +16329,26 @@
           if (survival) { title = S('Survie terminée', 'Survival over'); text = S('Score : ' + st.score + ' · meilleur : ' + st.best, 'Score: ' + st.score + ' · best: ' + st.best); }
           else if (duel) { const win = st.p[0] === st.p[1] ? S('Égalité', 'Draw') : S('Joueur ' + (st.p[0] > st.p[1] ? 1 : 2) + ' gagne', 'Player ' + (st.p[0] > st.p[1] ? 1 : 2) + ' wins'); title = win; text = S('Joueur 1 : ' + st.p[0] + ' · Joueur 2 : ' + st.p[1], 'Player 1: ' + st.p[0] + ' · Player 2: ' + st.p[1]); }
           else { title = S('Bilan', 'Summary'); text = S(st.score + ' / ' + total + ' justes.', st.score + ' / ' + total + ' correct.'); }
+          if (mode === 'challenge' || mode === 'defi') {
+            const tgt = Number(v5Defi.score);
+            const cmp = (mode === 'defi' && tgt >= 0)
+              ? (st.score > tgt ? S('Défi gagné ! ', 'Challenge won! ') : st.score === tgt ? S('Égalité. ', 'Draw. ') : S('Défi perdu. ', 'Challenge lost. ')) + S('Défi : ' + tgt + ' / ' + v5Defi.total, 'Challenge: ' + tgt + ' / ' + v5Defi.total)
+              : '';
+            title = mode === 'defi' ? S('Défi reçu', 'Challenge received') : S('Défi terminé', 'Challenge over');
+            text = S(st.score + ' / ' + total + ' justes.', st.score + ' / ' + total + ' correct.') + (cmp ? ' · ' + cmp : '');
+          }
           body.innerHTML = '<p class="text-[14px] font-extrabold text-white">' + sfxEscape(title) + '</p>' +
             '<p class="text-[12.5px] text-cyan-200 font-bold">' + sfxEscape(text) + '</p>' +
-            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Rejouer', 'Play again'), 'v5-qz-again') + v4Button(S('Fermer', 'Close'), 'v5-qz-close', 'ghost') + '</div>';
+            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Rejouer', 'Play again'), 'v5-qz-again') + v4Button(S('Fermer', 'Close'), 'v5-qz-close', 'ghost') + '</div>' +
+            ((mode === 'challenge' || mode === 'defi') ? v4Button(S('Partager mon score', 'Share my score'), 'v5-defi-share', 'ok') : '');
           const again = document.getElementById('v5-qz-again');
           if (again) again.addEventListener('click', () => { close(); v5QuizRun(mode); });
           const shut = document.getElementById('v5-qz-close');
           if (shut) shut.addEventListener('click', close);
+          const share = document.getElementById('v5-defi-share');
+          if (share) share.addEventListener('click', () => {
+            v5ShareText(S('Je te défie sur SciFlash : ' + st.score + ' / ' + total + '. Bats ce score : ', 'I challenge you on SciFlash: ' + st.score + ' / ' + total + '. Beat it: ') + v5DefiLink(st.score, total));
+          });
           if (mode === 'guide') speakText(text, { mode: 'manual', rate: autoRead.rate });
           logAdd('INFO', 'Quiz terminé', mode + ' · ' + st.score + '/' + total);
         };
@@ -16731,6 +16750,227 @@
         else if (act === 'ambience') v5SheetAmbience();
         else if (act === 'circuit') v5SheetCircuit();
         else if (act === 'optics') v5SheetOptics();
+      });
+      return true;
+    }
+
+    /* ===================== v2.22 : suivi et partage (lot 4) =====================
+       Écran Aujourd’hui, plan d’examen, calendrier de chaleur et courbes,
+       bilan hebdomadaire, défi par lien. */
+    const V5_PLAN = 'sciscroll_v5_plan_v1';
+    const V5_WEEK = 'sciscroll_v5_week_v1';
+    let v5Defi = { score: null, total: 10 };
+    function v5DefiLink(score, total) {
+      const base = String(location.href || '').split('#')[0];
+      return base + '#defi=' + score + '-' + Math.max(1, total);
+    }
+    function v5ShareText(text) {
+      try {
+        if (navigator.share) { navigator.share({ text: text }).catch(() => v5Copy(text)); return; }
+      } catch (e) {}
+      v5Copy(text);
+    }
+
+    /* ---------- 21. écran Aujourd’hui ---------- */
+    function v5SheetToday() {
+      v4Sheet(S('Aujourd’hui', 'Today'), (body, close) => {
+        const data = dailyData();
+        const today = data.days[dayStamp()] || { cards: 0, quiz: 0 };
+        const done = dailyTotal(today);
+        const streak = dailyStreak(data);
+        const due = Object.keys(V2.srs).filter(k => V2.srs[k] && Number(V2.srs[k].due) <= Date.now()).length;
+        const plan = v4Read(V5_PLAN, null) || {};
+        let planLine = '';
+        if (plan.date) {
+          const days = Math.max(0, Math.ceil((new Date(plan.date + 'T08:00:00').getTime() - Date.now()) / 86400000));
+          planLine = '<p class="text-[11px] text-amber-200">' + sfxEscape(S('Examen dans ' + days + ' jour(s) · ' + plan.perDay + ' carte(s) par jour.', 'Exam in ' + days + ' day(s) · ' + plan.perDay + ' card(s) per day.')) + '</p>';
+        }
+        body.innerHTML = '<div class="grid grid-cols-3 gap-1.5 text-center">' +
+          '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-amber-300">🔥 ' + streak + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('jours', 'days')) + '</p></div>' +
+          '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-cyan-300">' + done + ' / ' + data.goal + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('objectif', 'goal')) + '</p></div>' +
+          '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-emerald-300">' + due + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('à revoir', 'to review')) + '</p></div></div>' +
+          planLine +
+          '<button type="button" id="v5-td-listen" class="py-3 rounded-2xl bg-emerald-600 text-white text-[12px] font-bold">' + sfxEscape(S('▶ Écouter 4 cartes', '▶ Listen to 4 cards')) + '</button>' +
+          '<button type="button" id="v5-td-review" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-bold">' + sfxEscape(S('Réviser ' + (due || 5) + ' cartes', 'Review ' + (due || 5) + ' cards')) + '</button>' +
+          '<button type="button" id="v5-td-defi" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-amber-200 text-[12px] font-bold">' + sfxEscape(S('Défi de 10 questions', '10-question challenge')) + '</button>' +
+          '<button type="button" id="v5-td-cards" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-cyan-200 text-[11px] font-bold">' + sfxEscape(S('Reprendre la dernière carte', 'Back to the last card')) + '</button>';
+        document.getElementById('v5-td-listen').addEventListener('click', () => { close(); v5SheetPodcast(); });
+        document.getElementById('v5-td-review').addEventListener('click', () => { close(); switchView('tools'); v3ExpressStart(); });
+        document.getElementById('v5-td-defi').addEventListener('click', () => { close(); v5QuizRun('challenge'); });
+        document.getElementById('v5-td-cards').addEventListener('click', () => { close(); if (state.currentCard) renderCard(state.currentCard, 'next'); else drawNextCard('next'); });
+      });
+    }
+
+    /* ---------- 22. plan d’examen ---------- */
+    function v5SheetPlan() {
+      v4Sheet(S('Plan d’examen', 'Exam plan'), (body, close) => {
+        const plan = v4Read(V5_PLAN, null) || {};
+        const cards = getAllKnownCards().length;
+        const due = Object.keys(V2.srs).filter(k => V2.srs[k] && Number(V2.srs[k].due) <= Date.now()).length;
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Mets la date. L’appli calcule les cartes à voir chaque jour.', 'Set the date. The app works out how many cards to see each day.')) + '</p>' +
+          '<input id="v5-pl-date" type="date" value="' + sfxEscape(plan.date || '') + '" class="w-full bg-[#0b0f19] border border-slate-700 rounded-lg px-2.5 py-2 text-[12px] text-white" />' +
+          '<select id="v5-pl-dom" class="w-full bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11.5px] text-slate-200">' + v4DomainOptions(plan.domain || 'Tout') + '</select>' +
+          '<div id="v5-pl-out" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12px] text-slate-200 leading-snug"></div>' +
+          v4Button(S('Enregistrer le plan', 'Save the plan'), 'v5-pl-save');
+        const out = document.getElementById('v5-pl-out');
+        const upd = () => {
+          const date = (document.getElementById('v5-pl-date') || {}).value || '';
+          if (!date) { out.textContent = S('Aucune date. ' + cards + ' cartes disponibles.', 'No date. ' + cards + ' cards available.'); return; }
+          const days = Math.max(1, Math.ceil((new Date(date + 'T08:00:00').getTime() - Date.now()) / 86400000));
+          const perDay = Math.max(1, Math.ceil(cards / days));
+          out.innerHTML = '<span class="font-bold text-cyan-200">' + sfxEscape(S(days + ' jour(s) · ' + perDay + ' carte(s) par jour', days + ' day(s) · ' + perDay + ' card(s) per day')) + '</span><br>' +
+            '<span class="text-slate-400">' + sfxEscape(S('À revoir aujourd’hui : ' + due + ' · total : ' + cards, 'To review today: ' + due + ' · total: ' + cards)) + '</span>';
+        };
+        document.getElementById('v5-pl-date').addEventListener('input', upd);
+        upd();
+        document.getElementById('v5-pl-save').addEventListener('click', () => {
+          const date = (document.getElementById('v5-pl-date') || {}).value || '';
+          const domain = (document.getElementById('v5-pl-dom') || {}).value || 'Tout';
+          const days = date ? Math.max(1, Math.ceil((new Date(date + 'T08:00:00').getTime() - Date.now()) / 86400000)) : 0;
+          v4Write(V5_PLAN, { date: date, domain: domain, perDay: days ? Math.max(1, Math.ceil(cards / days)) : 0 });
+          showToast(date ? S('Plan enregistré.', 'Plan saved.') : S('Plan effacé.', 'Plan cleared.'));
+          close();
+        });
+      });
+    }
+
+    /* ---------- 23. calendrier de chaleur et courbes ---------- */
+    function v5SheetCalendar() {
+      v4Sheet(S('Calendrier et courbes', 'Calendar and curves'), body => {
+        const data = dailyData();
+        const days = [];
+        for (let i = 69; i >= 0; i--) {
+          const d = new Date(Date.now() - i * 86400000);
+          days.push({ key: dayStamp(d), n: dailyTotal(data.days[dayStamp(d)]) });
+        }
+        const max = Math.max(1, ...days.map(d => d.n));
+        const cards = getAllKnownCards();
+        const byCat = {};
+        cards.forEach(c => { const k = c.category || '—'; byCat[k] = (byCat[k] || 0) + 1; });
+        const cats = Object.keys(byCat).sort((a, b) => byCat[b] - byCat[a]).slice(0, 6);
+        const top = Math.max(1, ...cats.map(c => byCat[c]));
+        const srs = V2.srs;
+        const boxes = {};
+        cards.forEach(c => { const e = srs[c.id]; if (e) { const k = c.category || '—'; boxes[k] = (boxes[k] || 0) + (Number(e.box) || 0); } });
+        body.innerHTML = '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + sfxEscape(S('70 derniers jours', 'Last 70 days')) + '</p>' +
+          '<div class="grid grid-cols-10 gap-1">' + days.map(d => {
+            const k = d.n ? Math.max(0.25, Math.min(1, d.n / max)) : 0;
+            return '<div title="' + sfxEscape(d.key + ' · ' + d.n) + '" class="aspect-square rounded-sm" style="background:rgba(34,211,238,' + (k || 0.08) + ')"></div>';
+          }).join('') + '</div>' +
+          '<p class="text-[10px] text-slate-500">' + sfxEscape(S('Plus la case est claire, plus tu as travaillé.', 'The brighter the square, the more you worked.')) + '</p>' +
+          v4Section(S('Cartes par domaine', 'Cards per domain'), cats.length ? cats.map(c =>
+            '<div class="flex items-center gap-1.5 mb-1"><span class="text-[10px] text-slate-400 w-20 truncate">' + sfxEscape(categoryLabel(c)) + '</span>' +
+            '<span class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden"><span class="block h-full bg-cyan-400" style="width:' + Math.round(byCat[c] / top * 100) + '%"></span></span>' +
+            '<span class="text-[10px] text-slate-300">' + byCat[c] + '</span></div>').join('')
+            : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune carte.', 'No card.')) + '</p>') +
+          v4Section(S('Progression moyenne', 'Average progress'), cats.length ? cats.map(c => {
+            const n = byCat[c] || 1;
+            const ratio = Math.min(1, (boxes[c] || 0) / (n * (V2_BOX_DAYS.length - 1)));
+            return '<div class="flex items-center gap-1.5 mb-1"><span class="text-[10px] text-slate-400 w-20 truncate">' + sfxEscape(categoryLabel(c)) + '</span>' +
+              '<span class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden"><span class="block h-full bg-emerald-400" style="width:' + Math.round(ratio * 100) + '%"></span></span>' +
+              '<span class="text-[10px] text-slate-300">' + Math.round(ratio * 100) + '%</span></div>';
+          }).join('') : '');
+      });
+    }
+
+    /* ---------- 24. bilan hebdomadaire ---------- */
+    function v5WeekMetrics() {
+      const data = dailyData();
+      const listen = v4ListenData();
+      let cards = 0, quiz = 0, minutes = 0;
+      for (let i = 0; i < 7; i++) {
+        const key = dayStamp(new Date(Date.now() - i * 86400000));
+        const day = data.days[key] || {};
+        cards += Number(day.cards) || 0;
+        quiz += Number(day.quiz) || 0;
+        minutes += Math.round((Number(listen[key]) || 0) / 60);
+      }
+      const misses = v4MissMap();
+      const worst = Object.keys(misses).sort((a, b) => Number(misses[b]) - Number(misses[a])).slice(0, 3)
+        .map(id => (getAllKnownCards().filter(c => c.id === id)[0] || {}).title || id);
+      const exams = (v4Read(V5_EXAMS, []) || []).filter(e => Date.now() - Number(e.t) < 7 * 86400000);
+      const avg = exams.length ? exams.reduce((s, e) => s + e.score / Math.max(1, e.total), 0) / exams.length : 0;
+      return { cards: cards, quiz: quiz, minutes: minutes, worst: worst, exams: exams.length, avg: avg };
+    }
+    function v5SheetWeekly() {
+      v4Sheet(S('Bilan de la semaine', 'Weekly report'), body => {
+        const m = v5WeekMetrics();
+        const list = v4Read(V5_WEEK, []);
+        const local = S('7 jours : ' + m.cards + ' cartes, ' + m.quiz + ' questions, ' + m.minutes + ' min d’écoute. ' +
+          (m.exams ? 'Moyenne des examens : ' + (Math.round(m.avg * 200) / 10) + '/20. ' : '') +
+          (m.worst.length ? 'À revoir : ' + m.worst.join(', ') + '.' : 'Aucune carte ratée.'),
+          '7 days: ' + m.cards + ' cards, ' + m.quiz + ' questions, ' + m.minutes + ' min listening. ' +
+          (m.exams ? 'Exam average: ' + (Math.round(m.avg * 200) / 10) + '/20. ' : '') +
+          (m.worst.length ? 'To review: ' + m.worst.join(', ') + '.' : 'No missed card.'));
+        body.innerHTML = '<div id="v5-wk-out" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line">' + sfxEscape(local) + '</div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Écrire le bilan', 'Write the report'), 'v5-wk-go') + v4Button(S('Lire', 'Read'), 'v5-wk-say', 'ghost') + '</div>' +
+          '<div id="v5-wk-hist" class="flex flex-col gap-1"></div>';
+        const out = document.getElementById('v5-wk-out');
+        let text = local;
+        const hist = document.getElementById('v5-wk-hist');
+        const paintHist = () => {
+          const arr = (v4Read(V5_WEEK, []) || []).slice(-6).reverse();
+          if (hist) hist.innerHTML = arr.length ? '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + sfxEscape(S('Bilans gardés', 'Saved reports')) + '</p>' +
+            arr.map(w => '<div class="px-2 py-1.5 rounded-lg bg-[#0b0f19] border border-slate-800"><p class="text-[10px] text-slate-500">' + new Date(w.t).toLocaleDateString() + '</p><p class="text-[10.5px] text-slate-300 leading-snug whitespace-pre-line">' + sfxEscape(String(w.text || '').slice(0, 220)) + '</p></div>').join('') : '';
+        };
+        paintHist();
+        document.getElementById('v5-wk-say').addEventListener('click', () => speakText(text, { mode: 'manual', rate: autoRead.rate }));
+        document.getElementById('v5-wk-go').addEventListener('click', () => {
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          const prompt = 'Voici les chiffres de la semaine d’un élève : ' + m.cards + ' cartes lues, ' + m.quiz + ' questions, ' + m.minutes + ' minutes d’écoute, ' + m.exams + ' examens' +
+            (m.exams ? ' (moyenne ' + (Math.round(m.avg * 200) / 10) + '/20)' : '') + '. Cartes les plus ratées : ' + (m.worst.join(', ') || 'aucune') +
+            '.\nÉcris un bilan en 5 lignes maximum, puis 3 priorités numérotées pour la semaine prochaine. Langue : ' + langEnglishName() + '.';
+          v5Ai(prompt, 'Tu es un coach d’étude calme et précis.').then(res => {
+            text = String(res || '').trim() || local;
+            if (out) out.textContent = text;
+            const arr = v4Read(V5_WEEK, []); arr.push({ t: Date.now(), text: text }); v4Write(V5_WEEK, arr.slice(-12));
+            paintHist();
+          }).catch(err => showToast(formatGeminiError(err)));
+        });
+      });
+    }
+
+    /* ---------- 25. défi par lien ---------- */
+    function v5DefiBoot() {
+      try {
+        const m = /defi=(\d+)-(\d+)/.exec(String(location.hash || ''));
+        if (!m) return;
+        v5Defi.score = Number(m[1]);
+        v5Defi.total = Math.max(1, Number(m[2]));
+        setTimeout(() => {
+          v4Sheet(S('Défi reçu', 'Challenge received'), (body, close) => {
+            body.innerHTML = '<p class="text-[12.5px] text-slate-200 leading-snug">' + sfxEscape(S('Quelqu’un te défie : ' + v5Defi.score + ' / ' + v5Defi.total + '. Bats ce score avec 10 questions.', 'Someone challenges you: ' + v5Defi.score + ' / ' + v5Defi.total + '. Beat it with 10 questions.')) + '</p>' +
+              '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Jouer le défi', 'Play the challenge'), 'v5-df-play') + v4Button(S('Plus tard', 'Later'), 'v5-df-later', 'ghost') + '</div>';
+            document.getElementById('v5-df-play').addEventListener('click', () => { close(); v5QuizRun('defi'); });
+            document.getElementById('v5-df-later').addEventListener('click', close);
+          });
+        }, 2500);
+      } catch (e) {}
+    }
+
+    /* ---------- panneau 4 ---------- */
+    function v5InjectPanel4() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v5-panel4')) return false;
+      const html = '<div id="v5-panel4" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('Suivi et partage', 'Tracking and sharing')) + '</p>' +
+        '<button type="button" data-v5d="today" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11.5px] font-bold">' + sfxEscape(S('☀ Aujourd’hui', '☀ Today')) + '</button>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-v5d="plan" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">' + sfxEscape(S('Plan d’examen', 'Exam plan')) + '</button>' +
+        '<button type="button" data-v5d="calendar" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(S('Calendrier', 'Calendar')) + '</button>' +
+        '<button type="button" data-v5d="weekly" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200">' + sfxEscape(S('Bilan', 'Report')) + '</button>' +
+        '<button type="button" data-v5d="defi" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200">' + sfxEscape(S('Défi par lien', 'Link challenge')) + '</button></div></div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v5-panel4');
+      if (panel) panel.addEventListener('click', ev => {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('[data-v5d]') : null;
+        if (!btn) return;
+        const act = btn.getAttribute('data-v5d');
+        if (act === 'today') v5SheetToday();
+        else if (act === 'plan') v5SheetPlan();
+        else if (act === 'calendar') v5SheetCalendar();
+        else if (act === 'weekly') v5SheetWeekly();
+        else if (act === 'defi') v5QuizRun('challenge');
       });
       return true;
     }
