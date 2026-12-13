@@ -1,0 +1,19 @@
+# SciFlash — journal des actions
+# version 2.18.0 · mise à jour 2026-12-12 · build dfd55df4d5266af03d649598494b9f9368deda1773b4ed724de57e71a45811d2
+# session 2026-12-13 13:05:36.424 · 16 ligne(s)
+2026-12-13 13:05:36.424 | APP | Lancement SciFlash V 2.18.0 | build dfd55df4d5266af0 · about:
+2026-12-13 13:05:36.424 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.92 Mobile Safari/537.36
+2026-12-13 13:05:36.424 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-13 13:05:36.424 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-13 13:05:36.558 | AUTO | Carte affichée | La révolution silencieuse des batteries à l'état solide · Technologie
+2026-12-13 13:05:36.594 | AUTO | Reprise de la dernière carte | La révolution silencieuse des batteries à l'état solide
+2026-12-13 13:05:36.606 | AUTO | Voix préparée | lecture automatique active · fr-FR
+2026-12-13 13:05:36.606 | APP | Ajouts v2.11 prêts
+2026-12-13 13:05:36.610 | APP | v2.18 prêt | 50 ajouts
+2026-12-13 13:05:36.617 | INFO | Voix | voix en ligne
+2026-12-13 13:05:36.878 | INFO | Voix | voix en ligne
+2026-12-13 13:05:37.258 | AUTO | Recherche d’une mise à jour
+2026-12-13 13:05:37.731 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 472 ms
+2026-12-13 13:05:37.737 | AUTO | Mise à jour proposée | 2.22.0
+2026-12-13 13:05:48.168 | CLIC | button #upd-banner-install · Installer
+2026-12-13 13:05:48.630 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/index.html → 200 | 454 ms
