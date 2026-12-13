@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="113be057f60ff13189748ad18a6495c83f54c25620823321d0f370852af1e4ab">
+  <meta name="app-build" content="05491961ddc53ca59a304fdaf0119fe3d98eb21c8b9b0f3f16f4590b30f60ed3">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1478,6 +1478,14 @@
         </div>
         <p id="autoread-status" class="text-[11px] text-slate-500 leading-snug mt-2"></p>
         <div class="mt-3 pt-3 border-t border-slate-800">
+          <div class="flex items-center justify-between gap-2">
+            <label for="voice-volume" class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="voiceVolume">Volume de la voix</label>
+            <span id="voice-volume-val" class="text-xs font-extrabold text-cyan-300">100 %</span>
+          </div>
+          <input id="voice-volume" type="range" min="0" max="100" step="5" value="100" aria-label="Volume de la voix" class="w-full mt-1.5 accent-cyan-500" />
+          <p class="text-[10px] text-slate-500 leading-snug mt-1" data-i18n="voiceVolumeHint">Réglage de l’appli, en plus du son du téléphone. Le maximum reste le volume média du téléphone : dans un lieu bruyant, monte-le à fond.</p>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-800">
           <label for="device-voice" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="voiceEngine">Voix</label>
           <select id="device-voice" class="w-full mt-1.5 bg-[#131a2a] text-xs text-white px-2 py-2 rounded-lg border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
           <p id="device-voice-note" class="text-[11px] text-slate-500 leading-snug mt-1"></p>
@@ -1668,8 +1676,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.22.0';
-    const APP_UPDATED = '2026-12-12';
+    const APP_VERSION = '2.23.0';
+    const APP_UPDATED = '2026-12-13';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2279,6 +2287,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.23.0', d: '2026-12-13', k: 'clSound' },
       { v: '2.22.0', d: '2026-12-12', k: 'clDash' },
       { v: '2.21.0', d: '2026-12-12', k: 'clMedia' },
       { v: '2.20.0', d: '2026-12-12', k: 'clTrain' },
@@ -2433,6 +2442,9 @@
         voiceOnlineFailed: 'Voix en ligne injoignable. Vérifie ta connexion Internet, puis réessaie.',
         voiceTapToStart: 'Touche la page une fois, puis relance la lecture.',
         voiceTest: 'Tester la voix', voiceTestText: 'Bonjour. La lecture à voix haute fonctionne.',
+        voiceVolume: 'Volume de la voix',
+        voiceVolumeHint: 'Réglage de l’appli, en plus du son du téléphone. Le maximum reste le volume média du téléphone : dans un lieu bruyant, monte-le à fond.',
+        voiceVolumeSaved: 'Volume de la voix : {n} %.',
         nativeVoiceNote: 'Voix du téléphone (Android) : {name}.', nativeVoiceDefault: 'voix française du système',
         nativeNotReady: 'Le moteur vocal Android n’est pas prêt. Active une voix française dans Android → Synthèse vocale, puis rouvre l’appli.',
         audioNoVoice: 'Aucune voix disponible sur cet appareil.',
@@ -2452,6 +2464,7 @@
         clNew: 'Journal des actions : une ligne horodatée par action, et un bouton dans les Réglages pour envoyer les logs sur GitHub.',
         clNext: 'Questions mieux calibrées par niveau, voix instantanée, rappel quotidien, mode examen, graphes et badges, thème clair, recherche unique, dictée, convertisseur.',
         clQuick: 'Révision express : tes cartes à revoir et tes erreurs du quiz s’enchaînent à la voix, puis le quiz. File d’écoute pour écouter des cartes à la suite, et favoris qui ne disparaissent plus au-delà de 150 cartes. Cinq bugs corrigés.',
+        clSound: 'Réglage du volume de la voix dans l’appli, séparé du son du téléphone : un curseur de 0 à 100 % qui agit tout de suite sur la phrase en cours. Le son d’ambiance baisse tout seul quand la voix parle, pour mieux entendre les mots dans le bruit.',
         clDash: 'Lot 4 : écran Aujourd’hui avec série, objectif et cartes à revoir, plan d’examen avec date, calendrier de chaleur sur 70 jours et courbes par domaine, bilan de la semaine écrit par l’IA et défi à partager par lien.',
         clMedia: 'Lot 3 : podcast du jour avec tes cartes, commandes vocales (suivant, répète, arrête, plus lent), résumé audio de fin de session, ambiance d’étude générée sans fichier. Circuit électrique animé et banc d’optique à curseurs.',
         clTrain: 'Lot 2 : cinq paquets de cartes prêts qui marchent sans clé API, création d’une carte à la main, recherche globale, carte en image à partager. Mode survie, duel à deux, quiz à la voix, bulletin d’examen et session guidée de 15 minutes.',
@@ -2496,6 +2509,9 @@
         voiceOnlineFailed: 'Online voice unreachable. Check your Internet connection, then try again.',
         voiceTapToStart: 'Tap the page once, then start the reading again.',
         voiceTest: 'Test the voice', voiceTestText: 'Hello. The read-aloud works.',
+        voiceVolume: 'Voice volume',
+        voiceVolumeHint: 'App setting, on top of the phone volume. The phone media volume stays the maximum: in a noisy place, turn it up.',
+        voiceVolumeSaved: 'Voice volume: {n} %.',
         nativeVoiceNote: 'Phone voice (Android): {name}.', nativeVoiceDefault: 'system French voice',
         nativeNotReady: 'The Android speech engine is not ready. Turn on a French voice in Android → Text-to-speech, then reopen the app.',
         audioNoVoice: 'No voice is available on this device.',
@@ -2515,6 +2531,7 @@
         clNew: 'Action log: one timestamped line per action, plus a Settings button that sends the logs to GitHub.',
         clNext: 'Better calibrated questions per level, instant voice, daily reminder, exam mode, charts and badges, light theme, one search, dictation, converter.',
         clQuick: 'Quick review: your cards to review and quiz mistakes play in a row, then the quiz. A listening queue to play cards one after another, and favorites that no longer vanish past 150 cards. Five bugs fixed.',
+        clSound: 'Voice volume control inside the app, separate from the phone sound: a slider from 0 to 100 % that acts at once on the current sentence. The study ambience goes down by itself while the voice speaks, to hear the words better in noise.',
         clDash: 'Batch 4: a Today screen with streak, goal and cards to review, an exam plan with a date, a 70-day heat calendar and domain curves, a weekly report written by AI, and a challenge you share as a link.',
         clMedia: 'Batch 3: a daily podcast from your cards, voice commands (next, repeat, stop, slower), an audio summary at the end of a session, and a generated study ambience with no files. Animated electric circuit and an optics bench with sliders.',
         clTrain: 'Batch 2: five ready card packs that work without an API key, manual card creation, global search, and a card as a shareable image. Survival mode, two-player duel, voice quiz, exam report and a 15-minute guided session.',
@@ -4662,6 +4679,42 @@
     // Le son du navigateur reste bloqué tant que l'utilisateur n'a pas touché la page.
     // Le contexte audio est donc créé au démarrage, puis débloqué au premier geste.
     const audio = { ctx: null, unlocked: false, unlockPromise: null, listeners: false };
+    /* ---------- volume de la voix (réglage propre à l’appli) ----------
+       Il s’ajoute au son du téléphone : 0 % coupe la voix, 100 % garde le maximum
+       que le téléphone autorise. Le réglage suit la phrase en cours tout de suite. */
+    const VOICE_VOL_KEY = 'sciscroll_voice_vol_v1';
+    function voiceVolume() {
+      let raw = null;
+      try { raw = localStorage.getItem(VOICE_VOL_KEY); } catch (e) {}
+      // Rien d’enregistré : la voix reste au maximum autorisé par le téléphone.
+      if (raw === null || raw === '') return 100;
+      const v = Number(raw);
+      if (!isFinite(v)) return 100;
+      return Math.max(0, Math.min(100, v));
+    }
+    function voiceGain() { return voiceVolume() / 100; }
+    function setVoiceVolume(value, notify) {
+      const v = Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+      try { localStorage.setItem(VOICE_VOL_KEY, String(v)); } catch (e) {}
+      if (onlineVoice.el) { try { onlineVoice.el.volume = v / 100; } catch (e) {} }
+      if (speech.utter) { try { speech.utter.volume = v / 100; } catch (e) {} }
+      // Un pont natif qui sait régler son volume le fait aussi.
+      const bridge = window.AndroidTTS;
+      if (bridge && typeof bridge.setVolume === 'function') { try { bridge.setVolume(String(v / 100)); } catch (e) {} }
+      renderVoiceVolumeUI();
+      if (notify) showToast(t('voiceVolumeSaved', { n: v }));
+    }
+    function renderVoiceVolumeUI() {
+      const input = document.getElementById('voice-volume');
+      const value = voiceVolume();
+      if (input && document.activeElement !== input) input.value = String(value);
+      const label = document.getElementById('voice-volume-val');
+      if (label) label.textContent = value + ' %';
+    }
+    // Le son d’ambiance s’efface sous la voix : les mots passent mieux dans le bruit.
+    function speechAmbienceDuck(on) {
+      if (typeof v5AmbDuck === 'function') { try { v5AmbDuck(on); } catch (e) {} }
+    }
     function webSpeechSupported() {
       return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function';
     }
@@ -4685,6 +4738,8 @@
     // AndroidTTS attend (texte, vitesse, hauteur) ; l'ancien pont attendait la langue.
     function nativeBridgeSpeak(bridge, text, rate) {
       try {
+        // Volume de l’appli, quand le pont natif sait le recevoir.
+        if (typeof bridge.setVolume === 'function') { try { bridge.setVolume(String(voiceGain())); } catch (e) {} }
         if (bridge === window.AndroidTTS) {
           const result = bridge.speak(text, String(rate), String(NATIVE_PITCH));
           return result !== false && result !== 'false' && result !== 0 && result !== '0';
@@ -4812,7 +4867,7 @@
         onlineVoice.paused = false;
         onlineVoice.current = index;
         el.preload = 'auto';
-        el.volume = 1;
+        el.volume = voiceGain();
         try { el.currentTime = 0; } catch (e) {}
         // Le débit se règle sur l’audio ; la hauteur de la voix ne bouge pas.
         try {
@@ -4990,6 +5045,7 @@
       onlineVoiceStop();
       if (webSpeechSupported()) { try { speechSynthesis.cancel(); } catch (e) {} }
       if (wasOn) updateSpeakButton();
+      speechAmbienceDuck(false);
     }
     function stopCardSpeech() { stopSpeech(); }
     /* ---------- choix de la voix de l'appareil ----------
@@ -5094,6 +5150,7 @@
       speech.on = false;
       speech.utter = null;
       updateSpeakButton();
+      speechAmbienceDuck(false);
     }
     // Un arrêt demandé n'est pas une erreur : on ne montre rien pour « interrupted ».
     function speechErrorNotice(code) {
@@ -5150,7 +5207,7 @@
         utter.lang = lang;
         utter.rate = speed;
         utter.pitch = 1;
-        utter.volume = 1;
+        utter.volume = voiceGain();
         utter.onstart = () => {
           if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
         };
@@ -5248,6 +5305,7 @@
       // Toujours couper la file en cours : jamais deux phrases en même temps,
       // et jamais une attente de trois secondes avant le premier mot.
       stopSpeech();
+      speechAmbienceDuck(true);
       speech.mode = opts.mode || 'manual';
       if (deviceSpeak(value, rate)) return true;
       voiceNotice(t('audioNoVoice'));
@@ -5403,6 +5461,7 @@
       if (rate) rate.value = String(autoRead.rate);
       const status = document.getElementById('autoread-status');
       if (status) status.textContent = autoReadStatusText();
+      renderVoiceVolumeUI();
     }
 
     // Message discret, au plus une fois toutes les 8 secondes.
@@ -5552,6 +5611,13 @@
         if (active) showToast(t('deviceVoiceNote', { name: active.name || active.voiceURI || '' }));
         if (autoRead.on) autoReadNow(150);
       });
+      const volInput = document.getElementById('voice-volume');
+      if (volInput) {
+        volInput.value = String(voiceVolume());
+        volInput.addEventListener('input', () => setVoiceVolume(volInput.value));
+        volInput.addEventListener('change', () => setVoiceVolume(volInput.value, true));
+      }
+      renderVoiceVolumeUI();
       const testBtn = document.getElementById('btn-voice-test');
       if (testBtn) testBtn.addEventListener('click', () => {
         unlockAudio();
@@ -16581,6 +16647,17 @@
 
     /* ---------- 18. ambiance d’étude (bruit généré, aucun fichier) ---------- */
     const v5Amb = { ctx: null, src: null, gain: null, filter: null, type: 'rain', on: false };
+    // Voix en cours : l’ambiance descend à 10 % pour laisser passer les mots.
+    function v5AmbDuck(on) {
+      if (!v5Amb.on || !v5Amb.gain) return;
+      const base = Math.max(0.01, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100));
+      const target = on ? Math.min(base, 0.1) : base;
+      try {
+        const now = v5Amb.ctx ? v5Amb.ctx.currentTime : 0;
+        v5Amb.gain.gain.cancelScheduledValues(now);
+        v5Amb.gain.gain.setTargetAtTime(target, now, 0.1);
+      } catch (e) { try { v5Amb.gain.gain.value = target; } catch (e2) {} }
+    }
     function v5AmbStop(quiet) {
       v5Amb.on = false;
       if (v5Amb.src) { try { v5Amb.src.stop(); } catch (e) {} v5Amb.src = null; }
