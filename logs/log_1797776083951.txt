@@ -1,0 +1,44 @@
+# SciFlash — journal des actions
+# version 2.23.0 · mise à jour 2026-12-13 · build 05491961ddc53ca59a304fdaf0119fe3d98eb21c8b9b0f3f16f4590b30f60ed3
+# session 2026-12-20 15:12:37.372 · 41 ligne(s)
+2026-12-20 15:12:37.372 | APP | Lancement SciFlash V 2.23.0 | build 05491961ddc53ca5 · about:
+2026-12-20 15:12:37.373 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-20 15:12:37.373 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-20 15:12:37.373 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-20 15:12:37.511 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-20 15:12:37.551 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-20 15:12:37.565 | AUTO | Voix préparée | lecture automatique active · fr-FR
+2026-12-20 15:12:37.565 | APP | Ajouts v2.11 prêts
+2026-12-20 15:12:37.570 | APP | v2.18 prêt | 50 ajouts
+2026-12-20 15:12:37.572 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-20 15:12:37.579 | INFO | Voix | voix en ligne
+2026-12-20 15:12:37.852 | INFO | Voix | voix en ligne
+2026-12-20 15:12:38.212 | AUTO | Recherche d’une mise à jour
+2026-12-20 15:12:38.413 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 199 ms
+2026-12-20 15:12:42.734 | CLIC | button #btn-card-stop · Arrêter la lecture
+2026-12-20 15:12:42.745 | CLIC | Voix | arrêt
+2026-12-20 15:12:51.596 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-20 15:12:56.689 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-20 15:13:01.788 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-20 15:13:06.872 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 57 ms
+2026-12-20 15:13:11.956 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-20 15:13:17.215 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 231 ms
+2026-12-20 15:13:22.311 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-20 15:13:27.407 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-20 15:13:32.555 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 132 ms
+2026-12-20 15:13:37.648 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-20 15:13:42.736 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-20 15:13:47.840 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-20 15:13:52.928 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-20 15:13:58.034 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-20 15:14:03.115 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-20 15:14:08.209 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-20 15:14:13.318 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-20 15:14:19.453 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 1108 ms
+2026-12-20 15:14:24.635 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 87 ms
+2026-12-20 15:14:29.736 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-20 15:14:34.847 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 83 ms
+2026-12-20 15:14:39.954 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-20 15:14:40.968 | AUTO | Voix lancée au premier geste
+2026-12-20 15:14:41.087 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-20 15:14:43.931 | AUTO | Application en arrière-plan
