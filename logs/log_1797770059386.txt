@@ -1,0 +1,84 @@
+# SciFlash — journal des actions
+# version 2.23.0 · mise à jour 2026-12-13 · build 05491961ddc53ca59a304fdaf0119fe3d98eb21c8b9b0f3f16f4590b30f60ed3
+# session 2026-12-20 13:30:41.835 · 81 ligne(s)
+2026-12-20 13:30:41.835 | APP | Lancement SciFlash V 2.23.0 | build 05491961ddc53ca5 · about:
+2026-12-20 13:30:41.835 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-20 13:30:41.835 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-20 13:30:41.836 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-20 13:30:42.000 | AUTO | Carte affichée | Le tango mortel des trous noirs supermassifs · Astronomie
+2026-12-20 13:30:42.045 | AUTO | Reprise de la dernière carte | Le tango mortel des trous noirs supermassifs
+2026-12-20 13:30:42.060 | AUTO | Voix préparée | lecture automatique active · fr-FR
+2026-12-20 13:30:42.060 | APP | Ajouts v2.11 prêts
+2026-12-20 13:30:42.065 | APP | v2.18 prêt | 50 ajouts
+2026-12-20 13:30:42.067 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-20 13:30:42.074 | INFO | Voix | voix en ligne
+2026-12-20 13:30:42.393 | INFO | Voix | voix en ligne
+2026-12-20 13:30:42.700 | AUTO | Recherche d’une mise à jour
+2026-12-20 13:30:44.546 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 1845 ms
+2026-12-20 13:30:54.060 | CLIC | button #btn-card-stop · Arrêter la lecture
+2026-12-20 13:30:54.065 | CLIC | Voix | arrêt
+2026-12-20 13:30:55.642 | AUTO | Voix lancée au premier geste
+2026-12-20 13:30:55.730 | CLIC | button #btn-next · Suivant • Nouvelle info
+2026-12-20 13:30:56.076 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-20 13:30:57.548 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1809 ms
+2026-12-20 13:30:58.312 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 741 ms
+2026-12-20 13:30:58.336 | AUTO | Carte affichée | La complexité algorithmique : quand le temps s'envole · Informatique
+2026-12-20 13:31:01.142 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-20 13:31:06.228 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-20 13:31:11.345 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 92 ms
+2026-12-20 13:31:16.436 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-20 13:31:21.562 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-20 13:31:26.746 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 152 ms
+2026-12-20 13:31:29.510 | CLIC | button #btn-deep-dive · Approfondir
+2026-12-20 13:31:32.395 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 623 ms
+2026-12-20 13:31:34.846 | CLIC | button #btn-next · Suivant • Nouvelle info
+2026-12-20 13:31:36.315 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1463 ms
+2026-12-20 13:31:36.671 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 335 ms
+2026-12-20 13:31:37.160 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 483 ms
+2026-12-20 13:31:37.186 | AUTO | Carte affichée | La neurogenèse adulte : quand le cerveau se réinvente · Biologie
+2026-12-20 13:31:37.713 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 290 ms
+2026-12-20 13:31:42.876 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 150 ms
+2026-12-20 13:31:48.011 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 115 ms
+2026-12-20 13:31:53.148 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 108 ms
+2026-12-20 13:31:58.247 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 87 ms
+2026-12-20 13:32:03.321 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-20 13:32:08.723 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 384 ms
+2026-12-20 13:32:14.193 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 443 ms
+2026-12-20 13:32:19.278 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-20 13:32:21.742 | CLIC | button #btn-next · Suivant • Nouvelle info
+2026-12-20 13:32:23.398 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1649 ms
+2026-12-20 13:32:23.691 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 277 ms
+2026-12-20 13:32:24.031 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 320 ms
+2026-12-20 13:32:24.072 | AUTO | Carte affichée | La lithographie EUV : graver l'infiniment petit avec de la lumière extrême · Hardware
+2026-12-20 13:32:24.376 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-20 13:32:29.452 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-20 13:32:35.161 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 699 ms
+2026-12-20 13:32:40.279 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 102 ms
+2026-12-20 13:32:45.941 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 635 ms
+2026-12-20 13:32:51.078 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 114 ms
+2026-12-20 13:32:57.411 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 1303 ms
+2026-12-20 13:32:57.627 | CLIC | button #btn-deep-dive · Approfondir
+2026-12-20 13:33:01.509 | CLIC | button #btn-next · Suivant • Nouvelle info
+2026-12-20 13:33:04.206 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 1784 ms
+2026-12-20 13:33:04.809 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 3293 ms
+2026-12-20 13:33:05.612 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 781 ms
+2026-12-20 13:33:05.652 | AUTO | Carte affichée | Les pluies de fer fondu sur les exoplanètes extrêmes · Astronomie
+2026-12-20 13:33:09.346 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 123 ms
+2026-12-20 13:33:14.493 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 135 ms
+2026-12-20 13:33:20.244 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 723 ms
+2026-12-20 13:33:25.344 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-20 13:33:30.448 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-20 13:33:35.570 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-20 13:33:39.215 | CLIC | button #btn-next · Suivant • Nouvelle info
+2026-12-20 13:33:40.652 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-20 13:33:41.767 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2546 ms
+2026-12-20 13:33:42.174 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 400 ms
+2026-12-20 13:33:42.194 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-20 13:33:45.767 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 94 ms
+2026-12-20 13:33:50.886 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-20 13:33:56.002 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 94 ms
+2026-12-20 13:34:01.102 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-20 13:34:06.204 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-20 13:34:11.297 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-20 13:34:16.419 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-20 13:34:19.370 | AUTO | Application en arrière-plan
