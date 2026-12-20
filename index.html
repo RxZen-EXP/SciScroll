@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="05491961ddc53ca59a304fdaf0119fe3d98eb21c8b9b0f3f16f4590b30f60ed3">
+  <meta name="app-build" content="bc8e8068832284e0138147f7f2b9cfb4e7536eeeadc98c1979bb17b55147e62e">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -385,6 +385,37 @@
     .mol-comp-btn:hover { border-color: var(--accentText); }
     #mol-atom-modal #mol-atom-canvas { background: transparent; }
 
+    /* ===================== v2.24 : glossaire des mots-clés ===================== */
+    .term-ref {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 17px; height: 17px; padding: 0 4px; margin: 0 2px;
+      border-radius: 999px; font-family: inherit; font-size: 9px; font-weight: 800; line-height: 1;
+      vertical-align: super; cursor: pointer;
+      color: var(--accentText, #67e8f9);
+      background: var(--accentSoft, rgba(6, 182, 212, 0.16));
+      border: 1px solid var(--accentBorder, rgba(6, 182, 212, 0.42));
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .term-ref:hover, .term-ref:focus-visible { filter: brightness(1.22); transform: scale(1.08); outline: none; }
+    .glossary-trigger {
+      border: 1px solid var(--accentBorder, rgba(6, 182, 212, 0.42));
+      background: var(--accentSoft, rgba(6, 182, 212, 0.16));
+      color: var(--accentText, #67e8f9);
+    }
+    .glossary-item { transition: border-color 0.2s, box-shadow 0.2s; }
+    .glossary-item.is-target {
+      border-color: var(--accentBorder, rgba(6, 182, 212, 0.42));
+      box-shadow: 0 0 0 1px var(--accentBorder, rgba(6, 182, 212, 0.42)), 0 10px 24px -14px rgba(0, 0, 0, 0.8);
+    }
+    .glossary-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px;
+      font-size: 10px; font-weight: 800;
+      color: var(--accentText, #67e8f9);
+      background: var(--accentSoft, rgba(6, 182, 212, 0.16));
+      border: 1px solid var(--accentBorder, rgba(6, 182, 212, 0.42));
+    }
+
     /* Documents légaux (v2.1) */
     .legal-doc h3 { font-size: 12px; font-weight: 800; color: var(--text, #e2e8f0); margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .04em; }
     .legal-doc h3:first-child { margin-top: 0; }
@@ -527,6 +558,12 @@
           <p id="card-body" class="text-[15px] sm:text-base text-slate-300 leading-relaxed mb-4 select-text" data-i18n="loadingBody">
             Préparation de ta prochaine capsule scientifique sans répétition.
           </p>
+
+          <!-- Glossaire de la carte : les numéros dans le texte ouvrent la définition. -->
+          <button id="btn-card-glossary" type="button" class="glossary-trigger hidden w-full mb-4 px-3.5 py-2.5 rounded-2xl text-xs font-bold items-center justify-between gap-2 transition active:scale-[0.98]">
+            <span class="flex items-center gap-1.5"><span aria-hidden="true">✦</span><span data-i18n="glossaryOpen">Définitions des mots-clés</span></span>
+            <span id="card-glossary-count" class="text-[10px] font-semibold opacity-90"></span>
+          </button>
 
           <!-- Section Approfondir (dépliable) -->
           <div id="deep-dive-box" class="hidden mb-4 p-3.5 rounded-2xl bg-[#0d1320] border border-cyan-900/50 text-sm text-slate-300 leading-relaxed select-text">
@@ -745,6 +782,8 @@
           <!-- Boutons de choix -->
         </div>
 
+        <button id="btn-quiz-glossary" type="button" class="glossary-trigger hidden w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold items-center justify-between gap-2 transition active:scale-[0.98]"></button>
+
         <!-- Explication après réponse -->
         <div id="quiz-feedback" class="hidden p-3.5 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-sm text-slate-300 leading-relaxed select-text">
           <p id="quiz-feedback-verdict" class="font-bold mb-1"></p>
@@ -796,6 +835,8 @@
 
         <div id="tf-options" class="grid grid-cols-2 gap-2.5"></div>
 
+        <button id="btn-tf-glossary" type="button" class="glossary-trigger hidden w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold items-center justify-between gap-2 transition active:scale-[0.98]"></button>
+
         <div id="tf-feedback" class="hidden p-3.5 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-sm text-slate-300 leading-relaxed select-text">
           <p id="tf-feedback-verdict" class="font-bold mb-1"></p>
           <p id="tf-feedback-explanation"></p>
@@ -836,6 +877,8 @@
           <p class="text-[10px] uppercase tracking-wider font-bold text-cyan-300" data-i18n="mythWhy">Pourquoi c'est faux, et d'où vient l'erreur</p>
           <p id="myth-why" class="text-sm text-slate-300 leading-relaxed select-text"></p>
         </div>
+
+        <button id="btn-myth-glossary" type="button" class="glossary-trigger hidden w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold items-center justify-between gap-2 transition active:scale-[0.98]"></button>
 
         <div id="myth-actions" class="hidden"></div>
         <div id="myth-verification" class="hidden text-[11px] leading-snug text-slate-400"></div>
@@ -1650,6 +1693,21 @@
     Message
   </div>
 
+  <!-- ==================== GLOSSAIRE DES MOTS-CLÉS (PANNEAU BAS) ==================== -->
+  <div id="glossary-modal" class="hidden fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm items-end sm:items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div id="glossary-sheet" class="w-full max-w-xl bg-[#131a2a] border border-slate-700 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-4 pt-4 pb-3 border-b border-slate-800">
+        <div class="min-w-0">
+          <h2 id="glossary-title" class="text-base font-extrabold text-white" data-i18n="glossaryTitle">Définitions</h2>
+          <p class="text-[11px] text-slate-400 leading-snug mt-0.5" data-i18n="glossarySubtitle">Les mots-clés de cette fiche, expliqués simplement et en détail.</p>
+          <p id="glossary-count" class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mt-1"></p>
+        </div>
+        <button id="btn-glossary-close" type="button" class="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95" data-i18n-title="glossaryClose" title="Fermer" aria-label="Fermer">✕</button>
+      </div>
+      <div id="glossary-list" class="p-4 overflow-y-auto flex flex-col gap-3 select-text"></div>
+    </div>
+  </div>
+
   <!-- ==================== SCRIPT PRINCIPAL ==================== -->
   <script>
     /**
@@ -1676,8 +1734,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.23.0';
-    const APP_UPDATED = '2026-12-13';
+    const APP_VERSION = '2.24.0';
+    const APP_UPDATED = '2026-12-20';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2287,6 +2345,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.24.0', d: '2026-12-20', k: 'clGlossary' },
       { v: '2.23.0', d: '2026-12-13', k: 'clSound' },
       { v: '2.22.0', d: '2026-12-12', k: 'clDash' },
       { v: '2.21.0', d: '2026-12-12', k: 'clMedia' },
@@ -2410,6 +2469,10 @@
     // Textes ajoutés en 2.4 : français et anglais complets, les autres langues retombent sur le français.
     const I18N_EXTRA = {
       fr: {
+        glossaryTitle: 'Définitions', glossarySubtitle: 'Les mots-clés de cette fiche, expliqués simplement et en détail.',
+        glossaryOpen: 'Définitions des mots-clés', glossaryCount: '{n} définitions', glossaryKeywordCount: '{n} mots-clés',
+        glossarySimple: 'En clair', glossaryDeep: 'Pour aller plus loin', glossaryClose: 'Fermer', glossaryEmpty: 'Aucune définition disponible.',
+        clGlossary: 'Glossaire cliquable : les théories, lois et termes difficiles sont numérotés dans le texte. Touche un numéro pour ouvrir sa définition simple et son dossier détaillé. Le feed, les questions, le quiz, le vrai/faux et les idées reçues sont plus complets.',
         navTools: 'Outils', toolsTitle: 'Outils & progression', toolProgress: 'Progrès', toolBalance: 'Balanceur', toolLab: 'Labo',
         dailyStreak: 'Série', dailyDays: 'jours', dailyDay: 'jour', dailyGoal: 'Objectif du jour', dailyCards: 'Cartes', dailyQuiz: 'Questions',
         dailyDone: 'Objectif atteint ✓', dailyGoalLabel: 'Objectif', dailyLast14: '14 derniers jours',
@@ -2477,6 +2540,10 @@
         clVoice: 'Synthèse vocale native et rapide : voix de l’appareil triée automatiquement, lecture à 1,25× par défaut, la voix neuronale Kokoro est retirée.'
       },
       en: {
+        glossaryTitle: 'Definitions', glossarySubtitle: 'The key words of this card, explained simply and in detail.',
+        glossaryOpen: 'Key term definitions', glossaryCount: '{n} definitions', glossaryKeywordCount: '{n} key words',
+        glossarySimple: 'In plain words', glossaryDeep: 'Going further', glossaryClose: 'Close', glossaryEmpty: 'No definition available.',
+        clGlossary: 'Clickable glossary: theories, laws and difficult terms are numbered in the text. Tap a number to open its simple definition and detailed report. The feed, questions, quiz, true/false and misconceptions are richer.',
         navTools: 'Tools', toolsTitle: 'Tools & progress', toolProgress: 'Progress', toolBalance: 'Balancer', toolLab: 'Lab',
         dailyStreak: 'Streak', dailyDays: 'days', dailyDay: 'day', dailyGoal: 'Daily goal', dailyCards: 'Cards', dailyQuiz: 'Questions',
         dailyDone: 'Goal reached ✓', dailyGoalLabel: 'Goal', dailyLast14: 'Last 14 days',
@@ -3371,6 +3438,7 @@
           card: {
             id: card.id, title: card.title, body: card.body, deep: card.deep || '',
             category: card.category, tag: card.tag || '',
+            glossary: normalizeGlossary(card.glossary),
             sources: card.sources || [], verification: card.verification || null,
             verifyNotes: card.verifyNotes || null
           },
@@ -3840,7 +3908,7 @@
       if (!card || !card.id) return;
       const snapshot = {
         id: card.id, title: card.title, body: card.body, deep: card.deep || '',
-        category: card.category, tag: card.tag || '', sources: card.sources || [],
+        category: card.category, tag: card.tag || '', glossary: normalizeGlossary(card.glossary), sources: card.sources || [],
         verification: card.verification || null, verifyNotes: card.verifyNotes || null
       };
       V2.offline = [snapshot].concat(V2.offline.filter(c => c.id !== card.id)).slice(0, (typeof v4OfflineCap === 'function' ? v4OfflineCap() : 24));
@@ -6354,10 +6422,10 @@
       let stripped = false;
       for (let attempt = 0; attempt < 3; attempt++) {
         const body = provider.kind === 'anthropic'
-          ? { model, max_tokens: 3000, temperature, messages: [{ role: 'user', content: fullPrompt }], ...(systemInstruction ? { system: systemInstruction } : {}) }
+          ? { model, max_tokens: 5000, temperature, messages: [{ role: 'user', content: fullPrompt }], ...(systemInstruction ? { system: systemInstruction } : {}) }
           : { model, messages, temperature, stream: false };
-        if (provider.kind === 'openai') body.max_completion_tokens = 4000;
-        else if (provider.kind !== 'anthropic') body.max_tokens = 3000;
+        if (provider.kind === 'openai') body.max_completion_tokens = 6000;
+        else if (provider.kind !== 'anthropic') body.max_tokens = 5000;
         if (stripped) { delete body.temperature; delete body.max_tokens; delete body.max_completion_tokens; }
 
         let r;
@@ -6476,6 +6544,214 @@
     }
 
     /**
+     * 5bis. GLOSSAIRE DES MOTS-CLÉS : repérage dans le texte, numéros cliquables et panneau de définitions.
+     */
+    const GLOSSARY_SCHEMA = {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: {
+          term: { type: 'STRING' },
+          definition: { type: 'STRING' },
+          details: { type: 'STRING' }
+        },
+        required: ['term', 'definition', 'details'],
+        propertyOrdering: ['term', 'definition', 'details']
+      }
+    };
+
+    function glossaryPromptRules(min, max, where) {
+      return `Ajoute aussi le champ "glossary" : un tableau de ${min} à ${max} objets { "term", "definition", "details" }. ` +
+        `Choisis uniquement des théories, lois, principes, effets, sigles, unités ou termes techniques qu’une personne curieuse sans formation spécialisée ne connaît pas forcément, et qui apparaissent réellement dans ${where}. ` +
+        `Chaque "term" doit être écrit mot pour mot dans ${where} (même orthographe, même singulier ou pluriel), pour être repéré automatiquement dans le texte. ` +
+        `"definition" : 2 à 4 phrases très claires, en langage courant, qui expliquent ce que c’est sans utiliser un autre mot technique non expliqué ; ajoute un exemple concret ou une analogie simple. ` +
+        `"details" : un mini-dossier détaillé de 5 à 8 phrases (contexte ou histoire, principe de fonctionnement, exemple chiffré ou ordre de grandeur, importance ou application, limite ou confusion fréquente). ` +
+        `N’utilise jamais dans une définition un autre terme technique sans l’expliquer immédiatement. Si une définition a besoin d’un autre terme technique, ajoute aussi ce terme dans "glossary".`;
+    }
+
+    function normalizeGlossary(raw) {
+      const arr = Array.isArray(raw) ? raw : [];
+      const out = [];
+      const seen = new Set();
+      for (let i = 0; i < arr.length; i++) {
+        const item = arr[i];
+        if (!item || typeof item !== 'object') continue;
+        const term = String(item.term || item.name || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+        const definition = String(item.definition || item.short || '').replace(/\s+/g, ' ').trim().slice(0, 1600);
+        const details = String(item.details || item.deep || '').replace(/\s+/g, ' ').trim().slice(0, 3200);
+        if (term.length < 2 || definition.length < 8) continue;
+        const key = term.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push({ term: term, definition: definition, details: details.length >= 20 ? details : '' });
+        if (out.length >= 8) break;
+      }
+      return out;
+    }
+
+    function glossaryPlainText(glossary) {
+      return normalizeGlossary(glossary)
+        .map(g => `${g.term} : ${g.definition}${g.details ? ' ' + g.details : ''}`)
+        .join(' ');
+    }
+
+    function escapeRegExp(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function termMatchInfo(text, term) {
+      const clean = String(term || '').trim();
+      if (clean.length < 2) return null;
+      const escaped = escapeRegExp(clean).replace(/\s+/g, '\\s+').replace(/['’]/g, "['’]");
+      let re;
+      try {
+        re = new RegExp('(^|[^\\p{L}\\p{N}])(' + escaped + ')(?=$|[^\\p{L}\\p{N}])', 'iu');
+      } catch (e) {
+        re = new RegExp('(^|[^0-9A-Za-zÀ-ÖØ-öø-ÿ])(' + escaped + ')(?=$|[^0-9A-Za-zÀ-ÖØ-öø-ÿ])', 'i');
+      }
+      const m = re.exec(text);
+      if (!m) return null;
+      const start = m.index + m[1].length;
+      return { start: start, end: start + m[2].length };
+    }
+
+    function richTextHtml(text, glossary, used) {
+      const raw = String(text == null ? '' : text);
+      const list = normalizeGlossary(glossary);
+      if (!list.length || !raw) return escapeHtml(raw);
+      const taken = used instanceof Set ? used : new Set();
+      let pos = 0;
+      let html = '';
+      while (pos < raw.length) {
+        let best = null;
+        for (let i = 0; i < list.length; i++) {
+          if (taken.has(i)) continue;
+          const info = termMatchInfo(raw.slice(pos), list[i].term);
+          if (!info) continue;
+          const start = pos + info.start;
+          const end = pos + info.end;
+          if (!best || start < best.start || (start === best.start && end > best.end)) {
+            best = { i: i, start: start, end: end };
+          }
+        }
+        if (!best) break;
+        html += escapeHtml(raw.slice(pos, best.start));
+        const label = list[best.i].term;
+        html += `<sup><button type="button" class="term-ref" data-term-ref="${best.i}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${best.i + 1}</button></sup>`;
+        taken.add(best.i);
+        pos = best.end;
+      }
+      html += escapeHtml(raw.slice(pos));
+      return html;
+    }
+
+    function bindGlossaryTerms(container, glossary) {
+      if (!container) return;
+      const list = normalizeGlossary(glossary);
+      container.querySelectorAll('[data-term-ref]').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openGlossary(list, Number(btn.dataset.termRef));
+        };
+      });
+    }
+
+    function renderRichText(el, text, glossary, used) {
+      if (!el) return;
+      el.innerHTML = richTextHtml(text, glossary, used);
+      bindGlossaryTerms(el, glossary);
+    }
+
+    function glossaryTriggerInner(glossary) {
+      const n = normalizeGlossary(glossary).length;
+      return `<span class="flex items-center gap-1.5"><span aria-hidden="true">✦</span><span>${escapeHtml(t('glossaryOpen'))}</span></span>` +
+        `<span class="text-[10px] font-semibold opacity-90">${escapeHtml(t('glossaryCount', { n: n }))}</span>`;
+    }
+
+    function updateGlossaryTrigger(btn, glossary) {
+      if (!btn) return;
+      const list = normalizeGlossary(glossary);
+      if (!list.length) {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+        btn.onclick = null;
+        return;
+      }
+      btn.innerHTML = glossaryTriggerInner(list);
+      btn.classList.remove('hidden');
+      btn.classList.add('flex');
+      btn.onclick = () => openGlossary(list);
+    }
+
+    function glossaryTriggerHtml(glossary) {
+      const list = normalizeGlossary(glossary);
+      if (!list.length) return '';
+      return `<button type="button" class="glossary-trigger w-full my-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between gap-2 transition active:scale-[0.98]" data-open-glossary>${glossaryTriggerInner(list)}</button>`;
+    }
+
+    let glossaryLastFocus = null;
+    let glossaryLastOverflow = '';
+
+    function openGlossary(glossary, focusIndex) {
+      const list = normalizeGlossary(glossary);
+      const modal = document.getElementById('glossary-modal');
+      const listEl = document.getElementById('glossary-list');
+      if (!modal || !listEl || !list.length) return;
+      const targetIndex = Number.isInteger(Number(focusIndex)) && focusIndex !== undefined && focusIndex !== null ? Number(focusIndex) : -1;
+      listEl.innerHTML = list.map((g, i) => {
+        const details = g.details ? `
+          <div class="mt-3 pt-2.5 border-t border-slate-800/80">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-cyan-300 mb-1">${escapeHtml(t('glossaryDeep'))}</p>
+            <p class="text-[12.5px] text-slate-300 leading-relaxed">${escapeHtml(g.details)}</p>
+          </div>` : '';
+        return `<section class="glossary-item rounded-2xl border ${i === targetIndex ? 'border-cyan-500/50 is-target' : 'border-slate-800'} bg-[#0d1320] p-3.5" data-glossary-item="${i}">
+          <div class="flex items-start gap-2.5">
+            <span class="glossary-num">${i + 1}</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-sm font-extrabold text-white leading-snug">${escapeHtml(g.term)}</h3>
+              <p class="text-[10px] uppercase tracking-wider font-bold text-cyan-300 mt-1.5 mb-0.5">${escapeHtml(t('glossarySimple'))}</p>
+              <p class="text-[13px] text-slate-200 leading-relaxed">${escapeHtml(g.definition)}</p>${details}
+            </div>
+          </div>
+        </section>`;
+      }).join('');
+      const countEl = document.getElementById('glossary-count');
+      if (countEl) countEl.textContent = t('glossaryCount', { n: list.length });
+      glossaryLastFocus = document.activeElement;
+      glossaryLastOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const target = targetIndex >= 0 ? listEl.querySelector(`[data-glossary-item="${targetIndex}"]`) : null;
+      requestAnimationFrame(() => {
+        if (target && target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+        else listEl.scrollTop = 0;
+      });
+      logAdd('CLIC', 'Glossaire ouvert', `${list.length} définition(s)`);
+    }
+
+    function closeGlossary() {
+      const modal = document.getElementById('glossary-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = glossaryLastOverflow || '';
+      if (glossaryLastFocus && glossaryLastFocus.focus) { try { glossaryLastFocus.focus(); } catch (e) {} }
+    }
+
+    function initGlossaryUI() {
+      const modal = document.getElementById('glossary-modal');
+      if (!modal) return;
+      const closeBtn = document.getElementById('btn-glossary-close');
+      if (closeBtn) closeBtn.addEventListener('click', closeGlossary);
+      modal.addEventListener('click', (ev) => { if (ev.target === modal) closeGlossary(); });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && !modal.classList.contains('hidden')) closeGlossary();
+      });
+    }
+
+    /**
      * 6. MOTEUR FEED INFINI SANS RÉPÉTITION (GEMINI + FALLBACK LOCAL)
      */
     function getRecentExclusionList(limit = 35) {
@@ -6504,16 +6780,18 @@
           tag: { type: 'STRING' },
           title: { type: 'STRING' },
           body: { type: 'STRING' },
-          deep: { type: 'STRING' }
+          deep: { type: 'STRING' },
+          glossary: GLOSSARY_SCHEMA
         },
-        required: ['category', 'tag', 'title', 'body', 'deep'],
-        propertyOrdering: ['category', 'tag', 'title', 'body', 'deep']
+        required: ['category', 'tag', 'title', 'body', 'deep', 'glossary'],
+        propertyOrdering: ['category', 'tag', 'title', 'body', 'deep', 'glossary']
       };
 
       const systemInstruction =
         'Tu es un vulgarisateur scientifique exigeant, clair et percutant (tutoiement si la langue le permet). ' + langLine() + ' ' +
         'Tu couvres tous les domaines : Biologie, Chimie, Physique, Physique Quantique, Informatique, Informatique Quantique, Hardware, Technologie, Cosmologie, Astronomie, et Astrologie (en distinguant rigoureusement contexte historique/symbolique et astronomie/physique réelle). ' +
-        'Rédige des capsules de longueur moyenne (environ 4 à 6 phrases, ni trop courtes ni interminables). ' +
+        'Rédige des capsules riches et détaillées : le corps développe le sujet en 8 à 12 phrases (environ 150 à 220 mots) et la partie « deep » ajoute 4 à 6 phrases (contexte, mécanisme ou exemple concret). ' +
+        'N’explique jamais un concept difficile avec un autre concept non expliqué : chaque théorie, loi, effet, sigle ou terme technique doit être défini simplement, puis développé dans le glossaire. ' +
         'Chaque fait ou chiffre doit être corroboré par plusieurs sources fiables et concordantes : en cas de conflit ou de doute, écarte l’anecdote plutôt que de l’inventer.';
 
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -6521,7 +6799,8 @@
           `Génère une nouvelle capsule scientifique inédite dans le domaine "${targetDomain}".\n` +
           `Tentative #${attempt + 1} (explore un angle ou phénomène différent).\n` +
           `${exclusionText}\n` +
-          `Format attendu : "category" (exactement "${targetDomain}"), "tag" (ex: "#Relativité"), "title" (accrocheur et précis), "body" (explication claire de longueur moyenne), "deep" (anecdote, mécanisme ou précision technique en 1-2 phrases).`;
+          `Format attendu : "category" (exactement "${targetDomain}"), "tag" (ex: "#Relativité"), "title" (accrocheur et précis), "body" (explication claire et détaillée, 8 à 12 phrases), "deep" (contexte, mécanisme ou exemple concret en 4 à 6 phrases).\n` +
+          glossaryPromptRules(3, 6, 'les champs "title", "body" et "deep"');
 
         const parsed = await callGeminiAPI({
           prompt,
@@ -6536,11 +6815,13 @@
 
         if (!isDuplicateSignature(`${targetDomain} ${title}`)) {
           const deep = (parsed.deep || '').trim();
+          const glossary = normalizeGlossary(parsed.glossary);
+          const glossaryText = glossaryPlainText(glossary);
 
           // ---- Contrôle qualité : recoupement de plusieurs sources avant affichage ----
           const check = await verifyWithSources({
             subject: title,
-            text: `${title}. ${body} ${deep}`
+            text: `${title}. ${body} ${deep}${glossaryText ? ' ' + glossaryText : ''}`
           });
 
           if (check.status === 'refute') continue; // fake news écartée, on régénère
@@ -6561,6 +6842,7 @@
             title: finalTitle,
             body: correctedBody,
             deep: deep || t('deepFallback'),
+            glossary: glossary,
             verification: check.status,
             verifyNotes: check.notes || '',
             sources: check.sources || []
@@ -6592,6 +6874,8 @@
         verifyEl.classList.remove('hidden');
         verifyEl.innerHTML = `<span class="text-slate-500">${escapeHtml(t('verifying'))}</span>`;
         document.getElementById('deep-dive-box').classList.add('hidden');
+        const glossaryBtn = document.getElementById('btn-card-glossary');
+        if (glossaryBtn) { glossaryBtn.classList.add('hidden'); glossaryBtn.classList.remove('flex'); }
       } else {
         cardEl.classList.remove('animate-skeleton');
       }
@@ -6664,6 +6948,8 @@
       document.getElementById('btn-prev').disabled = true;
       const verifyEl = document.getElementById('card-verification');
       if (verifyEl) verifyEl.classList.add('hidden');
+      const glossaryBtn = document.getElementById('btn-card-glossary');
+      if (glossaryBtn) { glossaryBtn.classList.add('hidden'); glossaryBtn.classList.remove('flex'); }
       updateHeaderStatus();
     }
 
@@ -6694,16 +6980,20 @@
 
       document.getElementById('card-tag').textContent = card.tag || '#Science';
       document.getElementById('card-title').textContent = card.title;
-      document.getElementById('card-body').textContent = card.body;
+      const glossary = normalizeGlossary(card.glossary);
+      card.glossary = glossary;
+      const usedTerms = new Set();
+      renderRichText(document.getElementById('card-body'), card.body || '', glossary, usedTerms);
       const words = `${card.title || ''} ${card.body || ''} ${card.deep || ''}`.trim().split(/\s+/).filter(Boolean).length;
       const readTime = document.getElementById('card-readtime');
       if (readTime) readTime.textContent = t('readTime', { n: Math.max(1, Math.round(words / 200)) });
       updateCardNote();
+      updateGlossaryTrigger(document.getElementById('btn-card-glossary'), glossary);
 
       const deepBox = document.getElementById('deep-dive-box');
       deepBox.classList.add('hidden');
       document.getElementById('deep-dive-label').textContent = t('deep');
-      document.getElementById('card-deep-text').textContent = card.deep || '';
+      renderRichText(document.getElementById('card-deep-text'), card.deep || '', glossary, usedTerms);
 
       const verifyEl = document.getElementById('card-verification');
       verifyEl.innerHTML = card.verification
@@ -6740,6 +7030,7 @@
       if (nextLabel) {
         nextLabel.textContent = state.historyIndex < state.sessionHistory.length - 1 ? t('next') : t('nextNew');
       }
+      updateGlossaryTrigger(document.getElementById('btn-card-glossary'), state.currentCard.glossary || []);
       const verifyEl = document.getElementById('card-verification');
       if (verifyEl && state.currentCard.verification) {
         verifyEl.innerHTML = verificationLineHtml(
@@ -10285,10 +10576,11 @@
           definition: { type: 'STRING' },
           explanation: { type: 'STRING' },
           keyTakeaway: { type: 'STRING' },
-          followUps: { type: 'ARRAY', items: { type: 'STRING' } }
+          followUps: { type: 'ARRAY', items: { type: 'STRING' } },
+          glossary: GLOSSARY_SCHEMA
         },
-        required: ['domain', 'title', 'definition', 'explanation', 'keyTakeaway', 'followUps'],
-        propertyOrdering: ['domain', 'title', 'definition', 'explanation', 'keyTakeaway', 'followUps']
+        required: ['domain', 'title', 'definition', 'explanation', 'keyTakeaway', 'followUps', 'glossary'],
+        propertyOrdering: ['domain', 'title', 'definition', 'explanation', 'keyTakeaway', 'followUps', 'glossary']
       };
 
       const evidenceBlock = evidence.length
@@ -10300,8 +10592,9 @@
         `Sources encyclopédiques de référence (à respecter strictement) :\n${evidenceBlock}\n\n` +
         `Réponds uniquement à cette question précise, sans digression sur un autre sujet.\n` +
         `Fournis : "domain" (domaine scientifique concerné), "title" (titre clair et spécifique à la question), ` +
-        `"definition" (réponse directe en 1-2 phrases), "explanation" (3-4 phrases rigoureuses appuyées sur les sources), ` +
-        `"keyTakeaway" (idée clé à retenir), "followUps" (3 questions de suivi directement liées).` +
+        `"definition" (réponse directe en 2 à 3 phrases), "explanation" (explication complète et rigoureuse en 6 à 9 phrases appuyée sur les sources, avec un exemple concret), ` +
+        `"keyTakeaway" (idée clé à retenir en 2 phrases), "followUps" (3 questions de suivi directement liées).\n` +
+        glossaryPromptRules(2, 5, 'les champs "title", "definition", "explanation" et "keyTakeaway"') +
         (stricter
           ? '\nAttention : la tentative précédente n’a pas été confirmée par les sources. Reste au plus près de leur contenu, sans chiffre ni exemple inventé.'
           : '');
@@ -10311,11 +10604,12 @@
 
       const ans = await callGeminiAPI({
         prompt,
-        systemInstruction: 'Tu es un expert scientifique pédagogue. Tu réponds très précisément à la question posée et tu n’inventes aucune donnée absente des sources fournies. ' + langLine(),
+        systemInstruction: 'Tu es un expert scientifique pédagogue. Tu réponds très précisément à la question posée et tu n’inventes aucune donnée absente des sources fournies. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. ' + langLine(),
         responseSchema: schema,
         temperature: alreadyAnswered || stricter ? 0.35 : 0.55
       });
 
+      ans.glossary = normalizeGlossary(ans.glossary);
       registerSeenSignature(`qa_${normQuery}`);
       updateHeaderStatus();
       return ans;
@@ -10411,7 +10705,7 @@
         let ans = await generateAnswerViaGemini(query, evidence);
         let check = await verifyWithSources({
           subject: query,
-          text: `${ans.title}. ${ans.definition} ${ans.explanation} ${ans.keyTakeaway}`,
+          text: `${ans.title}. ${ans.definition} ${ans.explanation} ${ans.keyTakeaway} ${glossaryPlainText(ans.glossary)}`,
           evidence
         });
 
@@ -10419,7 +10713,7 @@
           ans = await generateAnswerViaGemini(query, evidence, true);
           check = await verifyWithSources({
             subject: query,
-            text: `${ans.title}. ${ans.definition} ${ans.explanation} ${ans.keyTakeaway}`,
+            text: `${ans.title}. ${ans.definition} ${ans.explanation} ${ans.keyTakeaway} ${glossaryPlainText(ans.glossary)}`,
             evidence
           });
         }
@@ -10506,6 +10800,12 @@
         `<button type="button" class="follow-up-btn text-left px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs text-cyan-300 border border-slate-700/70 transition">${escapeHtml(fu)}</button>`
       ).join('');
 
+      const glossary = normalizeGlossary(ans.glossary);
+      const usedTerms = new Set();
+      const definitionHtml = richTextHtml(ans.definition, glossary, usedTerms);
+      const explanationHtml = richTextHtml(explanation, glossary, usedTerms);
+      const takeawayHtml = richTextHtml(ans.keyTakeaway, glossary, usedTerms);
+
       answerBox.innerHTML = `
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase border ${getCategoryStyle(ans.domain)}">
@@ -10515,12 +10815,13 @@
         </div>
         <h3 class="text-base sm:text-lg font-extrabold text-white mb-2.5">${escapeHtml(title)}</h3>
         <div class="space-y-2.5 text-sm text-slate-300 leading-relaxed mb-3">
-          <p><strong class="text-cyan-300">${escapeHtml(t('directAnswer'))}</strong> ${escapeHtml(ans.definition)}</p>
-          <p><strong class="text-slate-100">${escapeHtml(t('explanationLabel'))}</strong> ${escapeHtml(explanation)}</p>
+          <p><strong class="text-cyan-300">${escapeHtml(t('directAnswer'))}</strong> ${definitionHtml}</p>
+          <p><strong class="text-slate-100">${escapeHtml(t('explanationLabel'))}</strong> ${explanationHtml}</p>
           <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200">
-            <strong class="text-amber-300">${escapeHtml(t('keyTakeawayLabel'))}</strong> ${escapeHtml(ans.keyTakeaway)}
+            <strong class="text-amber-300">${escapeHtml(t('keyTakeawayLabel'))}</strong> ${takeawayHtml}
           </div>
         </div>
+        ${glossaryTriggerHtml(glossary)}
         <div class="text-[11px] leading-snug text-slate-400 mb-2">
           ${verificationLineHtml(check.status, check.sources, check.notes)}
         </div>
@@ -10533,8 +10834,11 @@
       `;
 
       answerBox.querySelector('#btn-copy-qa-ai')?.addEventListener('click', () => {
-        copyTextToClipboard(`${title}\n\n${ans.definition}\n\n${explanation}\n\n${t('keyTakeawayLabel')} ${ans.keyTakeaway}`);
+        const glossaryCopy = glossary.length ? `\n\n${t('glossaryTitle')}\n` + glossary.map(g => `${g.term} : ${g.definition}${g.details ? ' ' + g.details : ''}`).join('\n') : '';
+        copyTextToClipboard(`${title}\n\n${ans.definition}\n\n${explanation}\n\n${t('keyTakeawayLabel')} ${ans.keyTakeaway}${glossaryCopy}`);
       });
+      bindGlossaryTerms(answerBox, glossary);
+      answerBox.querySelector('[data-open-glossary]')?.addEventListener('click', () => openGlossary(glossary));
 
       answerBox.querySelectorAll('.follow-up-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -10655,10 +10959,11 @@
             type: 'ARRAY',
             items: { type: 'STRING' }
           },
-          explanation: { type: 'STRING' }
+          explanation: { type: 'STRING' },
+          glossary: GLOSSARY_SCHEMA
         },
-        required: ['category', 'question', 'trueAnswer', 'falseAnswers', 'explanation'],
-        propertyOrdering: ['category', 'question', 'trueAnswer', 'falseAnswers', 'explanation']
+        required: ['category', 'question', 'trueAnswer', 'falseAnswers', 'explanation', 'glossary'],
+        propertyOrdering: ['category', 'question', 'trueAnswer', 'falseAnswers', 'explanation', 'glossary']
       };
 
       for (let attempt = 0; attempt < QUIZ_MAX_ATTEMPTS; attempt++) {
@@ -10684,11 +10989,12 @@
           `- "question" : une question claire et précise\n` +
           `- "trueAnswer" : la réponse exacte et vraie\n` +
           `- "falseAnswers" : un tableau de STRICTEMENT 3 réponses fausses mais plausibles (distracteurs crédibles, pas absurdes)\n` +
-          `- "explanation" : explication courte et claire (2 phrases max) justifiant la bonne réponse.`;
+          `- "explanation" : explication complète et claire (4 à 6 phrases) justifiant la bonne réponse, expliquant pourquoi les pièges sont faux et donnant un exemple concret.\n` +
+          glossaryPromptRules(2, 4, 'les champs "question", "trueAnswer", "falseAnswers" et "explanation"');
 
         const data = await callGeminiAPI({
           prompt,
-          systemInstruction: 'Tu es un créateur de quiz scientifique exigeant. Produis exactement 1 vraie réponse et 3 fausses réponses plausibles, calibrées exactement sur la difficulté demandée. Chaque question, la bonne réponse et les 3 distracteurs doivent être vérifiables dans au moins deux sources fiables et concordantes ; aucun distracteur ne doit pouvoir être défendu comme vrai, et en cas de doute choisis un autre sujet. ' + langLine(),
+          systemInstruction: 'Tu es un créateur de quiz scientifique exigeant. Produis exactement 1 vraie réponse et 3 fausses réponses plausibles, calibrées exactement sur la difficulté demandée. Chaque question, la bonne réponse et les 3 distracteurs doivent être vérifiables dans au moins deux sources fiables et concordantes ; aucun distracteur ne doit pouvoir être défendu comme vrai, et en cas de doute choisis un autre sujet. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. ' + langLine(),
           responseSchema: schema,
           temperature: 0.9 + attempt * 0.05
         });
@@ -10705,10 +11011,12 @@
           continue;
         }
 
+        const glossary = normalizeGlossary(data.glossary);
+
         // Vérification de la question ET de la bonne réponse avant affichage
         const quizCheck = await verifyWithSources({
           subject: `${questionText} ${trueAns}`,
-          text: `Question : ${questionText}\nBonne réponse : ${trueAns}\nExplication : ${(data.explanation || '').trim()}`
+          text: `Question : ${questionText}\nBonne réponse : ${trueAns}\nExplication : ${(data.explanation || '').trim()}\nDéfinitions : ${glossaryPlainText(glossary)}`
         });
         // Une réponse fausse ou incertaine ne doit jamais être proposée : on régénère
         if (quizCheck.status === 'refute' || quizCheck.status === 'corrige') continue;
@@ -10728,6 +11036,7 @@
           options: combined.map(item => item.text),
           correctIndex,
           explanation: (data.explanation || '').trim(),
+          glossary: glossary,
           verification: quizCheck.status,
           verifyNotes: quizCheck.notes || '',
           sources: quizCheck.sources || []
@@ -10758,6 +11067,8 @@
 
       document.getElementById('quiz-question').textContent = title;
       document.getElementById('quiz-feedback').classList.add('hidden');
+      const glossaryBtn = document.getElementById('btn-quiz-glossary');
+      if (glossaryBtn) { glossaryBtn.classList.add('hidden'); glossaryBtn.classList.remove('flex'); }
 
       const verifyEl = document.getElementById('quiz-verification');
       verifyEl.innerHTML = '';
@@ -10807,6 +11118,8 @@
       document.getElementById('quiz-badge').textContent = t('aiBadge');
       document.getElementById('quiz-question').textContent = t('quizLoading');
       document.getElementById('quiz-options').innerHTML = '';
+      const loadingGlossaryBtn = document.getElementById('btn-quiz-glossary');
+      if (loadingGlossaryBtn) { loadingGlossaryBtn.classList.add('hidden'); loadingGlossaryBtn.classList.remove('flex'); }
 
       // Hors ligne : la dernière question enregistrée évite un écran d'erreur.
       if (navigator.onLine === false) {
@@ -10859,7 +11172,12 @@
       badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getCategoryStyle(quiz.category)}`;
       badge.textContent = categoryLabel(quiz.category);
 
-      document.getElementById('quiz-question').textContent = quiz.question;
+      quiz.glossary = normalizeGlossary(quiz.glossary);
+      const glossary = quiz.glossary;
+      const usedTerms = new Set();
+      renderRichText(document.getElementById('quiz-question'), quiz.question, glossary, usedTerms);
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      updateGlossaryTrigger(document.getElementById('btn-quiz-glossary'), glossary);
 
       const quizVerifyEl = document.getElementById('quiz-verification');
       quizVerifyEl.innerHTML = quiz.verification
@@ -10878,11 +11196,12 @@
         btn.className = 'w-full text-left p-3.5 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 text-sm text-slate-200 font-medium flex items-start gap-3 transition active:scale-[0.99]';
         btn.innerHTML = `
           <span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">${letters[idx]}</span>
-          <span class="leading-snug">${escapeHtml(optText)}</span>
+          <span class="leading-snug">${richTextHtml(optText, glossary, usedTerms)}</span>
         `;
         btn.addEventListener('click', () => handleQuizAnswer(idx));
         optionsContainer.appendChild(btn);
       });
+      bindGlossaryTerms(optionsContainer, glossary);
       autoReadNow(500);
     }
 
@@ -10931,7 +11250,7 @@
         verdictEl.className = 'font-bold mb-1 text-rose-400';
         verdictEl.textContent = t('wrong', { letter: ['A', 'B', 'C', 'D'][state.currentQuiz.correctIndex] });
       }
-      expEl.textContent = state.currentQuiz.explanation;
+      renderRichText(expEl, state.currentQuiz.explanation || '', state.currentQuiz.glossary || [], new Set());
     }
 
     /**
@@ -10982,10 +11301,11 @@
           category: { type: 'STRING' },
           statement: { type: 'STRING' },
           isTrue: { type: 'BOOLEAN' },
-          explanation: { type: 'STRING' }
+          explanation: { type: 'STRING' },
+          glossary: GLOSSARY_SCHEMA
         },
-        required: ['category', 'statement', 'isTrue', 'explanation'],
-        propertyOrdering: ['category', 'statement', 'isTrue', 'explanation']
+        required: ['category', 'statement', 'isTrue', 'explanation', 'glossary'],
+        propertyOrdering: ['category', 'statement', 'isTrue', 'explanation', 'glossary']
       };
 
       for (let attempt = 0; attempt < TF_MAX_ATTEMPTS; attempt++) {
@@ -11009,12 +11329,13 @@
           `- "category" : "${targetDomain}"\n` +
           `- "statement" : une seule phrase affirmative, claire, précise et vérifiable (jamais une question)\n` +
           `- "isTrue" : true si l’affirmation est vraie, false si elle est fausse\n` +
-          `- "explanation" : 2 phrases max expliquant pourquoi elle est vraie ou fausse.\n` +
+          `- "explanation" : explication complète et claire en 4 à 6 phrases expliquant pourquoi elle est vraie ou fausse, avec un exemple concret ou un ordre de grandeur.\n` +
+          glossaryPromptRules(2, 4, 'les champs "statement" et "explanation"') + '\n' +
           langLine();
 
         const data = await callGeminiAPI({
           prompt,
-          systemInstruction: 'Tu es un créateur de quiz scientifique rigoureux. Tu écris des affirmations courtes et vérifiables, et tu indiques honnêtement si elles sont vraies ou fausses. Tu respectes strictement le niveau de difficulté indiqué dans la consigne. Une affirmation n’est proposée que si elle est corroborée par au moins deux sources indépendantes ; au moindre doute, tu changes de sujet plutôt que d’affirmer.',
+          systemInstruction: 'Tu es un créateur de quiz scientifique rigoureux. Tu écris des affirmations courtes et vérifiables, et tu indiques honnêtement si elles sont vraies ou fausses. Tu respectes strictement le niveau de difficulté indiqué dans la consigne. Une affirmation n’est proposée que si elle est corroborée par au moins deux sources indépendantes ; au moindre doute, tu changes de sujet plutôt que d’affirmer. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué.',
           responseSchema: schema,
           temperature: 0.9 + attempt * 0.05
         });
@@ -11029,10 +11350,12 @@
           continue;
         }
 
+        const glossary = normalizeGlossary(data.glossary);
+
         // On vérifie l’explication ET la véracité annoncée (jamais la fausse affirmation seule).
-        const checkText = isTrue
+        const checkText = (isTrue
           ? `Affirmation VRAIE : « ${statement} ». ${explanation}`
-          : `Affirmation FAUSSE : « ${statement} ». En réalité : ${explanation}`;
+          : `Affirmation FAUSSE : « ${statement} ». En réalité : ${explanation}`) + ' ' + glossaryPlainText(glossary);
         const check = await verifyWithSources({ subject: statement, text: checkText });
         if (check.status === 'refute' || check.status === 'corrige') continue;
 
@@ -11045,6 +11368,7 @@
           statement,
           isTrue,
           explanation,
+          glossary: glossary,
           verification: check.status,
           verifyNotes: check.notes || '',
           sources: check.sources || []
@@ -11067,6 +11391,8 @@
       document.getElementById('tf-statement').textContent = title;
       document.getElementById('tf-difficulty').textContent = `${t('tfBadge')} • ${t('aiShort')}`;
       document.getElementById('tf-feedback').classList.add('hidden');
+      const glossaryBtn = document.getElementById('btn-tf-glossary');
+      if (glossaryBtn) { glossaryBtn.classList.add('hidden'); glossaryBtn.classList.remove('flex'); }
       const verifyEl = document.getElementById('tf-verification');
       verifyEl.innerHTML = '';
       verifyEl.classList.add('hidden');
@@ -11111,6 +11437,8 @@
       document.getElementById('tf-badge').textContent = t('aiShort');
       document.getElementById('tf-statement').textContent = t('tfLoading');
       document.getElementById('tf-options').innerHTML = '';
+      const loadingGlossaryBtn = document.getElementById('btn-tf-glossary');
+      if (loadingGlossaryBtn) { loadingGlossaryBtn.classList.add('hidden'); loadingGlossaryBtn.classList.remove('flex'); }
 
       state.viewBusy.tf = true;
       try {
@@ -11144,8 +11472,10 @@
       badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getCategoryStyle(statement.category)}`;
       badge.textContent = categoryLabel(statement.category);
 
-      document.getElementById('tf-statement').textContent = statement.statement;
+      statement.glossary = normalizeGlossary(statement.glossary);
+      renderRichText(document.getElementById('tf-statement'), statement.statement, statement.glossary, new Set());
       document.getElementById('tf-difficulty').textContent = `${t('tfBadge')} • ${diffLabel(getDifficulty())}`;
+      updateGlossaryTrigger(document.getElementById('btn-tf-glossary'), statement.glossary);
 
       const verifyEl = document.getElementById('tf-verification');
       verifyEl.innerHTML = statement.verification
@@ -11216,7 +11546,7 @@
         verdictEl.className = 'font-bold mb-1 text-rose-400';
         verdictEl.textContent = t('tfWrong', { answer: truthLabel });
       }
-      expEl.textContent = state.currentStatement.explanation;
+      renderRichText(expEl, state.currentStatement.explanation || '', state.currentStatement.glossary || [], new Set());
     }
 
     function updateTFStatsUI() {
@@ -11288,10 +11618,11 @@
           category: { type: 'STRING' },
           belief: { type: 'STRING' },
           reality: { type: 'STRING' },
-          explanation: { type: 'STRING' }
+          explanation: { type: 'STRING' },
+          glossary: GLOSSARY_SCHEMA
         },
-        required: ['category', 'belief', 'reality', 'explanation'],
-        propertyOrdering: ['category', 'belief', 'reality', 'explanation']
+        required: ['category', 'belief', 'reality', 'explanation', 'glossary'],
+        propertyOrdering: ['category', 'belief', 'reality', 'explanation', 'glossary']
       };
 
       for (let attempt = 0; attempt < MYTH_MAX_ATTEMPTS; attempt++) {
@@ -11312,13 +11643,14 @@
           `Fournis :\n` +
           `- "category" : exactement l’un de ces domaines : ${ALL_SCIENTIFIC_DOMAINS.join(', ')}\n` +
           `- "belief" : la croyance, en une phrase claire, telle qu’on l’entend couramment\n` +
-          `- "reality" : ce qu’il en est vraiment, en 1 à 3 phrases précises et vérifiables\n` +
-          `- "explanation" : pourquoi elle est fausse ou imprécise, et d’où vient l’erreur (confusion entre deux notions, simplification scolaire, mesure ancienne, abus de langage, effet spectaculaire mal interprété…), en 2 à 4 phrases.\n` +
+          `- "reality" : ce qu’il en est vraiment, en 3 à 5 phrases précises et vérifiables\n` +
+          `- "explanation" : pourquoi elle est fausse ou imprécise, et d’où vient l’erreur (confusion entre deux notions, simplification scolaire, mesure ancienne, abus de langage, effet spectaculaire mal interprété…), en 4 à 7 phrases avec un exemple concret.\n` +
+          glossaryPromptRules(3, 5, 'les champs "belief", "reality" et "explanation"') + '\n' +
           langLine();
 
         const data = await callGeminiAPI({
           prompt,
-          systemInstruction: 'Tu es un scientifique qui démonte les idées reçues. Tu distingues toujours la croyance populaire de la réalité mesurée, tu chiffres quand c’est utile et tu n’inventes jamais une source. Tu adaptes le degré de technicité au niveau de difficulté indiqué dans la consigne. Le démenti ne repose que sur un consensus corroboré par plusieurs sources indépendantes ; si le sujet est disputé, tu l’écartes.',
+          systemInstruction: 'Tu es un scientifique qui démonte les idées reçues. Tu distingues toujours la croyance populaire de la réalité mesurée, tu chiffres quand c’est utile et tu n’inventes jamais une source. Tu adaptes le degré de technicité au niveau de difficulté indiqué dans la consigne. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. Le démenti ne repose que sur un consensus corroboré par plusieurs sources indépendantes ; si le sujet est disputé, tu l’écartes.',
           responseSchema: schema,
           temperature: 0.85 + attempt * 0.05
         });
@@ -11334,9 +11666,11 @@
           continue;
         }
 
+        const glossary = normalizeGlossary(data.glossary);
+
         // Même rigueur que le reste de l’application : le démenti est croisé avec Wikipédia ;
         // contredit ou corrigé, il est écarté et une nouvelle idée reçue est demandée.
-        const checkText = `Idée reçue : « ${belief} ». Ce qu’il en est vraiment : ${reality}. Pourquoi c’est faux : ${explanation}`;
+        const checkText = `Idée reçue : « ${belief} ». Ce qu’il en est vraiment : ${reality}. Pourquoi c’est faux : ${explanation} ${glossaryPlainText(glossary)}`;
         const check = await verifyWithSources({ subject: belief, text: checkText });
         if (check.status === 'refute' || check.status === 'corrige') {
           rejectedThisRun.push(belief.slice(0, 120));
@@ -11350,6 +11684,7 @@
           belief,
           reality,
           explanation,
+          glossary: glossary,
           verification: check.status,
           verifyNotes: check.notes || '',
           sources: check.sources || []
@@ -11374,6 +11709,8 @@
       document.getElementById('myth-belief').textContent = title;
       document.getElementById('myth-reality').textContent = message;
       document.getElementById('myth-why').textContent = '';
+      const glossaryBtn = document.getElementById('btn-myth-glossary');
+      if (glossaryBtn) { glossaryBtn.classList.add('hidden'); glossaryBtn.classList.remove('flex'); }
 
       const verifyEl = document.getElementById('myth-verification');
       verifyEl.innerHTML = '';
@@ -11419,6 +11756,8 @@
       document.getElementById('myth-belief').textContent = t('mythLoading');
       document.getElementById('myth-reality').textContent = '';
       document.getElementById('myth-why').textContent = '';
+      const loadingGlossaryBtn = document.getElementById('btn-myth-glossary');
+      if (loadingGlossaryBtn) { loadingGlossaryBtn.classList.add('hidden'); loadingGlossaryBtn.classList.remove('flex'); }
 
       state.viewBusy.myths = true;
       try {
@@ -11447,9 +11786,12 @@
       badge.textContent = categoryLabel(myth.category);
       document.getElementById('myth-meta').textContent = `${t('navMyths')} • ${diffLabel(getDifficulty())}`;
 
-      document.getElementById('myth-belief').textContent = myth.belief;
-      document.getElementById('myth-reality').textContent = myth.reality;
-      document.getElementById('myth-why').textContent = myth.explanation;
+      myth.glossary = normalizeGlossary(myth.glossary);
+      const usedTerms = new Set();
+      renderRichText(document.getElementById('myth-belief'), myth.belief, myth.glossary, usedTerms);
+      renderRichText(document.getElementById('myth-reality'), myth.reality, myth.glossary, usedTerms);
+      renderRichText(document.getElementById('myth-why'), myth.explanation, myth.glossary, usedTerms);
+      updateGlossaryTrigger(document.getElementById('btn-myth-glossary'), myth.glossary);
 
       const verifyEl = document.getElementById('myth-verification');
       verifyEl.innerHTML = myth.verification
@@ -12604,6 +12946,7 @@
       initElementsEvents();
       initMoleculesEvents();
       initUpdateUI();
+      initGlossaryUI();
 
       // Le défilement vertical ne change plus de carte : il sert uniquement à lire le texte.
       // La navigation se fait avec les flèches haut / bas et les boutons du bas.
@@ -13506,6 +13849,7 @@
         correctIndex: quiz.correctIndex,
         explanation: quiz.explanation || '',
         category: quiz.category || 'Tout',
+        glossary: normalizeGlossary(quiz.glossary),
         verification: quiz.verification || '',
         verifyNotes: quiz.verifyNotes || '',
         sources: quiz.sources || []
@@ -13866,7 +14210,7 @@
       if (list.some(c => c.id === card.id)) { showToast(S('Carte déjà dans la file.', 'Card already in the queue.')); return; }
       list.push({
         id: card.id, title: card.title, body: card.body, deep: card.deep || '',
-        category: card.category, tag: card.tag || '', sources: card.sources || [],
+        category: card.category, tag: card.tag || '', glossary: normalizeGlossary(card.glossary), sources: card.sources || [],
         verification: card.verification || null, verifyNotes: card.verifyNotes || null
       });
       v3QueueSave(list);
