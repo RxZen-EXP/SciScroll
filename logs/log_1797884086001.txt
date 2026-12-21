@@ -1,0 +1,70 @@
+# SciFlash — journal des actions
+# version 2.29.0 · mise à jour 2026-12-21 · build 8d64d52b7f217ab65c35829ca6fc899b02a713fb5797f0daae2032b96c9e56d2
+# session 2026-12-21 21:11:02.260 · 67 ligne(s)
+2026-12-21 21:11:02.260 | APP | Lancement SciFlash V 2.29.0 | build 8d64d52b7f217ab6 · about:
+2026-12-21 21:11:02.260 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-21 21:11:02.260 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-21 21:11:02.260 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-21 21:11:02.357 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-21 21:11:02.384 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-21 21:11:02.401 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-21 21:11:02.401 | APP | Ajouts v2.11 prêts
+2026-12-21 21:11:02.405 | APP | v2.18 prêt | 50 ajouts
+2026-12-21 21:11:02.407 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-21 21:11:02.414 | INFO | Voix | voix en ligne
+2026-12-21 21:11:03.059 | AUTO | Recherche d’une mise à jour
+2026-12-21 21:11:03.117 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-21 21:11:05.606 | AUTO | Fenêtre des nouveautés affichée | 2.29.0
+2026-12-21 21:11:08.711 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-21 21:11:16.623 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 259 ms
+2026-12-21 21:11:21.733 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-21 21:11:26.830 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-21 21:11:31.934 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 85 ms
+2026-12-21 21:11:32.231 | CLIC | button #sfx-cardlink · Copier le lien de la carte
+2026-12-21 21:11:32.250 | CLIC | Lien de carte copié | L'effet tunnel quantique : quand les électrons passent à tra
+2026-12-21 21:11:34.385 | CLIC | button #sfx-nextday · Réviser demain
+2026-12-21 21:11:34.392 | SAISIE | Carte à revoir demain | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-21 21:11:36.523 | CLIC | button #sfx-nextday · Réviser demain
+2026-12-21 21:11:36.531 | SAISIE | Carte à revoir demain | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-21 21:11:37.016 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 55 ms
+2026-12-21 21:11:37.622 | CLIC | button #sfx-queue-add · Ajouter à la file d’écoute
+2026-12-21 21:11:37.630 | CLIC | File d’écoute | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-21 21:11:38.774 | CLIC | button #sfx-queue-add · Ajouter à la file d’écoute
+2026-12-21 21:11:39.967 | CLIC | button #sfx-queue-add · Ajouter à la file d’écoute
+2026-12-21 21:11:42.101 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-21 21:11:42.604 | CLIC | button #v4-card-more · Plus d’actions pour cette carte
+2026-12-21 21:11:47.204 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-21 21:11:48.665 | CLIC | Page | zone sans bouton
+2026-12-21 21:11:52.312 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-21 21:11:54.320 | CLIC | button #btn-card-note · Ma note
+2026-12-21 21:11:57.407 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-21 21:12:02.224 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-21 21:12:02.469 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 44 ms
+2026-12-21 21:12:02.857 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 621 ms
+2026-12-21 21:12:03.141 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 274 ms
+2026-12-21 21:12:04.261 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1110 ms
+2026-12-21 21:12:06.026 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent → 503 | 1746 ms
+2026-12-21 21:12:07.463 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent → 503 | 1424 ms
+2026-12-21 21:12:07.530 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 52 ms
+2026-12-21 21:12:08.578 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent → 503 | 1102 ms
+2026-12-21 21:12:08.608 | INFO | Quiz hors ligne | question enregistrée
+2026-12-21 21:12:12.615 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-21 21:12:22.701 | CLIC | button #nav-tab-tf · Vrai/Faux
+2026-12-21 21:12:23.016 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 306 ms
+2026-12-21 21:12:23.301 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 278 ms
+2026-12-21 21:12:25.945 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2630 ms
+2026-12-21 21:12:50.979 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent → ÉCHEC | signal is aborted without reason · 25007 ms
+2026-12-21 21:13:12.745 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 103 ms
+2026-12-21 21:13:16.009 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent → ÉCHEC | signal is aborted without reason · 25003 ms
+2026-12-21 21:13:17.785 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent → 503 | 1751 ms
+2026-12-21 21:13:58.512 | CLIC | button Relancer la génération
+2026-12-21 21:13:58.989 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 468 ms
+2026-12-21 21:13:59.312 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 315 ms
+2026-12-21 21:14:02.603 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 3279 ms
+2026-12-21 21:14:03.399 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 762 ms
+2026-12-21 21:14:03.801 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 389 ms
+2026-12-21 21:14:09.687 | CLIC | button ✓ VRAI
+2026-12-21 21:14:11.288 | CLIC | button #btn-open-review · Révisions
+2026-12-21 21:14:12.985 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 211 ms
+2026-12-21 21:14:18.382 | CLIC | button #review-show · Voir la réponse
+2026-12-21 21:14:45.985 | AUTO | Application en arrière-plan
