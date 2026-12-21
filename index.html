@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="70af66fcd50718ff87bb080e1e02154e7ceeffffc358c3a68d7b0d2aff580c50">
+  <meta name="app-build" content="1bcacbcdf44008f730b6eaec0991d64311cee7c2c750122557c6f4c543f9ff26">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1758,7 +1758,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.27.0';
+    const APP_VERSION = '2.28.0';
     const APP_UPDATED = '2026-12-21';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2364,11 +2364,13 @@
         if (document.hidden) return;
         if (!updUI.available) { updStartupCheck(); updLiveSchedule(); }
       });
-      // Contrôle continu : toutes les 5 s tant que l'appli est visible et qu'aucun bandeau n'est affiché.
+      // Contrôle continu : rapproché au lancement, puis espacé, tant que l'appli est visible
+      // et qu'aucun bandeau n'est affiché.
       setTimeout(() => updLiveSchedule(), 9000);
     }
 
     const CHANGELOG = [
+      { v: '2.28.0', d: '2026-12-21', k: 'clDebug' },
       { v: '2.27.0', d: '2026-12-21', k: 'clListenAll' },
       { v: '2.26.0', d: '2026-12-20', k: 'clStopFix' },
       { v: '2.25.0', d: '2026-12-20', k: 'clGlossaryFix' },
@@ -2499,6 +2501,7 @@
         glossaryTitle: 'Définitions', glossarySubtitle: 'Les mots-clés de cette fiche, expliqués simplement et en détail.',
         glossaryOpen: 'Définitions des mots-clés', glossaryCount: '{n} définitions', glossaryKeywordCount: '{n} mots-clés',
         glossarySimple: 'En clair', glossaryDeep: 'Pour aller plus loin', glossaryClose: 'Fermer', glossaryEmpty: 'Aucune définition disponible.',
+        clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
         clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
         clStopFix: 'Le silence demandé reste : dire « tais-toi » ou toucher Arrêter coupe la voix et la lecture automatique, qui ne repart plus au geste suivant, au changement d’écran ni dans le quiz mains libres. Les réponses (quiz, vrai/faux, idées reçues, questions) n’affichent plus les petits numéros du glossaire : les définitions restent dans le bouton dédié.',
         clGlossaryFix: 'Correction du glossaire : les mots-clés restent bien dans le texte, avec leur petit numéro cliquable juste après. Les mots trop courants ne sont plus numérotés. Les réponses du quiz, le vrai/faux, les idées reçues et les questions sont corrigés.',
@@ -2573,6 +2576,7 @@
         glossaryTitle: 'Definitions', glossarySubtitle: 'The key words of this card, explained simply and in detail.',
         glossaryOpen: 'Key term definitions', glossaryCount: '{n} definitions', glossaryKeywordCount: '{n} key words',
         glossarySimple: 'In plain words', glossaryDeep: 'Going further', glossaryClose: 'Close', glossaryEmpty: 'No definition available.',
+        clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
         clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
         clStopFix: 'Asked silence stays: saying “shut up” or tapping Stop cuts the voice and auto-read, which no longer restarts on the next tap, on screen change or in the hands-free quiz. Answers (quiz, true/false, misconceptions, questions) no longer show the small glossary numbers: definitions stay in the dedicated button.',
         clGlossaryFix: 'Glossary fix: key words stay in the text, with their small clickable number right after them. Everyday words are no longer numbered. Quiz answers, true/false, misconceptions and questions are fixed.',
@@ -2645,7 +2649,11 @@
       }
     };
 
-    let currentLang = 'fr';
+    // Langue lue dès le chargement du script : les libellés construits au démarrage
+    // (convertisseur, calculs, glossaire, formules…) sont ainsi dans la bonne langue.
+    let currentLang = (function () {
+      try { return localStorage.getItem('sciscroll_lang_v1') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; }
+    })();
 
     function t(key, vars) {
       const dict = I18N[currentLang] || {};
@@ -2875,6 +2883,9 @@
     function setLanguage(id) {
       applyLanguage(id, { notify: true });
       saveState();
+      // Les panneaux ajoutés (outils, réglages, cartes) sont construits dans la langue active :
+      // on recharge pour que tout l’écran passe dans la nouvelle langue, sans restes de l’ancienne.
+      setTimeout(() => { try { location.reload(); } catch (e) {} }, 250);
     }
 
     const DIFFICULTIES = [
@@ -3483,11 +3494,19 @@
       }
       v2RenderReviewBadge();
     }
+    // Échéance en millisecondes. Les anciennes versions écrivaient parfois une date
+    // texte (ISO) : on la convertit pour que la carte reste bien relue au bon moment.
+    function v2DueTime(entry) {
+      if (!entry) return 0;
+      if (typeof entry.due === 'number') return entry.due;
+      const parsed = Date.parse(entry.due);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
     function v2DueCards() {
       const now = Date.now();
       return Object.keys(V2.srs)
         .map(k => V2.srs[k])
-        .filter(entry => entry && entry.card && Number(entry.due) <= now);
+        .filter(entry => entry && entry.card && v2DueTime(entry) <= now);
     }
     function v2RenderReviewBadge() {
       const el = document.getElementById('review-due-count');
@@ -3510,7 +3529,7 @@
       const all = Object.keys(V2.srs).map(k => V2.srs[k]).filter(e => e && e.card);
       let cards = [];
       if (mode === 'daily') cards = v2DailyPick(all);
-      else cards = v2DueCards().sort((a, b) => Number(a.due) - Number(b.due));
+      else cards = v2DueCards().sort((a, b) => v2DueTime(a) - v2DueTime(b));
       V2.review = { mode: mode === 'daily' ? 'daily' : 'review', cards, index: 0, revealed: false, known: 0 };
       v2RenderReview();
     }
@@ -4950,9 +4969,8 @@
       const playAt = (index, attempt) => {
         if (ticket !== onlineVoice.ticket) return;
         if (index >= chunks.length) {
+          // Toute la carte est lue : resetSpeechState enchaîne (file, révision express, écoute continue).
           resetSpeechState();
-          // Toute la carte est lue : l'écoute continue peut enchaîner.
-          if (typeof v3MaybeContinue === 'function') v3MaybeContinue();
           return;
         }
         const tries = attempt || 0;
@@ -4996,7 +5014,7 @@
           if (error && tries + 1 < ONLINE_VOICE_HOSTS.length) { playAt(index, tries + 1); return; }
           if (error && index === 0) {
             const code = (el && el.error && el.error.code) || 0;
-            resetSpeechState();
+            resetSpeechState(false);
             // Une seule ligne d'erreur : le code exact, pas un doublon générique.
             showToast(t('voiceOnlineFailed'));
             logAdd('ERREUR', 'Voix', 'voix en ligne', `aucun audio reçu · code ${code}`);
@@ -5024,7 +5042,7 @@
               done = true;
               clearTimer();
               onlineVoice.el = null;
-              resetSpeechState();
+              resetSpeechState(false);
               showToast(t('voiceTapToStart'));
               return;
             }
@@ -5277,13 +5295,18 @@
     function speechVoiceFor(lang) { return deviceVoiceFor(lang); }
     // Voix de l'appareil : voix native de l'application si elle existe, sinon
     // synthèse vocale du navigateur. Renvoie false si aucune voix ne démarre.
-    function resetSpeechState() {
+    function resetSpeechState(advance) {
       if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
       if (speech.keepAlive) { clearInterval(speech.keepAlive); speech.keepAlive = null; }
+      const wasOn = speech.on;
       speech.on = false;
       speech.utter = null;
       updateSpeakButton();
       speechAmbienceDuck(false);
+      // Fin normale d’une lecture (voix native ou synthèse du navigateur) : la file d’écoute,
+      // la révision express et l’écoute continue enchaînent sur la suite.
+      // Un échec de lecture passe advance = false pour ne pas défiler les cartes sans son.
+      if (advance !== false && wasOn && typeof v3MaybeContinue === 'function') { try { v3MaybeContinue(); } catch (e) {} }
     }
     // Un arrêt demandé n'est pas une erreur : on ne montre rien pour « interrupted ».
     function speechErrorNotice(code) {
@@ -5298,9 +5321,9 @@
       }
       showToast(t('voiceFailed'));
     }
-    function finishDeviceSpeech(utter) {
+    function finishDeviceSpeech(utter, advance) {
       if (speech.utter !== utter) return;
-      resetSpeechState();
+      resetSpeechState(advance);
     }
     function deviceSpeak(text, rate) {
       const value = String(text || '').replace(/\s+/g, ' ').trim();
@@ -5336,7 +5359,7 @@
       const launch = (keepVoice, afterError) => {
         if (speech.ticket !== ticket) return;
         let utter;
-        try { utter = new SpeechSynthesisUtterance(value); } catch (e) { resetSpeechState(); speechErrorNotice('build'); return; }
+        try { utter = new SpeechSynthesisUtterance(value); } catch (e) { resetSpeechState(false); speechErrorNotice('build'); return; }
         utter.lang = lang;
         utter.rate = speed;
         utter.pitch = 1;
@@ -5344,11 +5367,11 @@
         utter.onstart = () => {
           if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
         };
-        utter.onend = () => { finishDeviceSpeech(utter); };
+        utter.onend = () => { finishDeviceSpeech(utter, true); };
        utter.onerror = event => {
           const code = String((event && event.error) || 'error');
           if (speech.utter !== utter) return;
-          finishDeviceSpeech(utter);
+          finishDeviceSpeech(utter, false);
           if (code === 'interrupted' || code === 'canceled' || code === 'cancelled') return;
           // Voix ou langue refusée : un nouvel essai avec la voix du système suffit.
           if (!afterError && (code === 'voice-unavailable' || code === 'language-unavailable' || code === 'synthesis-failed' || code === 'synthesis-unavailable' || code === 'text-too-long')) {
@@ -5371,7 +5394,7 @@
           speechSynthesis.speak(utter);
         } catch (e) {
           if (speech.utter !== utter) return;
-          finishDeviceSpeech(utter);
+          finishDeviceSpeech(utter, false);
           if (!afterError) launch(false, true); else speechErrorNotice('speak');
           return;
         }
@@ -5389,13 +5412,13 @@
             speech.watchdog = setTimeout(() => {
               speech.watchdog = null;
               if (speech.utter !== utter || !speech.on) return;
-              finishDeviceSpeech(utter);
+              finishDeviceSpeech(utter, false);
               if (onlineVoiceSpeak(value, speed)) return;
               speechErrorNotice('silent');
             }, 4000);
             return;
           }
-          finishDeviceSpeech(utter);
+          finishDeviceSpeech(utter, false);
           // Dernier recours : la voix en ligne, si le navigateur reste muet.
           if (onlineVoiceSpeak(value, speed)) return;
           speechErrorNotice('silent');
@@ -12734,7 +12757,7 @@
     }
 
     /* ---------- surveillance continue de la mise à jour (5 s) ---------- */
-    const updLive = { timer: 0, busy: false };
+    const updLive = { timer: 0, busy: false, polls: 0 };
 
     // Empreinte rapide du HTML lu en secours, quand le fichier n'a pas encore d'empreinte.
     function updQuickHash(text) {
@@ -12746,7 +12769,10 @@
 
     function updLiveSchedule() {
       if (updLive.timer || updUI.available) return;
-      updLive.timer = setTimeout(updLiveRun, 5000);
+      // Contrôle rapproché (5 s) pendant la première minute, puis une fois par minute :
+      // une mise à jour reste détectée vite sans interroger le réseau en continu.
+      updLive.polls += 1;
+      updLive.timer = setTimeout(updLiveRun, updLive.polls <= 12 ? 5000 : 60000);
     }
     async function updLiveRun() {
       updLive.timer = 0;
@@ -13588,7 +13614,7 @@
       const entry = V2.srs[card.id];
       if (entry) {
         entry.box = 0;
-        entry.due = new Date(Date.now() + 86400000).toISOString();
+        entry.due = Date.now() + 86400000;
         v2Write(V2_KEYS.SRS, V2.srs);
       }
       try { v2RenderReviewBadge(); } catch (e) {}
@@ -14327,7 +14353,7 @@
           const ma = (typeof v4MissCount === 'function') ? v4MissCount(a && a.card && a.card.id) : 0;
           const mb = (typeof v4MissCount === 'function') ? v4MissCount(b && b.card && b.card.id) : 0;
           if (mb !== ma) return mb - ma;
-          return Number(a.due) - Number(b.due);
+          return v2DueTime(a) - v2DueTime(b);
         })
         .map(entry => entry && entry.card)
         .filter(Boolean);
@@ -15285,7 +15311,8 @@
     function v4SheetCards() {
       v4Sheet(S('Mes cartes', 'My cards'), (body, close) => {
         const render = () => {
-          const all = v4FavCards();
+          const all = (typeof getAllKnownCards === 'function') ? getAllKnownCards() : [];
+          const favs = state.favIds instanceof Set ? state.favIds : new Set(state.favIds || []);
           const opens = v4OpensMap();
           const tagsAll = [];
           const foldersAll = [];
@@ -15322,12 +15349,12 @@
             '<option value="reads"' + (v4Lib.sort === 'reads' ? ' selected' : '') + '>' + sfxEscape(S('Plus relues', 'Most read')) + '</option></select>' +
             '<button type="button" id="v4-lib-pdf" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200">PDF</button></div>' +
             (lastCard ? '<button type="button" id="v4-lib-continue" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">' + sfxEscape(S('Continuer : ', 'Continue: ') + String(lastCard.title || '').slice(0, 40)) + '</button>' : '') +
-            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(list.length + ' carte(s) sur ' + all.length + ' favori(s).', list.length + ' card(s) of ' + all.length + ' favorite(s).')) + '</p>' +
+            '<p class="text-[10px] text-slate-500">' + sfxEscape(S(list.length + ' carte(s) sur ' + all.length + '.', list.length + ' card(s) of ' + all.length + '.')) + '</p>' +
             '<div class="flex flex-col gap-1.5">' + (list.length ? list.map(c => {
               const tags = v4CardTags(c.id);
               return '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5">' +
                 '<div class="flex items-start justify-between gap-2"><button type="button" data-open="' + sfxEscape(c.id) + '" class="text-left text-[12px] font-bold text-slate-100 flex-1">' + sfxEscape(c.title) + '</button>' +
-                '<button type="button" data-del="' + sfxEscape(c.id) + '" class="text-[10px] font-bold text-rose-300">✕</button></div>' +
+                (favs.has(c.id) ? '<button type="button" data-del="' + sfxEscape(c.id) + '" class="text-[10px] font-bold text-amber-300" title="' + sfxEscape(S('Retirer des favoris', 'Remove from favorites')) + '">★</button>' : '') + '</div>' +
                 '<div class="flex flex-wrap items-center gap-1 mt-1">' + v4LevelChip(v4CardLevel(c.id)) + tags.map(x => '<span class="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[9px] font-bold text-amber-200">#' + sfxEscape(x) + '</span>').join('') +
                 (v4CardFolder(c.id) ? '<span class="text-[9.5px] text-cyan-300">📁 ' + sfxEscape(v4CardFolder(c.id)) + '</span>' : '') + '</div></div>';
             }).join('') : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune carte avec ces filtres.', 'No card with these filters.')) + '</p>') + '</div>';
@@ -17352,12 +17379,24 @@
           document.getElementById('v5-op-oa').textContent = String(OA);
           document.getElementById('v5-op-f').textContent = String(f);
           const inv = 1 / f - 1 / OA;
-          const oa2 = inv === 0 ? 0 : 1 / inv;
-          const mag = oa2 ? -oa2 / OA : 0;
+          const infinite = Math.abs(inv) < 1e-9;
+          const oa2 = infinite ? 0 : 1 / inv;
+          const mag = (!infinite && oa2) ? -oa2 / OA : 0;
           const obj = document.getElementById('v5-op-obj');
           const img = document.getElementById('v5-op-img');
           const ox = Math.max(6, Math.min(154, 160 - OA * scale));
           obj.setAttribute('x1', ox); obj.setAttribute('x2', ox);
+          if (infinite) {
+            // Objet placé au foyer : les rayons sortent parallèles, l’image se forme à l’infini.
+            img.setAttribute('x1', 160); img.setAttribute('x2', 160);
+            img.setAttribute('y2', '80');
+            img.setAttribute('stroke', '#64748b');
+            img.setAttribute('stroke-dasharray', '6 4');
+            document.getElementById('v5-op-out').innerHTML =
+              '<span class="font-bold text-cyan-200">' + sfxEscape(S('Image à l’infini', 'Image at infinity')) + '</span> · ' +
+              '<span class="text-slate-400">' + sfxEscape(S('objet au foyer : aucune image nette sur un écran', 'object at the focal point: no sharp image on a screen')) + '</span>';
+            return;
+          }
           const ix = Math.max(6, Math.min(314, 160 + oa2 * scale));
           const h = Math.max(6, Math.min(70, Math.abs(mag) * 30));
           img.setAttribute('x1', ix); img.setAttribute('x2', ix);
