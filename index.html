@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="a651b702405219f1a2fc8845b28513e4a77fcd405da0357600d971de7b3ae6f0">
+  <meta name="app-build" content="70af66fcd50718ff87bb080e1e02154e7ceeffffc358c3a68d7b0d2aff580c50">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -684,11 +684,14 @@
 
     <!-- VUE 2 : RECHERCHE & RÉPONSES Q&R -->
     <section id="search-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider" data-i18n="searchTitle">Questions & Réponses</h2>
-        <button id="btn-back-to-feed-from-search" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1" data-i18n="back">
-          ← Retour au feed
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="search" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+          <button id="btn-back-to-feed-from-search" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1" data-i18n="back">
+            ← Retour au feed
+          </button>
+        </div>
       </div>
 
       <!-- Barre de recherche des questions : dans l'onglet Questions uniquement,
@@ -770,7 +773,10 @@
           <span id="quiz-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-cyan-500/20 text-cyan-300 border-cyan-500/40" data-i18n="quizBadge">
             Quiz
           </span>
-          <span id="quiz-difficulty" class="text-[11px] font-semibold text-slate-400">4 choix • 1 vraie</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="quiz-difficulty" class="text-[11px] font-semibold text-slate-400">4 choix • 1 vraie</span>
+            <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="quiz" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+          </div>
         </div>
 
         <h3 id="quiz-question" class="text-lg sm:text-xl font-extrabold text-white leading-snug select-text" data-i18n="quizPrep">
@@ -825,7 +831,10 @@
       <div class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <span id="tf-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-cyan-500/20 text-cyan-300 border-cyan-500/40">Vrai ou Faux</span>
-          <span id="tf-difficulty" class="text-[11px] font-semibold text-slate-400">Vrai/Faux • IA</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="tf-difficulty" class="text-[11px] font-semibold text-slate-400">Vrai/Faux • IA</span>
+            <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="tf" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+          </div>
         </div>
 
         <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400" data-i18n="tfQuestion">Cette affirmation est-elle vraie ou fausse ?</p>
@@ -858,7 +867,10 @@
       <div class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <span id="myth-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-cyan-500/20 text-cyan-300 border-cyan-500/40" data-i18n="navMyths">Idées reçues</span>
-          <span id="myth-meta" class="text-[11px] font-semibold text-slate-400">Idées reçues • IA</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="myth-meta" class="text-[11px] font-semibold text-slate-400">Idées reçues • IA</span>
+            <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="myths" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+          </div>
         </div>
 
         <div class="flex flex-col gap-1.5">
@@ -896,7 +908,10 @@
     <section id="molecules-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider" data-i18n="molTitle">Recherche moléculaire</h2>
-        <span id="mol-source-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wide border border-cyan-500/40 bg-cyan-500/15 text-cyan-300">—</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="mol-source-badge" class="shrink-0 px-2.5 py-0.5 rounded-full text-[9.5px] font-bold uppercase tracking-wide border border-cyan-500/40 bg-cyan-500/15 text-cyan-300">—</span>
+          <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="molecules" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+        </div>
       </div>
 
       <!-- Écran 1 : recherche, tri, pagination -->
@@ -1047,6 +1062,7 @@
           <h2 class="text-sm font-extrabold text-white" data-i18n="reviewTitle">Révisions</h2>
           <p id="review-sub" class="text-[11px] text-slate-400 truncate">—</p>
         </div>
+        <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="review" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
       </div>
       <div class="flex flex-col gap-2">
         <input id="review-search" type="search" autocomplete="off" class="w-full px-3.5 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500 outline-none focus:border-cyan-500/60 transition" data-i18n-placeholder="reviewFilter" placeholder="Filtrer les révisions…" />
@@ -1066,6 +1082,7 @@
           <span data-i18n="favTitle">Mes Pépites Sauvegardées</span>
         </h2>
         <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="favorites" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
           <button id="btn-export-favs" class="hidden p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 hover:text-amber-200 transition active:scale-95" title="Exporter mes favoris (Markdown)" data-i18n-title="exportFavsTitle" aria-label="Exporter mes favoris">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4" />
@@ -1091,7 +1108,10 @@
     <section id="tools-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold text-white" data-i18n="toolsTitle">Outils & progression</h2>
-        <span id="tools-version" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">2.4</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="tools-version" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">2.4</span>
+          <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="tools" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+        </div>
       </div>
 
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0d1320] border border-slate-800">
@@ -1182,7 +1202,10 @@
               <p class="text-sm font-extrabold text-white truncate" data-i18n="ptTitle">Tableau périodique des éléments</p>
               <p class="text-[11px] text-slate-400 leading-snug mt-0.5" data-i18n="ptSub">Les 118 éléments • touche une case pour explorer sa structure 3D</p>
             </div>
-            <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black tracking-wide border bg-cyan-500/20 text-cyan-300 border-cyan-500/40">118</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black tracking-wide border bg-cyan-500/20 text-cyan-300 border-cyan-500/40">118</span>
+              <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="elements" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+            </div>
           </div>
           <div class="mt-3">
             <input id="element-search" type="search" autocomplete="off" class="w-full px-3.5 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-500/60 transition" data-i18n-placeholder="ptSearch" placeholder="Rechercher un élément…" />
@@ -1221,10 +1244,11 @@
           <button id="btn-atom-back" class="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700/70 transition active:scale-95" data-i18n-title="ptBack" aria-label="Retour">
             <svg style="width:18px;height:18px" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
           </button>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <p id="atom-view-title" class="text-sm font-extrabold text-white truncate">Constitution de l’atome</p>
             <p id="atom-view-sub" class="text-[11px] text-slate-400 truncate">—</p>
           </div>
+          <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="elements" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
         </div>
 
         <div class="rounded-2xl overflow-hidden border border-slate-800 bg-[#0d1320] card-glow">
@@ -1734,8 +1758,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.26.0';
-    const APP_UPDATED = '2026-12-20';
+    const APP_VERSION = '2.27.0';
+    const APP_UPDATED = '2026-12-21';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2345,6 +2369,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.27.0', d: '2026-12-21', k: 'clListenAll' },
       { v: '2.26.0', d: '2026-12-20', k: 'clStopFix' },
       { v: '2.25.0', d: '2026-12-20', k: 'clGlossaryFix' },
       { v: '2.24.0', d: '2026-12-20', k: 'clGlossary' },
@@ -2474,6 +2499,7 @@
         glossaryTitle: 'Définitions', glossarySubtitle: 'Les mots-clés de cette fiche, expliqués simplement et en détail.',
         glossaryOpen: 'Définitions des mots-clés', glossaryCount: '{n} définitions', glossaryKeywordCount: '{n} mots-clés',
         glossarySimple: 'En clair', glossaryDeep: 'Pour aller plus loin', glossaryClose: 'Fermer', glossaryEmpty: 'Aucune définition disponible.',
+        clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
         clStopFix: 'Le silence demandé reste : dire « tais-toi » ou toucher Arrêter coupe la voix et la lecture automatique, qui ne repart plus au geste suivant, au changement d’écran ni dans le quiz mains libres. Les réponses (quiz, vrai/faux, idées reçues, questions) n’affichent plus les petits numéros du glossaire : les définitions restent dans le bouton dédié.',
         clGlossaryFix: 'Correction du glossaire : les mots-clés restent bien dans le texte, avec leur petit numéro cliquable juste après. Les mots trop courants ne sont plus numérotés. Les réponses du quiz, le vrai/faux, les idées reçues et les questions sont corrigés.',
         clGlossary: 'Glossaire cliquable : les théories, lois et termes difficiles sont numérotés dans le texte. Touche un numéro pour ouvrir sa définition simple et son dossier détaillé. Le feed, les questions, le quiz, le vrai/faux et les idées reçues sont plus complets.',
@@ -2491,7 +2517,7 @@
         titColorless: 'incolore', titPinkLight: 'rose pâle', titPink: 'rose soutenu',
         projTitle: 'Chute et projectile', projSpeed: 'Vitesse (m/s)', projAngle: 'Angle (°)', projRange: 'Portée', projHeight: 'Hauteur max',
         projTime: 'Durée', projPlay: 'Lancer',
-        listenTitle: 'Écouter la carte', stopListen: 'Arrêter la lecture', listenUnsupported: 'La lecture à voix haute n’est pas disponible dans ce navigateur.',
+        listenTitle: 'Écouter la carte', listenScreen: 'Écouter cette page', listenEmpty: 'Rien à lire sur cet écran.', stopListen: 'Arrêter la lecture', listenUnsupported: 'La lecture à voix haute n’est pas disponible dans ce navigateur.',
         noteTitle: 'Ma note', notePh: 'Écris une idée à retenir…', noteLocal: 'Enregistrée sur cet appareil.', noteSaved: 'Enregistrée ✓',
         readTime: '≈ {n} min de lecture', exportDoneOne: '1 favori exporté.',
         autoReadTitle: 'Lecture automatique', autoReadHint: 'Lit à voix haute le feed, les quiz, le vrai/faux et les idées reçues dès qu’ils s’affichent. Aucun autre écran n’est lu.',
@@ -2547,6 +2573,7 @@
         glossaryTitle: 'Definitions', glossarySubtitle: 'The key words of this card, explained simply and in detail.',
         glossaryOpen: 'Key term definitions', glossaryCount: '{n} definitions', glossaryKeywordCount: '{n} key words',
         glossarySimple: 'In plain words', glossaryDeep: 'Going further', glossaryClose: 'Close', glossaryEmpty: 'No definition available.',
+        clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
         clStopFix: 'Asked silence stays: saying “shut up” or tapping Stop cuts the voice and auto-read, which no longer restarts on the next tap, on screen change or in the hands-free quiz. Answers (quiz, true/false, misconceptions, questions) no longer show the small glossary numbers: definitions stay in the dedicated button.',
         clGlossaryFix: 'Glossary fix: key words stay in the text, with their small clickable number right after them. Everyday words are no longer numbered. Quiz answers, true/false, misconceptions and questions are fixed.',
         clGlossary: 'Clickable glossary: theories, laws and difficult terms are numbered in the text. Tap a number to open its simple definition and detailed report. The feed, questions, quiz, true/false and misconceptions are richer.',
@@ -2564,7 +2591,7 @@
         titColorless: 'colorless', titPinkLight: 'pale pink', titPink: 'strong pink',
         projTitle: 'Projectile motion', projSpeed: 'Speed (m/s)', projAngle: 'Angle (°)', projRange: 'Range', projHeight: 'Max height',
         projTime: 'Flight time', projPlay: 'Launch',
-        listenTitle: 'Listen to the card', stopListen: 'Stop reading', listenUnsupported: 'Text-to-speech is not available in this browser.',
+        listenTitle: 'Listen to the card', listenScreen: 'Listen to this screen', listenEmpty: 'Nothing to read on this screen.', stopListen: 'Stop reading', listenUnsupported: 'Text-to-speech is not available in this browser.',
         noteTitle: 'My note', notePh: 'Write an idea to remember…', noteLocal: 'Saved on this device.', noteSaved: 'Saved ✓',
         readTime: '≈ {n} min read', exportDoneOne: '1 favorite exported.',
         autoReadTitle: 'Auto-Read', autoReadHint: 'Reads the feed, the quizzes, true/false and myths out loud as soon as they appear. No other screen is read.',
@@ -5092,17 +5119,29 @@
     }
     function updateSpeakButton() {
       const btn = document.getElementById('btn-card-listen');
-      if (!btn) return;
-      btn.classList.toggle('bg-cyan-500/15', speech.on);
-      btn.classList.toggle('border', speech.on);
-      btn.classList.toggle('border-cyan-500/40', speech.on);
-      btn.classList.toggle('text-cyan-300', speech.on);
-      btn.setAttribute('aria-pressed', speech.on ? 'true' : 'false');
-      const label = onlineVoice.paused ? S('Reprendre la lecture', 'Resume reading') : t(speech.on ? 'stopListen' : 'listenTitle');
-      btn.title = label;
-      btn.setAttribute('aria-label', label);
+      if (btn) {
+        btn.classList.toggle('bg-cyan-500/15', speech.on);
+        btn.classList.toggle('border', speech.on);
+        btn.classList.toggle('border-cyan-500/40', speech.on);
+        btn.classList.toggle('text-cyan-300', speech.on);
+        btn.setAttribute('aria-pressed', speech.on ? 'true' : 'false');
+        const label = onlineVoice.paused ? S('Reprendre la lecture', 'Resume reading') : t(speech.on ? 'stopListen' : 'listenTitle');
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+      }
       const stopBtn = document.getElementById('btn-card-stop');
       if (stopBtn) stopBtn.classList.toggle('hidden', !speech.on && !onlineVoice.paused);
+      // Même bouton sur tous les écrans : l'icône s'allume pendant la lecture.
+      document.querySelectorAll('.screen-listen-btn').forEach(screenBtn => {
+        screenBtn.classList.toggle('bg-cyan-500/15', speech.on);
+        screenBtn.classList.toggle('border', speech.on);
+        screenBtn.classList.toggle('border-cyan-500/40', speech.on);
+        screenBtn.classList.toggle('text-cyan-300', speech.on);
+        screenBtn.setAttribute('aria-pressed', speech.on ? 'true' : 'false');
+        const screenLabel = onlineVoice.paused ? S('Reprendre la lecture', 'Resume reading') : t(speech.on ? 'stopListen' : 'listenScreen');
+        screenBtn.title = screenLabel;
+        screenBtn.setAttribute('aria-label', screenLabel);
+      });
     }
     // Arrêt unique : coupe la voix en cours et annule toute lecture automatique en attente.
     function stopSpeech() {
@@ -5406,20 +5445,151 @@
       return false;
     }
     function toggleCardSpeech() {
+      toggleScreenSpeech('feed');
+    }
+    // Texte visible d'un bloc, sans boutons, champs ni parties cachées.
+    function visibleSpeechText(node) {
+      if (!node) return '';
+      const out = [];
+      const walk = el => {
+        if (el.nodeType === 3) {
+          const s = String(el.nodeValue || '').replace(/\s+/g, ' ').trim();
+          if (s) out.push(s);
+          return;
+        }
+        if (el.nodeType !== 1) return;
+        const tag = el.tagName;
+        if (tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'CANVAS' || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (el.classList && (el.classList.contains('hidden') || el.getAttribute('aria-hidden') === 'true')) return;
+        for (let i = 0; i < el.childNodes.length; i++) walk(el.childNodes[i]);
+      };
+      walk(node);
+      return out.join(' ').replace(/\s+/g, ' ').trim();
+    }
+    // Ce que le bouton Écouter lit sur l'écran affiché.
+    function screenSpeechText(view) {
+      const name = view || state.activeView;
+      const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+      const join = parts => clean(parts.filter(Boolean).map(p => String(p).replace(/[.?!…]+$/, '')).join('. '));
+      if (name === 'feed') {
+        const card = state.currentCard;
+        if (!card) return '';
+        const deepBox = document.getElementById('deep-dive-box');
+        const deepOpen = deepBox && !deepBox.classList.contains('hidden');
+        return join([card.title, card.body, deepOpen ? card.deep : '']);
+      }
+      if (name === 'search') {
+        const box = document.getElementById('encyclopedia-answer');
+        const boxText = box && !box.classList.contains('hidden') ? visibleSpeechText(box) : '';
+        if (boxText) return clean(boxText);
+        return clean(visibleSpeechText(document.getElementById('search-results-list')));
+      }
+      if (name === 'quiz') {
+        const quiz = state.currentQuiz;
+        if (!quiz || !quiz.question) return '';
+        const letters = ['A', 'B', 'C', 'D'];
+        const options = (quiz.options || []).slice(0, 4).map((o, i) => `${letters[i]}. ${o}`);
+        const parts = [quiz.question].concat(options);
+        if (state.quizAnswered && quiz.explanation) parts.push(t('explanationLabel'), quiz.explanation);
+        return join(parts);
+      }
+      if (name === 'tf') {
+        const st = state.currentStatement;
+        if (!st || !st.statement) return '';
+        const parts = [st.statement];
+        if (state.tfAnswered) {
+          parts.push(st.isTrue ? t('tfTrue') : t('tfFalse'));
+          if (st.explanation) parts.push(t('explanationLabel'), st.explanation);
+        }
+        return join(parts);
+      }
+      if (name === 'myths') {
+        const myth = state.currentMyth;
+        if (!myth || !myth.belief) return '';
+        return join([t('mythBelief'), myth.belief, t('mythReality'), myth.reality, t('mythWhy'), myth.explanation]);
+      }
+      if (name === 'molecules') {
+        const detail = document.getElementById('mol-detail-screen');
+        const detailOpen = detail && !detail.classList.contains('hidden');
+        if (detailOpen) {
+          const nameEl = document.getElementById('mol-detail-name');
+          const formulaEl = document.getElementById('mol-detail-formula');
+          const parts = [];
+          if (nameEl) parts.push(nameEl.textContent);
+          if (formulaEl) parts.push(formulaEl.textContent);
+          const stats = document.getElementById('mol-stats');
+          if (stats && !stats.classList.contains('hidden')) parts.push(visibleSpeechText(stats));
+          if (!parts.length && moleculesUI.detail && moleculesUI.detail.item) {
+            parts.push(moleculesUI.detail.item.name, moleculesUI.detail.item.formula);
+          }
+          return join(parts);
+        }
+        const total = (moleculesUI.results || []).length;
+        if (total) {
+          const sorted = molSortedResults();
+          const start = (moleculesUI.page - 1) * MOL_PER_PAGE;
+          const slice = sorted.slice(start, start + MOL_PER_PAGE);
+          const parts = [t(total === 1 ? 'molResultsOne' : 'molResultsMany', { n: formatNumber(total) })];
+          slice.forEach(it => {
+            parts.push(it.name);
+            if (it.formula) parts.push(it.formula);
+            if (it.mass != null && isFinite(it.mass)) parts.push(it.mass.toFixed(2) + ' u');
+          });
+          return join(parts);
+        }
+        const quick = document.getElementById('mol-quick');
+        return quick && !quick.classList.contains('hidden') ? visibleSpeechText(quick) : '';
+      }
+      if (name === 'favorites') {
+        const cards = getAllKnownCards().filter(c => state.favIds.has(c.id) && favMatch(c));
+        if (!cards.length) return visibleSpeechText(document.getElementById('favorites-list'));
+        const parts = [t('favTitle')];
+        cards.slice(0, 6).forEach(c => parts.push(c.title, c.body));
+        return join(parts);
+      }
+      if (name === 'review') {
+        const session = V2.review;
+        if (session && session.index < session.cards.length) {
+          const entry = session.cards[session.index];
+          const card = entry.card || entry;
+          const parts = [];
+          if (card.category) parts.push(categoryLabel(card.category));
+          parts.push(card.title);
+          if (session.revealed) parts.push(card.body, card.deep);
+          return join(parts);
+        }
+        return visibleSpeechText(document.getElementById('review-body'));
+      }
+      if (name === 'elements') {
+        if (elementsUI.screen === 'atom') return visibleSpeechText(document.getElementById('atom-info-card'));
+        const tableTitle = document.querySelector('#elements-table-screen [data-i18n="ptTitle"]');
+        const tableSub = document.querySelector('#elements-table-screen [data-i18n="ptSub"]');
+        return join([tableTitle && tableTitle.textContent, tableSub && tableSub.textContent]);
+      }
+      if (name === 'tools') {
+        if (lab.tool === 'progress') return visibleSpeechText(document.getElementById('progress-body'));
+        if (lab.tool === 'balance') {
+          const out = visibleSpeechText(document.getElementById('balance-result'));
+          return out || join([t('balanceTitle'), t('balanceHint')]);
+        }
+        if (lab.tool === 'lab') {
+          return join([t('titTitle'), visibleSpeechText(document.getElementById('tit-readout')), t('projTitle'), visibleSpeechText(document.getElementById('proj-readout'))]);
+        }
+      }
+      return '';
+    }
+    function toggleScreenSpeech(viewName) {
+      const view = viewName || state.activeView;
       if (!speechSupported()) { showToast(t('listenUnsupported')); return; }
-      if (typeof v4ReadWithPause === 'function' && v4ReadWithPause()) return;
+      if (view === 'feed' && typeof v4ReadWithPause === 'function' && v4ReadWithPause()) return;
       // Voix en ligne : le premier appui met en pause, le second reprend.
       if (onlineVoice.el) {
         if (onlineVoice.paused) { onlineVoiceResume(); return; }
         if (speech.on && onlineVoicePause()) { logAdd('CLIC', 'Voix', 'pause'); return; }
       }
-      if (speech.on) { userStopSpeech(); return; }
-      const card = state.currentCard;
-      if (!card) return;
-      const deepBox = document.getElementById('deep-dive-box');
-      const deepOpen = deepBox && !deepBox.classList.contains('hidden');
-      const text = [card.title, card.body, deepOpen ? card.deep : ''].filter(Boolean).join('. ');
-      if (!text) return;
+      if (speech.on) { userStopSpeech(); logAdd('CLIC', 'Voix', 'arrêt'); return; }
+      const text = screenSpeechText(viewName || state.activeView);
+      if (!text) { showToast(t('listenEmpty')); return; }
       v3ContinueArmed = true;
       if (!speakText(text, { mode: 'manual', rate: autoRead.rate })) {
         v3ContinueArmed = false;
@@ -12722,6 +12892,11 @@
         if (!speechSupported()) listenBtn.classList.add('hidden');
         else listenBtn.addEventListener('click', toggleCardSpeech);
       }
+      // Bouton Écouter des autres écrans : même lecture, même arrêt.
+      document.querySelectorAll('.screen-listen-btn').forEach(btn => {
+        if (!speechSupported()) { btn.classList.add('hidden'); return; }
+        btn.addEventListener('click', () => toggleScreenSpeech(btn.dataset.listenView));
+      });
       const exportBtn = document.getElementById('btn-export-favs');
       if (exportBtn) exportBtn.addEventListener('click', exportFavoritesMarkdown);
       const noteBtn = document.getElementById('btn-card-note');
@@ -14007,7 +14182,7 @@
         // Silence demandé par l’utilisateur : pas de test vocal au geste suivant.
         if (voiceKickDisarmed) { done = true; v3Write(V3_KEYS.TEST, true); return; }
         const target = event && event.target;
-        if (target && target.closest && target.closest('#btn-card-listen, #btn-card-stop, #btn-voice-test, #device-voice-test, .v3-speak')) return;
+        if (target && target.closest && target.closest('#btn-card-listen, #btn-card-stop, .screen-listen-btn, #btn-voice-test, #device-voice-test, .v3-speak')) return;
         done = true;
         v3Write(V3_KEYS.TEST, true);
         const text = S('La voix de SciFlash fonctionne.', 'SciFlash voice works.');
@@ -16986,12 +17161,8 @@
       if (/\b(suivant|next|carte suivante)\b/.test(t)) { const b = document.getElementById('btn-next'); if (b) b.click(); showToast(S('Carte suivante.', 'Next card.')); return; }
       if (/\b(precedent|précédent|retour)\b/.test(t)) { const b = document.getElementById('btn-prev'); if (b && !b.disabled) b.click(); return; }
       if (/\b(repete|repeter|répète|encore|relis|relire)\b/.test(t)) {
-        const card = state.currentCard;
-        if (!card) { showToast(S('Aucune carte à répéter.', 'No card to repeat.')); return; }
-        const deepBox = document.getElementById('deep-dive-box');
-        const deepOpen = deepBox && !deepBox.classList.contains('hidden');
-        const text = [card.title, card.body, deepOpen ? card.deep : ''].filter(Boolean).join('. ');
-        if (!text) return;
+        const text = screenSpeechText(state.activeView);
+        if (!text) { showToast(S('Rien à répéter sur cet écran.', 'Nothing to repeat on this screen.')); return; }
         speakText(text, { mode: 'manual', rate: autoRead.rate });
         showToast(S('Je répète.', 'Repeating.'));
         return;
