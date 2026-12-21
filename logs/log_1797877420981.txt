@@ -1,0 +1,49 @@
+# SciFlash — journal des actions
+# version 2.26.0 · mise à jour 2026-12-20 · build a651b702405219f1a2fc8845b28513e4a77fcd405da0357600d971de7b3ae6f0
+# session 2026-12-21 19:22:45.340 · 46 ligne(s)
+2026-12-21 19:22:45.340 | APP | Lancement SciFlash V 2.26.0 | build a651b702405219f1 · about:
+2026-12-21 19:22:45.340 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-21 19:22:45.340 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-21 19:22:45.340 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-21 19:22:45.417 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-21 19:22:45.443 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-21 19:22:45.448 | AUTO | Voix préparée | lecture automatique active · fr-FR
+2026-12-21 19:22:45.448 | APP | Ajouts v2.11 prêts
+2026-12-21 19:22:45.450 | APP | v2.18 prêt | 50 ajouts
+2026-12-21 19:22:45.450 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-21 19:22:45.457 | INFO | Voix | voix en ligne
+2026-12-21 19:22:45.710 | INFO | Voix | voix en ligne
+2026-12-21 19:22:46.117 | AUTO | Recherche d’une mise à jour
+2026-12-21 19:22:46.160 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 40 ms
+2026-12-21 19:22:46.936 | CLIC | button #nav-tab-tf · Vrai/Faux
+2026-12-21 19:22:47.827 | AUTO | Voix lancée au premier geste
+2026-12-21 19:22:47.911 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-21 19:22:48.723 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 805 ms
+2026-12-21 19:22:48.751 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1800 ms
+2026-12-21 19:22:50.082 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 753 ms
+2026-12-21 19:22:52.963 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1669 ms
+2026-12-21 19:22:56.004 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1232 ms
+2026-12-21 19:22:56.024 | INFO | Quiz hors ligne | question enregistrée
+2026-12-21 19:22:59.490 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-21 19:23:05.084 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 571 ms
+2026-12-21 19:23:06.225 | CLIC | button C 10 puissance 22 à 10 puissance 24 étoiles
+2026-12-21 19:23:07.747 | CLIC | button #btn-quiz-next · Nouvelle question inédite
+2026-12-21 19:23:08.630 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 875 ms
+2026-12-21 19:23:10.168 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-21 19:23:10.479 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1238 ms
+2026-12-21 19:23:12.159 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 22801 ms
+2026-12-21 19:23:12.977 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1288 ms
+2026-12-21 19:23:15.042 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2856 ms
+2026-12-21 19:23:15.293 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 110 ms
+2026-12-21 19:23:16.944 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2135 ms
+2026-12-21 19:23:16.973 | INFO | Quiz hors ligne | question enregistrée
+2026-12-21 19:23:17.349 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 1443 ms
+2026-12-21 19:23:20.363 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-21 19:23:20.713 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2150 ms
+2026-12-21 19:23:25.546 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 165 ms
+2026-12-21 19:23:27.636 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 5109 ms
+2026-12-21 19:23:30.636 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-21 19:23:35.967 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 302 ms
+2026-12-21 19:23:36.776 | CLIC | button D Diminuer la température de la solution
+2026-12-21 19:23:38.892 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 11231 ms
+2026-12-21 19:23:40.969 | AUTO | Application en arrière-plan
