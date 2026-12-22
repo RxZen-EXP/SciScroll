@@ -1,0 +1,19 @@
+# SciFlash — journal des actions
+# version 2.29.0 · mise à jour 2026-12-21 · build 8d64d52b7f217ab65c35829ca6fc899b02a713fb5797f0daae2032b96c9e56d2
+# session 2026-12-22 23:39:12.200 · 16 ligne(s)
+2026-12-22 23:39:12.201 | APP | Lancement SciFlash V 2.29.0 | build 8d64d52b7f217ab6 · about:
+2026-12-22 23:39:12.202 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-22 23:39:12.202 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-22 23:39:12.202 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-22 23:39:12.577 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-22 23:39:12.644 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-22 23:39:12.701 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-22 23:39:12.702 | APP | Ajouts v2.11 prêts
+2026-12-22 23:39:12.709 | APP | v2.18 prêt | 50 ajouts
+2026-12-22 23:39:12.712 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-22 23:39:12.725 | INFO | Voix | voix en ligne
+2026-12-22 23:39:13.278 | AUTO | Recherche d’une mise à jour
+2026-12-22 23:39:13.765 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 484 ms
+2026-12-22 23:39:26.665 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-22 23:39:31.768 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-22 23:39:36.621 | AUTO | Application en arrière-plan
