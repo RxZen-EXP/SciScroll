@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="ae9f73def6920f99b01b9cf31e8a2cd17f52e225fa97729f1b1f9d3ed63ea9d2">
+  <meta name="app-build" content="2bbd4b2bf3619e291bc2779f6ef236c17e35bd447ea4c66f9bddcccbe9708d0d">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2183,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.42.0';
+    const APP_VERSION = '2.43.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.43.0', d: '2026-12-23', k: 'clLot9' },
       { v: '2.42.0', d: '2026-12-23', k: 'clLot8' },
       { v: '2.41.0', d: '2026-12-23', k: 'clLot7' },
       { v: '2.40.0', d: '2026-12-23', k: 'clLot6' },
@@ -3124,6 +3125,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot9: 'Lot 3 des idées : 12 nouveaux mini-jeux locaux sans IA (Circuit à allumer, Molécule à construire, Combien de fois ?, Tri express, Balance à équilibrer, Code secret, Mot mystère, Réflexe, Chaîne alimentaire, Défi construction, Memory des formules, Planète en orbite), accessibles depuis le hub des mini-jeux.',
         clLot8: 'Lot 2 des idées (maths) : 12 mini-jeux locaux sans IA (Fractions, Pourcentages de tête, Puissances et racines, Nombres relatifs, Priorités opératoires, Suites logiques, Opération à trou, Équations éclair, Horloge et durées, Monnaie, Comparaison rapide, Grille des tables de 1 à 12) et 3 variantes du Compte est bon : cible au choix (libre ou par thème : premier, multiple de 7, carré), défi deux solutions, et duel à deux sur le même tirage.',
         clLot7: 'Lot 7 des idées : 12 mini-jeux sciences (Intrus, Association, Frise, Symboles, Plus grand ou plus petit, Bonne unité, Bon instrument, Ordre de grandeur, Vrai/Faux éclair, Quelle discipline ?, Memory des symboles, Surprise chimique) et un lobby multijoueur en ligne : code d’invitation à 6 caractères, duel sciences ou maths avec discipline, difficulté, temps par question et nombre de vies choisis par l’hôte.',
         clLot6: 'Lot 6 des idées : sauvegarde complète JSON datée avec restauration, quiz personnalisés (tes propres questions à 4 réponses, réutilisables et jouables dans le quiz), effacement sélectif des données (statistiques, favoris, historique, erreurs, cartes, quiz perso, apparence ou tout sauf les clés API), ouverture directe d’une vue par lien (#quiz, #math-calc, #progress…), bouton Signaler une erreur sur chaque question avec le contexte copié automatiquement, et barre de progression pendant le téléchargement d’une mise à jour.',
@@ -3320,6 +3322,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot9: 'Batch 3 of the ideas: 12 new offline mini-games with no AI (Light the circuit, Build a molecule, How many?, Speed sort, Balance the scale, Secret code, Mystery word, Reflex, Food chain, Build challenge, Formula memory, Orbiting planet), open from the mini-games hub.',
         clLot8: 'Batch 2 of the ideas (maths): 12 offline mini-games with no AI (Fractions, Mental percentages, Powers and roots, Negative numbers, Order of operations, Number sequences, Missing operator, Quick equations, Clock and durations, Money, Quick compare, Times table grid 1 to 12) and 3 variants of the Countdown game: chosen target (free or by theme: prime, multiple of 7, square), two-solutions challenge, and a two-player duel on the same draw.',
         clLot7: 'Batch 7 of the ideas: 12 science mini-games (Odd one out, Matching, Timeline, Symbols, Bigger or smaller, Right unit, Right instrument, Order of magnitude, True/False flash, Which subject?, Symbol memory, Chemical surprise) and an online multiplayer lobby: 6-character invitation code, science or maths duel with subject, difficulty, time per question and number of lives chosen by the host.',
         clLot6: 'Batch 6 of the ideas: full dated JSON backup with restore, custom quizzes (your own 4-answer questions, reusable and playable in the quiz), selective data erase (statistics, favourites, history, mistakes, cards, own quizzes, appearance or everything except API keys), direct view links (#quiz, #math-calc, #progress…), Report an error button on every question with the context copied automatically, and a progress bar while an update downloads.',
@@ -20484,7 +20487,10 @@
             '<p class="text-[12px] font-extrabold text-cyan-200 mt-1.5 leading-tight">' + l7Esc(l7Bi({ fr: gm.fr, en: gm.en })) + '</p>' +
             '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(l7Bi({ fr: gm.dfr, en: gm.den })) + '</p>' +
             (bestTxt ? '<p class="text-[9.5px] font-bold text-amber-300/90 mt-1">' + l7Esc(bestTxt) + '</p>' : '') + '</button>';
-        }).join('') + '</div>';
+        }).join('') + '</div>' +
+        '<button type="button" data-l9-act="open" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-fuchsia-500/40 transition active:scale-[0.98]">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (12)', 'New mini-games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Circuit à allumer, molécule à construire, code secret, mot mystère, planète en orbite…', 'Light the circuit, build a molecule, secret code, mystery word, orbiting planet…')) + '</p></button>';
     }
     function l7gRenderQuestion() {
       const g = L7G, q = g.q, letters = ['A', 'B', 'C', 'D'];
@@ -21989,6 +21995,1041 @@
         const el = e.target && e.target.closest ? e.target.closest('[data-l8-act]') : null;
         if (!el) return;
         try { l8Handle(el.getAttribute('data-l8-act'), el); } catch (err) {}
+      });
+    }
+
+    /* ===================== v2.43.0 : NOUVEAUX MINI-JEUX ORIGINAUX (lot 3) =====================
+       12 jeux locaux sans IA : circuit, molécule, estimation, tri, balance, code, pendu,
+       réflexe, chaîne alimentaire, construction, memory des formules, orbite. */
+    const L9_KEY = 'sciscroll_newgames_best_v1';
+    const L9 = {
+      open: false, view: 'hub', game: '', round: 0, total: 0, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false,
+      deck: [], ended: false, newBest: false, best: 0, timer: null, pending: null, endId: null, deadline: 0, startAt: 0, msg: '', msgOk: false,
+      circuit: null, mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null
+    };
+    const L9_GAMES = [
+      { id: 'circuit', icon: '💡', fr: 'Circuit à allumer', en: 'Light the circuit', dfr: 'Série ou dérivation : trouve les bons interrupteurs.', den: 'Series or parallel: find the right switches.' },
+      { id: 'molecule', icon: '⚛', fr: 'Molécule à construire', en: 'Build a molecule', dfr: 'Ajoute les bons atomes pour fabriquer la molécule.', den: 'Add the right atoms to build the molecule.' },
+      { id: 'combien', icon: '🔢', fr: 'Combien de fois ?', en: 'How many?', dfr: 'Estime, puis découvre le vrai ordre de grandeur.', den: 'Estimate, then discover the true scale.' },
+      { id: 'tri', icon: '⚡', fr: 'Tri express', en: 'Speed sort', dfr: 'Range en 60 s : isolant/conducteur, acide/base…', den: 'Sort for 60 s: insulator/conductor, acid/base…' },
+      { id: 'balance', icon: '⚖', fr: 'Balance à équilibrer', en: 'Balance the scale', dfr: 'Pose les poids pour équilibrer l’objet.', den: 'Add weights to balance the object.' },
+      { id: 'code', icon: '🔐', fr: 'Code secret', en: 'Secret code', dfr: 'Déduis un code à 4 chiffres avec les indices.', den: 'Deduce a 4-digit code from the clues.' },
+      { id: 'hang', icon: '🔤', fr: 'Mot mystère', en: 'Mystery word', dfr: 'Pendu court sur des mots de science et maths.', den: 'Short hangman with science and maths words.' },
+      { id: 'reflex', icon: '⏱', fr: 'Réflexe', en: 'Reflex', dfr: 'Vrai ou faux très vite. 3 erreurs = fin.', den: 'True or false, very fast. 3 errors = end.' },
+      { id: 'chain', icon: '🦊', fr: 'Chaîne alimentaire', en: 'Food chain', dfr: 'Remets dans l’ordre : qui mange qui ?', den: 'Put in order: who eats whom?' },
+      { id: 'build', icon: '🧱', fr: 'Défi construction', en: 'Build challenge', dfr: 'Avec 4 nombres, atteins la cible.', den: 'With 4 numbers, reach the target.' },
+      { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Associe chaque formule à son nom.', den: 'Match each formula with its name.' },
+      { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
+    ];
+    const L9_MOLS = [
+      { f: 'H₂O', fr: 'eau', en: 'water', a: { H: 2, O: 1 } },
+      { f: 'CO₂', fr: 'dioxyde de carbone', en: 'carbon dioxide', a: { C: 1, O: 2 } },
+      { f: 'CH₄', fr: 'méthane', en: 'methane', a: { C: 1, H: 4 } },
+      { f: 'NH₃', fr: 'ammoniac', en: 'ammonia', a: { N: 1, H: 3 } },
+      { f: 'O₂', fr: 'dioxygène', en: 'oxygen', a: { O: 2 } },
+      { f: 'N₂', fr: 'diazote', en: 'nitrogen', a: { N: 2 } },
+      { f: 'HCl', fr: 'chlorure d’hydrogène', en: 'hydrogen chloride', a: { H: 1, Cl: 1 } },
+      { f: 'C₂H₆', fr: 'éthane', en: 'ethane', a: { C: 2, H: 6 } }
+    ];
+    const L9_ATOMS = ['H', 'C', 'O', 'N', 'Cl'];
+    const L9_TRIS = [
+      { fr: ['Isolant', 'Conducteur'], en: ['Insulator', 'Conductor'], items: [{ fr: 'Plastique', en: 'Plastic', c: 0 }, { fr: 'Cuivre', en: 'Copper', c: 1 }, { fr: 'Bois', en: 'Wood', c: 0 }, { fr: 'Fer', en: 'Iron', c: 1 }, { fr: 'Verre', en: 'Glass', c: 0 }, { fr: 'Aluminium', en: 'Aluminium', c: 1 }, { fr: 'Caoutchouc', en: 'Rubber', c: 0 }, { fr: 'Or', en: 'Gold', c: 1 }] },
+      { fr: ['Acide', 'Base'], en: ['Acid', 'Base'], items: [{ fr: 'Citron', en: 'Lemon', c: 0 }, { fr: 'Savon', en: 'Soap', c: 1 }, { fr: 'Vinaigre', en: 'Vinegar', c: 0 }, { fr: 'Eau de javel', en: 'Bleach', c: 1 }, { fr: 'Soda', en: 'Soda', c: 0 }, { fr: 'Bicarbonate', en: 'Baking soda', c: 1 }] },
+      { fr: ['Vivant', 'Non-vivant'], en: ['Living', 'Non-living'], items: [{ fr: 'Arbre', en: 'Tree', c: 0 }, { fr: 'Roche', en: 'Rock', c: 1 }, { fr: 'Champignon', en: 'Mushroom', c: 0 }, { fr: 'Nuage', en: 'Cloud', c: 1 }, { fr: 'Bactérie', en: 'Bacterium', c: 0 }, { fr: 'Table', en: 'Table', c: 1 }] },
+      { fr: ['Solide', 'Liquide'], en: ['Solid', 'Liquid'], items: [{ fr: 'Glace', en: 'Ice', c: 0 }, { fr: 'Eau', en: 'Water', c: 1 }, { fr: 'Fer', en: 'Iron', c: 0 }, { fr: 'Huile', en: 'Oil', c: 1 }, { fr: 'Bois', en: 'Wood', c: 0 }, { fr: 'Lait', en: 'Milk', c: 1 }] }
+    ];
+    const L9_FACTS = [
+      { fr: 'Combien de fois la Terre tient-elle dans le Soleil ?', en: 'How many times does the Earth fit inside the Sun?', a: 1300000 },
+      { fr: 'Combien de fois la Lune tient-elle dans la Terre ?', en: 'How many times does the Moon fit inside the Earth?', a: 50 },
+      { fr: 'Combien d’étoiles dans la Voie lactée ?', en: 'How many stars are in the Milky Way?', a: 200000000000 },
+      { fr: 'Combien de cellules dans le corps humain ?', en: 'How many cells are in the human body?', a: 37000000000000 },
+      { fr: 'Combien de secondes dans une année ?', en: 'How many seconds are in a year?', a: 31536000 },
+      { fr: 'Combien de battements de cœur par jour ?', en: 'How many heartbeats in a day?', a: 100000 },
+      { fr: 'Combien de respirations par jour ?', en: 'How many breaths in a day?', a: 20000 },
+      { fr: 'Combien de gouttes dans un litre d’eau ?', en: 'How many drops are in one litre of water?', a: 20000 },
+      { fr: 'Combien de fourmis sur Terre ?', en: 'How many ants are on Earth?', a: 20000000000000000 },
+      { fr: 'Combien d’atomes dans une goutte d’eau ?', en: 'How many atoms are in a drop of water?', a: 1700000000000000000000 },
+      { fr: 'Combien de fois la France tient-elle dans la Russie ?', en: 'How many times does France fit inside Russia?', a: 30 },
+      { fr: 'Combien de jours pour compter jusqu’à un million, à 1 par seconde ?', en: 'How many days to count to one million, one per second?', a: 12 }
+    ];
+    const L9_REFLEX = [
+      { fr: 'L’eau bout à 100 °C au niveau de la mer.', en: 'Water boils at 100 °C at sea level.', v: true },
+      { fr: 'Un carré a trois côtés.', en: 'A square has three sides.', v: false },
+      { fr: 'La Terre tourne autour du Soleil.', en: 'The Earth orbits the Sun.', v: true },
+      { fr: 'Le sang est bleu dans les veines.', en: 'Blood is blue in veins.', v: false },
+      { fr: '2 est un nombre premier.', en: '2 is a prime number.', v: true },
+      { fr: '7 × 8 = 54.', en: '7 × 8 = 54.', v: false },
+      { fr: 'Un triangle équilatéral a trois côtés égaux.', en: 'An equilateral triangle has three equal sides.', v: true },
+      { fr: 'Le Soleil est une planète.', en: 'The Sun is a planet.', v: false },
+      { fr: 'L’ADN est en double hélice.', en: 'DNA is a double helix.', v: true },
+      { fr: 'La Lune produit sa propre lumière.', en: 'The Moon makes its own light.', v: false },
+      { fr: 'Un kilomètre vaut 1 000 mètres.', en: 'One kilometre is 1,000 metres.', v: true },
+      { fr: 'Les chauves-souris sont des oiseaux.', en: 'Bats are birds.', v: false },
+      { fr: 'L’eau pure conduit bien l’électricité.', en: 'Pure water conducts electricity well.', v: false },
+      { fr: '√81 = 9.', en: '√81 = 9.', v: true },
+      { fr: 'Un atome est plus petit qu’une molécule.', en: 'An atom is smaller than a molecule.', v: true },
+      { fr: 'La lumière va plus vite que le son.', en: 'Light travels faster than sound.', v: true },
+      { fr: '0 est un nombre impair.', en: '0 is an odd number.', v: false },
+      { fr: 'Mars est surnommée la planète rouge.', en: 'Mars is called the red planet.', v: true },
+      { fr: 'Les dinosaures ont vécu après les humains.', en: 'Dinosaurs lived after humans.', v: false },
+      { fr: 'Une heure dure 60 minutes.', en: 'One hour lasts 60 minutes.', v: true },
+      { fr: 'Les végétaux produisent du dioxygène.', en: 'Plants produce oxygen.', v: true },
+      { fr: 'Le son se déplace dans le vide.', en: 'Sound travels in a vacuum.', v: false },
+      { fr: '3/4 est plus grand que 1/2.', en: '3/4 is bigger than 1/2.', v: true },
+      { fr: 'La masse se mesure en litres.', en: 'Mass is measured in litres.', v: false }
+    ];
+    const L9_HANG_FR = [
+      { w: 'ATOME', h: 'Petite brique de la matière' }, { w: 'CELLULE', h: 'Brique du vivant' },
+      { w: 'ENERGIE', h: 'Elle se mesure en joules' }, { w: 'GRAVITE', h: 'Force qui fait tomber les pommes' },
+      { w: 'MOLECULE', h: 'Groupe d’atomes liés' }, { w: 'PLANETE', h: 'Elle tourne autour d’une étoile' },
+      { w: 'EQUATION', h: 'Égalité mathématique' }, { w: 'TRIANGLE', h: 'Polygone à trois côtés' }
+    ];
+    const L9_HANG_EN = [
+      { w: 'ATOM', h: 'Small building block of matter' }, { w: 'CELL', h: 'Building block of life' },
+      { w: 'ENERGY', h: 'It is measured in joules' }, { w: 'GRAVITY', h: 'Force that makes apples fall' },
+      { w: 'MOLECULE', h: 'Group of bonded atoms' }, { w: 'PLANET', h: 'It orbits a star' },
+      { w: 'EQUATION', h: 'Mathematical equality' }, { w: 'TRIANGLE', h: 'Polygon with three sides' }
+    ];
+    const L9_CHAINS_FR = [
+      ['Herbe', 'Sauterelle', 'Grenouille', 'Cigogne'], ['Feuilles', 'Chenille', 'Mésange', 'Épervier'],
+      ['Algue', 'Petit poisson', 'Thon', 'Orque'], ['Feuille', 'Escargot', 'Grive', 'Épervier'],
+      ['Plancton', 'Crevette', 'Poisson', 'Requin'], ['Graine', 'Souris', 'Couleuvre', 'Buse']
+    ];
+    const L9_CHAINS_EN = [
+      ['Grass', 'Grasshopper', 'Frog', 'Stork'], ['Leaves', 'Caterpillar', 'Titmouse', 'Sparrowhawk'],
+      ['Algae', 'Small fish', 'Tuna', 'Orca'], ['Leaf', 'Snail', 'Thrush', 'Hawk'],
+      ['Plankton', 'Shrimp', 'Fish', 'Shark'], ['Seed', 'Mouse', 'Snake', 'Buzzard']
+    ];
+    const L9_FORMULAS = [
+      { f: 'a² + b² = c²', fr: 'Théorème de Pythagore', en: 'Pythagoras theorem' },
+      { f: 'v = d ÷ t', fr: 'Vitesse', en: 'Speed' },
+      { f: 'U = R × I', fr: 'Loi d’Ohm', en: 'Ohm’s law' },
+      { f: 'P = 2 × π × r', fr: 'Périmètre du cercle', en: 'Circle perimeter' },
+      { f: 'A = b × h ÷ 2', fr: 'Aire du triangle', en: 'Triangle area' },
+      { f: 'ρ = m ÷ V', fr: 'Masse volumique', en: 'Density' },
+      { f: 'E = m × c²', fr: 'Énergie de masse', en: 'Mass–energy' },
+      { f: 'P = U × I', fr: 'Puissance électrique', en: 'Electric power' }
+    ];
+    function l9Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l9Rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+    function l9Pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function l9Shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function l9Fmt(str, map) { return String(str).replace(/\{(\w+)\}/g, function (m, k) { return map && map[k] != null ? String(map[k]) : m; }); }
+    function l9NumStr(v) {
+      const n = Number(v);
+      if (!isFinite(n)) return String(v);
+      const neg = n < 0 ? '-' : '';
+      const parts = String(Math.abs(n)).split('.');
+      let ip = parts[0];
+      if (currentLang === 'fr') { ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return neg + ip + (parts[1] ? ',' + parts[1] : ''); }
+      ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return neg + ip + (parts[1] ? '.' + parts[1] : '');
+    }
+    function l9Mini(id) { for (let i = 0; i < L9_GAMES.length; i++) if (L9_GAMES[i].id === id) return L9_GAMES[i]; return null; }
+    function l9BestAll() {
+      try { const raw = JSON.parse(localStorage.getItem(L9_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; }
+    }
+    function l9Best(id) { const n = Number(l9BestAll()[id]); return isFinite(n) ? n : 0; }
+    function l9SaveRaw(id, v) {
+      const all = l9BestAll(); all[id] = v;
+      try { localStorage.setItem(L9_KEY, JSON.stringify(all)); } catch (e) {}
+    }
+    function l9BestLabel(id, b) { return id === 'memory' ? S('{n} coups', '{n} moves').replace('{n}', b) : String(b); }
+    function l9StopTimer() {
+      if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
+      if (L9.pending) { clearTimeout(L9.pending); L9.pending = null; }
+      if (L9.endId) { clearTimeout(L9.endId); L9.endId = null; }
+    }
+    function l9Finish() {
+      l9StopTimer();
+      L9.ended = true;
+      L9.msg = '';
+      const prev = l9Best(L9.game);
+      if (L9.game === 'memory') {
+        L9.newBest = prev === 0 || L9.score < prev;
+        if (L9.newBest) l9SaveRaw(L9.game, L9.score);
+        L9.best = L9.newBest ? L9.score : prev;
+      } else {
+        L9.newBest = L9.score > prev;
+        if (L9.newBest) l9SaveRaw(L9.game, L9.score);
+        L9.best = Math.max(prev, L9.score);
+      }
+      l9Render();
+    }
+    function l9Open() {
+      l9StopTimer();
+      v4Sheet(S('Nouveaux mini-jeux', 'New mini-games'), function () {
+        L9.open = true; L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null;
+        l9Render();
+      });
+    }
+    function l9GoHub() {
+      l9StopTimer();
+      L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null; L9.msg = '';
+      l9Render();
+    }
+    function l9RenderHub() {
+      const cards = L9_GAMES.map(function (gm) {
+        const b = l9Best(gm.id);
+        return '<button type="button" data-l9-act="start" data-l9-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + '</span>' +
+          (b > 0 ? '<span class="text-[9.5px] font-bold text-amber-300">★ ' + l9Esc(l9BestLabel(gm.id, b)) + '</span>' : '') + '</div>' +
+          '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S(gm.dfr, gm.den)) + '</p></button>';
+      }).join('');
+      return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
+        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l9Esc(S('Tout est local et sans IA.', 'Everything is local and offline.')) + '</p>';
+    }
+    function l9Start(id) {
+      const m = l9Mini(id);
+      if (!m) return;
+      l9StopTimer();
+      L9.game = id; L9.ended = false; L9.newBest = false; L9.score = 0; L9.errors = 0; L9.round = 0; L9.total = 0;
+      L9.q = null; L9.picked = -1; L9.answered = false; L9.ok = false; L9.msg = ''; L9.msgOk = false;
+      L9.startAt = Date.now(); L9.best = l9Best(id); L9.deadline = 0;
+      L9.circuit = null; L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
+      L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null;
+      if (id === 'combien') {
+        L9.view = 'combien'; L9.deck = l9CombienDeck(); L9.total = L9.deck.length; L9.q = L9.deck[0] || null;
+      } else if (id === 'reflex') {
+        L9.view = 'reflex';
+        L9.reflex = { order: l9Shuffle(L9_REFLEX.map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
+        l9ReflexNext();
+      } else if (id === 'circuit') {
+        L9.view = 'circuit'; L9.total = 6; L9.circuit = l9CircuitNew();
+      } else if (id === 'molecule') {
+        L9.view = 'molecule'; L9.total = 8; L9.mol = l9MolNew();
+      } else if (id === 'tri') {
+        L9.view = 'tri'; L9.tri = l9TriNew(); l9TriStartTimer();
+      } else if (id === 'balance') {
+        L9.view = 'balance'; L9.total = 8; L9.bal = l9BalNew();
+      } else if (id === 'code') {
+        L9.view = 'code'; L9.total = 5; L9.code = l9CodeNew();
+      } else if (id === 'hang') {
+        L9.view = 'hang'; L9.total = 6; L9.hang = l9HangNew();
+      } else if (id === 'chain') {
+        L9.view = 'chain'; L9.total = 6; L9.chain = l9ChainNew();
+      } else if (id === 'build') {
+        L9.view = 'build'; L9.total = 6; L9.bld = l9BldNew();
+      } else if (id === 'memory') {
+        L9.view = 'memory'; L9.total = 0; L9.mem = l9MemNew();
+      } else if (id === 'orbit') {
+        L9.view = 'orbit'; L9.total = 5; L9.orbit = l9OrbitNew();
+      }
+      l9Render();
+    }
+    function l9Header(gm, right) {
+      return '<div class="flex items-center justify-between gap-2">' +
+        '<button type="button" data-l9-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l9Esc(S('Tous les jeux', 'All games')) + '</button>' +
+        (gm ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + '</span>' : '') +
+        (right || '') + '</div>';
+    }
+    function l9Progress() {
+      if (!(L9.total > 0)) return '';
+      return '<span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + Math.min(L9.round + 1, L9.total) + '/' + L9.total + '</span>';
+    }
+    function l9NextRound() {
+      if (L9.ended) return;
+      if (L9.round + 1 >= L9.total) { l9Finish(); return; }
+      L9.round++;
+      L9.msg = ''; L9.msgOk = false; L9.answered = false; L9.picked = -1; L9.ok = false;
+      if (L9.game === 'combien') { L9.q = L9.deck[L9.round] || null; L9.answered = false; L9.picked = -1; L9.ok = false; }
+      else if (L9.game === 'circuit') L9.circuit = l9CircuitNew();
+      else if (L9.game === 'molecule') L9.mol = l9MolNew();
+      else if (L9.game === 'balance') L9.bal = l9BalNew();
+      else if (L9.game === 'code') L9.code = l9CodeNew();
+      else if (L9.game === 'hang') L9.hang = l9HangNew();
+      else if (L9.game === 'chain') L9.chain = l9ChainNew();
+      else if (L9.game === 'build') L9.bld = l9BldNew();
+      else if (L9.game === 'orbit') L9.orbit = l9OrbitNew();
+      l9Render();
+    }
+    function l9RenderEnd() {
+      const gm = l9Mini(L9.game);
+      const name = gm ? gm.icon + ' ' + S(gm.fr, gm.en) : '';
+      let main = '', remark = '';
+      if (L9.game === 'memory') {
+        main = '<p class="text-4xl font-black text-cyan-200 py-1">' + L9.score + '<span class="text-sm text-slate-400"> ' + l9Esc(S('coups', 'moves')) + '</span></p>';
+        remark = L9.score <= 8 ? S('Excellent !', 'Excellent!') : L9.score <= 12 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+      } else if (L9.total > 0) {
+        main = '<p class="text-4xl font-black text-cyan-200 py-1">' + L9.score + '<span class="text-base text-slate-400"> / ' + L9.total + '</span></p>';
+        const pct = Math.round(L9.score / L9.total * 100);
+        remark = pct >= 90 ? S('Excellent !', 'Excellent!') : pct >= 70 ? S('Très bien !', 'Very good!') : pct >= 50 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+      } else {
+        main = '<p class="text-5xl font-black text-cyan-200 py-1">' + L9.score + '</p>';
+        remark = L9.score >= 25 ? S('Excellent !', 'Excellent!') : L9.score >= 12 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+      }
+      const bestTxt = (L9.newBest ? '★ ' : '') + S('Record', 'Best') + ' : ' + l9BestLabel(L9.game, L9.best) + (L9.total > 0 ? '/' + L9.total : '');
+      return '<div class="rounded-3xl bg-[#131a2a] border ' + (L9.newBest ? 'border-amber-500/50' : 'border-slate-800') + ' p-6 text-center flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + l9Esc(name) + '</p>' +
+        '<p class="text-xl font-extrabold text-white">' + l9Esc(remark) + '</p>' +
+        main +
+        '<p class="text-[11px] ' + (L9.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l9Esc(bestTxt) + '</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l9-act="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l9Esc(S('Rejouer', 'Play again')) + '</button>' +
+        '<button type="button" data-l9-act="hub" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200 transition active:scale-95">' + l9Esc(S('Tous les jeux', 'All games')) + '</button></div>';
+    }
+    /* ---------- Combien de fois ? (estimation) ---------- */
+    function l9CombienOpts(a) {
+      const out = [l9NumStr(a)];
+      const cands = l9Shuffle([a * 10, a * 100, Math.max(1, Math.round(a / 10)), a * 1000, Math.max(1, Math.round(a * 2)), Math.max(1, Math.round(a / 2))]);
+      for (let i = 0; i < cands.length && out.length < 4; i++) {
+        const s = l9NumStr(cands[i]);
+        if (out.indexOf(s) < 0) out.push(s);
+      }
+      return out;
+    }
+    function l9CombienDeck() {
+      return l9Shuffle(L9_FACTS).slice(0, 10).map(function (it) {
+        const correct = l9NumStr(it.a);
+        const shuffled = l9Shuffle(l9CombienOpts(it.a));
+        return {
+          question: S(it.fr, it.en), options: shuffled, correctIndex: shuffled.indexOf(correct),
+          explanation: S('Ordre de grandeur : {a}.', 'Order of magnitude: {a}.').replace('{a}', correct)
+        };
+      });
+    }
+    function l9CombienAnswer(idx) {
+      const g = L9;
+      if (g.answered || g.ended || !g.q) return;
+      g.picked = idx; g.answered = true; g.ok = idx === g.q.correctIndex;
+      if (g.ok) g.score++; else g.errors++;
+      l9Render();
+    }
+    function l9RenderCombien() {
+      const g = L9, q = g.q, gm = l9Mini('combien');
+      const head = l9Header(gm, l9Progress());
+      if (!q) return head + '<p class="text-center text-[12px] text-slate-400">' + l9Esc(S('Aucune question.', 'No question.')) + '</p>';
+      const opts = q.options.map(function (opt, idx) {
+        let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
+        if (g.answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
+          else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
+        } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
+        return '<button type="button" data-l9-act="combien-opt" data-l9-idx="' + idx + '" ' + (g.answered ? 'disabled' : '') + ' class="' + cls + '">' + l9Esc(opt) + '</button>';
+      }).join('');
+      let fb = '';
+      if (g.answered) {
+        const headTxt = g.ok ? S('Bravo !', 'Well done!') : (S('Pas tout à fait. Réponse : ', 'Not quite. Answer: ') + q.options[q.correctIndex]);
+        fb = '<div class="rounded-2xl ' + (g.ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
+          '<p class="text-[12px] font-extrabold ' + (g.ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l9Esc(headTxt) + '</p>' +
+          (q.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l9Esc(q.explanation) + '</p>' : '') +
+          '<button type="button" data-l9-act="next-round" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
+      }
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
+        '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l9Esc(q.question) + '</p>' +
+        '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + '</div>';
+    }
+    /* ---------- Réflexe (vrai/faux chronométré) ---------- */
+    function l9ReflexNext() {
+      const r = L9.reflex;
+      if (!r) return;
+      if (r.pos >= r.order.length) { r.order = l9Shuffle(L9_REFLEX.map(function (_, i) { return i; })); r.pos = 0; }
+      r.q = L9_REFLEX[r.order[r.pos]];
+      r.pos++;
+      r.deadline = performance.now() + 5000;
+      L9.deadline = r.deadline;
+      if (!L9.timer) L9.timer = setInterval(l9ReflexTick, 100);
+    }
+    function l9ReflexTick() {
+      if (!L9.open || L9.game !== 'reflex' || L9.ended || L9.view !== 'reflex') { l9StopTimer(); return; }
+      const r = L9.reflex;
+      if (!r || !r.q) return;
+      const left = Math.max(0, r.deadline - performance.now());
+      const t = document.getElementById('l9-reflex-time');
+      if (t) t.textContent = Math.ceil(left / 1000) + ' s';
+      const bar = document.getElementById('l9-reflex-bar');
+      if (bar) bar.style.width = Math.max(0, Math.min(100, left / 50)) + '%';
+      if (left <= 0) l9ReflexTimeout();
+    }
+    function l9ReflexTimeout() {
+      const r = L9.reflex;
+      if (!r || !r.q || L9.ended) return;
+      L9.errors++;
+      r.msg = S('Trop lent !', 'Too slow!'); r.msgOk = false;
+      if (L9.errors >= 3) { l9Finish(); return; }
+      l9ReflexNext();
+      l9Render();
+    }
+    function l9ReflexAnswer(val) {
+      const r = L9.reflex;
+      if (!r || !r.q || L9.ended) return;
+      const correct = r.q.v ? 1 : 0;
+      if (val === correct) { L9.score++; r.msg = S('Bien !', 'Right!'); r.msgOk = true; }
+      else {
+        L9.errors++;
+        r.msg = S('Raté ! C’était {r}.', 'Wrong! It was {r}.').replace('{r}', r.q.v ? S('vrai', 'true') : S('faux', 'false'));
+        r.msgOk = false;
+      }
+      if (L9.errors >= 3) { l9Finish(); return; }
+      l9ReflexNext();
+      l9Render();
+    }
+    function l9RenderReflex() {
+      const g = L9, r = g.reflex, gm = l9Mini('reflex');
+      if (!r || !r.q) return l9Header(gm, '') + '<p class="text-center text-[12px] text-slate-400">' + l9Esc(S('Terminé.', 'Finished.')) + '</p>';
+      const left = Math.max(0, r.deadline - performance.now());
+      const hearts = '❤'.repeat(Math.max(0, 3 - g.errors)) + '♡'.repeat(Math.max(0, Math.min(3, g.errors)));
+      const head = l9Header(gm, '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-reflex-time">' + Math.ceil(left / 1000) + '</b> s</span>');
+      const labels = [S('Vrai', 'True'), S('Faux', 'False')];
+      const opts = labels.map(function (label, idx) {
+        return '<button type="button" data-l9-act="reflex-ans" data-l9-val="' + idx + '" class="py-4 rounded-2xl border text-base font-extrabold transition active:scale-95 ' +
+          (idx === 0 ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200 hover:border-emerald-500' : 'bg-rose-950/40 border-rose-700/50 text-rose-200 hover:border-rose-500') + '">' + l9Esc(label) + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>✓ <b class="text-cyan-200">' + g.score + '</b></span><span class="text-rose-300 tracking-widest">' + hearts + '</span></div>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l9-reflex-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + Math.max(0, Math.min(100, left / 50)) + '%"></div></div>' +
+        '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l9Esc(S(r.q.fr, r.q.en)) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2">' + opts + '</div>' +
+        (r.msg ? '<p class="text-center text-[11px] font-bold ' + (r.msgOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(r.msg) + '</p>' : '') +
+        '</div>';
+    }
+    /* ---------- Circuit à allumer ---------- */
+    function l9CircuitNew() {
+      const count = 2 + Math.min(2, Math.floor((L9.round || 0) / 2));
+      const names = ['A', 'B', 'C', 'D'].slice(0, count);
+      let list = names.map(function (n) { return { t: 'sw', name: n }; });
+      while (list.length > 1) {
+        const i = l9Rnd(0, list.length - 1);
+        let j = l9Rnd(0, list.length - 2);
+        if (j >= i) j++;
+        const node = { t: l9Pick(['s', 'p']), a: list[i], b: list[j] };
+        list = list.filter(function (_, k) { return k !== i && k !== j; });
+        list.push(node);
+      }
+      const state = {};
+      names.forEach(function (n) { state[n] = false; });
+      return { root: list[0], names: names, state: state, solved: false };
+    }
+    function l9CircuitEval(node, state) {
+      if (node.t === 'sw') return !!state[node.name];
+      if (node.t === 's') return l9CircuitEval(node.a, state) && l9CircuitEval(node.b, state);
+      return l9CircuitEval(node.a, state) || l9CircuitEval(node.b, state);
+    }
+    function l9CircuitText(node) {
+      if (node.t === 'sw') return node.name;
+      if (node.t === 's') return '(' + l9CircuitText(node.a) + ' ' + S('série', 'series') + ' ' + l9CircuitText(node.b) + ')';
+      return '(' + l9CircuitText(node.a) + ' ' + S('dérivation', 'parallel') + ' ' + l9CircuitText(node.b) + ')';
+    }
+    function l9CircuitToggle(name) {
+      const c = L9.circuit;
+      if (!c || c.solved || L9.ended) return;
+      c.state[name] = !c.state[name];
+      if (l9CircuitEval(c.root, c.state)) {
+        c.solved = true;
+        L9.score++;
+        L9.msg = S('Ampoule allumée !', 'Bulb lit!'); L9.msgOk = true;
+      } else {
+        L9.msg = S('Le circuit est encore ouvert.', 'The circuit is still open.'); L9.msgOk = false;
+      }
+      l9Render();
+    }
+    function l9RenderCircuit() {
+      const g = L9, c = g.circuit, gm = l9Mini('circuit');
+      const head = l9Header(gm, l9Progress());
+      if (!c) return head;
+      const lit = c.solved || l9CircuitEval(c.root, c.state);
+      const sw = c.names.map(function (n) {
+        const on = !!c.state[n];
+        return '<button type="button" data-l9-act="cir-sw" data-l9-name="' + n + '" ' + (c.solved ? 'disabled' : '') + ' class="py-3 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
+          (on ? 'bg-emerald-950/50 border-emerald-600/60 text-emerald-200' : 'bg-slate-900/70 border-slate-700 text-slate-400') + '">' + n + '<span class="block text-[9px] font-bold mt-0.5">' + l9Esc(on ? S('fermé', 'closed') : S('ouvert', 'open')) + '</span></button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (lit ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Montage', 'Wiring')) + '</span><span class="text-3xl">' + (lit ? '💡' : '⚫') + '</span></div>' +
+        '<p class="text-center text-[14px] font-extrabold text-cyan-100 select-text">' + l9Esc(l9CircuitText(c.root)) + '</p>' +
+        '<p class="text-center text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('En série, tous les interrupteurs doivent être fermés. En dérivation, un seul suffit.', 'In series, all switches must be closed. In parallel, one is enough.')) + '</p>' +
+        '<div class="grid grid-cols-4 gap-2">' + sw + '</div>' +
+        (g.msg ? '<p class="text-center text-[11px] font-bold ' + (g.msgOk ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(g.msg) + '</p>' : '') +
+        (c.solved ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Circuit suivant', 'Next circuit')) + '</button>' : '') +
+        '</div>';
+    }
+    /* ---------- Molécule à construire ---------- */
+    function l9MolNew() {
+      const target = l9Pick(L9_MOLS);
+      const built = {};
+      L9_ATOMS.forEach(function (el) { built[el] = 0; });
+      return { target: target, built: built, ok: false, msg: '' };
+    }
+    function l9MolAdd(el, delta) {
+      const m = L9.mol;
+      if (!m || m.ok || L9.ended) return;
+      if (L9_ATOMS.indexOf(el) < 0) return;
+      m.built[el] = Math.max(0, (m.built[el] || 0) + delta);
+      m.msg = '';
+      l9Render();
+    }
+    function l9MolCheck() {
+      const m = L9.mol;
+      if (!m || m.ok || L9.ended) return;
+      let ok = true;
+      L9_ATOMS.forEach(function (el) { if ((m.built[el] || 0) !== (m.target.a[el] || 0)) ok = false; });
+      if (ok) {
+        m.ok = true; L9.score++;
+        const parts = [];
+        L9_ATOMS.forEach(function (el) { if (m.target.a[el]) parts.push(m.target.a[el] + ' × ' + el); });
+        m.msg = S('Molécule réussie ! {f} = {p}.', 'Molecule built! {f} = {p}.').replace('{f}', m.target.f).replace('{p}', parts.join(' + '));
+      } else {
+        L9.errors++;
+        m.msg = S('Ce n’est pas encore la bonne formule.', 'That is not the right formula yet.');
+      }
+      l9Render();
+    }
+    function l9RenderMolecule() {
+      const g = L9, m = g.mol, gm = l9Mini('molecule');
+      const head = l9Header(gm, l9Progress());
+      if (!m) return head;
+      const addBtns = L9_ATOMS.map(function (el) {
+        return '<button type="button" data-l9-act="mol-add" data-l9-el="' + el + '" ' + (m.ok ? 'disabled' : '') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-extrabold text-cyan-200 transition active:scale-95 disabled:opacity-50">+ ' + el + '</button>';
+      }).join('');
+      const builtChips = L9_ATOMS.filter(function (el) { return (m.built[el] || 0) > 0; }).map(function (el) {
+        return '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0d1320] border border-slate-700 text-[11px] font-bold text-white">' + el + ' × ' + m.built[el] +
+          (m.ok ? '' : '<button type="button" data-l9-act="mol-del" data-l9-el="' + el + '" class="ml-1 text-rose-300" aria-label="' + l9Esc(S('Retirer', 'Remove')) + '">−</button>') + '</span>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (m.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Fabrique cette molécule', 'Build this molecule')) + '</p>' +
+        '<p class="text-center text-3xl font-black text-cyan-200">' + l9Esc(m.target.f) + '</p>' +
+        '<p class="text-center text-[12px] text-slate-300">' + l9Esc(S(m.target.fr, m.target.en)) + '</p>' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 min-h-[44px] flex flex-wrap items-center justify-center gap-1.5">' + (builtChips || '<span class="text-[11px] text-slate-500">' + l9Esc(S('Ajoute des atomes ci-dessous.', 'Add atoms below.')) + '</span>') + '</div>' +
+        '<div class="grid grid-cols-5 gap-1.5">' + addBtns + '</div>' +
+        (m.msg ? '<p class="text-center text-[11px] font-bold ' + (m.ok ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(m.msg) + '</p>' : '') +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l9-act="mol-reset" ' + (m.ok ? 'disabled' : '') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95 disabled:opacity-40">' + l9Esc(S('Effacer', 'Clear')) + '</button>' +
+        (m.ok
+          ? '<button type="button" data-l9-act="next-round" class="py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Suivant', 'Next')) + '</button>'
+          : '<button type="button" data-l9-act="mol-check" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">' + l9Esc(S('Vérifier', 'Check')) + '</button>') +
+        '</div></div>';
+    }
+    /* ---------- Tri express ---------- */
+    function l9TriNew() {
+      const pair = l9Pick(L9_TRIS);
+      return { pair: pair, item: l9Pick(pair.items), deadline: performance.now() + 60000, msg: '', msgOk: false };
+    }
+    function l9TriStartTimer() {
+      if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
+      L9.timer = setInterval(l9TriTick, 200);
+    }
+    function l9TriTick() {
+      if (!L9.open || L9.game !== 'tri' || L9.ended || L9.view !== 'tri') { l9StopTimer(); return; }
+      const t = L9.tri;
+      if (!t) return;
+      const left = Math.max(0, t.deadline - performance.now());
+      const el = document.getElementById('l9-tri-time');
+      if (el) el.textContent = Math.ceil(left / 1000) + ' s';
+      const bar = document.getElementById('l9-tri-bar');
+      if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
+      if (left <= 0) l9Finish();
+    }
+    function l9TriAnswer(val) {
+      const t = L9.tri;
+      if (!t || L9.ended) return;
+      const item = t.item;
+      if (val === item.c) { L9.score++; t.msg = S('Bien !', 'Right!'); t.msgOk = true; }
+      else {
+        L9.errors++;
+        const cat = item.c === 0 ? S(t.pair.fr[0], t.pair.en[0]) : S(t.pair.fr[1], t.pair.en[1]);
+        t.msg = S('Raté : {i} → {c}.', 'Wrong: {i} → {c}.').replace('{i}', S(item.fr, item.en)).replace('{c}', cat);
+        t.msgOk = false;
+      }
+      let next = l9Pick(t.pair.items), guard = 0;
+      while (next === item && guard < 12) { next = l9Pick(t.pair.items); guard++; }
+      t.item = next;
+      l9Render();
+    }
+    function l9RenderTri() {
+      const g = L9, t = g.tri, gm = l9Mini('tri');
+      if (!t) return l9Header(gm, '');
+      const left = Math.max(0, t.deadline - performance.now());
+      const head = l9Header(gm, '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-tri-time">' + Math.ceil(left / 1000) + '</b> s</span>');
+      const cats = [S(t.pair.fr[0], t.pair.en[0]), S(t.pair.fr[1], t.pair.en[1])];
+      const btns = cats.map(function (label, idx) {
+        return '<button type="button" data-l9-act="tri-ans" data-l9-val="' + idx + '" class="py-5 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
+          (idx === 0 ? 'bg-cyan-950/40 border-cyan-700/50 text-cyan-200 hover:border-cyan-500' : 'bg-fuchsia-950/40 border-fuchsia-700/50 text-fuchsia-200 hover:border-fuchsia-500') + '">' + l9Esc(label) + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Triés', 'Sorted')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l9-tri-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:' + Math.max(0, Math.min(100, left / 600)) + '%"></div></div>' +
+        '<p class="text-center text-[15px] font-extrabold text-white py-2">' + l9Esc(S(t.item.fr, t.item.en)) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2">' + btns + '</div>' +
+        (t.msg ? '<p class="text-center text-[11px] font-bold ' + (t.msgOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(t.msg) + '</p>' : '') +
+        '</div>';
+    }
+    /* ---------- Balance à équilibrer ---------- */
+    const L9_WEIGHTS = [1, 2, 4, 8, 16, 32];
+    function l9BalNew() { return { target: l9Rnd(5, 60), picked: [], solved: false }; }
+    function l9BalSum(b) { return b.picked.reduce(function (s, w) { return s + w; }, 0); }
+    function l9BalToggle(w) {
+      const b = L9.bal;
+      if (!b || b.solved || L9.ended || L9_WEIGHTS.indexOf(w) < 0) return;
+      const i = b.picked.indexOf(w);
+      if (i >= 0) b.picked.splice(i, 1); else b.picked.push(w);
+      if (l9BalSum(b) === b.target) {
+        b.solved = true; L9.score++;
+        L9.msg = S('Équilibre atteint !', 'Balanced!'); L9.msgOk = true;
+      } else {
+        L9.msg = ''; L9.msgOk = false;
+      }
+      l9Render();
+    }
+    function l9RenderBalance() {
+      const g = L9, b = g.bal, gm = l9Mini('balance');
+      const head = l9Header(gm, l9Progress());
+      if (!b) return head;
+      const sum = l9BalSum(b);
+      const wBtns = L9_WEIGHTS.map(function (w) {
+        const on = b.picked.indexOf(w) >= 0;
+        return '<button type="button" data-l9-act="bal-w" data-l9-w="' + w + '" ' + (b.solved ? 'disabled' : '') + ' class="py-3 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
+          (on ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500') + ' disabled:opacity-60">' + w + ' kg</button>';
+      }).join('');
+      const heavy = sum > b.target;
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-700 p-3 text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Objet', 'Object')) + '</p><p class="text-2xl font-black text-white mt-1">' + b.target + ' kg</p></div>' +
+        '<div class="rounded-2xl bg-[#0d1320] border ' + (b.solved ? 'border-emerald-600/60' : heavy ? 'border-rose-600/60' : 'border-slate-700') + ' p-3 text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Poids posés', 'Weights')) + '</p><p class="text-2xl font-black ' + (b.solved ? 'text-emerald-200' : heavy ? 'text-rose-300' : 'text-cyan-200') + ' mt-1">' + sum + ' kg</p></div>' +
+        '</div>' +
+        '<p class="text-center text-[11.5px] text-slate-300">' + (b.picked.length ? b.picked.slice().sort(function (a, c) { return c - a; }).join(' + ') + ' = ' + sum + ' kg' : l9Esc(S('Choisis des poids pour atteindre la masse de l’objet.', 'Pick weights to match the mass of the object.'))) + '</p>' +
+        '<div class="grid grid-cols-3 gap-2">' + wBtns + '</div>' +
+        (heavy && !b.solved ? '<p class="text-center text-[11px] font-bold text-rose-300">' + l9Esc(S('Trop lourd ! Retire un poids.', 'Too heavy! Remove a weight.')) + '</p>' : '') +
+        (g.msg ? '<p class="text-center text-[11px] font-bold text-emerald-300">' + l9Esc(g.msg) + '</p>' : '') +
+        (b.solved ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Objet suivant', 'Next object')) + '</button>' : '') +
+        '</div>';
+    }
+    /* ---------- Code secret (mastermind) ---------- */
+    function l9CodeNew() {
+      return { secret: l9Shuffle(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']).slice(0, 4).join(''), tries: [], input: '', msg: '', solved: false, failed: false };
+    }
+    function l9CodeClue(guess, secret) {
+      let good = 0, bad = 0;
+      for (let i = 0; i < 4; i++) {
+        if (guess[i] === secret[i]) good++;
+        else if (secret.indexOf(guess[i]) >= 0) bad++;
+      }
+      return { good: good, bad: bad };
+    }
+    function l9CodeGo() {
+      const c = L9.code;
+      if (!c || c.solved || c.failed || L9.ended) return;
+      const inp = document.getElementById('l9-code-input');
+      const raw = inp ? String(inp.value || '').trim() : (c.input || '');
+      if (!/^\d{4}$/.test(raw)) { c.msg = S('Entre 4 chiffres.', 'Enter 4 digits.'); c.input = raw; l9Render(); return; }
+      if (raw.split('').filter(function (d, i, a) { return a.indexOf(d) === i; }).length !== 4) { c.msg = S('Les 4 chiffres doivent être différents.', 'The 4 digits must be different.'); c.input = raw; l9Render(); return; }
+      const clue = l9CodeClue(raw, c.secret);
+      c.tries.push({ g: raw, good: clue.good, bad: clue.bad });
+      c.input = ''; c.msg = '';
+      if (raw === c.secret) { c.solved = true; L9.score++; }
+      else if (c.tries.length >= 6) { c.failed = true; }
+      l9Render();
+    }
+    function l9RenderCode() {
+      const g = L9, c = g.code, gm = l9Mini('code');
+      const head = l9Header(gm, l9Progress());
+      if (!c) return head;
+      const rows = c.tries.map(function (t) {
+        const digits = t.g.split('').map(function (d, i) {
+          let cls = 'bg-slate-800 border-slate-700 text-slate-300';
+          if (d === c.secret[i]) cls = 'bg-emerald-950/60 border-emerald-600/70 text-emerald-200';
+          else if (c.secret.indexOf(d) >= 0) cls = 'bg-amber-950/60 border-amber-600/70 text-amber-200';
+          return '<span class="w-7 h-8 rounded-lg border flex items-center justify-center text-sm font-black ' + cls + '">' + d + '</span>';
+        }).join('');
+        return '<div class="flex items-center justify-between gap-2"><div class="flex gap-1">' + digits + '</div>' +
+          '<span class="text-[10px] font-bold text-slate-300">' + l9Esc(l9Fmt(S('{g} bien placé(s) · {b} mal placé(s)', '{g} right place · {b} wrong place'), { g: t.good, b: t.bad })) + '</span></div>';
+      }).join('');
+      const over = c.solved || c.failed;
+      const status = c.solved ? S('Code trouvé !', 'Code found!') : c.failed ? l9Fmt(S('Perdu ! Le code était {s}.', 'Lost! The code was {s}.'), { s: c.secret }) : '';
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (c.solved ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l9Esc(S('Trouve le code à 4 chiffres différents. Vert = bien placé, jaune = mal placé.', 'Find the 4-digit code with different digits. Green = right place, amber = wrong place.')) + '</p>' +
+        '<p class="text-[10.5px] text-slate-400">' + l9Esc(S('Essais restants', 'Attempts left')) + ' : <b class="text-slate-100">' + Math.max(0, 6 - c.tries.length) + '</b></p>' +
+        (rows ? '<div class="flex flex-col gap-2">' + rows + '</div>' : '') +
+        (c.msg ? '<p class="text-center text-[11px] font-bold text-amber-300">' + l9Esc(c.msg) + '</p>' : '') +
+        (status ? '<p class="text-center text-[13px] font-extrabold ' + (c.solved ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(status) + '</p>' : '') +
+        (over
+          ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Code suivant', 'Next code')) + '</button>'
+          : '<div class="flex gap-1.5"><input id="l9-code-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" value="' + l9Esc(c.input || '') + '" placeholder="1234" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#0d1320] border border-slate-700 text-base font-black tracking-widest text-white outline-none focus:border-fuchsia-500/60" /><button type="button" data-l9-act="code-go" class="px-4 py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">' + l9Esc(S('Valider', 'Check')) + '</button></div>') +
+        '</div>';
+    }
+    /* ---------- Mot mystère (pendu court) ---------- */
+    function l9HangNew() {
+      const p = l9Pick(currentLang === 'en' ? L9_HANG_EN : L9_HANG_FR);
+      return { word: p.w, hint: p.h, found: {}, wrong: {}, lives: 6, ok: false, over: false, msg: '' };
+    }
+    function l9HangLetter(ch) {
+      const h = L9.hang;
+      if (!h || h.ok || h.over || L9.ended) return;
+      if (h.found[ch] || h.wrong[ch]) return;
+      if (h.word.indexOf(ch) >= 0) {
+        h.found[ch] = 1;
+        let all = true;
+        for (let i = 0; i < h.word.length; i++) if (!h.found[h.word[i]]) all = false;
+        if (all) { h.ok = true; L9.score++; h.msg = S('Mot trouvé !', 'Word found!'); }
+        else h.msg = '';
+      } else {
+        h.wrong[ch] = 1;
+        h.lives--;
+        if (h.lives <= 0) { h.lives = 0; h.over = true; h.msg = l9Fmt(S('Perdu ! Le mot était {w}.', 'Lost! The word was {w}.'), { w: h.word }); }
+        else h.msg = l9Fmt(S('Pas de {c} dans ce mot.', 'No {c} in this word.'), { c: ch });
+      }
+      l9Render();
+    }
+    function l9RenderHang() {
+      const g = L9, h = g.hang, gm = l9Mini('hang');
+      const head = l9Header(gm, l9Progress());
+      if (!h) return head;
+      const reveal = h.ok || h.over;
+      const wordHtml = h.word.split('').map(function (ch) {
+        const show = reveal || h.found[ch];
+        return '<span class="inline-block w-7 text-center text-lg font-black ' + (show ? 'text-cyan-200' : 'text-slate-600') + '">' + (show ? ch : '_') + '</span>';
+      }).join('');
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function (ch) {
+        const hit = !!h.found[ch], miss = !!h.wrong[ch];
+        const cls = hit ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200' : miss ? 'bg-rose-950/50 border-rose-800/60 text-rose-300' : 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-slate-500';
+        return '<button type="button" data-l9-act="hang-letter" data-l9-ch="' + ch + '" ' + ((hit || miss || reveal) ? 'disabled' : '') + ' class="py-2 rounded-lg border text-[11px] font-extrabold transition active:scale-95 disabled:opacity-60 ' + cls + '">' + ch + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (h.ok ? 'border-emerald-700/50' : h.over ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Indice', 'Hint')) + ' : <span class="text-slate-200 font-bold">' + l9Esc(h.hint) + '</span></span><span class="text-rose-300 tracking-widest">' + '❤'.repeat(h.lives) + '♡'.repeat(6 - h.lives) + '</span></div>' +
+        '<p class="text-center tracking-wider py-1">' + wordHtml + '</p>' +
+        (h.msg ? '<p class="text-center text-[11px] font-bold ' + (h.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(h.msg) + '</p>' : '') +
+        '<div class="grid grid-cols-7 gap-1">' + letters + '</div>' +
+        (reveal ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Mot suivant', 'Next word')) + '</button>' : '') +
+        '</div>';
+    }
+    /* ---------- Chaîne alimentaire ---------- */
+    function l9ChainNew() {
+      const pool = currentLang === 'en' ? L9_CHAINS_EN : L9_CHAINS_FR;
+      const chain = l9Pick(pool);
+      const items = l9Shuffle(chain.map(function (name, i) { return { name: name, rank: i }; }));
+      return { chain: chain, items: items, order: [], ok: false, failed: false, msg: '' };
+    }
+    function l9ChainPick(idx) {
+      const c = L9.chain;
+      if (!c || c.ok || c.failed || L9.ended) return;
+      if (idx < 0 || idx >= c.items.length || c.order.indexOf(idx) >= 0) return;
+      c.order.push(idx); c.msg = '';
+      l9Render();
+    }
+    function l9ChainUndo() {
+      const c = L9.chain;
+      if (!c || c.ok || c.failed) return;
+      c.order.pop(); c.msg = '';
+      l9Render();
+    }
+    function l9ChainCheck() {
+      const c = L9.chain;
+      if (!c || c.ok || c.failed || L9.ended) return;
+      if (c.order.length !== c.items.length) return;
+      let ok = true;
+      for (let i = 0; i < c.order.length; i++) if (c.items[c.order[i]].rank !== i) ok = false;
+      if (ok) { c.ok = true; L9.score++; c.msg = S('Chaîne correcte !', 'Correct chain!'); }
+      else { c.failed = true; L9.errors++; c.msg = S('Ordre incorrect. Bonne chaîne : ', 'Wrong order. Correct chain: ') + c.chain.join(' → '); }
+      l9Render();
+    }
+    function l9RenderChain() {
+      const g = L9, c = g.chain, gm = l9Mini('chain');
+      const head = l9Header(gm, l9Progress());
+      if (!c) return head;
+      const over = c.ok || c.failed;
+      const placed = c.order.map(function (idx, pos) {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] font-bold text-white"><span class="text-slate-500">' + (pos + 1) + '.</span> ' + l9Esc(c.items[idx].name) + '</span>';
+      }).join('<span class="text-slate-600">→</span>');
+      const avail = c.items.map(function (it, idx) {
+        const used = c.order.indexOf(idx) >= 0;
+        return '<button type="button" data-l9-act="chain-pick" data-l9-idx="' + idx + '" ' + (used || over ? 'disabled' : '') + ' class="py-2.5 px-2 rounded-xl border text-[11.5px] font-bold transition active:scale-95 ' +
+          (used ? 'bg-slate-900/50 border-slate-800 text-slate-600' : 'bg-slate-800 border-slate-700 text-cyan-100 hover:border-slate-500') + ' disabled:opacity-70">' + l9Esc(it.name) + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (c.ok ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l9Esc(S('Touche les êtres vivants du producteur au dernier mangeur.', 'Tap the living things from the producer to the top eater.')) + '</p>' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 min-h-[44px] flex flex-wrap items-center justify-center gap-1.5">' + (placed || '<span class="text-[11px] text-slate-500">' + l9Esc(S('Choisis le premier maillon.', 'Pick the first link.')) + '</span>') + '</div>' +
+        '<div class="grid grid-cols-2 gap-2">' + avail + '</div>' +
+        (c.msg ? '<p class="text-center text-[11px] font-bold ' + (c.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(c.msg) + '</p>' : '') +
+        (over
+          ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Chaîne suivante', 'Next chain')) + '</button>'
+          : '<div class="grid grid-cols-2 gap-2"><button type="button" data-l9-act="chain-undo" ' + (c.order.length ? '' : 'disabled') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95 disabled:opacity-40">' + l9Esc(S('Effacer le dernier', 'Undo last')) + '</button>' +
+            '<button type="button" data-l9-act="chain-check" ' + (c.order.length === c.items.length ? '' : 'disabled') + ' class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95 disabled:opacity-40">' + l9Esc(S('Valider', 'Check')) + '</button></div>') +
+        '</div>';
+    }
+    /* ---------- Défi construction ---------- */
+    let l9IdSeq = 1;
+    function l9BldNew() {
+      for (let tries = 0; tries < 400; tries++) {
+        const nums = [l9Rnd(2, 9), l9Rnd(2, 9), l9Rnd(2, 9), l9Rnd(2, 9)];
+        let vals = nums.slice();
+        let ok = true;
+        for (let k = 0; k < 3; k++) {
+          const i = l9Rnd(0, vals.length - 1);
+          let j = l9Rnd(0, vals.length - 2);
+          if (j >= i) j++;
+          const a = vals[i], b = vals[j];
+          const op = l9Pick(['+', '−', '×']);
+          const v = op === '+' ? a + b : op === '−' ? a - b : a * b;
+          if (v <= 0) { ok = false; break; }
+          vals = vals.filter(function (_, idx) { return idx !== i && idx !== j; });
+          vals.push(v);
+        }
+        if (!ok) continue;
+        const target = vals[0];
+        if (target >= 10 && target <= 150 && nums.indexOf(target) < 0) {
+          return { target: target, numbers: nums.map(function (v) { return { id: l9IdSeq++, val: v }; }), selected: null, op: null, history: [], solved: false, failed: false };
+        }
+      }
+      return { target: 24, numbers: [2, 3, 4, 5].map(function (v) { return { id: l9IdSeq++, val: v }; }), selected: null, op: null, history: [], solved: false, failed: false };
+    }
+    function l9BldSetOp(op) {
+      const b = L9.bld;
+      if (!b || b.solved || b.failed || L9.ended) return;
+      if (b.selected == null) { b.msg = S('Choisis d’abord un nombre.', 'Pick a number first.'); l9Render(); return; }
+      b.op = op; b.msg = '';
+      l9Render();
+    }
+    function l9BldTile(id) {
+      const b = L9.bld;
+      if (!b || b.solved || b.failed || L9.ended) return;
+      if (b.selected == null) { b.selected = id; b.msg = ''; l9Render(); return; }
+      if (b.op == null) { b.selected = b.selected === id ? null : id; l9Render(); return; }
+      if (b.selected === id) { b.selected = null; l9Render(); return; }
+      const a = b.numbers.filter(function (n) { return n.id === b.selected; })[0];
+      const c = b.numbers.filter(function (n) { return n.id === id; })[0];
+      if (!a || !c) { b.selected = null; b.op = null; l9Render(); return; }
+      const op = b.op;
+      let val = null;
+      if (op === '+') val = a.val + c.val;
+      else if (op === '−') val = a.val - c.val;
+      else if (op === '×') val = a.val * c.val;
+      else if (op === '÷') {
+        if (c.val === 0 || a.val % c.val !== 0) { b.msg = S('Division impossible (pas un entier).', 'Division not possible (not a whole number).'); b.selected = null; b.op = null; l9Render(); return; }
+        val = a.val / c.val;
+      }
+      if (val == null || val <= 0 || !Number.isInteger(val)) { b.msg = S('Résultat positif uniquement.', 'Positive result only.'); b.selected = null; b.op = null; l9Render(); return; }
+      const keep = b.numbers.filter(function (n) { return n.id !== a.id && n.id !== c.id; });
+      keep.push({ id: l9IdSeq++, val: val });
+      b.numbers = keep;
+      b.history.push(a.val + ' ' + op + ' ' + c.val + ' = ' + val);
+      b.selected = null; b.op = null; b.msg = '';
+      if (val === b.target || keep.some(function (n) { return n.val === b.target; })) {
+        b.solved = true; L9.score++; b.msg = S('Cible atteinte !', 'Target reached!');
+      } else if (keep.length === 1) {
+        b.failed = true; b.msg = S('Cible non atteinte cette fois.', 'Target not reached this time.');
+      }
+      l9Render();
+    }
+    function l9RenderBuild() {
+      const g = L9, b = g.bld, gm = l9Mini('build');
+      const head = l9Header(gm, l9Progress());
+      if (!b) return head;
+      const over = b.solved || b.failed;
+      const tiles = b.numbers.map(function (n) {
+        const sel = b.selected === n.id;
+        return '<button type="button" data-l9-act="bld-tile" data-l9-id="' + n.id + '" ' + (over ? 'disabled' : '') + ' class="py-3.5 rounded-2xl border text-xl font-black transition active:scale-95 disabled:opacity-60 ' +
+          (sel ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500') + '">' + n.val + '</button>';
+      }).join('');
+      const ops = ['+', '−', '×', '÷'].map(function (o) {
+        return '<button type="button" data-l9-act="bld-op" data-l9-op="' + l9Esc(o) + '" ' + (over ? 'disabled' : '') + ' class="py-3 rounded-2xl border text-lg font-black transition active:scale-95 disabled:opacity-50 ' +
+          (b.op === o ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-500') + '">' + o + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Cible', 'Target')) + '</span><span class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-xl font-black">' + b.target + '</span></div>' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('Combine les 4 nombres avec +, −, ×, ÷ pour atteindre la cible.', 'Combine the 4 numbers with +, −, ×, ÷ to reach the target.')) + '</p>' +
+        '<div class="grid grid-cols-4 gap-2">' + tiles + '</div>' +
+        '<div class="grid grid-cols-4 gap-2">' + ops + '</div>' +
+        (b.history.length ? '<p class="text-center text-[10.5px] text-slate-500 leading-snug">' + l9Esc(b.history.join(' · ')) + '</p>' : '') +
+        (b.msg ? '<p class="text-center text-[11px] font-bold ' + (b.solved ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(b.msg) + '</p>' : '') +
+        (over
+          ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Tirage suivant', 'Next draw')) + '</button>'
+          : '<button type="button" data-l9-act="skip-round" class="w-full py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">' + l9Esc(S('Passer ce tirage', 'Skip this draw')) + '</button>') +
+        '</div>';
+    }
+    /* ---------- Memory des formules ---------- */
+    function l9MemNew() {
+      const pairs = l9Shuffle(L9_FORMULAS).slice(0, 6);
+      const cards = [];
+      pairs.forEach(function (p, i) {
+        cards.push({ key: i, kind: 'f', text: p.f });
+        cards.push({ key: i, kind: 'n', text: S(p.fr, p.en) });
+      });
+      return { cards: l9Shuffle(cards), flipped: [], matched: [], moves: 0, lock: false };
+    }
+    function l9MemFlip(idx) {
+      const m = L9.mem;
+      if (!m || m.lock || L9.ended) return;
+      if (!(idx >= 0) || idx >= m.cards.length) return;
+      if (m.matched.indexOf(idx) >= 0 || m.flipped.indexOf(idx) >= 0) return;
+      m.flipped.push(idx);
+      if (m.flipped.length === 2) {
+        m.moves++;
+        const a = m.flipped[0], b = m.flipped[1];
+        if (m.cards[a].key === m.cards[b].key) {
+          m.matched.push(a, b);
+          m.flipped = [];
+          if (m.matched.length === m.cards.length) { L9.score = m.moves; l9Finish(); return; }
+          l9Render();
+        } else {
+          m.lock = true;
+          l9Render();
+          L9.pending = setTimeout(function () {
+            L9.pending = null;
+            if (!L9.open || L9.game !== 'memory' || L9.view !== 'memory' || L9.ended) return;
+            m.flipped = []; m.lock = false;
+            l9Render();
+          }, 800);
+        }
+      } else l9Render();
+    }
+    function l9RenderMemory() {
+      const g = L9, m = g.mem, gm = l9Mini('memory');
+      const head = l9Header(gm, '<span class="text-[11px] font-bold text-slate-300">' + l9Esc(S('Coups', 'Moves')) + ' : <b>' + (m ? m.moves : 0) + '</b></span>');
+      if (!m) return head;
+      const cards = m.cards.map(function (c, idx) {
+        const matched = m.matched.indexOf(idx) >= 0;
+        const flipped = m.flipped.indexOf(idx) >= 0;
+        const show = matched || flipped;
+        const cls = matched ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-100' : flipped ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-white' : 'bg-[#0d1320] border-slate-700 text-slate-500 hover:border-slate-500';
+        const txt = show ? (c.kind === 'f' ? '<span class="text-[12px] font-black leading-tight">' + l9Esc(c.text) + '</span>' : '<span class="text-[10.5px] font-bold leading-tight">' + l9Esc(c.text) + '</span>') : '<span class="text-lg">?</span>';
+        return '<button type="button" data-l9-act="mem" data-l9-idx="' + idx + '" ' + (matched || m.lock ? 'disabled' : '') + ' class="min-h-[64px] p-2 rounded-2xl border flex items-center justify-center text-center transition active:scale-95 ' + cls + '">' + txt + '</button>';
+      }).join('');
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('Retourne deux cartes : une formule et son nom.', 'Flip two cards: a formula and its name.')) + '</p>' +
+        '<div class="grid grid-cols-3 gap-2">' + cards + '</div></div>';
+    }
+    /* ---------- Planète en orbite ---------- */
+    function l9OrbitNew() {
+      const rs = [2, 4, 5, 7, 9];
+      const r = rs[Math.min(L9.round || 0, rs.length - 1)];
+      return { r: r, speed: 5, vNeed: 10 / Math.sqrt(r), launched: false, ok: false, failed: false, msg: '' };
+    }
+    function l9SpeedStr(v) { return currentLang === 'en' ? v.toFixed(1) : v.toFixed(1).replace('.', ','); }
+    function l9OrbitSet(delta) {
+      const o = L9.orbit;
+      if (!o || o.ok || L9.ended || !isFinite(delta)) return;
+      o.speed = Math.max(1, Math.min(12, Math.round((o.speed + delta) * 2) / 2));
+      o.launched = false; o.failed = false; o.msg = '';
+      l9Render();
+    }
+    function l9OrbitLaunch() {
+      const o = L9.orbit;
+      if (!o || o.ok || L9.ended) return;
+      const diff = Math.abs(o.speed - o.vNeed);
+      o.launched = true;
+      if (diff <= 0.6) {
+        o.ok = true; o.failed = false; L9.score++;
+        o.msg = S('Orbite stable ! La planète tourne autour de l’étoile.', 'Stable orbit! The planet circles the star.');
+      } else if (o.speed < o.vNeed) {
+        o.failed = true;
+        o.msg = S('Trop lent : la planète tombe vers l’étoile.', 'Too slow: the planet falls toward the star.');
+      } else {
+        o.failed = true;
+        o.msg = S('Trop rapide : la planète s’échappe.', 'Too fast: the planet escapes.');
+      }
+      l9Render();
+    }
+    function l9RenderOrbit() {
+      const g = L9, o = g.orbit, gm = l9Mini('orbit');
+      const head = l9Header(gm, l9Progress());
+      if (!o) return head;
+      const dur = Math.max(1.5, 14 / Math.max(0.5, o.speed));
+      const topPct = 50 - o.r * 4;
+      const ring = '<div class="relative h-36 rounded-2xl bg-[#0d1320] border border-slate-800 overflow-hidden">' +
+        '<div class="absolute left-1/2 top-1/2 text-2xl" style="transform:translate(-50%,-50%)">☀️</div>' +
+        (o.ok
+          ? '<div class="absolute inset-0" style="animation:l9orbit ' + dur.toFixed(2) + 's linear infinite"><div class="absolute w-3 h-3 rounded-full bg-cyan-400" style="left:50%;top:' + topPct + '%;transform:translate(-50%,-50%);box-shadow:0 0 8px #22d3ee"></div></div>'
+          : '<div class="absolute w-3 h-3 rounded-full bg-cyan-400" style="left:50%;top:' + topPct + '%;transform:translate(-50%,-50%)"></div>') +
+        '</div>';
+      return head +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (o.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l9Esc(l9Fmt(S('Mission : place la planète à distance {r} et règle la vitesse pour une orbite stable.', 'Mission: place the planet at distance {r} and set the speed for a stable orbit.'), { r: o.r })) + '</p>' +
+        ring +
+        '<div class="flex items-center justify-between gap-2">' +
+        '<button type="button" data-l9-act="orb-spd" data-l9-dir="-0.5" ' + (o.ok ? 'disabled' : '') + ' class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-base font-extrabold text-slate-200 transition active:scale-95 disabled:opacity-40">−</button>' +
+        '<div class="text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Vitesse', 'Speed')) + '</p><p class="text-xl font-black text-cyan-200">' + l9Esc(l9SpeedStr(o.speed)) + '</p></div>' +
+        '<button type="button" data-l9-act="orb-spd" data-l9-dir="0.5" ' + (o.ok ? 'disabled' : '') + ' class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-base font-extrabold text-slate-200 transition active:scale-95 disabled:opacity-40">+</button>' +
+        '</div>' +
+        (o.msg ? '<p class="text-center text-[11px] font-bold ' + (o.ok ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(o.msg) + '</p>' : '') +
+        (o.ok
+          ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Mission suivante', 'Next mission')) + '</button>'
+          : '<button type="button" data-l9-act="orb-go" class="w-full py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l9Esc(S('Lancer la planète', 'Launch the planet')) + '</button>') +
+        '</div>';
+    }
+    function l9Render() {
+      const body = document.getElementById('v4-sheet-body');
+      if (!body) { L9.open = false; L9.ended = false; L9.q = null; l9StopTimer(); return; }
+      if (!L9.open) { L9.open = true; L9.view = 'hub'; }
+      if (L9.view === 'hub') { body.innerHTML = l9RenderHub(); return; }
+      if (L9.ended) { body.innerHTML = l9RenderEnd(); return; }
+      if (L9.view === 'combien') body.innerHTML = l9RenderCombien();
+      else if (L9.view === 'reflex') body.innerHTML = l9RenderReflex();
+      else if (L9.view === 'circuit') body.innerHTML = l9RenderCircuit();
+      else if (L9.view === 'molecule') body.innerHTML = l9RenderMolecule();
+      else if (L9.view === 'tri') body.innerHTML = l9RenderTri();
+      else if (L9.view === 'balance') body.innerHTML = l9RenderBalance();
+      else if (L9.view === 'code') body.innerHTML = l9RenderCode();
+      else if (L9.view === 'hang') body.innerHTML = l9RenderHang();
+      else if (L9.view === 'chain') body.innerHTML = l9RenderChain();
+      else if (L9.view === 'build') body.innerHTML = l9RenderBuild();
+      else if (L9.view === 'memory') body.innerHTML = l9RenderMemory();
+      else if (L9.view === 'orbit') body.innerHTML = l9RenderOrbit();
+    }
+    function l9Handle(a, el) {
+      if (a === 'open') { l9Open(); return; }
+      if (!L9.open) return;
+      if (a === 'start') { l9Start(el.getAttribute('data-l9-id')); return; }
+      if (a === 'hub') { l9GoHub(); return; }
+      if (a === 'replay') { l9Start(L9.game); return; }
+      if (a === 'next-round' || a === 'skip-round') { l9NextRound(); return; }
+      const v = el.getAttribute('data-l9-val');
+      const idx = Number(el.getAttribute('data-l9-idx'));
+      if (a === 'combien-opt') { l9CombienAnswer(idx); return; }
+      if (a === 'reflex-ans') { l9ReflexAnswer(Number(v)); return; }
+      if (a === 'cir-sw') { l9CircuitToggle(el.getAttribute('data-l9-name') || ''); return; }
+      if (a === 'mol-add') { l9MolAdd(el.getAttribute('data-l9-el') || '', 1); return; }
+      if (a === 'mol-del') { l9MolAdd(el.getAttribute('data-l9-el') || '', -1); return; }
+      if (a === 'mol-reset') {
+        if (L9.mol && !L9.mol.ok) { const m = L9.mol; L9_ATOMS.forEach(function (elName) { m.built[elName] = 0; }); m.msg = ''; l9Render(); }
+        return;
+      }
+      if (a === 'mol-check') { l9MolCheck(); return; }
+      if (a === 'tri-ans') { l9TriAnswer(Number(v)); return; }
+      if (a === 'bal-w') { l9BalToggle(Number(el.getAttribute('data-l9-w'))); return; }
+      if (a === 'code-go') { l9CodeGo(); return; }
+      if (a === 'hang-letter') { l9HangLetter(el.getAttribute('data-l9-ch') || ''); return; }
+      if (a === 'chain-pick') { l9ChainPick(idx); return; }
+      if (a === 'chain-undo') { l9ChainUndo(); return; }
+      if (a === 'chain-check') { l9ChainCheck(); return; }
+      if (a === 'bld-tile') { l9BldTile(Number(el.getAttribute('data-l9-id'))); return; }
+      if (a === 'bld-op') { l9BldSetOp(el.getAttribute('data-l9-op') || ''); return; }
+      if (a === 'mem') { l9MemFlip(idx); return; }
+      if (a === 'orb-spd') { l9OrbitSet(Number(el.getAttribute('data-l9-dir'))); return; }
+      if (a === 'orb-go') { l9OrbitLaunch(); return; }
+    }
+    function lot9Init() {
+      if (window.__l9Init) return;
+      window.__l9Init = true;
+      if (!document.getElementById('l9-style')) {
+        const st = document.createElement('style');
+        st.id = 'l9-style';
+        st.textContent = '@keyframes l9orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
+        document.head.appendChild(st);
+      }
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-l9-act]') : null;
+        if (!el) return;
+        try { l9Handle(el.getAttribute('data-l9-act'), el); } catch (err) {}
+      });
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'l9-code-input' && L9.code) L9.code.input = e.target.value;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && e.target.id === 'l9-code-input' && e.key === 'Enter') { e.preventDefault(); l9CodeGo(); }
       });
     }
 
@@ -27973,6 +29014,8 @@
       if (typeof lot7Init === 'function') { try { lot7Init(); } catch (e) {} }
       // v2.42 : mini-jeux maths et variantes du compte est bon (lot 2).
       if (typeof lot8Init === 'function') { try { lot8Init(); } catch (e) {} }
+      // v2.43 : nouveaux mini-jeux originaux (lot 3).
+      if (typeof lot9Init === 'function') { try { lot9Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
