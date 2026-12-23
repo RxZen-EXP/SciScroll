@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="2bbd4b2bf3619e291bc2779f6ef236c17e35bd447ea4c66f9bddcccbe9708d0d">
+  <meta name="app-build" content="aca2a27b74520cf0db7d71f4cf980949c1ff14106a1de3cfcf3e6e2ad37672d5">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2183,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.43.0';
+    const APP_VERSION = '2.44.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.44.0', d: '2026-12-23', k: 'clLot10' },
       { v: '2.43.0', d: '2026-12-23', k: 'clLot9' },
       { v: '2.42.0', d: '2026-12-23', k: 'clLot8' },
       { v: '2.41.0', d: '2026-12-23', k: 'clLot7' },
@@ -3125,6 +3126,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot10: 'Lot 4 des idées : IA plus utile. Nouvel onglet IA+ dans Outils avec 8 outils (Quiz depuis un texte collé, Flashcard inversée, Explique-moi autrement, Plus simple / plus détaillé, Prof virtuel, Plan de révision sur 7 jours, Mode piège, Débat), un exemple hors-ligne dans chaque outil sans clé, et le choix du modèle IA par usage (modèle rapide pour les quiz, modèle plus réfléchi pour les fiches).',
         clLot9: 'Lot 3 des idées : 12 nouveaux mini-jeux locaux sans IA (Circuit à allumer, Molécule à construire, Combien de fois ?, Tri express, Balance à équilibrer, Code secret, Mot mystère, Réflexe, Chaîne alimentaire, Défi construction, Memory des formules, Planète en orbite), accessibles depuis le hub des mini-jeux.',
         clLot8: 'Lot 2 des idées (maths) : 12 mini-jeux locaux sans IA (Fractions, Pourcentages de tête, Puissances et racines, Nombres relatifs, Priorités opératoires, Suites logiques, Opération à trou, Équations éclair, Horloge et durées, Monnaie, Comparaison rapide, Grille des tables de 1 à 12) et 3 variantes du Compte est bon : cible au choix (libre ou par thème : premier, multiple de 7, carré), défi deux solutions, et duel à deux sur le même tirage.',
         clLot7: 'Lot 7 des idées : 12 mini-jeux sciences (Intrus, Association, Frise, Symboles, Plus grand ou plus petit, Bonne unité, Bon instrument, Ordre de grandeur, Vrai/Faux éclair, Quelle discipline ?, Memory des symboles, Surprise chimique) et un lobby multijoueur en ligne : code d’invitation à 6 caractères, duel sciences ou maths avec discipline, difficulté, temps par question et nombre de vies choisis par l’hôte.',
@@ -3322,6 +3324,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot10: 'Batch 4 of the ideas: more useful AI. New AI+ tab in Tools with 8 tools (Quiz from a pasted text, Reverse flashcard, Explain another way, Simpler / more detail, Virtual teacher, 7-day revision plan, Trap mode, Debate), an offline example in every tool without a key, and the choice of AI model per use (fast model for quizzes, deeper model for cards).',
         clLot9: 'Batch 3 of the ideas: 12 new offline mini-games with no AI (Light the circuit, Build a molecule, How many?, Speed sort, Balance the scale, Secret code, Mystery word, Reflex, Food chain, Build challenge, Formula memory, Orbiting planet), open from the mini-games hub.',
         clLot8: 'Batch 2 of the ideas (maths): 12 offline mini-games with no AI (Fractions, Mental percentages, Powers and roots, Negative numbers, Order of operations, Number sequences, Missing operator, Quick equations, Clock and durations, Money, Quick compare, Times table grid 1 to 12) and 3 variants of the Countdown game: chosen target (free or by theme: prime, multiple of 7, square), two-solutions challenge, and a two-player duel on the same draw.',
         clLot7: 'Batch 7 of the ideas: 12 science mini-games (Odd one out, Matching, Timeline, Symbols, Bigger or smaller, Right unit, Right instrument, Order of magnitude, True/False flash, Which subject?, Symbol memory, Chemical surprise) and an online multiplayer lobby: 6-character invitation code, science or maths duel with subject, difficulty, time per question and number of lives chosen by the host.',
@@ -7616,10 +7619,14 @@
       throw lastError || new Error(t('errConnection'));
     }
 
-    async function callGeminiAPI({ prompt, systemInstruction, responseSchema, temperature = 0.9, maxOutputTokens, timeoutMs, thinking }) {
+    async function callGeminiAPI({ prompt, systemInstruction, responseSchema, temperature = 0.9, maxOutputTokens, timeoutMs, thinking, usage }) {
       const provider = currentProvider();
       const apiKey = (state.apiKey || '').trim();
-      const model = (state.model || '').trim();
+      let model = (state.model || '').trim();
+      if (typeof l10UsageModelFor === 'function') {
+        const pickedModel = l10UsageModelFor(usage || 'cards');
+        if (pickedModel) model = pickedModel;
+      }
       if (!provider || !apiKey || !model) throw new Error('NO_API_KEY');
       if (provider.kind === 'gemini') {
         return callGeminiModel({ apiKey, model, prompt, systemInstruction, responseSchema, temperature, maxOutputTokens, timeoutMs, thinking });
@@ -12134,7 +12141,8 @@
           prompt,
           systemInstruction: 'Tu es un créateur de quiz scientifique exigeant. Produis exactement 1 vraie réponse et 3 fausses réponses plausibles, calibrées exactement sur la difficulté demandée. Chaque question, la bonne réponse et les 3 distracteurs doivent être vérifiables dans au moins deux sources fiables et concordantes ; aucun distracteur ne doit pouvoir être défendu comme vrai, et en cas de doute choisis un autre sujet. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. ' + langLine(),
           responseSchema: schema,
-          temperature: 0.9 + attempt * 0.05
+          temperature: 0.9 + attempt * 0.05,
+          usage: 'quiz'
         });
 
         const questionText = (data.question || '').trim();
@@ -14120,8 +14128,9 @@
       lab.anim = requestAnimationFrame(step);
     }
     function showTool(name) {
-      lab.tool = ['balance', 'lab', 'extra'].indexOf(name) >= 0 ? name : 'progress';
-      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab', extra: 'tool-extra' };
+      lab.tool = ['balance', 'lab', 'extra', 'ia'].indexOf(name) >= 0 ? name : 'progress';
+      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab', extra: 'tool-extra', ia: 'tool-l10' };
+      if (lab.tool === 'ia' && typeof l10RenderTools === 'function') { try { l10RenderTools(); } catch (e) {} }
       Object.keys(panes).forEach(key => {
         const pane = document.getElementById(panes[key]);
         if (!pane) return;
@@ -16642,6 +16651,7 @@
             '<div class="grid grid-cols-2 gap-1.5">' +
             '<button type="button" id="v4-keep-phrase" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold">' + sfxEscape(S('Garder la phrase', 'Keep the phrase')) + '</button>' +
             '<button type="button" id="v4-simpler" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-bold">' + sfxEscape(S('Plus simple', 'Simpler')) + '</button>' +
+            '<button type="button" id="v4-l10-level" class="col-span-2 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-amber-200">' + sfxEscape(S('IA : plus simple / plus détaillé', 'AI: simpler / more detail')) + '</button>' +
             '<button type="button" id="v4-translate" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-fuchsia-200">' + sfxEscape(S('Traduire', 'Translate')) + '</button>' +
             '<button type="button" id="v4-seealso" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-sky-200">' + sfxEscape(S('Voir aussi', 'See also')) + '</button>' +
             '<button type="button" id="v4-dictate-note" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-amber-200">' + sfxEscape(S('Dicter ma note', 'Dictate my note')) + '</button>' +
@@ -16692,6 +16702,8 @@
           if (keep) keep.addEventListener('click', () => { v4KeepPhrase(v4CurrentPhrase()); close(); });
           const simpler = document.getElementById('v4-simpler');
           if (simpler) simpler.addEventListener('click', () => v4ExplainSimpler(card));
+          const l10lv = document.getElementById('v4-l10-level');
+          if (l10lv) l10lv.addEventListener('click', () => { close(); if (typeof l10Open === 'function') l10Open('level'); });
           const tr = document.getElementById('v4-translate');
           if (tr) tr.addEventListener('click', () => v4TranslateCard(card));
           const also = document.getElementById('v4-seealso');
@@ -23033,6 +23045,745 @@
       });
     }
 
+    /* ===================== v2.44.0 : IA PLUS UTILE (lot 4) =====================
+       8 outils IA (texte collé, flashcard inversée, reformulation, niveau, prof virtuel,
+       plan 7 jours, mode piège, débat), exemple hors-ligne et modèle par usage. */
+    const L10_USAGE_KEY = 'sciscroll_ai_usage_models_v1';
+    const L10_PLAN_KEY = 'sciscroll_plan7_v1';
+    const L10 = {
+      tool: '', loading: false, error: '', text: '', qs: [], idx: 0, score: 0, answered: false, picked: -1,
+      msgs: [], result: '', levelMode: '', showDemo: false, trapDeck: [], trapIdx: 0, trapSel: [], trapChecked: false, trapScore: 0,
+      debate: null, debateText: '', debateFeedback: null, plan: null
+    };
+    const L10_TITLES = {
+      textquiz: { fr: 'Quiz depuis un texte', en: 'Quiz from a text' },
+      flip: { fr: 'Flashcard inversée', en: 'Reverse flashcard' },
+      rephrase: { fr: 'Explique-moi autrement', en: 'Explain another way' },
+      level: { fr: 'Plus simple / plus détaillé', en: 'Simpler / more detail' },
+      prof: { fr: 'Prof virtuel', en: 'Virtual teacher' },
+      plan: { fr: 'Plan de 7 jours', en: '7-day plan' },
+      trap: { fr: 'Mode piège', en: 'Trap mode' },
+      debate: { fr: 'Débat', en: 'Debate' }
+    };
+    function l10Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l10Shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function l10Lang() { return typeof langLine === 'function' ? langLine() : ('Écris dans cette langue : ' + langEnglishName() + '.'); }
+    function l10UsageModels() {
+      try { const raw = JSON.parse(localStorage.getItem(L10_USAGE_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; }
+    }
+    function l10UsageModelFor(usage) {
+      const m = l10UsageModels()[usage];
+      if (!m) return '';
+      const provider = currentProvider();
+      const list = provider ? (state.modelsByProvider[provider.id] || []) : [];
+      if (list.indexOf(m) < 0 && m !== state.model) return '';
+      return m;
+    }
+    function l10SetUsageModel(kind, val) {
+      const all = l10UsageModels();
+      if (val) all[kind] = val; else delete all[kind];
+      try { localStorage.setItem(L10_USAGE_KEY, JSON.stringify(all)); } catch (e) {}
+      showToast(S('Modèle enregistré pour ce type d’usage.', 'Model saved for this use.'));
+    }
+    function l10Ask(prompt, opts) {
+      if (!isConfigured()) return Promise.reject(new Error('NO_API_KEY'));
+      const o = opts || {};
+      return callGeminiAPI({
+        prompt: prompt, systemInstruction: o.system || '', responseSchema: o.schema || undefined,
+        temperature: o.temperature != null ? o.temperature : 0.5, usage: o.usage || 'cards'
+      });
+    }
+    function l10Err(err) {
+      if (err && err.message === 'NO_API_KEY') return S('Ajoute une clé API dans les réglages pour utiliser l’IA.', 'Add an API key in the settings to use the AI.');
+      if (err && err.code === 'NO_API_KEY') return S('Ajoute une clé API dans les réglages pour utiliser l’IA.', 'Add an API key in the settings to use the AI.');
+      return (typeof formatGeminiError === 'function') ? formatGeminiError(err) : String(err && err.message || err);
+    }
+    function l10KeyBox() {
+      return '<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3 flex flex-col gap-2">' +
+        '<p class="text-[11px] text-amber-100 leading-snug">' + l10Esc(S('Cet outil a besoin d’une clé API. Tu peux aussi voir un exemple hors-ligne.', 'This tool needs an API key. You can also view an offline example.')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l10="settings" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + l10Esc(S('Réglages IA', 'AI settings')) + '</button>' +
+        '<button type="button" data-l10="demo" class="py-2 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold">' + l10Esc(S('Exemple hors-ligne', 'Offline example')) + '</button>' +
+        '</div></div>';
+    }
+    function l10DemoData() {
+      return {
+        textquiz: {
+          fr: 'Quiz depuis un texte collé\n\nExtrait : « La photosynthèse produit du dioxygène à partir de dioxyde de carbone, d’eau et de lumière. »\n\nQuestion : Que produit la photosynthèse ?\n✓ Dioxygène — c’est le gaz rejeté par la plante.\n✗ Dioxyde de carbone — c’est un réactif consommé.\n✗ Azote — il n’intervient pas dans cette réaction.',
+          en: 'Quiz from a pasted text\n\nExtract: “Photosynthesis produces oxygen from carbon dioxide, water and light.”\n\nQuestion: What does photosynthesis produce?\n✓ Oxygen — it is the gas released by the plant.\n✗ Carbon dioxide — it is a reactant used up.\n✗ Nitrogen — it does not take part in this reaction.'
+        },
+        flip: {
+          fr: 'Flashcard inversée\n\nDéfinition : Force d’attraction entre deux objets qui ont une masse.\nRéponse : la gravitation.\nAutres choix : la magnétite · l’inertie · la friction.',
+          en: 'Reverse flashcard\n\nDefinition: Attractive force between two objects that have mass.\nAnswer: gravity.\nOther choices: magnetism · inertia · friction.'
+        },
+        rephrase: {
+          fr: 'Explique-moi autrement\n\nVersion simple : Un courant électrique, c’est comme de l’eau qui circule dans un tuyau. La tension est la pression qui pousse l’eau ; l’intensité est la quantité d’eau qui passe chaque seconde.',
+          en: 'Explain another way\n\nSimple version: An electric current is like water flowing in a pipe. Voltage is the pressure pushing the water; current is how much water passes each second.'
+        },
+        level: {
+          fr: 'Plus simple / plus détaillé\n\nPlus simple : La Lune tourne autour de la Terre et nous montre toujours la même face.\nPlus détaillé : La Lune est en rotation synchrone : sa période de rotation égale sa période de révolution autour de la Terre (environ 27,3 jours). C’est pourquoi nous voyons toujours la même face.',
+          en: 'Simpler / more detail\n\nSimpler: The Moon goes around the Earth and always shows us the same side.\nMore detail: The Moon is in synchronous rotation: its rotation period equals its orbital period around the Earth (about 27.3 days). That is why we always see the same side.'
+        },
+        prof: {
+          fr: 'Prof virtuel\n\nToi : Pourquoi le ciel est-il bleu ?\nProf : La lumière du Soleil contient toutes les couleurs. Les petites particules de l’air diffusent surtout le bleu dans toutes les directions : c’est la diffusion de Rayleigh.',
+          en: 'Virtual teacher\n\nYou: Why is the sky blue?\nTeacher: Sunlight contains all colours. Tiny air particles scatter blue light most in every direction: this is Rayleigh scattering.'
+        },
+        plan: {
+          fr: 'Plan de 7 jours\n\nJour 1 · 15 min : relire 3 fiches faibles et refaire le quiz.\nJour 2 · 15 min : 5 questions piège sur les erreurs.\nJour 3 · 20 min : Vrai/Faux et calcul mental.\nJour 4 · 15 min : revoir les cartes difficiles.\nJour 5 · 20 min : quiz mixte sciences et maths.\nJour 6 · 15 min : réviser les favoris.\nJour 7 · 20 min : bilan et nouvelles cartes.',
+          en: '7-day plan\n\nDay 1 · 15 min: reread 3 weak cards and redo the quiz.\nDay 2 · 15 min: 5 trap questions on mistakes.\nDay 3 · 20 min: true/false and mental maths.\nDay 4 · 15 min: review hard cards.\nDay 5 · 20 min: mixed science and maths quiz.\nDay 6 · 15 min: revise favourites.\nDay 7 · 20 min: review and new cards.'
+        },
+        trap: {
+          fr: 'Mode piège\n\nQuestion : Pourquoi la glace flotte-t-elle sur l’eau ?\n⚠ Faux : « Parce que le froid la rend plus lourde. » — le froid ne crée pas de masse.\n⚠ Faux : « Parce qu’elle contient de l’air. » — la glace compacte flotte aussi.\n⚠ Faux : « Parce que la glace est un métal léger. » — ce n’est pas un métal.\n✓ Vrai : la glace est moins dense que l’eau liquide : ses molécules s’organisent en réseau plus aéré.',
+          en: 'Trap mode\n\nQuestion: Why does ice float on water?\n⚠ False: “Because cold makes it heavier.” — cold does not add mass.\n⚠ False: “Because it contains air.” — compact ice floats too.\n⚠ False: “Because ice is a light metal.” — it is not a metal.\n✓ True: ice is less dense than liquid water: its molecules form a more open network.'
+        },
+        debate: {
+          fr: 'Débat\n\nArgument faux à réfuter : « Les vaccins sont inutiles puisque l’hygiène a déjà fait disparaître toutes les maladies. »\nRéfutation : l’hygiène a réduit certaines maladies, mais la rougeole, la polio ou la coqueluche restent graves et se propagent encore. Les vaccins protègent aussi les personnes fragiles.\nVerdict : solide.',
+          en: 'Debate\n\nWrong argument to refute: “Vaccines are useless because hygiene has already wiped out all diseases.”\nRebuttal: hygiene reduced some diseases, but measles, polio and whooping cough are still serious and still spread. Vaccines also protect vulnerable people.\nVerdict: solid.'
+        }
+      };
+    }
+    function l10DemoBox(kind) {
+      const d = l10DemoData()[kind];
+      if (!d) return '';
+      return '<div class="rounded-2xl bg-[#0d1320] border border-cyan-900/50 p-3">' +
+        '<p class="text-[9.5px] font-bold uppercase tracking-wider text-cyan-300">' + l10Esc(S('Exemple hors-ligne', 'Offline example')) + '</p>' +
+        '<p class="mt-1 text-[11.5px] text-slate-200 leading-relaxed whitespace-pre-line select-text">' + l10Esc(S(d.fr, d.en)) + '</p></div>';
+    }
+    function l10Head() {
+      const tt = L10_TITLES[L10.tool] || { fr: 'IA', en: 'AI' };
+      return '<div class="flex items-center justify-between gap-2">' +
+        '<p class="text-[11px] font-extrabold text-fuchsia-200">' + l10Esc(S(tt.fr, tt.en)) + '</p>' +
+        '<div class="flex gap-1.5">' +
+        '<button type="button" data-l10="demo" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-cyan-200">' + l10Esc(S('Exemple', 'Example')) + '</button>' +
+        '<button type="button" data-l10="settings" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300" aria-label="' + l10Esc(S('Réglages IA', 'AI settings')) + '">⚙</button>' +
+        '</div></div>';
+    }
+    function l10RenderTools() {
+      const host = document.getElementById('tool-l10');
+      if (!host) return;
+      const tools = [
+        ['textquiz', '📄', S('Quiz depuis un texte collé', 'Quiz from a pasted text'), S('Colle une leçon, obtiens 5 questions à 4 choix.', 'Paste a lesson, get 5 multiple-choice questions.')],
+        ['flip', '🔁', S('Flashcard inversée', 'Reverse flashcard'), S('La définition d’abord, trouve le terme.', 'The definition first, find the term.')],
+        ['rephrase', '✍', S('Explique-moi autrement', 'Explain another way'), S('Reformule une explication trop compliquée.', 'Rewrite an explanation that is too hard.')],
+        ['level', '🎚', S('Plus simple / plus détaillé', 'Simpler / more detail'), S('Deux boutons pour adapter le niveau.', 'Two buttons to adapt the level.')],
+        ['prof', '🧑‍🏫', S('Prof virtuel', 'Virtual teacher'), S('Pose une question libre sur la fiche en cours.', 'Ask a free question about the current card.')],
+        ['plan', '📅', S('Plan de révision sur 7 jours', '7-day revision plan'), S('Basé sur tes erreurs et tes statistiques.', 'Based on your mistakes and statistics.')],
+        ['trap', '🪤', S('Mode piège', 'Trap mode'), S('Démasque 3 fausses explications crédibles.', 'Spot 3 credible false explanations.')],
+        ['debate', '⚔', S('Débat', 'Debate'), S('Réfute un argument faux de l’IA.', 'Refute a wrong argument from the AI.')]
+      ];
+      const list = tools.map(function (t) {
+        return '<button type="button" data-l10-open="' + t[0] + '" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + t[1] + ' ' + l10Esc(t[2]) + '</span><span class="text-[10px] font-bold text-slate-400">' + l10Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+          '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l10Esc(t[3]) + '</p></button>';
+      }).join('');
+      const provider = currentProvider();
+      const models = provider ? (state.modelsByProvider[provider.id] || []) : [];
+      const list2 = models.slice();
+      if (state.model && list2.indexOf(state.model) < 0) list2.push(state.model);
+      const um = l10UsageModels();
+      const opt = function (cur) {
+        return '<option value="">' + l10Esc(S('Modèle par défaut', 'Default model')) + '</option>' +
+          list2.map(function (m) { return '<option value="' + l10Esc(m) + '"' + (cur === m ? ' selected' : '') + '>' + l10Esc(m) + '</option>'; }).join('');
+      };
+      host.innerHTML =
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">✨ ' + l10Esc(S('IA plus utile', 'More useful AI')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l10Esc(S('8 outils IA pour réviser. Chaque outil propose un exemple hors-ligne, même sans clé.', '8 AI tools to revise. Each tool offers an offline example, even without a key.')) + '</p></div>' +
+        '<div class="flex flex-col gap-2">' + list + '</div>' +
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + l10Esc(S('Modèle IA par usage', 'AI model per use')) + '</p>' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l10Esc(S('Choisis un modèle rapide pour les quiz et un modèle plus réfléchi pour les fiches.', 'Pick a fast model for quizzes and a deeper model for cards.')) + '</p>' +
+        '<label class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-300"><span>' + l10Esc(S('Quiz', 'Quizzes')) + '</span><select id="l10-model-quiz" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[10.5px] text-slate-200">' + opt(um.quiz || '') + '</select></label>' +
+        '<label class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-300"><span>' + l10Esc(S('Fiches et explications', 'Cards and explanations')) + '</span><select id="l10-model-cards" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[10.5px] text-slate-200">' + opt(um.cards || '') + '</select></label>' +
+        (models.length < 2 ? '<p class="text-[10px] text-slate-500 leading-snug">' + l10Esc(S('Ajoute plusieurs modèles dans les réglages pour avoir le choix.', 'Add several models in the settings to get a choice.')) + '</p>' : '') +
+        '</div>';
+    }
+    function l10Open(tool) {
+      const tt = L10_TITLES[tool];
+      if (!tt) return;
+      L10.tool = tool; L10.loading = false; L10.error = ''; L10.text = ''; L10.qs = []; L10.idx = 0; L10.score = 0; L10.answered = false; L10.picked = -1;
+      L10.msgs = []; L10.result = ''; L10.levelMode = ''; L10.showDemo = false;
+      L10.trapDeck = []; L10.trapIdx = 0; L10.trapSel = []; L10.trapChecked = false; L10.trapScore = 0;
+      L10.debate = null; L10.debateText = ''; L10.debateFeedback = null; L10.plan = null;
+      v4Sheet(S(tt.fr, tt.en), function () { l10Paint(); });
+    }
+    function l10QuizHtml() {
+      const g = L10;
+      if (!g.qs.length) return '';
+      if (g.idx >= g.qs.length) {
+        return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">' +
+          '<p class="text-xl font-extrabold text-white">' + l10Esc(S('Quiz terminé !', 'Quiz done!')) + '</p>' +
+          '<p class="text-3xl font-black text-cyan-200">' + g.score + '<span class="text-base text-slate-400"> / ' + g.qs.length + '</span></p>' +
+          '<div class="grid grid-cols-2 gap-2 mt-2">' +
+          '<button type="button" data-l10="restart" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">' + l10Esc(S('Recommencer', 'Restart')) + '</button>' +
+          '<button type="button" data-l10="back" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l10Esc(S('Retour', 'Back')) + '</button></div></div>';
+      }
+      const q = g.qs[g.idx];
+      const opts = q.options.map(function (opt, idx) {
+        let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[12.5px] font-bold transition active:scale-[0.99] ';
+        if (g.answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
+          else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
+        } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
+        return '<button type="button" data-l10="opt" data-l10-idx="' + idx + '" ' + (g.answered ? 'disabled' : '') + ' class="' + cls + '">' + l10Esc(opt) + '</button>';
+      }).join('');
+      let fb = '';
+      if (g.answered) {
+        const ok = g.picked === q.correctIndex;
+        const headTxt = ok ? S('Bravo !', 'Well done!') : (S('Presque ! Réponse : ', 'Not quite! Answer: ') + q.options[q.correctIndex]);
+        fb = '<div class="rounded-2xl ' + (ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
+          '<p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l10Esc(headTxt) + '</p>' +
+          (q.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l10Esc(q.explanation) + '</p>' : '') +
+          '<button type="button" data-l10="next" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(g.idx + 1 >= g.qs.length ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
+      }
+      return '<div class="flex items-center justify-between gap-2 text-[10.5px] font-bold text-slate-400"><span>' + l10Esc(S('Question', 'Question')) + ' ' + (g.idx + 1) + '/' + g.qs.length + '</span><span>' + l10Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.score + '</b></span></div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[14px] font-extrabold text-white leading-snug select-text whitespace-pre-line">' + l10Esc(q.question) + '</p>' +
+        '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + '</div>';
+    }
+    function l10QuizAnswer(idx) {
+      const g = L10;
+      if (g.answered || !g.qs.length || g.idx >= g.qs.length) return;
+      const q = g.qs[g.idx];
+      g.picked = idx; g.answered = true;
+      if (idx === q.correctIndex) g.score++;
+      l10Paint();
+    }
+    function l10QuizNext() {
+      const g = L10;
+      if (!g.answered) return;
+      g.idx++; g.answered = false; g.picked = -1;
+      l10Paint();
+    }
+    /* ---------- 274 : quiz depuis un texte collé ---------- */
+    function l10GenTextQuiz() {
+      const g = L10;
+      const ta = document.getElementById('l10-tq');
+      const text = ta ? String(ta.value || '').trim() : String(g.text || '').trim();
+      g.text = text;
+      if (text.length < 80) { g.error = S('Colle un texte un peu plus long (au moins 80 caractères).', 'Paste a longer text (at least 80 characters).'); l10Paint(); return; }
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; l10Paint();
+      const schema = { type: 'OBJECT', properties: { questions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { question: { type: 'STRING' }, trueAnswer: { type: 'STRING' }, falseAnswers: { type: 'ARRAY', items: { type: 'STRING' } }, explanation: { type: 'STRING' } }, required: ['question', 'trueAnswer', 'falseAnswers', 'explanation'], propertyOrdering: ['question', 'trueAnswer', 'falseAnswers', 'explanation'] } } }, required: ['questions'], propertyOrdering: ['questions'] };
+      const prompt = 'À partir du texte de cours suivant, crée exactement 5 questions de quiz à 4 réponses. Pour chaque question : "question" (claire et précise), "trueAnswer" (la bonne réponse), "falseAnswers" (exactement 3 fausses réponses plausibles), "explanation" (1 à 2 phrases de justification). Reste fidèle au texte. ' + l10Lang() + '\n\nTexte :\n' + text.slice(0, 8000);
+      l10Ask(prompt, { schema: schema, temperature: 0.5, usage: 'quiz', system: 'Tu es un professeur qui crée un quiz fidèle au texte fourni. ' + l10Lang() })
+        .then(function (data) {
+          const list = (data && Array.isArray(data.questions)) ? data.questions : [];
+          const qs = [];
+          list.forEach(function (it) {
+            if (!it || typeof it !== 'object') return;
+            const question = String(it.question || '').trim();
+            const trueAns = String(it.trueAnswer || '').trim();
+            const falseAns = (Array.isArray(it.falseAnswers) ? it.falseAnswers : []).map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 3);
+            if (!question || !trueAns || falseAns.length < 3) return;
+            const opts = l10Shuffle([trueAns].concat(falseAns));
+            qs.push({ question: question, options: opts, correctIndex: opts.indexOf(trueAns), explanation: String(it.explanation || '').trim() });
+          });
+          if (qs.length < 3) throw new Error(S('Réponse incomplète de l’IA. Réessaie.', 'Incomplete AI reply. Try again.'));
+          g.qs = qs; g.idx = 0; g.score = 0; g.answered = false; g.picked = -1; g.loading = false;
+          l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintTextQuiz() {
+      const g = L10;
+      let html = l10Head() + (g.showDemo ? l10DemoBox('textquiz') : '');
+      if (g.loading) return html + '<p class="text-[12px] text-cyan-300">' + l10Esc(S('L’IA prépare les questions…', 'The AI is preparing the questions…')) + '</p>';
+      if (g.qs.length) return html + l10QuizHtml();
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('Colle une leçon ou un texte de cours. L’IA crée 5 questions à 4 réponses.', 'Paste a lesson or course text. The AI creates 5 multiple-choice questions.')) + '</p>' +
+        '<textarea id="l10-tq" rows="6" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-fuchsia-500/60" placeholder="' + l10Esc(S('Colle ton texte ici…', 'Paste your text here…')) + '">' + l10Esc(g.text || '') + '</textarea>' +
+        '<button type="button" data-l10="tq-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Générer le quiz', 'Create the quiz')) + '</button>' +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 275 : flashcard inversée ---------- */
+    function l10GenFlip() {
+      const g = L10;
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      const cur = state.currentCard;
+      const ctx = cur ? ('Titre : ' + cur.title + '\nContenu : ' + String(cur.body || '').slice(0, 1200)) : 'Choisis 5 notions de science ou de maths au programme (physique, chimie, SVT, maths).';
+      g.loading = true; g.error = ''; l10Paint();
+      const schema = { type: 'OBJECT', properties: { cards: { type: 'ARRAY', items: { type: 'OBJECT', properties: { definition: { type: 'STRING' }, term: { type: 'STRING' }, falseTerms: { type: 'ARRAY', items: { type: 'STRING' } }, explanation: { type: 'STRING' } }, required: ['definition', 'term', 'falseTerms', 'explanation'], propertyOrdering: ['definition', 'term', 'falseTerms', 'explanation'] } } }, required: ['cards'], propertyOrdering: ['cards'] };
+      const prompt = 'Crée exactement 5 flashcards inversées à partir de ce contenu. Pour chacune : "definition" = une définition claire de 1 à 2 phrases SANS écrire le terme à trouver ; "term" = le mot ou l’expression à trouver ; "falseTerms" = 3 autres termes proches mais faux ; "explanation" = une phrase qui justifie la réponse. ' + l10Lang() + '\n\n' + ctx;
+      l10Ask(prompt, { schema: schema, temperature: 0.6, usage: 'quiz', system: 'Tu crées des flashcards inversées pour réviser. ' + l10Lang() })
+        .then(function (data) {
+          const list = (data && Array.isArray(data.cards)) ? data.cards : [];
+          const qs = [];
+          list.forEach(function (it) {
+            if (!it || typeof it !== 'object') return;
+            const def = String(it.definition || '').trim();
+            const term = String(it.term || '').trim();
+            const falseTerms = (Array.isArray(it.falseTerms) ? it.falseTerms : []).map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 3);
+            if (!def || !term || falseTerms.length < 3) return;
+            const opts = l10Shuffle([term].concat(falseTerms));
+            qs.push({ question: def, options: opts, correctIndex: opts.indexOf(term), explanation: String(it.explanation || '').trim() });
+          });
+          if (qs.length < 3) throw new Error(S('Réponse incomplète de l’IA. Réessaie.', 'Incomplete AI reply. Try again.'));
+          g.qs = qs; g.idx = 0; g.score = 0; g.answered = false; g.picked = -1; g.loading = false;
+          l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintFlip() {
+      const g = L10;
+      let html = l10Head() + (g.showDemo ? l10DemoBox('flip') : '');
+      if (g.loading) return html + '<p class="text-[12px] text-cyan-300">' + l10Esc(S('L’IA prépare les flashcards…', 'The AI is preparing the flashcards…')) + '</p>';
+      if (g.qs.length) return html + l10QuizHtml();
+      const cur = state.currentCard;
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('L’IA donne une définition, tu retrouves le terme parmi 4 propositions.', 'The AI gives a definition, you find the term among 4 choices.')) + '</p>' +
+        (cur ? '<p class="text-[10px] text-slate-400">' + l10Esc(S('À partir de la fiche en cours', 'From the current card')) + ' : <b class="text-slate-200">' + l10Esc(cur.title) + '</b></p>' : '<p class="text-[10px] text-slate-500">' + l10Esc(S('Aucune fiche ouverte : l’IA choisira 5 notions de science et de maths.', 'No card open: the AI will pick 5 science and maths notions.')) + '</p>') +
+        '<button type="button" data-l10="flip-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Générer 5 flashcards', 'Create 5 flashcards')) + '</button>' +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 276 : explique-moi autrement ---------- */
+    function l10RephraseGo() {
+      const g = L10;
+      const ta = document.getElementById('l10-rp');
+      const text = ta ? String(ta.value || '').trim() : String(g.text || '').trim();
+      g.text = text;
+      if (text.length < 20) { g.error = S('Écris ou colle un texte à reformuler.', 'Write or paste a text to rewrite.'); l10Paint(); return; }
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; g.result = ''; l10Paint();
+      const prompt = 'Reformule cette explication autrement, avec des phrases courtes et une analogie concrète du quotidien, sans changer le sens ni ajouter de fait nouveau. Garde environ la même longueur. ' + l10Lang() + '\n\n' + text.slice(0, 4000);
+      l10Ask(prompt, { temperature: 0.7, usage: 'cards', system: 'Tu es un vulgarisateur qui reformule une idée compliquée avec des mots simples. ' + l10Lang() })
+        .then(function (txt) { g.loading = false; g.result = String(txt || '').trim(); l10Paint(); })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintRephrase() {
+      const g = L10;
+      const cur = state.currentCard;
+      const prefill = g.text || (cur ? String(cur.title || '') + '\n' + String(cur.body || '') : '');
+      let html = l10Head() + (g.showDemo ? l10DemoBox('rephrase') : '');
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        (cur ? '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l10Esc(S('Fiche en cours', 'Current card')) + ' : ' + l10Esc(cur.title) + '</p>' : '') +
+        '<textarea id="l10-rp" rows="5" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-fuchsia-500/60" placeholder="' + l10Esc(S('Colle une phrase ou une explication compliquée…', 'Paste a hard sentence or explanation…')) + '">' + l10Esc(prefill) + '</textarea>' +
+        '<button type="button" data-l10="rp-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Explique autrement', 'Explain another way')) + '</button>' +
+        (g.loading ? '<p class="text-[11px] text-cyan-300">' + l10Esc(S('L’IA reformule…', 'The AI is rewriting…')) + '</p>' : '') +
+        (g.result ? '<div class="rounded-2xl bg-[#0d1320] border border-fuchsia-900/50 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-fuchsia-300">' + l10Esc(S('Autre explication', 'Another explanation')) + '</p><p class="mt-1 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line select-text">' + l10Esc(g.result) + '</p></div>' : '') +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 277 : plus simple / plus détaillé ---------- */
+    function l10LevelGo(mode) {
+      const g = L10;
+      const ta = document.getElementById('l10-lv');
+      const text = ta ? String(ta.value || '').trim() : String(g.text || '').trim();
+      g.text = text;
+      if (text.length < 15) { g.error = S('Il manque un texte à adapter.', 'A text is needed to adapt.'); l10Paint(); return; }
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; g.result = ''; g.levelMode = mode; l10Paint();
+      const prompt = mode === 'simple'
+        ? 'Réécris ce texte pour un débutant : 3 phrases courtes maximum, aucun mot technique non expliqué, un exemple très simple. Garde le sens exact. ' + l10Lang() + '\n\n' + text.slice(0, 4000)
+        : 'Développe ce texte : 6 à 8 phrases claires, avec un exemple chiffré, une nuance importante et pourquoi cela compte. Reste fidèle au sens. ' + l10Lang() + '\n\n' + text.slice(0, 4000);
+      l10Ask(prompt, { temperature: 0.5, usage: 'cards', system: 'Tu adaptes un texte scientifique au niveau demandé. ' + l10Lang() })
+        .then(function (txt) { g.loading = false; g.result = String(txt || '').trim(); l10Paint(); })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintLevel() {
+      const g = L10;
+      const cur = state.currentCard;
+      const prefill = g.text || (cur ? String(cur.title || '') + '\n' + String(cur.body || '') : '');
+      let html = l10Head() + (g.showDemo ? l10DemoBox('level') : '');
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        (cur ? '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l10Esc(S('Fiche en cours', 'Current card')) + ' : ' + l10Esc(cur.title) + '</p>' : '') +
+        '<textarea id="l10-lv" rows="4" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-fuchsia-500/60" placeholder="' + l10Esc(S('Texte à adapter…', 'Text to adapt…')) + '">' + l10Esc(prefill) + '</textarea>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l10="lv-simple" class="py-2.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold transition active:scale-95">' + l10Esc(S('Plus simple', 'Simpler')) + '</button>' +
+        '<button type="button" data-l10="lv-detail" class="py-2.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold transition active:scale-95">' + l10Esc(S('Plus détaillé', 'More detail')) + '</button></div>' +
+        (g.loading ? '<p class="text-[11px] text-cyan-300">' + l10Esc(S('L’IA adapte le texte…', 'The AI is adapting the text…')) + '</p>' : '') +
+        (g.result ? '<div class="rounded-2xl bg-[#0d1320] border border-fuchsia-900/50 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-fuchsia-300">' + l10Esc(g.levelMode === 'simple' ? S('Version simple', 'Simple version') : S('Version détaillée', 'Detailed version')) + '</p><p class="mt-1 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line select-text">' + l10Esc(g.result) + '</p></div>' : '') +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 278 : prof virtuel ---------- */
+    function l10ProfGo() {
+      const g = L10;
+      const ta = document.getElementById('l10-prof-q');
+      const q = ta ? String(ta.value || '').trim() : '';
+      if (q.length < 3) { g.error = S('Écris ta question.', 'Write your question.'); l10Paint(); return; }
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.error = '';
+      const history = g.msgs.slice(-6).map(function (m) { return (m.role === 'u' ? 'Élève : ' : 'Prof : ') + m.text; }).join('\n');
+      g.msgs.push({ role: 'u', text: q });
+      g.loading = true; l10Paint();
+      const cur = state.currentCard;
+      const ctx = cur ? ('Fiche en cours : ' + cur.title + '\n' + String(cur.body || '').slice(0, 1500)) : 'Aucune fiche en cours.';
+      const prompt = ctx + '\n\n' + (history ? history + '\n' : '') + 'Élève : ' + q + '\nRéponds au professeur en 3 à 6 phrases claires, avec un exemple si utile. ' + l10Lang();
+      l10Ask(prompt, { temperature: 0.5, usage: 'cards', system: 'Tu es un professeur de sciences patient et précis. Tu réponds à la question de l’élève en t’appuyant sur la fiche quand elle existe. ' + l10Lang() })
+        .then(function (txt) { g.loading = false; g.msgs.push({ role: 'a', text: String(txt || '').trim() || S('Réponse vide.', 'Empty reply.') }); l10Paint(); })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintProf() {
+      const g = L10;
+      const cur = state.currentCard;
+      const msgs = g.msgs.map(function (m) {
+        const mine = m.role === 'u';
+        return '<div class="rounded-2xl p-2.5 ' + (mine ? 'bg-cyan-500/10 border border-cyan-500/30 ml-6' : 'bg-[#0d1320] border border-slate-800 mr-4') + '">' +
+          '<p class="text-[9px] font-bold uppercase tracking-wider ' + (mine ? 'text-cyan-300' : 'text-fuchsia-300') + '">' + l10Esc(mine ? S('Moi', 'Me') : S('Prof', 'Teacher')) + '</p>' +
+          '<p class="mt-1 text-[12px] text-slate-200 leading-snug whitespace-pre-line select-text">' + l10Esc(m.text) + '</p></div>';
+      }).join('');
+      let html = l10Head() + (g.showDemo ? l10DemoBox('prof') : '');
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('Pose une question libre sur la fiche en cours. Le prof virtuel répond et garde le fil de la discussion.', 'Ask a free question about the current card. The virtual teacher answers and keeps the thread.')) + '</p>' +
+        (cur ? '<p class="text-[10px] text-slate-400">' + l10Esc(S('Fiche', 'Card')) + ' : <b class="text-slate-200">' + l10Esc(cur.title) + '</b></p>' : '') +
+        (msgs ? '<div class="flex flex-col gap-2">' + msgs + '</div>' : '') +
+        (g.loading ? '<p class="text-[11px] text-cyan-300">' + l10Esc(S('Le prof réfléchit…', 'The teacher is thinking…')) + '</p>' : '') +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        '<textarea id="l10-prof-q" rows="2" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-fuchsia-500/60" placeholder="' + l10Esc(S('Ta question…', 'Your question…')) + '"></textarea>' +
+        '<button type="button" data-l10="prof-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Envoyer', 'Send')) + '</button>' +
+        '</div>';
+      return html;
+    }
+    /* ---------- 279 : plan de révision sur 7 jours ---------- */
+    function l10StatsSummary() {
+      const cards = (typeof getAllKnownCards === 'function' ? getAllKnownCards() : []);
+      const q = state.quizStats || { correct: 0, total: 0 };
+      const tf = state.tfStats || { correct: 0, total: 0 };
+      let mathOk = 0, mathN = 0;
+      try {
+        const m = JSON.parse(localStorage.getItem('sciscroll_math_v1') || 'null');
+        if (m && m.stats) {
+          ['calc', 'problems', 'count', 'daily'].forEach(function (k) {
+            const s = m.stats[k];
+            if (s && Number(s.n)) { mathN += Number(s.n); mathOk += Number(s.ok) || 0; }
+          });
+        }
+      } catch (e) {}
+      let weak = [];
+      try {
+        const map = (typeof v4MissMap === 'function') ? v4MissMap() : {};
+        weak = Object.keys(map).map(function (id) {
+          const c = cards.filter(function (x) { return String(x.id) === String(id); })[0];
+          return c ? { title: String(c.title || ''), n: Number(map[id]) || 0 } : null;
+        }).filter(Boolean).sort(function (a, b) { return b.n - a.n; }).slice(0, 5).map(function (x) { return x.title; });
+      } catch (e) {}
+      return { cards: cards.length, quiz: q, tf: tf, mathOk: mathOk, mathN: mathN, weak: weak };
+    }
+    function l10SavedPlan() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(L10_PLAN_KEY) || 'null');
+        return raw && Array.isArray(raw.days) && raw.days.length ? raw : null;
+      } catch (e) { return null; }
+    }
+    function l10PlanGo() {
+      const g = L10;
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      const s = l10StatsSummary();
+      g.loading = true; g.error = ''; l10Paint();
+      const schema = { type: 'OBJECT', properties: { days: { type: 'ARRAY', items: { type: 'OBJECT', properties: { title: { type: 'STRING' }, minutes: { type: 'INTEGER' }, tasks: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['title', 'minutes', 'tasks'], propertyOrdering: ['title', 'minutes', 'tasks'] } } }, required: ['days'], propertyOrdering: ['days'] };
+      const prompt = 'Construis un plan de révision de 7 jours pour un élève. Voici ses données : ' +
+        'cartes connues : ' + s.cards + ' ; quiz : ' + s.quiz.correct + '/' + s.quiz.total + ' ; vrai-faux : ' + s.tf.correct + '/' + s.tf.total +
+        (s.mathN ? ' ; maths : ' + s.mathOk + '/' + s.mathN : '') +
+        (s.weak.length ? ' ; fiches à revoir en priorité : ' + s.weak.join(', ') : '') + '. ' +
+        'Donne exactement 7 jours ("days") avec pour chaque jour : "title" (thème court), "minutes" (10 à 25), "tasks" (2 ou 3 actions concrètes et faisables dans l’appli : quiz, vrai-faux, calcul mental, fiches, erreurs, mini-jeux). Varie les activités et reste réaliste. ' + l10Lang();
+      l10Ask(prompt, { schema: schema, temperature: 0.5, usage: 'cards', system: 'Tu es un conseiller pédagogique qui fait des plans de révision simples et réalistes. ' + l10Lang() })
+        .then(function (data) {
+          const days = (data && Array.isArray(data.days)) ? data.days.filter(function (d) { return d && Array.isArray(d.tasks) && d.tasks.length; }).slice(0, 7).map(function (d) {
+            return { title: String(d.title || ''), minutes: Number(d.minutes) || 15, tasks: d.tasks.map(function (t) { return String(t || ''); }).filter(Boolean).slice(0, 4) };
+          }) : [];
+          if (days.length < 5) throw new Error(S('Plan incomplet. Réessaie.', 'Incomplete plan. Try again.'));
+          g.plan = { days: days, date: new Date().toISOString().slice(0, 10) };
+          try { localStorage.setItem(L10_PLAN_KEY, JSON.stringify(g.plan)); } catch (e) {}
+          g.loading = false; l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintPlan() {
+      const g = L10;
+      let html = l10Head() + (g.showDemo ? l10DemoBox('plan') : '');
+      if (!g.plan) {
+        const s = l10StatsSummary();
+        html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('L’IA lit tes statistiques et tes erreurs pour construire un plan de 7 jours.', 'The AI reads your statistics and mistakes to build a 7-day plan.')) + '</p>' +
+          '<ul class="text-[10.5px] text-slate-400 leading-snug list-disc pl-4">' +
+          '<li>' + l10Esc(S('Cartes connues', 'Known cards')) + ' : ' + s.cards + '</li>' +
+          '<li>' + l10Esc(S('Quiz', 'Quiz')) + ' : ' + s.quiz.correct + '/' + s.quiz.total + ' · ' + l10Esc(S('Vrai/Faux', 'True/False')) + ' : ' + s.tf.correct + '/' + s.tf.total + (s.mathN ? ' · ' + l10Esc(S('Maths', 'Maths')) + ' : ' + s.mathOk + '/' + s.mathN : '') + '</li>' +
+          (s.weak.length ? '<li>' + l10Esc(S('Points faibles', 'Weak points')) + ' : ' + l10Esc(s.weak.join(', ')) + '</li>' : '') + '</ul>' +
+          '<button type="button" data-l10="plan-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Générer mon plan de 7 jours', 'Create my 7-day plan')) + '</button>' +
+          (g.loading ? '<p class="text-[11px] text-cyan-300">' + l10Esc(S('L’IA prépare ton plan…', 'The AI is preparing your plan…')) + '</p>' : '') +
+          (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+          '</div>';
+        const saved = l10SavedPlan();
+        if (saved) html += '<button type="button" data-l10="plan-load" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">' + l10Esc(S('Revoir mon dernier plan', 'See my last plan')) + '</button>';
+        return html;
+      }
+      const days = g.plan.days || [];
+      html += '<div class="flex flex-col gap-2">' + days.map(function (d, i) {
+        const tasks = (Array.isArray(d.tasks) ? d.tasks : []).map(function (t) { return '<li>' + l10Esc(String(t)) + '</li>'; }).join('');
+        return '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 card-glow"><div class="flex items-center justify-between gap-2"><p class="text-[11.5px] font-extrabold text-cyan-200">' + l10Esc(S('Jour', 'Day') + ' ' + (i + 1)) + (d.title ? ' · ' + l10Esc(String(d.title)) : '') + '</p>' + (d.minutes ? '<span class="text-[10px] font-bold text-slate-400">' + l10Esc(String(d.minutes) + ' min') + '</span>' : '') + '</div><ul class="mt-1.5 text-[11px] text-slate-300 leading-snug list-disc pl-4">' + tasks + '</ul></div>';
+      }).join('') + '</div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l10="plan-go" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200 transition active:scale-95">' + l10Esc(S('Nouveau plan', 'New plan')) + '</button>' +
+        '<button type="button" data-l10="back" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95">' + l10Esc(S('Fermer le plan', 'Close the plan')) + '</button></div>';
+      return html;
+    }
+    /* ---------- 282 : mode piège ---------- */
+    function l10GenTrap() {
+      const g = L10;
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; l10Paint();
+      const schema = { type: 'OBJECT', properties: { questions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { question: { type: 'STRING' }, explanations: { type: 'ARRAY', items: { type: 'OBJECT', properties: { text: { type: 'STRING' }, trap: { type: 'BOOLEAN' } }, required: ['text', 'trap'], propertyOrdering: ['text', 'trap'] } } }, required: ['question', 'explanations'], propertyOrdering: ['question', 'explanations'] } } }, required: ['questions'], propertyOrdering: ['questions'] };
+      const prompt = 'Crée exactement 3 questions de science ou de maths. Chaque question a 4 explications possibles : 1 seule est vraie et 3 sont fausses mais très crédibles (pièges réalistes, erreurs fréquentes). Pour chaque explication : "text" (l’explication) et "trap" (true si c’est une fausse explication, false si c’est la bonne). Varie les thèmes (physique, chimie, SVT, maths, astronomie). ' + l10Lang();
+      l10Ask(prompt, { schema: schema, temperature: 0.7, usage: 'quiz', system: 'Tu crées un jeu de pièges scientifiques : 3 fausses explications plausibles et 1 vraie par question. ' + l10Lang() })
+        .then(function (data) {
+          const list = (data && Array.isArray(data.questions)) ? data.questions : [];
+          const deck = [];
+          list.forEach(function (it) {
+            if (!it || typeof it !== 'object') return;
+            const question = String(it.question || '').trim();
+            const exps = (Array.isArray(it.explanations) ? it.explanations : []).filter(function (e) { return e && String(e.text || '').trim(); }).map(function (e) { return { text: String(e.text).trim(), trap: !!e.trap }; });
+            if (!question || exps.length !== 4) return;
+            const traps = exps.filter(function (e) { return e.trap; }).length;
+            if (traps !== 3) return;
+            const shuffled = l10Shuffle(exps);
+            deck.push({ question: question, explanations: shuffled });
+          });
+          if (!deck.length) throw new Error(S('Réponse incomplète de l’IA. Réessaie.', 'Incomplete AI reply. Try again.'));
+          g.trapDeck = deck; g.trapIdx = 0; g.trapSel = []; g.trapChecked = false; g.trapScore = 0; g.loading = false;
+          l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10TrapPick(idx) {
+      const g = L10;
+      if (g.trapChecked || !g.trapDeck.length) return;
+      const pos = g.trapSel.indexOf(idx);
+      if (pos >= 0) { g.trapSel.splice(pos, 1); l10Paint(); return; }
+      if (g.trapSel.length >= 3) { showToast(S('Retire une explication d’abord (3 pièges au maximum).', 'Remove one explanation first (3 traps maximum).')); return; }
+      g.trapSel.push(idx);
+      l10Paint();
+    }
+    function l10TrapCheck() {
+      const g = L10;
+      if (g.trapChecked || !g.trapDeck.length) return;
+      const q = g.trapDeck[g.trapIdx];
+      if (!q) return;
+      if (g.trapSel.length !== 3) { showToast(S('Choisis exactement 3 pièges.', 'Pick exactly 3 traps.')); return; }
+      const traps = [];
+      q.explanations.forEach(function (e, i) { if (e.trap) traps.push(i); });
+      const ok = traps.length === 3 && g.trapSel.slice().sort().join(',') === traps.slice().sort().join(',');
+      g.trapChecked = true;
+      if (ok) g.trapScore++;
+      l10Paint();
+    }
+    function l10PaintTrap() {
+      const g = L10;
+      let html = l10Head() + (g.showDemo ? l10DemoBox('trap') : '');
+      if (g.loading) return html + '<p class="text-[12px] text-cyan-300">' + l10Esc(S('L’IA prépare les pièges…', 'The AI is preparing the traps…')) + '</p>';
+      if (!g.trapDeck.length) {
+        return html + '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('Pour chaque question, 4 explications : démasque les 3 pièges et garde la seule vraie. 3 questions par série.', 'For each question, 4 explanations: spot the 3 traps and keep the only true one. 3 questions per set.')) + '</p>' +
+          '<button type="button" data-l10="trap-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Nouvelle série de pièges', 'New set of traps')) + '</button>' +
+          (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+          '</div>';
+      }
+      if (g.trapIdx >= g.trapDeck.length) {
+        return html + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">' +
+          '<p class="text-xl font-extrabold text-white">' + l10Esc(S('Série terminée !', 'Set done!')) + '</p>' +
+          '<p class="text-3xl font-black text-cyan-200">' + g.trapScore + '<span class="text-base text-slate-400"> / ' + g.trapDeck.length + '</span></p>' +
+          '<div class="grid grid-cols-2 gap-2 mt-2">' +
+          '<button type="button" data-l10="trap-go" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold">' + l10Esc(S('Nouvelle série', 'New set')) + '</button>' +
+          '<button type="button" data-l10="back" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + l10Esc(S('Retour', 'Back')) + '</button></div></div>';
+      }
+      const q = g.trapDeck[g.trapIdx];
+      html += '<div class="flex items-center justify-between gap-2 text-[10.5px] font-bold text-slate-400"><span>' + l10Esc(S('Question', 'Question')) + ' ' + (g.trapIdx + 1) + '/' + g.trapDeck.length + '</span><span>' + l10Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.trapScore + '</b></span></div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[13.5px] font-extrabold text-white leading-snug select-text">' + l10Esc(q.question) + '</p>' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l10Esc(S('Touche les 3 explications fausses, puis valide.', 'Tap the 3 wrong explanations, then check.')) + '</p>' +
+        '<div class="flex flex-col gap-2">' + q.explanations.map(function (e, i) {
+          const sel = g.trapSel.indexOf(i) >= 0;
+          let cls = 'w-full text-left px-3 py-2.5 rounded-2xl border text-[11.5px] font-semibold transition active:scale-[0.99] ';
+          if (g.trapChecked) {
+            if (e.trap && sel) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+            else if (e.trap && !sel) cls += 'bg-amber-950/40 border-amber-600/60 text-amber-100';
+            else if (!e.trap) cls += 'bg-cyan-950/40 border-cyan-600/60 text-cyan-100';
+            else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
+          } else cls += sel ? 'bg-rose-500/15 border-rose-500/60 text-white' : 'bg-[#0d1320] border-slate-700 text-slate-200 hover:border-slate-500';
+          return '<button type="button" data-l10="trap-opt" data-l10-idx="' + i + '" ' + (g.trapChecked ? 'disabled' : '') + ' class="' + cls + '">' + (g.trapChecked ? (e.trap ? '⚠ ' : '✓ ') : '') + l10Esc(e.text) + '</button>';
+        }).join('') + '</div>' +
+        (g.trapChecked
+          ? (function () {
+            const q2 = q;
+            const traps = q2.explanations.map(function (e, i) { return e.trap ? i : -1; }).filter(function (i) { return i >= 0; });
+            const ok = g.trapSel.slice().sort().join(',') === traps.slice().sort().join(',');
+            return '<div class="rounded-2xl border p-3 ' + (ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + '"><p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l10Esc(ok ? S('Bien vu ! Les 3 pièges sont démasqués.', 'Well spotted! The 3 traps are exposed.') : S('Raté ! Regarde les ⚠ (pièges) et le ✓ (vraie explication).', 'Missed! Look at the ⚠ (traps) and the ✓ (true explanation).')) + '</p>' +
+              '<button type="button" data-l10="trap-next" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(g.trapIdx + 1 >= g.trapDeck.length ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
+          })()
+          : '<button type="button" data-l10="trap-check" class="w-full py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Valider mes 3 pièges', 'Check my 3 traps')) + '</button>') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 283 : débat ---------- */
+    function l10DebateStart() {
+      const g = L10;
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; g.debate = null; g.debateText = ''; g.debateFeedback = null; l10Paint();
+      const schema = { type: 'OBJECT', properties: { topic: { type: 'STRING' }, claim: { type: 'STRING' } }, required: ['topic', 'claim'], propertyOrdering: ['topic', 'claim'] };
+      const prompt = 'Choisis un thème de science, de santé ou d’environnement qui concerne le quotidien. Donne un argument FAUX mais très crédible (sophisme ou erreur fréquente), présenté comme une affirmation à réfuter par l’élève. "topic" = le thème en 2 à 5 mots ; "claim" = l’argument faux en 2 ou 3 phrases. Ne donne pas la correction. Varie les thèmes (vaccins, climat, énergie, alimentation, numérique, astronomie, sommeil…). ' + l10Lang();
+      l10Ask(prompt, { schema: schema, temperature: 0.8, usage: 'quiz', system: 'Tu prépares un exercice de débat : un argument faux mais crédible que l’élève doit réfuter. ' + l10Lang() })
+        .then(function (data) {
+          const topic = String((data && data.topic) || '').trim();
+          const claim = String((data && data.claim) || '').trim();
+          if (!claim) throw new Error(S('Réponse incomplète de l’IA. Réessaie.', 'Incomplete AI reply. Try again.'));
+          g.debate = { topic: topic || S('Sujet libre', 'Free topic'), claim: claim };
+          g.loading = false; l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10DebateSend() {
+      const g = L10;
+      if (!g.debate) return;
+      const ta = document.getElementById('l10-deb-a');
+      const txt = ta ? String(ta.value || '').trim() : String(g.debateText || '').trim();
+      g.debateText = txt;
+      if (txt.length < 20) { g.error = S('Écris une réfutation d’au moins 20 caractères.', 'Write a rebuttal of at least 20 characters.'); l10Paint(); return; }
+      if (!isConfigured()) { g.error = l10Err(new Error('NO_API_KEY')); l10Paint(); return; }
+      g.loading = true; g.error = ''; g.debateFeedback = null; l10Paint();
+      const schema = { type: 'OBJECT', properties: { quality: { type: 'STRING' }, feedback: { type: 'STRING' }, correction: { type: 'STRING' } }, required: ['quality', 'feedback', 'correction'], propertyOrdering: ['quality', 'feedback', 'correction'] };
+      const prompt = 'Thème : ' + g.debate.topic + '\nArgument faux à réfuter : ' + g.debate.claim + '\nRéfutation de l’élève : ' + txt.slice(0, 2000) + '\n\nÉvalue la réfutation : "quality" = "solide", "partiel" ou "faible" ; "feedback" = 2 à 3 phrases sur ce qui va et ce qui manque ; "correction" = 2 à 3 phrases avec la vraie explication scientifique. Sois bienveillant mais exigeant sur les faits. ' + l10Lang();
+      l10Ask(prompt, { schema: schema, temperature: 0.4, usage: 'quiz', system: 'Tu es un professeur de sciences qui évalue une réfutation. ' + l10Lang() })
+        .then(function (data) {
+          const q = String((data && data.quality) || '').toLowerCase();
+          g.debateFeedback = {
+            quality: (q === 'solide' || q === 'partiel' || q === 'faible') ? q : 'partiel',
+            feedback: String((data && data.feedback) || '').trim(),
+            correction: String((data && data.correction) || '').trim()
+          };
+          g.loading = false; l10Paint();
+        })
+        .catch(function (err) { g.loading = false; g.error = l10Err(err); l10Paint(); });
+    }
+    function l10PaintDebate() {
+      const g = L10;
+      let html = l10Head() + (g.showDemo ? l10DemoBox('debate') : '');
+      if (!g.debate) {
+        return html + '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l10Esc(S('L’IA te donne un argument faux mais crédible. À toi de le réfuter avec tes connaissances.', 'The AI gives you a wrong but credible argument. Refute it with your knowledge.')) + '</p>' +
+          '<button type="button" data-l10="deb-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S(g.loading ? 'Préparation du débat…' : 'Lancer un débat', g.loading ? 'Preparing the debate…' : 'Start a debate')) + '</button>' +
+          (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+          '</div>';
+      }
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-fuchsia-900/50 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[9.5px] font-bold uppercase tracking-wider text-fuchsia-300">' + l10Esc(g.debate.topic) + '</p>' +
+        '<p class="text-[12.5px] font-bold text-white leading-snug select-text">« ' + l10Esc(g.debate.claim) + ' »</p>' +
+        '<p class="text-[10px] text-slate-400">' + l10Esc(S('À toi de réfuter cet argument.', 'Now refute this argument.')) + '</p></div>' +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<textarea id="l10-deb-a" rows="4" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-fuchsia-500/60" placeholder="' + l10Esc(S('Écris ta réfutation…', 'Write your rebuttal…')) + '">' + l10Esc(g.debateText || '') + '</textarea>' +
+        '<button type="button" data-l10="deb-send" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l10Esc(S('Envoyer ma réfutation', 'Send my rebuttal')) + '</button>' +
+        (g.loading ? '<p class="text-[11px] text-cyan-300">' + l10Esc(S('L’IA évalue ta réfutation…', 'The AI is grading your rebuttal…')) + '</p>' : '') +
+        (g.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l10Esc(g.error) + '</p>' + (!isConfigured() ? l10KeyBox() : '') : '') +
+        (g.debateFeedback ? (function () {
+          const fb = g.debateFeedback;
+          const lab = fb.quality === 'solide' ? S('Solide', 'Solid') : (fb.quality === 'faible' ? S('Faible', 'Weak') : S('Partiel', 'Partial'));
+          const col = fb.quality === 'solide' ? 'text-emerald-200 bg-emerald-950/40 border-emerald-700/50' : (fb.quality === 'faible' ? 'text-rose-200 bg-rose-950/40 border-rose-700/50' : 'text-amber-200 bg-amber-950/40 border-amber-700/50');
+          return '<div class="rounded-2xl border p-3 flex flex-col gap-1.5 ' + col + '">' +
+            '<p class="text-[11px] font-extrabold uppercase tracking-wider">' + l10Esc(S('Verdict', 'Verdict')) + ' : ' + l10Esc(lab) + '</p>' +
+            (fb.feedback ? '<p class="text-[11.5px] leading-snug text-slate-200">' + l10Esc(fb.feedback) + '</p>' : '') +
+            (fb.correction ? '<p class="text-[11.5px] leading-snug text-slate-300"><b>' + l10Esc(S('La vraie explication', 'The real explanation')) + ' :</b> ' + l10Esc(fb.correction) + '</p>' : '') +
+            '</div>';
+        })() : '') +
+        '</div>' +
+        '<button type="button" data-l10="deb-go" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">' + l10Esc(S('Nouveau débat', 'New debate')) + '</button>';
+      return html;
+    }
+    function l10Paint() {
+      const body = document.getElementById('v4-sheet-body');
+      if (!body) return;
+      const t = L10.tool;
+      let html = '';
+      if (t === 'textquiz') html = l10PaintTextQuiz();
+      else if (t === 'flip') html = l10PaintFlip();
+      else if (t === 'rephrase') html = l10PaintRephrase();
+      else if (t === 'level') html = l10PaintLevel();
+      else if (t === 'prof') html = l10PaintProf();
+      else if (t === 'plan') html = l10PaintPlan();
+      else if (t === 'trap') html = l10PaintTrap();
+      else if (t === 'debate') html = l10PaintDebate();
+      body.innerHTML = '<div class="flex flex-col gap-3">' + html + '</div>';
+    }
+    function l10Handle(a, el) {
+      if (!a) return;
+      if (a === 'demo') { L10.showDemo = !L10.showDemo; l10Paint(); return; }
+      if (a === 'settings') { if (typeof openApiSettings === 'function') openApiSettings(); return; }
+      if (a === 'opt') { l10QuizAnswer(Number(el.getAttribute('data-l10-idx'))); return; }
+      if (a === 'next') { l10QuizNext(); return; }
+      if (a === 'restart') { L10.idx = 0; L10.score = 0; L10.answered = false; L10.picked = -1; l10Paint(); return; }
+      if (a === 'back') {
+        if (L10.tool === 'plan' && L10.plan) { L10.plan = null; }
+        L10.qs = []; L10.idx = 0; L10.score = 0; L10.answered = false; L10.picked = -1; L10.result = ''; L10.error = ''; L10.loading = false;
+        l10Paint(); return;
+      }
+      if (a === 'tq-go') { l10GenTextQuiz(); return; }
+      if (a === 'flip-go') { l10GenFlip(); return; }
+      if (a === 'rp-go') { l10RephraseGo(); return; }
+      if (a === 'lv-simple') { l10LevelGo('simple'); return; }
+      if (a === 'lv-detail') { l10LevelGo('detail'); return; }
+      if (a === 'prof-go') { l10ProfGo(); return; }
+      if (a === 'plan-go') { l10PlanGo(); return; }
+      if (a === 'plan-load') { const p = l10SavedPlan(); if (p) { L10.plan = p; l10Paint(); } return; }
+      if (a === 'trap-go') { l10GenTrap(); return; }
+      if (a === 'trap-opt') { l10TrapPick(Number(el.getAttribute('data-l10-idx'))); return; }
+      if (a === 'trap-check') { l10TrapCheck(); return; }
+      if (a === 'trap-next') { L10.trapIdx++; L10.trapSel = []; L10.trapChecked = false; l10Paint(); return; }
+      if (a === 'deb-go') { l10DebateStart(); return; }
+      if (a === 'deb-send') { l10DebateSend(); return; }
+    }
+    function lot10Init() {
+      if (window.__l10Init) return;
+      window.__l10Init = true;
+      const view = document.getElementById('tools-view');
+      if (view) {
+        const tabs = view.querySelectorAll('.tool-tab');
+        const lastTab = tabs[tabs.length - 1];
+        const grid = lastTab ? lastTab.parentNode : null;
+        if (grid && !document.getElementById('l10-tool-tab')) {
+          if (grid.className.indexOf('grid-cols-') >= 0) grid.className = grid.className.replace(/grid-cols-\d+/, 'grid-cols-5');
+          lastTab.insertAdjacentHTML('afterend', '<button id="l10-tool-tab" type="button" data-tool="ia" class="tool-tab px-2 py-2 rounded-xl text-[11px] font-bold transition"><span>' + l10Esc(S('IA+', 'AI+')) + '</span></button>');
+          const newTab = document.getElementById('l10-tool-tab');
+          if (newTab) newTab.addEventListener('click', function () { showTool('ia'); });
+        }
+        if (!document.getElementById('tool-l10')) {
+          const anchor = document.getElementById('tool-extra') || document.getElementById('tool-lab');
+          const host = document.createElement('div');
+          host.id = 'tool-l10';
+          host.className = 'hidden flex-col gap-3';
+          if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling); else view.appendChild(host);
+          l10RenderTools();
+        }
+      }
+      document.addEventListener('click', function (e) {
+        const openEl = e.target && e.target.closest ? e.target.closest('[data-l10-open]') : null;
+        if (openEl) { try { l10Open(openEl.getAttribute('data-l10-open')); } catch (err) {} return; }
+        const el = e.target && e.target.closest ? e.target.closest('[data-l10]') : null;
+        if (!el) return;
+        try { l10Handle(el.getAttribute('data-l10'), el); } catch (err) {}
+      });
+      document.addEventListener('input', function (e) {
+        const t = e.target;
+        if (!t || !t.id) return;
+        if (t.id === 'l10-tq' || t.id === 'l10-rp' || t.id === 'l10-lv') L10.text = t.value;
+        else if (t.id === 'l10-deb-a') L10.debateText = t.value;
+      });
+      document.addEventListener('change', function (e) {
+        const t = e.target;
+        if (!t || !t.id) return;
+        if (t.id === 'l10-model-quiz') l10SetUsageModel('quiz', t.value);
+        else if (t.id === 'l10-model-cards') l10SetUsageModel('cards', t.value);
+      });
+    }
+
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
@@ -29016,6 +29767,8 @@
       if (typeof lot8Init === 'function') { try { lot8Init(); } catch (e) {} }
       // v2.43 : nouveaux mini-jeux originaux (lot 3).
       if (typeof lot9Init === 'function') { try { lot9Init(); } catch (e) {} }
+      // v2.44 : IA plus utile (lot 4).
+      if (typeof lot10Init === 'function') { try { lot10Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
