@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="06fd5af0e65bc37d229f4c8edd4d3f0d3c4170b4b271a8f78cbcdee310a3094b">
+  <meta name="app-build" content="ae9f73def6920f99b01b9cf31e8a2cd17f52e225fa97729f1b1f9d3ed63ea9d2">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2183,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.41.0';
+    const APP_VERSION = '2.42.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.42.0', d: '2026-12-23', k: 'clLot8' },
       { v: '2.41.0', d: '2026-12-23', k: 'clLot7' },
       { v: '2.40.0', d: '2026-12-23', k: 'clLot6' },
       { v: '2.39.0', d: '2026-12-23', k: 'clLot5' },
@@ -3123,6 +3124,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot8: 'Lot 2 des idées (maths) : 12 mini-jeux locaux sans IA (Fractions, Pourcentages de tête, Puissances et racines, Nombres relatifs, Priorités opératoires, Suites logiques, Opération à trou, Équations éclair, Horloge et durées, Monnaie, Comparaison rapide, Grille des tables de 1 à 12) et 3 variantes du Compte est bon : cible au choix (libre ou par thème : premier, multiple de 7, carré), défi deux solutions, et duel à deux sur le même tirage.',
         clLot7: 'Lot 7 des idées : 12 mini-jeux sciences (Intrus, Association, Frise, Symboles, Plus grand ou plus petit, Bonne unité, Bon instrument, Ordre de grandeur, Vrai/Faux éclair, Quelle discipline ?, Memory des symboles, Surprise chimique) et un lobby multijoueur en ligne : code d’invitation à 6 caractères, duel sciences ou maths avec discipline, difficulté, temps par question et nombre de vies choisis par l’hôte.',
         clLot6: 'Lot 6 des idées : sauvegarde complète JSON datée avec restauration, quiz personnalisés (tes propres questions à 4 réponses, réutilisables et jouables dans le quiz), effacement sélectif des données (statistiques, favoris, historique, erreurs, cartes, quiz perso, apparence ou tout sauf les clés API), ouverture directe d’une vue par lien (#quiz, #math-calc, #progress…), bouton Signaler une erreur sur chaque question avec le contexte copié automatiquement, et barre de progression pendant le téléchargement d’une mise à jour.',
         clLot5: 'Lot 5 des idées : 14 nouveaux thèmes (Cahier, Ardoise, Nuit étoilée, Océan profond, Labo, Rétro, Aurore, Désert, Automne, Hiver, Bonbon, Circuit imprimé, Parchemin, Vif), motif de fond au choix (grille, points, étoiles, circuit, aucun), création de son propre thème avec deux couleurs et aperçu en direct, thème automatique selon l’heure, thèmes favoris épinglés (3 maximum), couleurs sciences et maths distinctes, police dyslexie, interligne réglable, bouton Écouter sur les questions de quiz et dictée vocale des nombres et des mots.',
@@ -3318,6 +3320,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot8: 'Batch 2 of the ideas (maths): 12 offline mini-games with no AI (Fractions, Mental percentages, Powers and roots, Negative numbers, Order of operations, Number sequences, Missing operator, Quick equations, Clock and durations, Money, Quick compare, Times table grid 1 to 12) and 3 variants of the Countdown game: chosen target (free or by theme: prime, multiple of 7, square), two-solutions challenge, and a two-player duel on the same draw.',
         clLot7: 'Batch 7 of the ideas: 12 science mini-games (Odd one out, Matching, Timeline, Symbols, Bigger or smaller, Right unit, Right instrument, Order of magnitude, True/False flash, Which subject?, Symbol memory, Chemical surprise) and an online multiplayer lobby: 6-character invitation code, science or maths duel with subject, difficulty, time per question and number of lives chosen by the host.',
         clLot6: 'Batch 6 of the ideas: full dated JSON backup with restore, custom quizzes (your own 4-answer questions, reusable and playable in the quiz), selective data erase (statistics, favourites, history, mistakes, cards, own quizzes, appearance or everything except API keys), direct view links (#quiz, #math-calc, #progress…), Report an error button on every question with the context copied automatically, and a progress bar while an update downloads.',
         clLot5: 'Batch 5 of the ideas: 14 new themes (Notebook, Slate, Starry night, Deep ocean, Lab, Retro, Aurora, Desert, Autumn, Winter, Candy, Circuit board, Parchment, Vivid), background pattern of your choice (grid, dots, stars, circuit, none), your own theme with two colours and a live preview, automatic theme by time of day, pinned favourite themes (up to 3), distinct science and maths colours, dyslexia font, adjustable line spacing, Listen button on quiz questions and voice dictation for numbers and words.',
@@ -21345,6 +21348,650 @@
     }
     // __L7_LOBBY_RENDER_END__
 
+    /* ===================== v2.42.0 : MINI-JEUX MATHS (lot 2) =====================
+       12 mini-jeux locaux sans IA. */
+    const L8_KEY = 'sciscroll_mathgames_best_v1';
+    const L8 = { open: false, view: 'hub', game: '', round: 0, total: 10, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false, deck: [], ended: false, newBest: false, best: 0, table: 0, hideAnswers: false, revealed: {}, startAt: 0 };
+    const L8_GAMES = [
+      { id: 'fractions', icon: '🍕', fr: 'Fractions', en: 'Fractions', dfr: 'Additionner, simplifier, comparer.', den: 'Add, simplify, compare.' },
+      { id: 'pourcentages', icon: '％', fr: 'Pourcentages de tête', en: 'Mental percentages', dfr: '10 %, 25 %, remises et hausses.', den: '10%, 25%, discounts and increases.' },
+      { id: 'puissances', icon: 'x²', fr: 'Puissances et racines', en: 'Powers and roots', dfr: 'Carrés, cubes, racines carrées.', den: 'Squares, cubes, square roots.' },
+      { id: 'relatifs', icon: '±', fr: 'Nombres relatifs', en: 'Negative numbers', dfr: 'Additions et soustractions signées.', den: 'Signed additions and subtractions.' },
+      { id: 'priorites', icon: '()', fr: 'Priorités opératoires', en: 'Order of operations', dfr: '× et ÷ avant + et −, puis parenthèses.', den: '× and ÷ before + and −, then brackets.' },
+      { id: 'suites', icon: '→', fr: 'Suites logiques', en: 'Number sequences', dfr: 'Trouver le nombre suivant.', den: 'Find the next number.' },
+      { id: 'signe', icon: '?', fr: 'Opération à trou', en: 'Missing operator', dfr: 'Choisir +, −, × ou ÷.', den: 'Pick +, −, × or ÷.' },
+      { id: 'equations', icon: 'x', fr: 'Équations éclair', en: 'Quick equations', dfr: 'Résoudre ax + b = c.', den: 'Solve ax + b = c.' },
+      { id: 'horloge', icon: '🕒', fr: 'Horloge et durées', en: 'Clock and durations', dfr: 'Heures, minutes, durées.', den: 'Hours, minutes, durations.' },
+      { id: 'monnaie', icon: '€', fr: 'Monnaie', en: 'Money', dfr: 'Rendus, totaux et remises.', den: 'Change, totals and discounts.' },
+      { id: 'comparaison', icon: '⚖', fr: 'Comparaison rapide', en: 'Quick compare', dfr: 'Quelle expression est la plus grande ?', den: 'Which expression is bigger?' },
+      { id: 'tables', icon: '▦', fr: 'Grille des tables', en: 'Times table grid', dfr: 'Tables de 1 à 12 à réviser.', den: 'Tables 1 to 12 to revise.' }
+    ];
+    function l8Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l8Rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+    function l8Pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function l8Shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function l8Fmt(str, map) {
+      return String(str).replace(/\{(\w+)\}/g, function (m, k) { return map && map[k] != null ? String(map[k]) : m; });
+    }
+    function l8Sup(n) {
+      const m = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+      return String(n).split('').map(function (c) { return m[c] || c; }).join('');
+    }
+    function l8Mini(id) { for (let i = 0; i < L8_GAMES.length; i++) if (L8_GAMES[i].id === id) return L8_GAMES[i]; return null; }
+    function l8BestAll() {
+      try { const raw = JSON.parse(localStorage.getItem(L8_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; }
+    }
+    function l8Best(id) { const n = Number(l8BestAll()[id]); return isFinite(n) ? n : 0; }
+    function l8SaveBest(id, score) {
+      const all = l8BestAll(); const old = Number(all[id]) || 0;
+      if (score > old) { all[id] = score; try { localStorage.setItem(L8_KEY, JSON.stringify(all)); } catch (e) {} return true; }
+      return false;
+    }
+    function l8MakeQ(question, correctText, wrongs, explanation, need) {
+      const want = need || 4;
+      const correct = String(correctText);
+      const opts = [correct];
+      const list = wrongs || [];
+      for (let i = 0; i < list.length && opts.length < want; i++) {
+        const w = String(list[i]);
+        if (opts.indexOf(w) < 0) opts.push(w);
+      }
+      let guard = 1;
+      while (opts.length < want) { const w = correct + ' ' + guard; if (opts.indexOf(w) < 0) opts.push(w); guard++; }
+      const shuffled = l8Shuffle(opts);
+      return { question: question, options: shuffled, correctIndex: shuffled.indexOf(correct), explanation: explanation || '' };
+    }
+    function l8NumOpts(ans, spread) {
+      const out = [String(ans)];
+      const sp = spread || Math.max(2, Math.round(Math.abs(ans) * 0.3));
+      let guard = 0;
+      while (out.length < 4 && guard < 120) {
+        guard++;
+        let d = l8Rnd(1, sp);
+        if (Math.random() < 0.5) d = -d;
+        const v = ans + d;
+        if (!isFinite(v) || v < 0 || v === ans) continue;
+        if (out.indexOf(String(v)) >= 0) continue;
+        out.push(String(v));
+      }
+      let k = 1;
+      while (out.length < 4) { const v = ans + k * 7; if (out.indexOf(String(v)) < 0) out.push(String(v)); k++; }
+      return l8Shuffle(out);
+    }
+    function l8NumQ(question, ans, explanation, spread) {
+      const opts = l8NumOpts(ans, spread);
+      return l8MakeQ(question, String(ans), opts, explanation, 4);
+    }
+    function l8Neg(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
+    function l8SignedOpts(ans, spread) {
+      const out = [l8Neg(ans)];
+      const sp = spread || Math.max(2, Math.round(Math.abs(ans) * 0.5) + 2);
+      let guard = 0;
+      while (out.length < 4 && guard < 120) {
+        guard++;
+        let d = l8Rnd(1, sp);
+        if (Math.random() < 0.5) d = -d;
+        const v = ans + d;
+        if (v === ans || out.indexOf(l8Neg(v)) >= 0) continue;
+        out.push(l8Neg(v));
+      }
+      let k = 1;
+      while (out.length < 4) { const v = ans + k * 3; if (out.indexOf(l8Neg(v)) < 0) out.push(l8Neg(v)); k++; }
+      return l8Shuffle(out);
+    }
+    function l8SignedQ(question, ans, explanation, spread) {
+      const opts = l8SignedOpts(ans, spread);
+      return l8MakeQ(question, l8Neg(ans), opts, explanation, 4);
+    }
+    function l8Gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function l8FracStr(n, d) { const g = l8Gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
+    function l8FracRaw(n, d) { return d === 1 ? String(n) : n + '/' + d; }
+    function l8GenFractions() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 4;
+        if (t === 0) {
+          const d = l8Rnd(3, 12), a = l8Rnd(1, d - 1), b = l8Rnd(1, d - 1);
+          const num = a + b;
+          const correct = l8FracStr(num, d), raw = l8FracRaw(num, d);
+          const wrongs = [raw, l8FracRaw(num, d * 2), l8FracRaw(Math.max(1, a * b), d), l8FracRaw(num + 1, d), l8FracRaw(Math.max(1, num - 1), d)];
+          const expl = l8Fmt(S('Même dénominateur : on additionne les numérateurs. {a}/{d} + {b}/{d} = {raw}', 'Same denominator: add the numerators. {a}/{d} + {b}/{d} = {raw}'), { a, b, d, raw }) + (raw !== correct ? ' = ' + correct : '') + '.';
+          out.push(l8MakeQ(l8Fmt(S('{a}/{d} + {b}/{d} = ?', '{a}/{d} + {b}/{d} = ?'), { a, b, d }), correct, wrongs, expl));
+        } else if (t === 1) {
+          const n = l8Rnd(2, 6), mult = l8Rnd(2, 4), m = n * mult, a = l8Rnd(1, n - 1), b = l8Rnd(1, m - 1);
+          const num = a * mult + b;
+          const correct = l8FracStr(num, m), raw = l8FracRaw(num, m);
+          const wrongs = [raw, l8FracRaw(a + b, m), l8FracRaw(num, n + m), l8FracRaw(num, m * 2), l8FracRaw(Math.max(1, num - 1), m)];
+          const expl = l8Fmt(S('On met au même dénominateur ({m}) : {a}/{n} = {ak}/{m}, donc {num}/{m}.', 'Use the common denominator ({m}): {a}/{n} = {ak}/{m}, so {num}/{m}.'), { a, n, m, ak: a * mult, num }) + (raw !== correct ? ' → ' + correct : '') + '.';
+          out.push(l8MakeQ(l8Fmt(S('{a}/{n} + {b}/{m} = ?', '{a}/{n} + {b}/{m} = ?'), { a, n, b, m }), correct, wrongs, expl));
+        } else if (t === 2) {
+          let a, b; do { a = l8Rnd(1, 7); b = l8Rnd(2, 9); } while (l8Gcd(a, b) !== 1);
+          const g = l8Rnd(2, 4), num = a * g, den = b * g;
+          const correct = l8FracStr(num, den);
+          const wrongs = [l8FracRaw(num, den), l8FracRaw(a, b * g), l8FracRaw(b, a), l8FracRaw(a + 1, b), l8FracRaw(a, Math.max(2, b - 1))];
+          const expl = l8Fmt(S('On divise le numérateur et le dénominateur par {g} : {num}/{den} = {c}.', 'Divide the numerator and denominator by {g}: {num}/{den} = {c}.'), { g, num, den, c: correct });
+          out.push(l8MakeQ(l8Fmt(S('Simplifie {num}/{den}.', 'Simplify {num}/{den}.'), { num, den }), correct, wrongs, expl));
+        } else {
+          let a, b, c, d;
+          let guard = 0;
+          do { a = l8Rnd(1, 7); b = l8Rnd(2, 9); c = l8Rnd(1, 7); d = l8Rnd(2, 9); guard++; } while (a * d === c * b && guard < 60);
+          const lv = a / b, rv = c / d;
+          const correct = lv > rv ? a + '/' + b : c + '/' + d;
+          const other = lv > rv ? c + '/' + d : a + '/' + b;
+          const opts = l8Shuffle([a + '/' + b, c + '/' + d]);
+          const expl = l8Fmt(S('{a}/{b} ≈ {l} et {c}/{d} ≈ {r}.', '{a}/{b} ≈ {l} and {c}/{d} ≈ {r}.'), { a, b, c, d, l: lv.toFixed(2), r: rv.toFixed(2) });
+          out.push(l8MakeQ(S('Quelle fraction est la plus grande ?', 'Which fraction is bigger?'), correct, [other], expl, 2));
+        }
+      }
+      return out;
+    }
+    function l8GenPourcentages() {
+      const out = [];
+      const pcts = [10, 20, 25, 30, 40, 50, 60, 75];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 4;
+        const p = l8Pick(pcts);
+        if (t === 0 || t === 1) {
+          const n = l8Rnd(1, 15) * 20;
+          const ans = n * p / 100;
+          const expl = l8Fmt(S('{p} % de {n} = ({p} ÷ 100) × {n} = {a}.', '{p}% of {n} = ({p} ÷ 100) × {n} = {a}.'), { p, n, a: ans });
+          out.push(l8NumQ(l8Fmt(S('{p} % de {n} = ?', '{p}% of {n} = ?'), { p, n }), ans, expl, Math.max(3, Math.round(ans * 0.4))));
+        } else if (t === 2) {
+          const price = l8Rnd(2, 15) * 20;
+          const ans = price * (100 - p) / 100;
+          const expl = l8Fmt(S('Remise : {p} % de {n} = {d} ; {n} − {d} = {a}.', 'Discount: {p}% of {n} = {d}; {n} − {d} = {a}.'), { p, n: price, d: price * p / 100, a: ans });
+          out.push(l8NumQ(l8Fmt(S('Un article coûte {n} €. Son prix baisse de {p} %. Nouveau prix ?', 'An item costs €{n}. Its price drops by {p}%. New price?'), { n: price, p }), ans, expl, Math.max(3, Math.round(ans * 0.4))));
+        } else {
+          const price = l8Rnd(2, 15) * 20;
+          const ans = price * (100 + p) / 100;
+          const expl = l8Fmt(S('Hausse : {p} % de {n} = {d} ; {n} + {d} = {a}.', 'Increase: {p}% of {n} = {d}; {n} + {d} = {a}.'), { p, n: price, d: price * p / 100, a: ans });
+          out.push(l8NumQ(l8Fmt(S('Un article coûte {n} €. Son prix augmente de {p} %. Nouveau prix ?', 'An item costs €{n}. Its price rises by {p}%. New price?'), { n: price, p }), ans, expl, Math.max(3, Math.round(ans * 0.4))));
+        }
+      }
+      return out;
+    }
+    function l8GenPuissances() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 5;
+        if (t === 0) {
+          const n = l8Rnd(2, 15), ans = n * n;
+          out.push(l8NumQ(l8Fmt(S('{n}² = ?', '{n}² = ?'), { n }), ans, l8Fmt(S('{n}² = {n} × {n} = {a}.', '{n}² = {n} × {n} = {a}.'), { n, a: ans })));
+        } else if (t === 1) {
+          const n = l8Rnd(2, 6), ans = n * n * n;
+          out.push(l8NumQ(l8Fmt(S('{n}³ = ?', '{n}³ = ?'), { n }), ans, l8Fmt(S('{n}³ = {n} × {n} × {n} = {a}.', '{n}³ = {n} × {n} × {n} = {a}.'), { n, a: ans })));
+        } else if (t === 2) {
+          const n = l8Rnd(2, 15), x = n * n;
+          out.push(l8NumQ(l8Fmt(S('√{x} = ?', '√{x} = ?'), { x }), n, l8Fmt(S('{n} × {n} = {x}, donc √{x} = {n}.', '{n} × {n} = {x}, so √{x} = {n}.'), { n, x }), 4));
+        } else if (t === 3) {
+          const e = l8Rnd(2, 6), ans = Math.pow(10, e);
+          out.push(l8NumQ(l8Fmt(S('10{p} = ?', '10{p} = ?'), { p: l8Sup(e) }), ans, l8Fmt(S('10{p} = 1 suivi de {e} zéros = {a}.', '10{p} = 1 followed by {e} zeros = {a}.'), { p: l8Sup(e), e, a: ans })));
+        } else {
+          const e = l8Rnd(2, 8), ans = Math.pow(2, e);
+          out.push(l8NumQ(l8Fmt(S('2{p} = ?', '2{p} = ?'), { p: l8Sup(e) }), ans, l8Fmt(S('2{p} = {a}.', '2{p} = {a}.'), { p: l8Sup(e), a: ans })));
+        }
+      }
+      return out;
+    }
+    function l8GenRelatifs() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 3;
+        if (t === 0) {
+          const a = -l8Rnd(1, 20), b = l8Rnd(1, 20), ans = a + b;
+          out.push(l8SignedQ(l8Fmt(S('{a} + {b} = ?', '{a} + {b} = ?'), { a: l8Neg(a), b }), ans, l8Fmt(S('{a} + {b} = {r}.', '{a} + {b} = {r}.'), { a: l8Neg(a), b, r: l8Neg(ans) })));
+        } else if (t === 1) {
+          const a = l8Rnd(1, 15), b = -l8Rnd(1, 15), ans = a - b;
+          out.push(l8SignedQ(l8Fmt(S('{a} − ({b}) = ?', '{a} − ({b}) = ?'), { a, b: l8Neg(b) }), ans, l8Fmt(S('Soustraire {b} revient à ajouter {ab} : {a} + {ab} = {r}.', 'Subtracting {b} is the same as adding {ab}: {a} + {ab} = {r}.'), { a, b: l8Neg(b), ab: Math.abs(b), r: l8Neg(ans) })));
+        } else {
+          const a = -l8Rnd(2, 15), b = l8Rnd(1, 15), ans = a - b;
+          out.push(l8SignedQ(l8Fmt(S('{a} − {b} = ?', '{a} − {b} = ?'), { a: l8Neg(a), b }), ans, l8Fmt(S('{a} − {b} = {r}.', '{a} − {b} = {r}.'), { a: l8Neg(a), b, r: l8Neg(ans) })));
+        }
+      }
+      return out;
+    }
+    function l8GenPriorites() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 5;
+        if (t === 0) {
+          const a = l8Rnd(2, 20), b = l8Rnd(2, 9), c = l8Rnd(2, 9), bc = b * c, ans = a + bc;
+          out.push(l8NumQ(l8Fmt(S('{a} + {b} × {c} = ?', '{a} + {b} × {c} = ?'), { a, b, c }), ans, l8Fmt(S('La multiplication d’abord : {b} × {c} = {bc}, puis {a} + {bc} = {ans}.', 'Multiplication first: {b} × {c} = {bc}, then {a} + {bc} = {ans}.'), { a, b, c, bc, ans })));
+        } else if (t === 1) {
+          const a = l8Rnd(2, 9), b = l8Rnd(2, 9), ab = a * b, c = l8Rnd(1, ab - 1), ans = ab - c;
+          out.push(l8NumQ(l8Fmt(S('{a} × {b} − {c} = ?', '{a} × {b} − {c} = ?'), { a, b, c }), ans, l8Fmt(S('La multiplication d’abord : {a} × {b} = {ab}, puis {ab} − {c} = {ans}.', 'Multiplication first: {a} × {b} = {ab}, then {ab} − {c} = {ans}.'), { a, b, c, ab, ans })));
+        } else if (t === 2) {
+          const a = l8Rnd(1, 15), b = l8Rnd(1, 9), c = l8Rnd(2, 9), s = a + b, ans = s * c;
+          out.push(l8NumQ(l8Fmt(S('({a} + {b}) × {c} = ?', '({a} + {b}) × {c} = ?'), { a, b, c }), ans, l8Fmt(S('Les parenthèses d’abord : {a} + {b} = {s}, puis {s} × {c} = {ans}.', 'Brackets first: {a} + {b} = {s}, then {s} × {c} = {ans}.'), { a, b, c, s, ans })));
+        } else if (t === 3) {
+          const c = l8Rnd(2, 5), qq = l8Rnd(2, 9), b = c * qq, a = l8Rnd(qq + 1, qq + 21), ans = a - qq;
+          out.push(l8NumQ(l8Fmt(S('{a} − {b} ÷ {c} = ?', '{a} − {b} ÷ {c} = ?'), { a, b, c }), ans, l8Fmt(S('La division d’abord : {b} ÷ {c} = {qq}, puis {a} − {qq} = {ans}.', 'Division first: {b} ÷ {c} = {qq}, then {a} − {qq} = {ans}.'), { a, b, c, qq, ans })));
+        } else {
+          const b = l8Rnd(2, 9), qq = l8Rnd(2, 9), a = b * qq, c = l8Rnd(1, 20), ans = qq + c;
+          out.push(l8NumQ(l8Fmt(S('{a} ÷ {b} + {c} = ?', '{a} ÷ {b} + {c} = ?'), { a, b, c }), ans, l8Fmt(S('La division d’abord : {a} ÷ {b} = {qq}, puis {qq} + {c} = {ans}.', 'Division first: {a} ÷ {b} = {qq}, then {qq} + {c} = {ans}.'), { a, b, c, qq, ans })));
+        }
+      }
+      return out;
+    }
+    function l8GenSuites() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 5;
+        let terms, ans, expl;
+        if (t === 0) {
+          const s = l8Rnd(1, 12), d = l8Rnd(2, 9);
+          terms = [s, s + d, s + 2 * d, s + 3 * d]; ans = s + 4 * d;
+          expl = l8Fmt(S('On ajoute {d} chaque fois : {last} + {d} = {ans}.', 'Add {d} each time: {last} + {d} = {ans}.'), { d, last: terms[3], ans });
+        } else if (t === 1) {
+          const s = l8Rnd(1, 5), r = l8Pick([2, 3]);
+          terms = [s, s * r, s * r * r, s * r * r * r]; ans = s * r * r * r * r;
+          expl = l8Fmt(S('On multiplie par {r} chaque fois : {last} × {r} = {ans}.', 'Multiply by {r} each time: {last} × {r} = {ans}.'), { r, last: terms[3], ans });
+        } else if (t === 2) {
+          const n = l8Rnd(2, 8);
+          terms = [n * n, (n + 1) * (n + 1), (n + 2) * (n + 2), (n + 3) * (n + 3)]; ans = (n + 4) * (n + 4);
+          expl = l8Fmt(S('Ce sont les carrés : {n}², {n1}², {n2}²… Le suivant est {n4}² = {ans}.', 'These are squares: {n}², {n1}², {n2}²… The next one is {n4}² = {ans}.'), { n, n1: n + 1, n2: n + 2, n4: n + 4, ans });
+        } else if (t === 3) {
+          const s = l8Rnd(3, 15), a = l8Rnd(3, 9), b = l8Rnd(1, a - 1);
+          terms = [s, s + a, s + a - b, s + 2 * a - b]; ans = s + 2 * a - 2 * b;
+          expl = l8Fmt(S('On alterne +{a} puis −{b} : {last} − {b} = {ans}.', 'Alternate +{a} then −{b}: {last} − {b} = {ans}.'), { a, b, last: terms[3], ans });
+        } else {
+          const a = l8Rnd(1, 6), b = l8Rnd(2, 7);
+          terms = [a, b, a + b, a + 2 * b]; ans = 2 * a + 3 * b;
+          expl = l8Fmt(S('Chaque terme est la somme des deux précédents : {t2} + {t3} = {ans}.', 'Each term is the sum of the two previous ones: {t2} + {t3} = {ans}.'), { t2: terms[2], t3: terms[3], ans });
+        }
+        out.push(l8NumQ(l8Fmt(S('{seq}, ?', '{seq}, ?'), { seq: terms.join(', ') }), ans, expl, Math.max(2, Math.round(Math.abs(ans) * 0.3) + 2)));
+      }
+      return out;
+    }
+    function l8GenSigne() {
+      const out = [];
+      const syms = ['+', '−', '×', '÷'];
+      for (let k = 0; k < 10; k++) {
+        let a = 7, b = 3, op = '+', c = 10, ok = false, guard = 0;
+        while (!ok && guard < 100) {
+          guard++;
+          op = l8Pick(syms);
+          if (op === '+') { a = l8Rnd(2, 20); b = l8Rnd(2, 20); }
+          else if (op === '−') { a = l8Rnd(4, 20); b = l8Rnd(1, a - 1); }
+          else if (op === '×') { a = l8Rnd(2, 9); b = l8Rnd(2, 9); }
+          else { b = l8Rnd(2, 9); const qq = l8Rnd(2, 9); a = b * qq; }
+          const vals = { '+': a + b, '−': a - b, '×': a * b, '÷': (b !== 0 && a % b === 0) ? a / b : null };
+          c = vals[op];
+          let matches = 0;
+          for (let i = 0; i < syms.length; i++) if (vals[syms[i]] === c) matches++;
+          ok = matches === 1;
+        }
+        if (!ok) { a = 7; b = 3; op = '+'; c = 10; }
+        out.push(l8MakeQ(l8Fmt(S('{a} ? {b} = {c}', '{a} ? {b} = {c}'), { a, b, c }), op, syms, l8Fmt(S('{a} {op} {b} = {c}.', '{a} {op} {b} = {c}.'), { a, b, c, op }), 4));
+      }
+      return out;
+    }
+    function l8GenEquations() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 4;
+        let question, ans, expl;
+        if (t === 0) {
+          const a = l8Rnd(2, 9), x = l8Rnd(2, 12), b = l8Rnd(1, 15), c = a * x + b;
+          question = l8Fmt(S('{a}x + {b} = {c} : x = ?', '{a}x + {b} = {c}: x = ?'), { a, b, c }); ans = x;
+          expl = l8Fmt(S('On enlève {b} des deux côtés : {a}x = {d}, puis on divise par {a} : x = {x}.', 'Subtract {b} from both sides: {a}x = {d}, then divide by {a}: x = {x}.'), { a, b, d: c - b, x });
+        } else if (t === 1) {
+          const a = l8Rnd(2, 9), x = l8Rnd(2, 12), c = a * x;
+          question = l8Fmt(S('{a}x = {c} : x = ?', '{a}x = {c}: x = ?'), { a, c }); ans = x;
+          expl = l8Fmt(S('On divise par {a} : x = {c} ÷ {a} = {x}.', 'Divide by {a}: x = {c} ÷ {a} = {x}.'), { a, c, x });
+        } else if (t === 2) {
+          const x = l8Rnd(2, 20), b = l8Rnd(1, 20), c = x + b;
+          question = l8Fmt(S('x + {b} = {c} : x = ?', 'x + {b} = {c}: x = ?'), { b, c }); ans = x;
+          expl = l8Fmt(S('On enlève {b} : x = {c} − {b} = {x}.', 'Subtract {b}: x = {c} − {b} = {x}.'), { b, c, x });
+        } else {
+          const a = l8Rnd(2, 9), x = l8Rnd(2, 12), b = l8Rnd(1, Math.max(1, a * x - 1)), c = a * x - b;
+          question = l8Fmt(S('{a}x − {b} = {c} : x = ?', '{a}x − {b} = {c}: x = ?'), { a, b, c }); ans = x;
+          expl = l8Fmt(S('On ajoute {b} : {a}x = {d}, puis x = {d} ÷ {a} = {x}.', 'Add {b}: {a}x = {d}, then x = {d} ÷ {a} = {x}.'), { a, b, d: a * x, x });
+        }
+        out.push(l8NumQ(question, ans, expl, 4));
+      }
+      return out;
+    }
+    function l8HM(min) {
+      min = ((Math.round(min) % 1440) + 1440) % 1440;
+      const h = Math.floor(min / 60), m = min % 60;
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    }
+    function l8Dur(min) {
+      const h = Math.floor(min / 60), m = min % 60;
+      if (currentLang === 'en') return h > 0 ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+      return h > 0 ? h + ' h' + (m ? ' ' + m : '') : m + ' min';
+    }
+    function l8TimeOpts(ansMin) {
+      const out = [l8HM(ansMin)];
+      const ds = l8Shuffle([10, -10, 30, -30, 60, -60, 15, -15, 45, -45, 5, -5, 20, -20]);
+      for (let i = 0; i < ds.length && out.length < 4; i++) {
+        const s = l8HM(ansMin + ds[i]);
+        if (out.indexOf(s) < 0) out.push(s);
+      }
+      return l8Shuffle(out);
+    }
+    function l8TimeQ(question, ansMin, expl) {
+      const opts = l8TimeOpts(ansMin);
+      return { question: question, options: opts, correctIndex: opts.indexOf(l8HM(ansMin)), explanation: expl };
+    }
+    function l8GenHorloge() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 4;
+        if (t === 0) {
+          const start = l8Rnd(72, 252) * 5, add = l8Pick([10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 75, 90]);
+          const ans = start + add;
+          out.push(l8TimeQ(l8Fmt(S('Il est {t}. Quelle heure sera-t-il dans {d} minutes ?', 'It is {t}. What time will it be in {d} minutes?'), { t: l8HM(start), d: add }), ans, l8Fmt(S('{t} + {d} min = {a}.', '{t} + {d} min = {a}.'), { t: l8HM(start), d: add, a: l8HM(ans) })));
+        } else if (t === 1) {
+          const h = l8Rnd(1, 5), m = l8Pick([0, 5, 10, 15, 20, 30, 45]), ans = h * 60 + m;
+          const label = l8Dur(ans);
+          out.push(l8NumQ(l8Fmt(S('Combien de minutes dans {d} ?', 'How many minutes are there in {d}?'), { d: label }), ans, l8Fmt(S('{h} h = {hm} min, donc {d} = {a} min.', '{h} h = {hm} min, so {d} = {a} min.'), { h, hm: h * 60, d: label, a: ans }), 15));
+        } else if (t === 2) {
+          const start = l8Rnd(144, 252) * 5, d = l8Rnd(1, 2) * 60 + l8Pick([0, 15, 30, 45]), ans = start + d;
+          out.push(l8TimeQ(l8Fmt(S('Un film commence à {t} et dure {d}. À quelle heure finit-il ?', 'A film starts at {t} and lasts {d}. What time does it end?'), { t: l8HM(start), d: l8Dur(d) }), ans, l8Fmt(S('{t} + {d} = {a}.', '{t} + {d} = {a}.'), { t: l8HM(start), d: l8Dur(d), a: l8HM(ans) })));
+        } else {
+          const start = l8Rnd(96, 216) * 5, gap = l8Pick([20, 25, 30, 40, 45, 50, 55, 70, 80, 90]);
+          const end = start + gap;
+          out.push(l8NumQ(l8Fmt(S('Combien de minutes s’écoulent entre {a} et {b} ?', 'How many minutes are there between {a} and {b}?'), { a: l8HM(start), b: l8HM(end) }), gap, l8Fmt(S('De {a} à {b}, il y a {g} minutes.', 'From {a} to {b}, there are {g} minutes.'), { a: l8HM(start), b: l8HM(end), g: gap }), 15));
+        }
+      }
+      return out;
+    }
+    function l8Eur(c) {
+      const s = (Math.round(c) / 100).toFixed(2);
+      return currentLang === 'en' ? '€' + s : s.replace('.', ',') + ' €';
+    }
+    function l8EurQ(question, ansC, expl) {
+      const out = [l8Eur(ansC)];
+      const ds = l8Shuffle([50, -50, 100, -100, 150, -150, 200, -200, 25, -25, 10, -10, 500, -500]);
+      for (let i = 0; i < ds.length && out.length < 4; i++) {
+        const v = ansC + ds[i];
+        if (v <= 0) continue;
+        const s = l8Eur(v);
+        if (out.indexOf(s) < 0) out.push(s);
+      }
+      let k = 1;
+      while (out.length < 4) { const s = l8Eur(ansC + k * 300); if (out.indexOf(s) < 0) out.push(s); k++; }
+      const opts = l8Shuffle(out);
+      return { question: question, options: opts, correctIndex: opts.indexOf(l8Eur(ansC)), explanation: expl };
+    }
+    function l8GenMonnaie() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        const t = k % 4;
+        if (t === 0) {
+          const price = l8Rnd(4, 38) * 50;
+          const bill = l8Pick([500, 1000, 2000, 5000].filter(function (b) { return b > price; }));
+          const ans = bill - price;
+          out.push(l8EurQ(l8Fmt(S('Tu paies {p} avec un billet de {b}. Combien te rend-on ?', 'You pay {p} with a {b} note. How much change do you get?'), { p: l8Eur(price), b: l8Eur(bill) }), ans, l8Fmt(S('{b} − {p} = {c}.', '{b} − {p} = {c}.'), { b: l8Eur(bill), p: l8Eur(price), c: l8Eur(ans) })));
+        } else if (t === 1) {
+          const n = l8Rnd(2, 5), unitC = l8Rnd(2, 12) * 50, total = n * unitC;
+          out.push(l8EurQ(l8Fmt(S('{n} articles à {p} chacun. Combien au total ?', '{n} items at {p} each. What is the total?'), { n, p: l8Eur(unitC) }), total, l8Fmt(S('{n} × {p} = {t}.', '{n} × {p} = {t}.'), { n, p: l8Eur(unitC), t: l8Eur(total) })));
+        } else if (t === 2) {
+          const price = l8Rnd(4, 40) * 100, d = l8Pick([10, 20, 25, 50]), saving = price * d / 100, ans = price - saving;
+          out.push(l8EurQ(l8Fmt(S('Un article coûte {p}. Il est remisé de {d} %. Nouveau prix ?', 'An item costs {p}. It is {d}% off. New price?'), { p: l8Eur(price), d }), ans, l8Fmt(S('{d} % de {p} = {s}, puis {p} − {s} = {a}.', '{d}% of {p} = {s}, then {p} − {s} = {a}.'), { d, p: l8Eur(price), s: l8Eur(saving), a: l8Eur(ans) })));
+        } else {
+          const unitC = l8Rnd(1, 3) * 100, n = l8Rnd(2, 4);
+          const budget = l8Pick([1000, 2000, 5000].filter(function (b) { return b > n * unitC; }));
+          const ans = budget - n * unitC;
+          out.push(l8EurQ(l8Fmt(S('Tu as {b}. Tu achètes {n} articles à {p} chacun. Combien te reste-t-il ?', 'You have {b}. You buy {n} items at {p} each. How much is left?'), { b: l8Eur(budget), n, p: l8Eur(unitC) }), ans, l8Fmt(S('{n} × {p} = {t}, puis {b} − {t} = {a}.', '{n} × {p} = {t}, then {b} − {t} = {a}.'), { n, p: l8Eur(unitC), t: l8Eur(n * unitC), b: l8Eur(budget), a: l8Eur(ans) })));
+        }
+      }
+      return out;
+    }
+    function l8GenComparaison() {
+      const out = [];
+      for (let k = 0; k < 10; k++) {
+        let lText = '', rText = '', lv = 0, rv = 0, guard = 0;
+        do {
+          guard++;
+          const t = k % 3;
+          if (t === 0) {
+            const a = l8Rnd(4, 9), b = l8Rnd(4, 9), c = l8Rnd(4, 9), d = l8Rnd(4, 9);
+            lText = a + ' × ' + b; rText = c + ' × ' + d; lv = a * b; rv = c * d;
+          } else if (t === 1) {
+            const a = l8Rnd(15, 40), b = l8Rnd(5, 25), c = l8Rnd(4, 9), d = l8Rnd(4, 9);
+            lText = a + ' + ' + b; rText = c + ' × ' + d; lv = a + b; rv = c * d;
+          } else {
+            const a = l8Rnd(4, 11), b = l8Rnd(3, 8), c = l8Rnd(3, 8);
+            lText = a + '²'; rText = b + ' × ' + c; lv = a * a; rv = b * c;
+          }
+        } while ((lv === rv || Math.abs(lv - rv) < 3) && guard < 120);
+        if (lv === rv) { rv = lv + 1; rText = rText + ' + 1'; }
+        const correct = lv > rv ? lText : rText;
+        const other = lv > rv ? rText : lText;
+        const expl = l8Fmt(S('{l} = {lv} et {r} = {rv}, donc {c} est plus grand.', '{l} = {lv} and {r} = {rv}, so {c} is bigger.'), { l: lText, r: rText, lv, rv, c: correct });
+        out.push(l8MakeQ(S('Quelle expression donne le plus grand résultat ?', 'Which expression gives the bigger result?'), correct, [other], expl, 2));
+      }
+      return out;
+    }
+    function l8GenTablesQuiz(tableSel) {
+      const out = [];
+      const seen = {};
+      let guard = 0;
+      while (out.length < 10 && guard < 400) {
+        guard++;
+        const a = tableSel ? tableSel : l8Rnd(1, 12), b = l8Rnd(1, 12);
+        const key = a + 'x' + b;
+        if (seen[key]) continue;
+        seen[key] = 1;
+        const ans = a * b;
+        out.push(l8NumQ(l8Fmt(S('{a} × {b} = ?', '{a} × {b} = ?'), { a, b }), ans, l8Fmt(S('{a} × {b} = {ans}.', '{a} × {b} = {ans}.'), { a, b, ans }), Math.max(3, Math.round(ans * 0.25))));
+      }
+      return out;
+    }
+    function l8Deck(id) {
+      if (id === 'fractions') return l8GenFractions();
+      if (id === 'pourcentages') return l8GenPourcentages();
+      if (id === 'puissances') return l8GenPuissances();
+      if (id === 'relatifs') return l8GenRelatifs();
+      if (id === 'priorites') return l8GenPriorites();
+      if (id === 'suites') return l8GenSuites();
+      if (id === 'signe') return l8GenSigne();
+      if (id === 'equations') return l8GenEquations();
+      if (id === 'horloge') return l8GenHorloge();
+      if (id === 'monnaie') return l8GenMonnaie();
+      if (id === 'comparaison') return l8GenComparaison();
+      return [];
+    }
+    function l8Start(id) {
+      const meta = l8Mini(id);
+      if (!meta) return;
+      L8.game = id; L8.ended = false; L8.newBest = false;
+      L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
+      L8.startAt = Date.now();
+      if (id === 'tables') {
+        L8.view = 'tables'; L8.table = L8.table || 0; L8.hideAnswers = false; L8.revealed = {};
+        l8Render();
+        return;
+      }
+      L8.view = 'play';
+      L8.deck = l8Deck(id).slice(0, 10);
+      L8.total = L8.deck.length;
+      L8.best = l8Best(id);
+      L8.q = L8.deck[0] || null;
+      if (!L8.q) L8.ended = true;
+      l8Render();
+    }
+    function l8StartTablesQuiz() {
+      L8.view = 'play'; L8.game = 'tables'; L8.ended = false; L8.newBest = false;
+      L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
+      L8.startAt = Date.now();
+      L8.deck = l8GenTablesQuiz(L8.table);
+      L8.total = L8.deck.length;
+      L8.best = l8Best('tables');
+      L8.q = L8.deck[0] || null;
+      if (!L8.q) L8.ended = true;
+      l8Render();
+    }
+    function l8Answer(idx) {
+      if (L8.answered || L8.ended || !L8.q) return;
+      L8.picked = idx; L8.answered = true; L8.ok = idx === L8.q.correctIndex;
+      if (L8.ok) L8.score++; else L8.errors++;
+      l8Render();
+    }
+    function l8Finish() {
+      L8.ended = true;
+      const prev = l8Best(L8.game);
+      L8.newBest = l8SaveBest(L8.game, L8.score);
+      L8.best = Math.max(prev, L8.score);
+      l8Render();
+    }
+    function l8Next() {
+      if (!L8.answered || L8.ended) return;
+      if (L8.round + 1 >= L8.total) { l8Finish(); return; }
+      L8.round++;
+      L8.q = L8.deck[L8.round];
+      L8.picked = -1; L8.answered = false; L8.ok = false;
+      l8Render();
+    }
+    function l8RenderHub() {
+      const cards = L8_GAMES.map(function (gm) {
+        const best = l8Best(gm.id);
+        return '<button type="button" data-l8-act="start" data-l8-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800/80 border border-slate-800 transition active:scale-[0.98]">' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-[13px] font-extrabold text-white">' + gm.icon + ' ' + l8Esc(S(gm.fr, gm.en)) + '</span>' +
+          (best > 0 ? '<span class="text-[9.5px] font-bold text-amber-300">★ ' + best + '/10</span>' : '') + '</div>' +
+          '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l8Esc(S(gm.dfr, gm.den)) + '</p></button>';
+      }).join('');
+      return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
+        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l8Esc(S('Tout est local et sans IA : 10 questions par partie.', 'Everything is local and offline: 10 questions per game.')) + '</p>';
+    }
+    function l8RenderQuestion() {
+      const g = L8, q = g.q;
+      const meta = l8Mini(g.game) || { icon: '🎮', fr: 'Mini-jeux maths', en: 'Maths mini-games' };
+      const header = '<div class="flex items-center justify-between gap-2">' +
+        '<button type="button" data-l8-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l8Esc(S('Tous les jeux', 'All games')) + '</button>' +
+        '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + meta.icon + ' ' + l8Esc(S(meta.fr, meta.en)) + '</span>' +
+        '<span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + Math.min(g.round + 1, g.total) + '/' + g.total + '</span></div>';
+      const opts = (q.options || []).map(function (opt, idx) {
+        let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
+        if (g.answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
+          else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
+        } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
+        return '<button type="button" data-l8-act="opt" data-l8-idx="' + idx + '" ' + (g.answered ? 'disabled' : '') + ' class="' + cls + '">' + l8Esc(opt) + '</button>';
+      }).join('');
+      let fb = '';
+      if (g.answered) {
+        const head = g.ok ? S('Bravo !', 'Well done!') : (S('Presque ! Réponse : ', 'Not quite! Answer: ') + q.options[q.correctIndex]);
+        fb = '<div class="rounded-2xl ' + (g.ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
+          '<p class="text-[12px] font-extrabold ' + (g.ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l8Esc(head) + '</p>' +
+          (q.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l8Esc(q.explanation) + '</p>' : '') +
+          '<button type="button" data-l8-act="next" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l8Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
+      }
+      return header +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l8Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l8Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
+        '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l8Esc(q.question) + '</p>' +
+        '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + '</div>';
+    }
+    function l8RenderEnd() {
+      const meta = l8Mini(L8.game);
+      const name = meta ? meta.icon + ' ' + S(meta.fr, meta.en) : '';
+      const pct = L8.total > 0 ? Math.round(L8.score / L8.total * 100) : 0;
+      const remark = pct >= 90 ? S('Excellent !', 'Excellent!') : pct >= 70 ? S('Très bien !', 'Very good!') : pct >= 50 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+      return '<div class="rounded-3xl bg-[#131a2a] border ' + (L8.newBest ? 'border-amber-500/50' : 'border-slate-800') + ' p-6 text-center flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + l8Esc(name) + '</p>' +
+        '<p class="text-xl font-extrabold text-white">' + l8Esc(remark) + '</p>' +
+        '<p class="text-3xl font-black text-cyan-200 py-1">' + L8.score + '<span class="text-base text-slate-400"> / ' + L8.total + '</span></p>' +
+        '<p class="text-[11px] ' + (L8.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l8Esc((L8.newBest ? '★ ' : '') + S('Record', 'Best') + ' : ' + L8.best + '/' + L8.total) + '</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l8-act="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l8Esc(S('Rejouer', 'Play again')) + '</button>' +
+        '<button type="button" data-l8-act="hub" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200 transition active:scale-95">' + l8Esc(S('Tous les jeux', 'All games')) + '</button></div>';
+    }
+    function l8TblCell(r, c, withLabel) {
+      const shown = !L8.hideAnswers || L8.revealed[r + 'x' + c];
+      const cls = shown ? 'bg-[#0d1320] border-slate-700 text-cyan-200' : 'bg-slate-900/70 border-slate-800 text-slate-500';
+      return '<button type="button" data-l8-act="tbl-cell" data-l8-r="' + r + '" data-l8-c="' + c + '" class="' + cls + ' rounded-xl border px-1 py-2 text-center transition active:scale-95">' +
+        (withLabel ? '<span class="block text-[9px] text-slate-500 font-semibold">' + r + ' × ' + c + '</span>' : '') +
+        '<span class="block text-[12px] font-black leading-tight">' + (shown ? String(r * c) : '?') + '</span></button>';
+    }
+    function l8RenderTables() {
+      const sel = L8.table;
+      const chip = function (n, label) {
+        const on = sel === n;
+        return '<button type="button" data-l8-act="tbl" data-l8-val="' + n + '" class="' + (on ? 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700') + ' px-1 py-1.5 rounded-lg border text-[10px] font-bold transition active:scale-95">' + l8Esc(label) + '</button>';
+      };
+      const chips = '<div class="grid grid-cols-7 gap-1.5">' + chip(0, S('Toutes', 'All')) + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return chip(n, String(n)); }).join('') + '</div>';
+      let grid = '';
+      if (sel) {
+        grid = '<div class="grid grid-cols-3 gap-1.5">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (c) { return l8TblCell(sel, c, true); }).join('') + '</div>';
+      } else {
+        let rowsHtml = '<div class="text-[9px] font-bold text-slate-500"></div>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (c) { return '<div class="text-center text-[9px] font-bold text-slate-500">' + c + '</div>'; }).join('');
+        for (let r = 1; r <= 12; r++) {
+          rowsHtml += '<div class="flex items-center justify-center text-[9px] font-bold text-slate-500">' + r + '</div>';
+          for (let c = 1; c <= 12; c++) rowsHtml += l8TblCell(r, c, false);
+        }
+        grid = '<div class="overflow-x-auto"><div class="grid gap-1 min-w-[560px]" style="grid-template-columns: 24px repeat(12, minmax(36px, 1fr));">' + rowsHtml + '</div></div>';
+      }
+      const toggleTxt = L8.hideAnswers ? S('Tout montrer', 'Show all') : S('Cacher les réponses', 'Hide answers');
+      return '<div class="flex items-center justify-between gap-2">' +
+        '<button type="button" data-l8-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l8Esc(S('Tous les jeux', 'All games')) + '</button>' +
+        '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">▦ ' + l8Esc(S('Grille des tables', 'Times table grid')) + '</span></div>' +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        chips +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l8Esc(S('Touche une case pour voir le résultat.', 'Tap a cell to see the result.')) + '</p>' +
+        grid +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l8-act="tbl-toggle" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l8Esc(toggleTxt) + '</button>' +
+        '<button type="button" data-l8-act="tbl-quiz" class="py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">' + l8Esc(sel ? S('Quiz de la table ' + sel, 'Quiz: table ' + sel) : S('Quiz des tables', 'Tables quiz')) + '</button>' +
+        '</div></div>';
+    }
+    function l8Render() {
+      const body = document.getElementById('v4-sheet-body');
+      if (!body) { L8.open = false; L8.ended = false; L8.q = null; return; }
+      if (!L8.open) { L8.open = true; L8.view = 'hub'; }
+      if (L8.view === 'hub') { body.innerHTML = l8RenderHub(); return; }
+      if (L8.view === 'tables') { body.innerHTML = l8RenderTables(); return; }
+      if (L8.ended) { body.innerHTML = l8RenderEnd(); return; }
+      if (!L8.q) { body.innerHTML = l8RenderHub(); return; }
+      body.innerHTML = l8RenderQuestion();
+    }
+    function l8Handle(a, el) {
+      if (a === 'open') { l8Open(); return; }
+      if (!L8.open) return;
+      if (a === 'start') { l8Start(el.getAttribute('data-l8-id')); return; }
+      if (a === 'opt') { l8Answer(Number(el.getAttribute('data-l8-idx'))); return; }
+      if (a === 'next') { l8Next(); return; }
+      if (a === 'replay') { l8Start(L8.game); return; }
+      if (a === 'hub') { L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false; l8Render(); return; }
+      if (a === 'tbl') { L8.table = Math.max(0, Math.min(12, Number(el.getAttribute('data-l8-val')) || 0)); L8.revealed = {}; l8Render(); return; }
+      if (a === 'tbl-cell') {
+        const r = Number(el.getAttribute('data-l8-r')), c = Number(el.getAttribute('data-l8-c'));
+        if (r >= 1 && r <= 12 && c >= 1 && c <= 12) { L8.revealed[r + 'x' + c] = 1; l8Render(); }
+        return;
+      }
+      if (a === 'tbl-toggle') { L8.hideAnswers = !L8.hideAnswers; if (L8.hideAnswers) L8.revealed = {}; l8Render(); return; }
+      if (a === 'tbl-quiz') { l8StartTablesQuiz(); return; }
+    }
+    function l8Open() {
+      v4Sheet(S('Mini-jeux maths', 'Maths mini-games'), function () {
+        L8.open = true; L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false;
+        l8Render();
+      });
+    }
+    function l8EntryHtml() {
+      return '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-4 card-glow flex items-center justify-between gap-3">' +
+        '<div class="min-w-0"><p class="text-[13px] font-extrabold text-white">🎮 ' + l8Esc(S('Mini-jeux maths', 'Maths mini-games')) + '</p>' +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l8Esc(S('12 petits jeux locaux, sans IA : fractions, pourcentages, tables…', '12 small offline games, no AI: fractions, percentages, tables…')) + '</p></div>' +
+        '<button type="button" data-l8-act="open" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/50 text-fuchsia-200 text-[11px] font-extrabold transition active:scale-95">' + l8Esc(S('Ouvrir', 'Open')) + '</button></div>';
+    }
+    function lot8Init() {
+      if (window.__l8Init) return;
+      window.__l8Init = true;
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-l8-act]') : null;
+        if (!el) return;
+        try { l8Handle(el.getAttribute('data-l8-act'), el); } catch (err) {}
+      });
+    }
+
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
@@ -24621,7 +25268,8 @@
           ${reviewLine}
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcReviewNote'))}</p>
           <button type="button" data-calc-act="start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-500/20 transition active:scale-[0.98]">${esc(t(mode === 'survie' ? 'mathStartSurvival' : 'mathStart'))}</button>
-          <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcSub'))}</p>`;
+          <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcSub'))}</p>
+          ${typeof l8EntryHtml === 'function' ? l8EntryHtml() : ''}`;
       }
       function calcGameHtml() {
         const c = rt.calc;
@@ -25325,9 +25973,162 @@
       const COUNT_MODES = {
         quick: { numbers: 4, seconds: 60, base: 20, perSec: 2 },
         classic: { numbers: 6, seconds: 150, base: 50, perSec: 1.5 },
-        infini: { numbers: 6, seconds: 120, base: 50, perSec: 1.5 }
+        infini: { numbers: 6, seconds: 120, base: 50, perSec: 1.5 },
+        deux: { numbers: 6, seconds: 180, base: 50, perSec: 1.5 },
+        duel: { numbers: 6, seconds: 90, base: 20, perSec: 2 }
       };
-      function countModeSpec(mode) { return COUNT_MODES[mode === 'quick' ? 'quick' : mode === 'infini' ? 'infini' : 'classic']; }
+      function countModeSpec(mode) { return COUNT_MODES[mode] || COUNT_MODES.classic; }
+      function countIsPrime(n) {
+        if (n < 2) return false;
+        for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+        return true;
+      }
+      function countRandomStart(quick) {
+        if (quick) return [ri(1, 10), ri(1, 10), ri(2, 15), ri(2, 15)];
+        const bigPool = [25, 50, 75, 100];
+        const bigCount = Math.random() < 0.6 ? 1 : 2;
+        const bigs = [];
+        while (bigs.length < bigCount) { const b = pick(bigPool); if (bigs.indexOf(b) < 0) bigs.push(b); }
+        const smalls = [];
+        let prev = 0;
+        for (let i = 0; i < 6 - bigCount; i++) {
+          let v = ri(1, 10);
+          if (v === prev) v = (v % 10) + 1;
+          prev = v;
+          smalls.push(v);
+        }
+        return smalls.concat(bigs);
+      }
+      // Recherche une combinaison qui atteint exactement la cible (pour les cibles imposées).
+      function countSolveNums(start, target, budget) {
+        let nodes = 0;
+        const goal = Number(target);
+        const items = start.map(v => ({ val: v, expr: String(v) }));
+        function rec(list) {
+          nodes++;
+          if (nodes > budget) return null;
+          for (let i = 0; i < list.length; i++) if (list[i].val === goal) return { expr: list[i].expr, steps: [] };
+          if (list.length === 1) return null;
+          for (let i = 0; i < list.length; i++) {
+            for (let j = 0; j < list.length; j++) {
+              if (i === j) continue;
+              const A = list[i], B = list[j];
+              const rest = [];
+              for (let k = 0; k < list.length; k++) if (k !== i && k !== j) rest.push(list[k]);
+              const cands = [];
+              if (A.val + B.val <= 2000) cands.push({ val: A.val + B.val, expr: `(${A.expr} + ${B.expr})`, step: `${A.val} + ${B.val} = ${A.val + B.val}` });
+              if (A.val > B.val) cands.push({ val: A.val - B.val, expr: `(${A.expr} − ${B.expr})`, step: `${A.val} − ${B.val} = ${A.val - B.val}` });
+              if (A.val * B.val <= 20000) cands.push({ val: A.val * B.val, expr: `(${A.expr} × ${B.expr})`, step: `${A.val} × ${B.val} = ${A.val * B.val}` });
+              if (B.val > 0 && A.val % B.val === 0 && A.val / B.val > 0) cands.push({ val: A.val / B.val, expr: `(${A.expr} ÷ ${B.expr})`, step: `${A.val} ÷ ${B.val} = ${A.val / B.val}` });
+              for (let ci = 0; ci < cands.length; ci++) {
+                const c = cands[ci];
+                if (c.val <= 0 || !Number.isInteger(c.val)) continue;
+                if (nodes > budget) return null;
+                const sub = rec(rest.concat([{ val: c.val, expr: c.expr }]));
+                if (sub) return { expr: sub.expr, steps: [c.step].concat(sub.steps) };
+              }
+            }
+          }
+          return null;
+        }
+        const res = rec(items);
+        if (!res) return null;
+        return { expr: res.expr, steps: res.steps, solution: stripOuter(res.expr) };
+      }
+      function countPickTarget(quick) {
+        const tar = (MATH.count && MATH.count.tar) || 'auto';
+        const lo = quick ? 20 : 100, hi = quick ? 250 : 999;
+        if (tar === 'prime') {
+          const pool = [];
+          for (let n = lo; n <= hi; n++) if (countIsPrime(n)) pool.push(n);
+          return pool.length ? pick(pool) : 0;
+        }
+        if (tar === 'mult7') {
+          const first = Math.ceil(lo / 7) * 7, last = Math.floor(hi / 7) * 7;
+          return first <= last ? first + 7 * ri(0, (last - first) / 7) : 0;
+        }
+        if (tar === 'square') {
+          const pool = [];
+          for (let n = Math.ceil(Math.sqrt(lo)); n * n <= hi; n++) pool.push(n * n);
+          return pool.length ? pick(pool) : 0;
+        }
+        if (tar === 'custom') {
+          const v = Math.round(Number(MATH.count && MATH.count.tarVal));
+          return isFinite(v) && v >= 20 && v <= 999 ? v : 0;
+        }
+        return 0;
+      }
+      function countTargetGen(mode) {
+        const quick = mode === 'quick';
+        const target = countPickTarget(quick);
+        if (!target) return null;
+        const attempts = quick ? 80 : 60;
+        const budget = quick ? 8000 : 45000;
+        const t0 = Date.now();
+        for (let a = 0; a < attempts; a++) {
+          if (Date.now() - t0 > 1200) break;
+          const start = countRandomStart(quick);
+          if (start.indexOf(target) >= 0) continue;
+          const res = countSolveNums(start, target, budget);
+          if (res && res.solution && res.steps.length) {
+            return { numbers: start, target, solution: res.solution, steps: res.steps, mode: quick ? 'quick' : 'classic' };
+          }
+        }
+        return null;
+      }
+      function countDuelResult(c) {
+        const d = c && c.duel;
+        if (!d || !d.p1 || !d.p2) return null;
+        const a = d.p1, b = d.p2;
+        if (!a.won && !b.won) return { winner: 0, reason: 'none' };
+        if (a.won && !b.won) return { winner: 1 };
+        if (!a.won && b.won) return { winner: 2 };
+        if (a.points > b.points) return { winner: 1 };
+        if (b.points > a.points) return { winner: 2 };
+        return { winner: 0, reason: 'tie' };
+      }
+      function countDuelTurnEnd(won) {
+        const c = rt.count;
+        if (!c || !c.duel) return;
+        const d = c.duel;
+        if (d.stage !== 1 && d.stage !== 2) return;
+        c.remainingMs = Math.max(0, c.deadline - Date.now());
+        c.ended = true;
+        c.won = !!won; c.lost = !won;
+        countStopTimer();
+        const pts = won ? countPotential(c) : 0;
+        const rec = { won: !!won, points: pts, remainingMs: c.remainingMs };
+        if (d.stage === 1) { d.p1 = rec; d.stage = 'switch'; }
+        else { d.p2 = rec; d.stage = 'done'; c.credited = true; }
+        renderCount();
+      }
+      function countDuelNext() {
+        const c = rt.count;
+        if (!c || !c.duel || c.duel.stage !== 'switch') return;
+        const init = c.initial;
+        countStopTimer();
+        c.numbers = init.numbers.map(v => ({ id: countId++, val: v, expr: String(v) }));
+        c.history = []; c.undoStack = []; c.selected = null; c.op = null; c.message = '';
+        c.won = false; c.ended = false; c.lost = false; c.revealed = false; c.showSolution = false;
+        c.showHint = false; c.hintLevel = 0; c.hintsUsed = 0; c.earned = 0;
+        c.durationMs = countModeSpec('duel').seconds * 1000;
+        c.remainingMs = c.durationMs; c.deadline = Date.now() + c.durationMs; c.paused = false;
+        c.duel.stage = 2;
+        renderCount();
+        countStartTimer();
+      }
+      function countTargetInputApply() {
+        const c = rt.count;
+        const el = document.getElementById('math-count-tarval');
+        const v = el ? Math.round(Number(el.value)) : NaN;
+        if (!isFinite(v) || v < 20 || v > 999) {
+          if (c) { c.message = S('Choisis une cible entre 20 et 999.', 'Choose a target from 20 to 999.'); renderCount(); }
+          return;
+        }
+        if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: (c && c.mode) || 'classic', best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+        MATH.count.tar = 'custom'; MATH.count.tarVal = v; save();
+        countNew((c && c.mode) || 'classic');
+      }
       function countFmtTime(ms) {
         const total = Math.max(0, Math.ceil(ms / 1000));
         const m = Math.floor(total / 60), s = total % 60;
@@ -25389,6 +26190,7 @@
       function countWin() {
         const c = rt.count;
         if (!c || !c.inited || c.ended) return;
+        if (c.duel) { countDuelTurnEnd(true); return; }
         c.remainingMs = Math.max(0, c.deadline - Date.now());
         c.ended = true;
         c.earned = countPotential(c);
@@ -25417,6 +26219,7 @@
       function countTimeUp() {
         const c = rt.count;
         if (!c || !c.inited || c.ended) return;
+        if (c.duel) { countDuelTurnEnd(false); return; }
         c.remainingMs = 0;
         c.ended = true; c.lost = true; c.won = false;
         countStopTimer();
@@ -25428,17 +26231,21 @@
       function countNew(mode) {
         const old = rt.count;
         if (old && old.autoNextId) { clearTimeout(old.autoNextId); old.autoNextId = null; }
-        const chosen = (mode === 'quick' || mode === 'classic' || mode === 'infini') ? mode : ((MATH.count && MATH.count.lastMode) || 'classic');
+        const chosen = (mode === 'quick' || mode === 'classic' || mode === 'infini' || mode === 'deux' || mode === 'duel') ? mode : ((MATH.count && MATH.count.lastMode) || 'classic');
         if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: chosen, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+        if (['prime', 'mult7', 'square', 'custom'].indexOf(MATH.count.tar) < 0) MATH.count.tar = 'auto';
         MATH.count.lastMode = chosen;
         save();
         countStopTimer();
-        const g = countGen(chosen);
+        const constrained = countTargetGen(chosen);
+        const g = constrained || countGen(chosen);
         const spec = countModeSpec(chosen);
         const durationMs = spec.seconds * 1000;
         const now = Date.now();
         rt.count = {
           inited: true, mode: chosen,
+          twoWay: chosen === 'deux', twoStage: 0, firstSolExpr: '',
+          duel: chosen === 'duel' ? { stage: 1, p1: null, p2: null } : null,
           target: g.target, solution: g.solution, steps: g.steps || [],
           numbers: g.numbers.map((v, i) => ({ id: countId++, val: v, expr: String(v) })),
           initial: { mode: chosen, target: g.target, solution: g.solution, steps: (g.steps || []).slice(), numbers: g.numbers.slice() },
@@ -25465,6 +26272,7 @@
           target: init.target, solution: init.solution, steps: init.steps.slice(),
           numbers: init.numbers.map((v, i) => ({ id: countId++, val: v, expr: String(v) })),
           initial: init, replayed: true, training: true, autoNextId: null,
+          twoWay: false, twoStage: 0, firstSolExpr: '', duel: null,
           selected: null, op: null, history: [], undoStack: [],
           message: '', won: false, ended: false, revealed: false, lost: false, showSolution: false,
           showHint: false, hintLevel: 0, hintsUsed: 0, credited: true, earned: 0,
@@ -25479,8 +26287,18 @@
         const c = rt.count;
         if (!c || !c.inited) { countNew(); return; }
         if (!MATH.count) MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
-        const modeChips = `<div class="flex gap-1.5">` +
-          ['quick', 'classic', 'infini'].map(m => `<button type="button" data-count-mode="${m}" class="${chipCls(c.mode === m)} flex-1 text-center">${esc(t(m === 'quick' ? 'mathCountModeQuick' : m === 'infini' ? 'mathCountModeInfini' : 'mathCountModeClassic'))}</button>`).join('') + `</div>`;
+        const modeDefs = [['quick', t('mathCountModeQuick')], ['classic', t('mathCountModeClassic')], ['infini', t('mathCountModeInfini')], ['deux', S('2 solutions', '2 ways')], ['duel', S('Duel', 'Duel')]];
+        const modeChips = `<div class="grid grid-cols-3 gap-1.5">` +
+          modeDefs.map(m => `<button type="button" data-count-mode="${m[0]}" class="${chipCls(c.mode === m[0])} text-center">${esc(m[1])}</button>`).join('') + `</div>`;
+        const tar = (MATH.count && MATH.count.tar) || 'auto';
+        const tarVal = (MATH.count && isFinite(Number(MATH.count.tarVal)) && Number(MATH.count.tarVal) >= 20 && Number(MATH.count.tarVal) <= 999) ? Math.round(Number(MATH.count.tarVal)) : 100;
+        const tarDefs = [['auto', S('Auto', 'Auto')], ['custom', S('Au choix', 'Choose')], ['prime', S('Premier', 'Prime')], ['mult7', S('Multiple de 7', 'Multiple of 7')], ['square', S('Carré', 'Square')]];
+        const tarBox = `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 card-glow">
+            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(S('Cible', 'Target'))}</p>
+            <div class="grid grid-cols-3 gap-1.5 mt-1.5">${tarDefs.map(m => `<button type="button" data-count-tar="${m[0]}" class="${chipCls(tar === m[0])} text-center">${esc(m[1])}</button>`).join('')}</div>
+            ${tar === 'custom' ? `<div class="flex gap-1.5 mt-1.5"><input id="math-count-tarval" type="number" inputmode="numeric" min="20" max="999" value="${tarVal}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-sm text-white outline-none focus:border-fuchsia-500/60" /><button type="button" data-count-act="target-go" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/50 text-[11px] font-extrabold text-fuchsia-200 transition active:scale-95">${esc(S('Valider', 'Set'))}</button></div>` : ''}
+            <p class="mt-1.5 text-[10px] text-slate-500 leading-snug">${esc(S('Cible libre, au choix (20 à 999), ou par thème : premier, multiple de 7, carré.', 'Free target, chosen (20 to 999), or by theme: prime, multiple of 7, square.'))}</p>
+          </div>`;
         const locked = c.ended || c.won;
         const gridCls = c.mode === 'quick' ? 'grid-cols-4' : 'grid-cols-3';
         const tiles = c.numbers.map(n => {
@@ -25494,7 +26312,33 @@
         else if (c.selected != null && c.op == null) hintText = t('mathCountPickOp');
         else if (c.selected != null && c.op != null) hintText = `${c.op} … : ${t('mathCountPickB')}`;
         let message = '';
-        if (c.won) {
+        if (c.duel) {
+          const d = c.duel;
+          const cur = d.stage === 2 ? 2 : 1;
+          if (d.stage === 'switch') {
+            const p1 = d.p1 || { won: false, points: 0 };
+            message = `<div class="rounded-2xl bg-emerald-950/40 border border-emerald-700/50 p-3 text-center">
+                <p class="text-[12px] font-extrabold text-emerald-200">${esc(p1.won ? S('Joueur 1 a trouvé la cible !', 'Player 1 found the target!') : S('Joueur 1 n’a pas trouvé.', 'Player 1 did not find it.'))}${p1.won ? ` (+${p1.points})` : ''}</p>
+                <p class="mt-1 text-[10.5px] text-emerald-100/90">${esc(S('Au tour du joueur 2, même tirage.', 'Player 2’s turn, same draw.'))}</p>
+                <button type="button" data-count-act="duel-next" class="mt-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">${esc(S('Joueur 2 : commencer', 'Player 2: start'))}</button>
+              </div>`;
+          } else if (d.stage === 'done') {
+            const res = countDuelResult(c) || { winner: 0, reason: 'tie' };
+            const winTxt = res.winner === 1 ? S('Joueur 1 gagne !', 'Player 1 wins!') : res.winner === 2 ? S('Joueur 2 gagne !', 'Player 2 wins!') : (res.reason === 'none' ? S('Personne n’a trouvé.', 'Nobody found it.') : S('Égalité !', 'It’s a tie!'));
+            const line = (i, r, label) => `<p class="text-[11px] ${res.winner === i ? 'text-emerald-200 font-bold' : 'text-slate-300'}">${esc(label)} : ${esc(r && r.won ? S('trouvé', 'found') : S('non trouvé', 'not found'))}${r && r.won ? ` · +${r.points}` : ''}</p>`;
+            message = `<div class="rounded-2xl bg-[#0d1320] border border-slate-700 p-3 text-center">
+                <p class="text-sm font-extrabold text-white">${esc(winTxt)}</p>
+                ${line(1, d.p1, S('Joueur 1', 'Player 1'))}
+                ${line(2, d.p2, S('Joueur 2', 'Player 2'))}
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                  <button type="button" data-count-act="duel-again" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">${esc(S('Rejouer un duel', 'New duel'))}</button>
+                  <button type="button" data-count-act="new" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold transition active:scale-95">${esc(t('mathCountNew'))}</button>
+                </div>
+              </div>`;
+          } else {
+            message = `<p class="text-center text-[12px] font-extrabold ${cur === 1 ? 'text-cyan-200' : 'text-fuchsia-200'}">${esc(cur === 1 ? S('Tour du joueur 1', 'Player 1’s turn') : S('Tour du joueur 2', 'Player 2’s turn'))}${c.message ? ' · ' + esc(c.message) : ''}</p>`;
+          }
+        } else if (c.won) {
           message = `<div class="rounded-2xl bg-emerald-950/40 border border-emerald-700/50 p-3 text-center">
               <p class="text-sm font-extrabold text-emerald-200">${esc(t('mathCountWin'))} · +${c.earned} ${esc(t('mathCountPointsUnit'))}</p>
               ${c.training ? `<p class="mt-1 text-[10.5px] text-emerald-100/90">${esc(t('mathCountTraining'))}</p>`
@@ -25529,6 +26373,7 @@
         const barCls = pct > 50 ? 'bg-gradient-to-r from-emerald-400 to-cyan-400' : pct > 20 ? 'bg-gradient-to-r from-amber-400 to-orange-400' : 'bg-gradient-to-r from-rose-400 to-rose-500';
         const hintBtnDisabled = locked || ((c.hintLevel || 0) >= steps.length);
         body.innerHTML = `${modeChips}
+          ${tarBox}
           <div class="rounded-3xl bg-[#131a2a] border ${c.won ? 'border-emerald-700/50' : 'border-slate-800'} p-4 flex flex-col gap-3 card-glow">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathCountTarget'))}</span>
@@ -25542,6 +26387,7 @@
             <div class="grid ${gridCls} gap-2">${tiles || `<p class="col-span-3 text-center text-[12px] text-slate-400">${esc(t('mathCountLost'))}</p>`}</div>
             <div class="grid grid-cols-4 gap-2">${ops}</div>
             <p class="text-center text-[11px] font-semibold text-slate-300 min-h-[16px]">${esc(hintText)}</p>
+            ${c.twoWay ? `<p class="text-center text-[11px] font-bold text-amber-300">${esc(S('Solutions trouvées', 'Solutions found'))} : ${c.twoStage || 0}/2</p>` : ''}
             ${message}
             ${history}
             ${hintBox}
@@ -25550,8 +26396,8 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" data-count-act="undo" ${(!c.undoStack.length || locked) ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-slate-300 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountUndo'))}</button>
             <button type="button" data-count-act="hint" ${hintBtnDisabled ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-amber-200 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountHint'))}${c.hintLevel ? ` (${c.hintLevel}/${steps.length})` : ''}</button>
-            <button type="button" data-count-act="solution" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">${esc(t(c.showSolution ? 'mathCountHideSolution' : 'mathCountSolution'))}</button>
-            <button type="button" data-count-act="replay" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200 transition active:scale-95">↻ ${esc(t('mathCountReplayDraw'))}</button>
+            ${c.duel ? ((c.duel.stage === 1 || c.duel.stage === 2) ? `<button type="button" data-count-act="pass" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">${esc(S('Passer mon tour', 'Skip my turn'))}</button>` : '') : `<button type="button" data-count-act="solution" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">${esc(t(c.showSolution ? 'mathCountHideSolution' : 'mathCountSolution'))}</button>`}
+            ${c.duel ? '' : `<button type="button" data-count-act="replay" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200 transition active:scale-95">↻ ${esc(t('mathCountReplayDraw'))}</button>`}
             <button type="button" data-count-act="new" class="ml-auto px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[10.5px] font-extrabold transition active:scale-95">${esc(t('mathCountNew'))} →</button>
           </div>
           <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-center text-[10px] text-slate-500">
@@ -25576,6 +26422,7 @@
       function countReveal() {
         const c = rt.count;
         if (!c || !c.inited) return;
+        if (c.duel) { countDuelTurnEnd(false); return; }
         if (!c.ended) {
           c.remainingMs = Math.max(0, c.deadline - Date.now());
           c.ended = true; c.revealed = true; c.won = false;
@@ -25617,6 +26464,27 @@
         c.history.push(`${a.val} ${op} ${b.val} = ${val}`);
         c.selected = null; c.op = null; c.message = '';
         if (val === c.target || keep.some(n => n.val === c.target)) {
+          if (c.twoWay) {
+            const hit = keep.filter(n => n.val === c.target).pop();
+            const hitExpr = hit ? String(hit.expr).replace(/\s+/g, '') : '';
+            if (!c.firstSolExpr) {
+              c.firstSolExpr = hitExpr;
+              c.twoStage = 1;
+              c.message = S('Première solution trouvée ! Trouve une autre façon d’atteindre la cible.', 'First solution found! Find another way to reach the target.');
+              c.numbers = c.initial.numbers.map(v => ({ id: countId++, val: v, expr: String(v) }));
+              c.history = []; c.undoStack = []; c.selected = null; c.op = null;
+              renderCount();
+              return;
+            }
+            if (hitExpr === c.firstSolExpr) {
+              c.message = S('C’est la même méthode. Essaie une autre façon.', 'That is the same method. Try another way.');
+              c.numbers = c.initial.numbers.map(v => ({ id: countId++, val: v, expr: String(v) }));
+              c.history = []; c.undoStack = []; c.selected = null; c.op = null;
+              renderCount();
+              return;
+            }
+            c.twoStage = 2;
+          }
           countWin();
         }
         renderCount();
@@ -26890,7 +27758,19 @@
           const modeEl = e.target.closest('[data-count-mode]');
           if (modeEl) {
             const m = modeEl.getAttribute('data-count-mode');
-            if (m === 'quick' || m === 'classic' || m === 'infini') countNew(m);
+            if (m === 'quick' || m === 'classic' || m === 'infini' || m === 'deux' || m === 'duel') countNew(m);
+            return;
+          }
+          const tarEl = e.target.closest('[data-count-tar]');
+          if (tarEl) {
+            const tv = tarEl.getAttribute('data-count-tar');
+            if (['auto', 'custom', 'prime', 'mult7', 'square'].indexOf(tv) >= 0) {
+              if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+              MATH.count.tar = tv;
+              if (tv === 'custom' && !(Number(MATH.count.tarVal) >= 20 && Number(MATH.count.tarVal) <= 999)) MATH.count.tarVal = 100;
+              save();
+              countNew(c.mode);
+            }
             return;
           }
           const tileEl = e.target.closest('[data-count-tile]');
@@ -26922,6 +27802,13 @@
           else if (a === 'solution') countReveal();
           else if (a === 'replay') countReplay();
           else if (a === 'new') countNew();
+          else if (a === 'target-go') countTargetInputApply();
+          else if (a === 'pass') countDuelTurnEnd(false);
+          else if (a === 'duel-next') countDuelNext();
+          else if (a === 'duel-again') countNew('duel');
+        });
+        if (countBody) countBody.addEventListener('keydown', e => {
+          if (e.target && e.target.id === 'math-count-tarval' && e.key === 'Enter') { e.preventDefault(); countTargetInputApply(); }
         });
 
         const toolsBody = document.getElementById('math-tools-body');
@@ -27084,6 +27971,8 @@
       if (typeof lot6Init === 'function') { try { lot6Init(); } catch (e) {} }
       // v2.41 : mini-jeux sciences et lobby multijoueur (lot 7).
       if (typeof lot7Init === 'function') { try { lot7Init(); } catch (e) {} }
+      // v2.42 : mini-jeux maths et variantes du compte est bon (lot 2).
+      if (typeof lot8Init === 'function') { try { lot8Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
