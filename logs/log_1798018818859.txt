@@ -1,0 +1,82 @@
+# SciFlash — journal des actions
+# version 2.34.0 · mise à jour 2026-12-23 · build fc75334cbc497c46788f4a34348416ff7e7bd5082591fda4ffdd199e5092b8e0
+# session 2026-12-23 10:38:03.742 · 79 ligne(s)
+2026-12-23 10:38:03.742 | APP | Lancement SciFlash V 2.34.0 | build fc75334cbc497c46 · about:
+2026-12-23 10:38:03.742 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-23 10:38:03.742 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-23 10:38:03.743 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-23 10:38:03.842 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-23 10:38:03.871 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-23 10:38:03.884 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-23 10:38:03.884 | APP | Ajouts v2.11 prêts
+2026-12-23 10:38:03.888 | APP | v2.18 prêt | 50 ajouts
+2026-12-23 10:38:03.889 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-23 10:38:03.899 | INFO | Voix | voix en ligne
+2026-12-23 10:38:04.544 | AUTO | Recherche d’une mise à jour
+2026-12-23 10:38:04.638 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 89 ms
+2026-12-23 10:38:06.561 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-23 10:38:07.087 | AUTO | Fenêtre des nouveautés affichée | 2.34.0
+2026-12-23 10:38:07.164 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 591 ms
+2026-12-23 10:38:07.675 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 500 ms
+2026-12-23 10:38:08.094 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-23 10:38:09.801 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2104 ms
+2026-12-23 10:38:10.522 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 706 ms
+2026-12-23 10:38:11.007 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 461 ms
+2026-12-23 10:38:17.898 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-23 10:38:22.968 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-23 10:38:28.066 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-23 10:38:33.137 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 44 ms
+2026-12-23 10:38:38.227 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-23 10:38:42.984 | CLIC | button #btn-page-switch · Changer de page
+2026-12-23 10:38:43.308 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 51 ms
+2026-12-23 10:38:43.844 | CLIC | button #page-choice-maths · ∑ Maths Formules, calcul mental, problèmes, défis et outils.
+2026-12-23 10:38:43.855 | CLIC | Page Maths | math-feed
+2026-12-23 10:38:47.098 | CLIC | button #mnav-calc · Calcul mental
+2026-12-23 10:38:47.108 | CLIC | Page Maths | math-calc
+2026-12-23 10:38:48.399 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-23 10:38:49.116 | CLIC | button Lancer la survie
+2026-12-23 10:38:50.160 | CLIC | button Continuer
+2026-12-23 10:38:52.869 | CLIC | Maths | calcul mental
+2026-12-23 10:38:53.498 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2026-12-23 10:38:58.597 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-23 10:39:02.468 | CLIC | button 6
+2026-12-23 10:39:02.772 | CLIC | button 0
+2026-12-23 10:39:03.429 | CLIC | button Valider
+2026-12-23 10:39:03.670 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-23 10:39:08.773 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-23 10:39:13.864 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-23 10:39:15.001 | CLIC | button 5
+2026-12-23 10:39:15.210 | CLIC | button 2
+2026-12-23 10:39:15.652 | CLIC | button Valider
+2026-12-23 10:39:19.367 | CLIC | button 0
+2026-12-23 10:39:19.688 | CLIC | button ,
+2026-12-23 10:39:20.085 | CLIC | button 7
+2026-12-23 10:39:20.136 | CLIC | button 5
+2026-12-23 10:39:20.546 | CLIC | button Valider
+2026-12-23 10:39:32.403 | CLIC | button 4
+2026-12-23 10:39:32.864 | CLIC | button 0
+2026-12-23 10:39:33.224 | CLIC | button Valider
+2026-12-23 10:39:38.826 | CLIC | button −
+2026-12-23 10:39:40.488 | CLIC | button 2
+2026-12-23 10:39:40.654 | CLIC | button 7
+2026-12-23 10:39:40.856 | CLIC | button Valider
+2026-12-23 10:39:46.079 | CLIC | button 0
+2026-12-23 10:39:47.589 | CLIC | button ⌫
+2026-12-23 10:39:47.727 | CLIC | button ⌫
+2026-12-23 10:39:47.871 | CLIC | button ⌫
+2026-12-23 10:39:48.047 | CLIC | button 1
+2026-12-23 10:39:48.289 | CLIC | button ,
+2026-12-23 10:39:48.540 | CLIC | button 7
+2026-12-23 10:39:48.632 | CLIC | button 5
+2026-12-23 10:39:49.189 | CLIC | button Valider
+2026-12-23 10:39:52.748 | CLIC | button 8
+2026-12-23 10:39:53.043 | CLIC | button Valider
+2026-12-23 10:40:09.843 | CLIC | button 3
+2026-12-23 10:40:10.007 | CLIC | button 0
+2026-12-23 10:40:11.558 | CLIC | button ⌫
+2026-12-23 10:40:11.707 | CLIC | button ⌫
+2026-12-23 10:40:12.243 | CLIC | button 3
+2026-12-23 10:40:12.343 | CLIC | button 5
+2026-12-23 10:40:12.601 | CLIC | button Valider
+2026-12-23 10:40:13.953 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-23 10:40:18.829 | AUTO | Application en arrière-plan
