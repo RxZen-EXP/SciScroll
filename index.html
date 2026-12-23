@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="8db0bbe8bb6f9d9e55467d1136c6b5d0a9022f8d8fa39ecbf2c64f558b90068e">
+  <meta name="app-build" content="8048a890c39b46d19308da7559f5383756153cd0cd941bea6502be7387b39606">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -919,6 +919,7 @@
         <button type="button" data-qmode="level" data-i18n="sciGameLevel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Niveau</button>
         <button type="button" data-qmode="theme" data-i18n="sciGameTheme" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Thème</button>
         <button type="button" data-qmode="errors" data-i18n="sciGameErrors" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mes erreurs</button>
+        <button type="button" id="l6-myquiz" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500" data-i18n="l6MyQuiz">Mes quiz perso</button>
       </div>
       <div id="quiz-game" class="hidden flex-1 flex flex-col gap-3"></div>
       <!-- Bandeau Score & Série -->
@@ -948,6 +949,7 @@
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="quiz-difficulty" class="text-[11px] font-semibold text-slate-400">4 choix • 1 vraie</span>
             <button type="button" id="quiz-listen" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="Écouter la question" data-i18n-title="l5ListenQuestion" aria-label="Écouter la question"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7" /></svg></button>
+            <button type="button" id="quiz-report" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-amber-300 transition active:scale-95" title="Signaler une erreur" data-i18n-title="l6ReportTitle" aria-label="Signaler une erreur"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg></button>
             <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="quiz" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
           </div>
         </div>
@@ -1007,6 +1009,7 @@
           <span id="tf-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-cyan-500/20 text-cyan-300 border-cyan-500/40">Vrai ou Faux</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="tf-difficulty" class="text-[11px] font-semibold text-slate-400">Vrai/Faux • IA</span>
+            <button type="button" id="tf-report" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-amber-300 transition active:scale-95" title="Signaler une erreur" data-i18n-title="l6ReportTitle" aria-label="Signaler une erreur"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg></button>
             <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="tf" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
           </div>
         </div>
@@ -1043,6 +1046,7 @@
           <span id="myth-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-cyan-500/20 text-cyan-300 border-cyan-500/40" data-i18n="navMyths">Idées reçues</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="myth-meta" class="text-[11px] font-semibold text-slate-400">Idées reçues • IA</span>
+            <button type="button" id="myth-report" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-amber-300 transition active:scale-95" title="Signaler une erreur" data-i18n-title="l6ReportTitle" aria-label="Signaler une erreur"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg></button>
             <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="myths" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
           </div>
         </div>
@@ -1929,6 +1933,20 @@
         <button type="button" id="pref-saver" class="w-full mt-1.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="dataSaver">Mes données</button>
       </div>
 
+      <!-- v2.40.0 : données (sauvegarde datée, restauration, effacement sélectif) -->
+      <div class="p-3.5 rounded-2xl bg-[#0b0f19] border border-slate-800 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-slate-200" data-i18n="l6DataTitle">Données et sauvegarde</span>
+          <span id="l6-data-info" class="text-[11px] font-extrabold text-emerald-300">—</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="l6-data-backup" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-emerald-300 transition active:scale-95" data-i18n="l6BackupExport">Sauvegarde JSON datée</button>
+          <button type="button" id="l6-data-restore" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l6BackupRestore">Restaurer</button>
+          <button type="button" id="l6-data-erase" class="col-span-2 py-2 rounded-lg bg-slate-800 border border-rose-900/60 text-[11px] font-bold text-rose-300 transition active:scale-95" data-i18n="l6EraseOpen">Effacer des données…</button>
+        </div>
+        <p class="text-[10px] text-slate-500 leading-snug mt-1.5" data-i18n="l6DataHint">La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.</p>
+      </div>
+
       <!-- Lecture automatique (v2.6) -->
       <div class="p-3.5 rounded-2xl bg-[#0b0f19] border border-slate-800 mb-3">
         <div class="flex items-start justify-between gap-3">
@@ -2163,7 +2181,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.39.0';
+    const APP_VERSION = '2.40.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2344,7 +2362,7 @@
     }
 
     // Petit bandeau discret pendant le remplacement du code.
-    function updOverlay(show, text) {
+    function updOverlay(show, text, pct) {
       let el = document.getElementById('upd-auto');
       if (!el) {
         el = document.createElement('div');
@@ -2353,7 +2371,10 @@
         document.body.appendChild(el);
       }
       if (!show) { el.classList.add('hidden'); el.classList.remove('flex'); return; }
-      el.innerHTML = '<span class="inline-block w-3 h-3 rounded-full border-2 border-cyan-300 border-t-transparent animate-spin"></span><span>' + escapeHtml(text) + '</span>';
+      const hasPct = typeof pct === 'number' && isFinite(pct);
+      const ratio = hasPct ? Math.max(0, Math.min(1, pct)) : 0;
+      el.innerHTML = '<span class="inline-block w-3 h-3 rounded-full border-2 border-cyan-300 border-t-transparent animate-spin"></span><span>' + escapeHtml(text) + '</span>' +
+        (hasPct ? '<span class="inline-block w-24 h-1.5 rounded-full bg-slate-700 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(ratio * 100) + '"><span id="upd-progress-bar" class="block h-full bg-cyan-400 transition-all" style="width:' + Math.round(ratio * 100) + '%"></span></span>' : '');
       el.classList.remove('hidden');
       el.classList.add('flex');
     }
@@ -2494,6 +2515,38 @@
       });
     }
 
+    // Téléchargement avec barre de progression (lot 6) : lit le flux par morceaux.
+    // Sans flux disponible (vieux navigateur ou test), retombe sur updGetText.
+    async function updDownloadWithProgress(url, onProgress) {
+      const full = url + (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+      if (typeof fetch !== 'function') return updGetText(url);
+      try {
+        const res = await fetch(full, { cache: 'no-store' });
+        if (!res.ok) throw new Error('http');
+        const total = Number(res.headers && res.headers.get && res.headers.get('content-length')) || 0;
+        if (res.body && res.body.getReader && typeof TextDecoder === 'function') {
+          const reader = res.body.getReader();
+          const dec = new TextDecoder('utf-8');
+          let received = 0, text = '';
+          while (true) {
+            const chunk = await reader.read();
+            if (chunk.done) break;
+            received += chunk.value ? chunk.value.length : 0;
+            text += dec.decode(chunk.value || new Uint8Array(), { stream: true });
+            if (onProgress) onProgress(total > 0 ? Math.min(1, received / total) : Math.min(0.95, received / 2600000));
+          }
+          text += dec.decode();
+          if (onProgress) onProgress(1);
+          return text;
+        }
+        const txt = await res.text();
+        if (onProgress) onProgress(1);
+        return txt;
+      } catch (e) {
+        return updGetText(url);
+      }
+    }
+
     async function updCheckChannel() {
       // L'adresse enregistrée peut être fausse (ancienne saisie) : on essaie aussi
       // l'adresse du canal écrite dans le fichier, pour ne jamais rester sans contrôle.
@@ -2523,7 +2576,11 @@
         const urls = updMirrorsOf(info.url);
         let last = 'network';
         for (let i = 0; i < urls.length && !html; i++) {
-          try { html = await updGetText(urls[i]); }
+          try {
+            html = await updDownloadWithProgress(urls[i], p => {
+              try { updOverlay(true, S('Téléchargement de la mise à jour… ', 'Downloading update… ') + Math.round(p * 100) + ' %', p); } catch (e) {}
+            });
+          }
           catch (e) { last = (e && e.message === 'http') ? 'http' : 'network'; }
         }
         if (!html) return last;
@@ -2775,6 +2832,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.40.0', d: '2026-12-23', k: 'clLot6' },
       { v: '2.39.0', d: '2026-12-23', k: 'clLot5' },
       { v: '2.38.0', d: '2026-12-23', k: 'clLot4' },
       { v: '2.37.0', d: '2026-12-23', k: 'clLot3' },
@@ -3058,6 +3116,10 @@
         l5AutoTheme: 'Thème auto jour/nuit', l5SplitColors: 'Couleurs sciences / maths',
         l5Dys: 'Police dyslexie', l5LineTitle: 'Interligne', l5LineNormal: 'Normal', l5LineAiry: 'Aéré', l5LineLarge: 'Large',
         l5ListenQuestion: 'Écouter la question', l5Dictate: 'Dicter un mot',
+        l6ReportTitle: 'Signaler une erreur', l6MyQuiz: 'Mes quiz perso',
+        l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
+        l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
+        clLot6: 'Lot 6 des idées : sauvegarde complète JSON datée avec restauration, quiz personnalisés (tes propres questions à 4 réponses, réutilisables et jouables dans le quiz), effacement sélectif des données (statistiques, favoris, historique, erreurs, cartes, quiz perso, apparence ou tout sauf les clés API), ouverture directe d’une vue par lien (#quiz, #math-calc, #progress…), bouton Signaler une erreur sur chaque question avec le contexte copié automatiquement, et barre de progression pendant le téléchargement d’une mise à jour.',
         clLot5: 'Lot 5 des idées : 14 nouveaux thèmes (Cahier, Ardoise, Nuit étoilée, Océan profond, Labo, Rétro, Aurore, Désert, Automne, Hiver, Bonbon, Circuit imprimé, Parchemin, Vif), motif de fond au choix (grille, points, étoiles, circuit, aucun), création de son propre thème avec deux couleurs et aperçu en direct, thème automatique selon l’heure, thèmes favoris épinglés (3 maximum), couleurs sciences et maths distinctes, police dyslexie, interligne réglable, bouton Écouter sur les questions de quiz et dictée vocale des nombres et des mots.',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
         clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
@@ -3247,6 +3309,10 @@
         l5AutoTheme: 'Auto theme day/night', l5SplitColors: 'Science / maths colours',
         l5Dys: 'Dyslexia font', l5LineTitle: 'Line spacing', l5LineNormal: 'Normal', l5LineAiry: 'Airy', l5LineLarge: 'Large',
         l5ListenQuestion: 'Listen to the question', l5Dictate: 'Dictate a word',
+        l6ReportTitle: 'Report an error', l6MyQuiz: 'My quizzes',
+        l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
+        l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
+        clLot6: 'Batch 6 of the ideas: full dated JSON backup with restore, custom quizzes (your own 4-answer questions, reusable and playable in the quiz), selective data erase (statistics, favourites, history, mistakes, cards, own quizzes, appearance or everything except API keys), direct view links (#quiz, #math-calc, #progress…), Report an error button on every question with the context copied automatically, and a progress bar while an update downloads.',
         clLot5: 'Batch 5 of the ideas: 14 new themes (Notebook, Slate, Starry night, Deep ocean, Lab, Retro, Aurora, Desert, Autumn, Winter, Candy, Circuit board, Parchment, Vivid), background pattern of your choice (grid, dots, stars, circuit, none), your own theme with two colours and a live preview, automatic theme by time of day, pinned favourite themes (up to 3), distinct science and maths colours, dyslexia font, adjustable line spacing, Listen button on quiz questions and voice dictation for numbers and words.',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
         clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
@@ -11503,6 +11569,7 @@
       const previousView = state.activeView;
       state.activeView = viewName;
       if (typeof l5Subject === 'function') { try { l5Subject(viewName); } catch (e) {} }
+      if (typeof l6WriteHash === 'function') { try { l6WriteHash(viewName); } catch (e) {} }
       // Changement d'écran : la voix en cours s'arrête tout de suite.
       stopSpeech();
       // Écrans lus : la lecture automatique reprend sur le nouvel écran.
@@ -12236,6 +12303,7 @@
       const badge = document.getElementById('quiz-badge');
       badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getCategoryStyle(quiz.category)}`;
       badge.textContent = categoryLabel(quiz.category);
+      if (quiz && quiz.custom) badge.textContent = S('Quiz perso', 'My quiz');
 
       quiz.glossary = normalizeGlossary(quiz.glossary);
       const glossary = quiz.glossary;
@@ -12781,6 +12849,7 @@
           <div class="flex items-start gap-2">
             <h3 class="flex-1 min-w-0 text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">${sciEsc(q.question || '')}</h3>
             <button type="button" data-sg-say="1" class="shrink-0 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="${sciEsc(S('Écouter la question', 'Listen to the question'))}" aria-label="${sciEsc(S('Écouter la question', 'Listen to the question'))}">${L5_SPK_SVG}</button>
+            <button type="button" data-sg-report="1" class="shrink-0 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-amber-300 transition active:scale-95" title="${sciEsc(S('Signaler une erreur', 'Report an error'))}" aria-label="${sciEsc(S('Signaler une erreur', 'Report an error'))}">${L6_REP_SVG}</button>
           </div>
           <div class="flex flex-col gap-2">${opts}</div>
         </div>
@@ -12810,6 +12879,8 @@
         if (choice) { SCI_GAME.choice = choice.getAttribute('data-sg-choice'); sciGameStart(); return; }
         const opt = e.target.closest('[data-sg-opt]');
         if (opt) { sciGameAnswer(Number(opt.getAttribute('data-sg-opt'))); return; }
+        const rep = e.target.closest('[data-sg-report]');
+        if (rep) { if (typeof l6Report === 'function') l6Report('game'); return; }
         const say = e.target.closest('[data-sg-say]');
         if (say) {
           const gq = SCI_GAME && SCI_GAME.q;
@@ -19763,6 +19834,432 @@
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
+    function lot6Init() {
+      if (typeof l6Init === 'function') { try { l6Init(); } catch (e) {} }
+    }
+
+    /* ===================== v2.40.0 : DONNÉES ET ROBUSTESSE (lot 6) =====================
+       Sauvegarde JSON datée et restauration, quiz personnalisés (question + 4 réponses),
+       effacement sélectif, ouverture d’une vue par lien (#quiz, #math-calc…),
+       signalement d’une erreur avec contexte copié, barre de progression des mises à jour. */
+    const L6_KEY = 'sciscroll_customquiz_v1';
+    const L6_VIEWS = ['feed', 'search', 'quiz', 'tf', 'myths', 'molecules', 'favorites', 'elements', 'review', 'tools', 'progress',
+      'math-feed', 'math-search', 'math-calc', 'math-problems', 'math-daily', 'math-count', 'math-tools', 'math-stats'];
+    const L6_PROTECTED = ['sciscroll_keys_v1', 'sciscroll_gemini_api_key_v1', 'sciscroll_provider_v1', 'sciscroll_models_v1', 'sciscroll_gemini_model_v1', 'sciscroll.log.token', 'sciscroll_confirmed_v1'];
+    const L6_REP_SVG = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>';
+    const L6 = { session: { on: false, list: [], idx: 0 }, bound: false, lastReport: '' };
+    const L6_ERASE_GROUPS = [
+      { id: 'stats', fr: 'Progression et statistiques (sciences et maths)', en: 'Progress and statistics (science and maths)',
+        keys: ['sciscroll_progress_v1', 'sciscroll_daily_v1', 'sciscroll_math_v1', 'sciscroll_xp_v1', 'sciscroll_quiz_stats_v1', 'sciscroll_tf_stats_v1', 'sciscroll_question_log_v1', 'sciscroll_tf_log_v1'] },
+      { id: 'favs', fr: 'Favoris (fiches et molécules)', en: 'Favourites (cards and molecules)',
+        keys: ['sciscroll_fav_ids_v1', 'sciscroll_mol_favs_v1', 'sciscroll_v4_lastfav_v1'] },
+      { id: 'history', fr: 'Historique (fiches vues, questions, ouvertures)', en: 'History (seen cards, questions, opens)',
+        keys: ['sciscroll_seen_ids_v1', 'sciscroll_seen_signatures_v2', 'sciscroll_question_log_v1', 'sciscroll_tf_log_v1', 'sciscroll_mol_recent_v1', 'sciscroll_offline_cards_v1', 'sciscroll_v4_opens_v1'] },
+      { id: 'errors', fr: 'Erreurs et révisions', en: 'Mistakes and reviews',
+        keys: ['sciscroll_errors_v1', 'sciscroll_srs_v1'] },
+      { id: 'cards', fr: 'Mes cartes, notes et étiquettes', en: 'My cards, notes and tags',
+        keys: ['sciscroll_custom_cards_v1', 'sciscroll_v4_tags_v1', 'sciscroll_v4_folders_v1', 'sciscroll_v4_levels_v1', 'sciscroll_v4_phrases_v1'] },
+      { id: 'quiz', fr: 'Mes quiz perso', en: 'My quizzes',
+        keys: ['sciscroll_customquiz_v1'] },
+      { id: 'look', fr: 'Apparence et réglages', en: 'Appearance and settings',
+        keys: ['sciscroll_prefs_v1', 'sciscroll_l5_ui_v1', 'sciscroll_theme_v1', 'sciscroll_v4_settings_v1', 'sciscroll_difficulty_v1', 'sciscroll_pt_color_v1'] },
+      { id: 'all', fr: 'Tout effacer (sauf les clés API)', en: 'Erase everything (API keys kept)', all: true }
+    ];
+
+    function l6Num(v, d) { const n = Number(v); return isFinite(n) ? n : d; }
+
+    /* ---------- 216 : sauvegarde complète JSON datée + restauration ---------- */
+    function l6DataStats() {
+      let keys = 0, bytes = 0, dataKeys = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          const v = localStorage.getItem(k) || '';
+          keys++;
+          bytes += k.length + v.length;
+          if (k.indexOf('sciscroll') === 0 && L6_PROTECTED.indexOf(k) < 0 && k !== UPD.patchKey && k !== UPD.prevKey) dataKeys++;
+        }
+      } catch (e) {}
+      return { keys: keys, dataKeys: dataKeys, bytes: bytes };
+    }
+    function l6FormatBytes(n) {
+      const v = l6Num(n, 0);
+      const u = function (fr, en) { return S(fr, en); };
+      if (v >= 1048576) return (v / 1048576).toFixed(1).replace('.', ',') + ' ' + u('Mo', 'MB');
+      if (v >= 1024) return Math.round(v / 1024) + ' ' + u('Ko', 'KB');
+      return Math.round(v) + ' ' + u('o', 'B');
+    }
+    function l6BackupName() { return 'sciscroll-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json'; }
+    function l6ExportBackup() {
+      let data = null;
+      try { data = (typeof updCollectBackup === 'function') ? updCollectBackup() : null; } catch (e) { data = null; }
+      if (!data) { showToast(S('Sauvegarde indisponible.', 'Backup unavailable.')); return ''; }
+      const name = l6BackupName();
+      try {
+        if (typeof updNativeFs === 'function' && updNativeFs() && typeof updWriteBackup === 'function') {
+          updWriteBackup();
+          showToast(S('Sauvegarde écrite dans Documents.', 'Backup written to Documents.'));
+          return name;
+        }
+        const payload = JSON.stringify(data);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        try { localStorage.setItem(UPD.lastBackupKey, JSON.stringify({ ts: Date.now(), where: 'download' })); } catch (e) {}
+        showToast(S('Sauvegarde téléchargée : ', 'Backup downloaded: ') + name);
+        return name;
+      } catch (e) {
+        showToast(S('Sauvegarde impossible.', 'Backup failed.'));
+        return '';
+      }
+    }
+    function l6RestoreBackup() {
+      const input = document.getElementById('upd-restore-file');
+      if (input) { try { input.click(); } catch (e) {} }
+      else showToast(S('Restauration indisponible ici.', 'Restore unavailable here.'));
+    }
+    function l6RefreshInfo() {
+      const el = document.getElementById('l6-data-info');
+      if (!el) return;
+      const st = l6DataStats();
+      el.textContent = st.dataKeys + ' · ' + l6FormatBytes(st.bytes);
+    }
+
+    /* ---------- 223 : effacement sélectif ---------- */
+    function l6EraseGroups(ids) {
+      const wanted = Array.isArray(ids) ? ids : [];
+      const groups = L6_ERASE_GROUPS.filter(g => wanted.indexOf(g.id) >= 0);
+      if (!groups.length) return { removed: 0, keys: [] };
+      const matched = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          if (L6_PROTECTED.indexOf(k) >= 0 || k === 'sciscroll.log.token') continue;
+          let hit = false;
+          groups.forEach(g => {
+            if (hit) return;
+            if (g.all) { if (k.indexOf('sciscroll') === 0 && k !== UPD.patchKey && k !== UPD.prevKey) hit = true; }
+            else if (g.keys.indexOf(k) >= 0) hit = true;
+          });
+          if (hit) matched.push(k);
+        }
+        matched.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      } catch (e) {}
+      if (matched.length) { try { logAdd('CLIC', 'Effacement sélectif', matched.length + ' clés'); } catch (e) {} }
+      return { removed: matched.length, keys: matched };
+    }
+    function l6SheetData() {
+      v4Sheet(S('Données et sauvegarde', 'Data and backup'), (body, close) => {
+        const st = l6DataStats();
+        body.innerHTML =
+          v4Section(S('Sauvegarde complète', 'Full backup'),
+            '<p class="text-[11px] text-slate-400 leading-snug mb-1.5">' + sfxEscape(S('Toutes tes données dans un fichier JSON daté, sans les clés API.', 'All your data in a dated JSON file, without API keys.')) + '</p>' +
+            '<p class="text-[10px] text-slate-500 leading-snug mb-2">' + sfxEscape(st.dataKeys + ' ' + S('données enregistrées', 'saved entries') + ' · ' + l6FormatBytes(st.bytes)) + '</p>' +
+            '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Télécharger la sauvegarde', 'Download backup'), 'l6-bk-export', 'ok') + v4Button(S('Restaurer une sauvegarde', 'Restore a backup'), 'l6-bk-restore', 'ghost') + '</div>') +
+          v4Section(S('Effacement sélectif', 'Selective erase'),
+            '<div class="flex flex-col gap-1.5">' + L6_ERASE_GROUPS.map(g =>
+              '<label class="flex items-center gap-2 text-[11.5px] font-semibold text-slate-200"><input type="checkbox" data-l6-erase="' + g.id + '" class="accent-rose-500" /><span>' + sfxEscape(S(g.fr, g.en)) + '</span></label>').join('') + '</div>' +
+            '<div class="mt-2">' + v4Button(S('Effacer la sélection', 'Erase selected'), 'l6-erase-go', 'danger') + '</div>' +
+            '<p class="text-[10px] text-slate-500 leading-snug mt-1.5">' + sfxEscape(S('Les clés API ne sont jamais effacées.', 'API keys are never erased.')) + '</p>');
+        document.getElementById('l6-bk-export').addEventListener('click', () => { l6ExportBackup(); l6RefreshInfo(); });
+        document.getElementById('l6-bk-restore').addEventListener('click', l6RestoreBackup);
+        document.getElementById('l6-erase-go').addEventListener('click', () => {
+          const ids = [];
+          body.querySelectorAll('[data-l6-erase]').forEach(cb => { if (cb.checked) ids.push(cb.getAttribute('data-l6-erase')); });
+          if (!ids.length) { showToast(S('Coche au moins une chose à effacer.', 'Tick at least one thing to erase.')); return; }
+          if (!window.confirm(S('Effacer la sélection ? Cette action est définitive.', 'Erase the selection? This cannot be undone.'))) return;
+          const res = l6EraseGroups(ids);
+          close();
+          showToast(res.removed + ' ' + S('données effacées.', 'entries erased.'));
+          setTimeout(() => { try { location.reload(); } catch (e) {} }, 350);
+        });
+      });
+    }
+
+    /* ---------- 222 : quiz personnalisés ---------- */
+    function l6CqList() {
+      try {
+        const raw = extraRead(L6_KEY, []);
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(q => q && typeof q.question === 'string' && Array.isArray(q.options) && q.options.length === 4);
+      } catch (e) { return []; }
+    }
+    function l6CqSave(list) { try { extraWrite(L6_KEY, list); } catch (e) {} }
+    function l6CqAdd(q) {
+      const list = l6CqList();
+      list.push(q);
+      l6CqSave(list);
+      return list.length;
+    }
+    function l6CqDelete(id) {
+      const list = l6CqList().filter(q => q && q.id !== id);
+      l6CqSave(list);
+      return list.length;
+    }
+    function l6CqQuestion(item) {
+      return {
+        category: 'Tout', difficulty: '', custom: true,
+        question: item.question,
+        options: item.options.slice(0, 4),
+        correctIndex: Math.max(0, Math.min(3, l6Num(item.ok, 0))),
+        explanation: item.explanation || S('Réponse de ton quiz perso.', 'Answer from your own quiz.'),
+        glossary: [], sources: [], verification: null
+      };
+    }
+    function l6Shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+      return a;
+    }
+    function l6SheetQuiz() {
+      v4Sheet(S('Mes quiz perso', 'My quizzes'), body => {
+        const render = () => {
+          const list = l6CqList();
+          const letters = ['A', 'B', 'C', 'D'];
+          const rows = list.length ? list.map(q =>
+            '<div class="rounded-xl bg-[#0b0f19] border border-slate-800 p-2.5 flex flex-col gap-1">' +
+            '<div class="flex items-start justify-between gap-2"><p class="text-[12px] font-bold text-slate-100 leading-snug flex-1">' + sfxEscape(q.question) + '</p>' +
+            '<button type="button" data-l6-cq-del="' + sfxEscape(q.id) + '" class="shrink-0 px-2 py-1 rounded-lg bg-rose-950/60 border border-rose-900/60 text-rose-300 text-[10px] font-bold">' + sfxEscape(S('Supprimer', 'Delete')) + '</button></div>' +
+            q.options.map((o, j) => '<p class="text-[11px] leading-snug ' + (j === q.ok ? 'text-emerald-300 font-bold' : 'text-slate-400') + '">' + letters[j] + '. ' + sfxEscape(o) + (j === q.ok ? ' ✓' : '') + '</p>').join('') +
+            '</div>').join('') : '<p class="text-[11px] text-slate-500">' + sfxEscape(S('Aucune question pour le moment. Crée la première ci-dessous.', 'No question yet. Create the first one below.')) + '</p>';
+          body.innerHTML =
+            v4Section(S('Créer une question', 'Create a question'),
+              '<input id="l6-cq-q" type="text" autocomplete="off" placeholder="' + sfxEscape(S('Ta question', 'Your question')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500 mb-1.5" />' +
+              [0, 1, 2, 3].map(i =>
+                '<div class="flex items-center gap-1.5 mb-1.5"><input type="radio" name="l6-cq-ok" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' class="accent-emerald-500 shrink-0" title="' + sfxEscape(S('Bonne réponse', 'Correct answer')) + '" aria-label="' + sfxEscape(S('Bonne réponse', 'Correct answer')) + ' ' + ['A', 'B', 'C', 'D'][i] + '" />' +
+                '<input id="l6-cq-a' + i + '" type="text" autocomplete="off" placeholder="' + sfxEscape(S('Réponse ', 'Answer ') + ['A', 'B', 'C', 'D'][i]) + '" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500" /></div>').join('') +
+              '<input id="l6-cq-exp" type="text" autocomplete="off" placeholder="' + sfxEscape(S('Explication (en option)', 'Explanation (optional)')) + '" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500 mb-2" />' +
+              v4Button(S('Enregistrer la question', 'Save the question'), 'l6-cq-add', 'ok')) +
+            v4Section(S('Mes questions', 'My questions') + ' (' + list.length + ')',
+              (list.length ? '<div class="mb-2">' + v4Button(S('Jouer mes questions', 'Play my questions'), 'l6-cq-play', 'ok') + '</div>' : '') +
+              '<div class="flex flex-col gap-1.5">' + rows + '</div>');
+          document.getElementById('l6-cq-add').addEventListener('click', () => {
+            const question = String((document.getElementById('l6-cq-q') || {}).value || '').trim();
+            const options = [0, 1, 2, 3].map(i => String((document.getElementById('l6-cq-a' + i) || {}).value || '').trim());
+            let okIdx = 0;
+            body.querySelectorAll('input[name="l6-cq-ok"]').forEach(r => { if (r.checked) okIdx = l6Num(r.value, 0); });
+            if (!question) { showToast(S('Écris la question.', 'Write the question.')); return; }
+            if (options.some(o => !o)) { showToast(S('Remplis les 4 réponses.', 'Fill in all 4 answers.')); return; }
+            l6CqAdd({ id: 'cq' + Date.now() + Math.floor(Math.random() * 1000), question: question, options: options, ok: okIdx, explanation: String((document.getElementById('l6-cq-exp') || {}).value || '').trim() });
+            showToast(S('Question enregistrée dans ton quiz perso.', 'Question saved in your own quiz.'));
+            render();
+          });
+          const play = document.getElementById('l6-cq-play');
+          if (play) play.addEventListener('click', () => {
+            const list2 = l6CqList();
+            if (!list2.length) { showToast(S('Aucune question dans ton quiz perso.', 'No question in your own quiz yet.')); return; }
+            v4CloseSheet();
+            l6CustomStart(list2);
+          });
+          body.querySelectorAll('[data-l6-cq-del]').forEach(b => b.addEventListener('click', () => {
+            l6CqDelete(b.getAttribute('data-l6-cq-del'));
+            showToast(S('Question supprimée.', 'Question deleted.'));
+            render();
+          }));
+        };
+        render();
+      });
+    }
+    function l6CustomStart(items) {
+      const list = l6Shuffle((items || []).filter(Boolean));
+      if (!list.length) { showToast(S('Aucune question dans ton quiz perso.', 'No question in your own quiz yet.')); return false; }
+      L6.session = { on: true, list: list, idx: 0 };
+      l6CustomShow();
+      return true;
+    }
+    function l6CustomShow() {
+      const s = L6.session;
+      if (!s || !s.on || !s.list[s.idx]) { l6CustomEnd(); return; }
+      if (typeof sciGameAbort === 'function') { try { sciGameAbort(); } catch (e) {} }
+      state.quizAnswered = false;
+      state.quizNotice = false;
+      const quiz = l6CqQuestion(s.list[s.idx]);
+      state.currentQuiz = quiz;
+      if (state.activeView !== 'quiz') switchView('quiz');
+      renderQuizQuestion(quiz);
+      const badge = document.getElementById('quiz-badge');
+      if (badge) badge.textContent = S('Quiz perso', 'My quiz');
+      const next = document.getElementById('btn-quiz-next');
+      if (next) next.disabled = false;
+      showToast(S('Quiz perso ', 'My quiz ') + (s.idx + 1) + ' / ' + s.list.length);
+    }
+    function l6CustomNext() {
+      const s = L6.session;
+      if (!s || !s.on) return;
+      s.idx++;
+      if (s.idx >= s.list.length) {
+        l6CustomEnd();
+        showToast(S('Quiz perso terminé.', 'Own quiz finished.'));
+        return;
+      }
+      l6CustomShow();
+    }
+    function l6CustomEnd() {
+      if (L6.session) { L6.session.on = false; L6.session.list = []; L6.session.idx = 0; }
+      state.currentQuiz = null;
+      state.quizAnswered = false;
+      state.quizNotice = false;
+      const badge = document.getElementById('quiz-badge');
+      if (badge) badge.textContent = t('quizBadge');
+      const qEl = document.getElementById('quiz-question');
+      if (qEl) qEl.textContent = t('quizPrep');
+      try { loadNextQuizQuestion(); } catch (e) {}
+    }
+
+    /* ---------- 229 : ouvrir une vue par lien ---------- */
+    function l6ParseHash(hash) {
+      const raw = String(hash || '').replace(/^#/, '').trim();
+      if (!raw || raw.indexOf('=') >= 0 || raw.indexOf('&') >= 0 || raw.indexOf('?') >= 0 || raw.indexOf('/') >= 0) return '';
+      let v = raw;
+      if (v === 'maths') v = 'math-feed';
+      else if (v === 'sciences') v = 'feed';
+      return L6_VIEWS.indexOf(v) >= 0 ? v : '';
+    }
+    function l6WriteHash(view) {
+      const v = String(view || '');
+      if (L6_VIEWS.indexOf(v) < 0) return;
+      try {
+        if (String(location.hash || '') === '#' + v) return;
+        history.replaceState(null, '', '#' + v);
+      } catch (e) {}
+    }
+    function l6ApplyHash(hash) {
+      const v = l6ParseHash(hash == null ? location.hash : hash);
+      if (!v) return '';
+      if (state.activeView !== v) switchView(v);
+      return v;
+    }
+
+    /* ---------- 230 : signaler une erreur ---------- */
+    function l6ReportContext(kind) {
+      const lines = [];
+      const letters = ['A', 'B', 'C', 'D'];
+      lines.push(S('Signalement d’erreur SciScroll', 'SciScroll error report'));
+      lines.push(S('Version : ', 'Version: ') + (typeof APP_VERSION === 'string' ? APP_VERSION : '') + ' · ' + S('Langue : ', 'Language: ') + currentLang + ' · ' + S('Écran : ', 'Screen: ') + (state.activeView || ''));
+      lines.push(S('Date : ', 'Date: ') + new Date().toISOString());
+      if (kind === 'quiz') {
+        const data = state.currentQuiz;
+        if (!data) return '';
+        lines.push(S('Type : quiz', 'Type: quiz') + (data.custom ? S(' perso', ' (own)') : ''));
+        lines.push(S('Catégorie : ', 'Category: ') + (data.category || ''));
+        lines.push(S('Question : ', 'Question: ') + (data.question || ''));
+        (data.options || []).slice(0, 4).forEach((o, i) => lines.push(letters[i] + '. ' + o));
+        lines.push(S('Bonne réponse : ', 'Correct answer: ') + (letters[data.correctIndex] || '?') + '. ' + ((data.options || [])[data.correctIndex] || ''));
+        if (data.explanation) lines.push(S('Explication : ', 'Explanation: ') + data.explanation);
+      } else if (kind === 'tf') {
+        const st = state.currentStatement;
+        if (!st) return '';
+        lines.push(S('Type : vrai ou faux', 'Type: true or false'));
+        lines.push(S('Catégorie : ', 'Category: ') + (st.category || ''));
+        lines.push(S('Affirmation : ', 'Statement: ') + (st.statement || ''));
+        lines.push(S('Vraie réponse : ', 'True answer: ') + (st.isTrue ? S('Vrai', 'True') : S('Faux', 'False')));
+        if (st.explanation) lines.push(S('Explication : ', 'Explanation: ') + st.explanation);
+      } else if (kind === 'myths') {
+        const m = state.currentMyth;
+        if (!m) return '';
+        lines.push(S('Type : idée reçue', 'Type: misconception'));
+        lines.push(S('Catégorie : ', 'Category: ') + (m.category || ''));
+        lines.push(S('Idée reçue : ', 'Belief: ') + (m.belief || ''));
+        if (m.reality) lines.push(S('Réalité : ', 'Reality: ') + m.reality);
+        if (m.explanation) lines.push(S('Explication : ', 'Explanation: ') + m.explanation);
+      } else if (kind === 'game') {
+        const g = (typeof SCI_GAME !== 'undefined') ? SCI_GAME : null;
+        const q = g && g.q;
+        if (!q) return '';
+        lines.push(S('Type : jeu de quiz', 'Type: quiz game') + ' (' + (g.mode || '') + ')');
+        lines.push(S('Question : ', 'Question: ') + (q.question || ''));
+        (q.options || []).slice(0, 4).forEach((o, i) => lines.push(letters[i] + '. ' + o));
+        const okIdx = l6Num(q.correctIndex, -1);
+        if (okIdx >= 0) lines.push(S('Bonne réponse : ', 'Correct answer: ') + (letters[okIdx] || '?') + '. ' + ((q.options || [])[okIdx] || ''));
+        if (q.explanation) lines.push(S('Explication : ', 'Explanation: ') + q.explanation);
+      }
+      return lines.join('\n');
+    }
+    function l6CopyFallback(value) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const done = document.execCommand && document.execCommand('copy');
+        ta.remove();
+        return !!done;
+      } catch (e) { return false; }
+    }
+    function l6CopyText(text) {
+      const value = String(text || '');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(() => {}, () => l6CopyFallback(value));
+          return true;
+        }
+      } catch (e) {}
+      return l6CopyFallback(value);
+    }
+    function l6Report(kind) {
+      const text = l6ReportContext(kind || 'quiz');
+      if (!text) { showToast(S('Aucune question à signaler pour le moment.', 'No question to report yet.')); return ''; }
+      L6.lastReport = text;
+      try { window.__l6LastReport = text; } catch (e) {}
+      const copied = l6CopyText(text);
+      showToast(copied
+        ? S('Contexte copié. Colle-le dans ton message de signalement.', 'Context copied. Paste it in your report message.')
+        : S('Contexte prêt pour le signalement.', 'Context ready for the report.'));
+      return text;
+    }
+
+    function l6Init() {
+      if (L6.bound) return;
+      L6.bound = true;
+      l6RefreshInfo();
+      // Relaie « question suivante » vers le quiz perso quand une session est en cours.
+      try {
+        const origNext = window.loadNextQuizQuestion || (typeof loadNextQuizQuestion === 'function' ? loadNextQuizQuestion : null);
+        if (origNext && !origNext.__l6wrap) {
+          const wrapped = function () {
+            if (L6.session && L6.session.on) { l6CustomNext(); return Promise.resolve(); }
+            return origNext.apply(this, arguments);
+          };
+          wrapped.__l6wrap = true;
+          window.loadNextQuizQuestion = wrapped;
+        }
+      } catch (e) {}
+      // 229 : lien avec # vers une vue
+      window.addEventListener('hashchange', () => { try { l6ApplyHash(); } catch (e) {} });
+      setTimeout(() => { try { l6ApplyHash(); } catch (e) {} }, 80);
+      // Quitter le quiz perso dès qu'on choisit un autre mode de quiz.
+      const bar = document.getElementById('quiz-mode-bar');
+      if (bar) bar.addEventListener('click', e => {
+        const b = e.target && e.target.closest ? e.target.closest('[data-qmode]') : null;
+        if (b && L6.session) { L6.session.on = false; L6.session.list = []; }
+      }, true);
+      document.addEventListener('click', e => {
+        const closest = sel => (e.target && e.target.closest ? e.target.closest(sel) : null);
+        if (closest('#quiz-report')) { l6Report('quiz'); return; }
+        if (closest('#tf-report')) { l6Report('tf'); return; }
+        if (closest('#myth-report')) { l6Report('myths'); return; }
+        if (closest('#l6-myquiz')) { try { l6SheetQuiz(); } catch (err) { showToast(S('Quiz perso indisponible.', 'Own quiz unavailable.')); } return; }
+      });
+      const openSettingsBtn = document.getElementById('btn-open-settings');
+      if (openSettingsBtn) openSettingsBtn.addEventListener('click', () => { setTimeout(l6RefreshInfo, 80); });
+      const bk = document.getElementById('l6-data-backup');
+      if (bk) bk.addEventListener('click', () => { l6ExportBackup(); l6RefreshInfo(); });
+      const rs = document.getElementById('l6-data-restore');
+      if (rs) rs.addEventListener('click', l6RestoreBackup);
+      const er = document.getElementById('l6-data-erase');
+      if (er) er.addEventListener('click', () => { try { l6SheetData(); } catch (err) { showToast(S('Effacement indisponible.', 'Erase unavailable.')); } });
+    }
     function lot5Init() {
       if (typeof l5Init === 'function') { try { l5Init(); } catch (e) {} }
     }
@@ -25069,6 +25566,8 @@
       if (typeof lot4Init === 'function') { try { lot4Init(); } catch (e) {} }
       // v2.39 : thèmes et confort (lot 5).
       if (typeof lot5Init === 'function') { try { lot5Init(); } catch (e) {} }
+      // v2.40 : données et robustesse (lot 6).
+      if (typeof lot6Init === 'function') { try { lot6Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
