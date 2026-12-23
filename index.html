@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="8048a890c39b46d19308da7559f5383756153cd0cd941bea6502be7387b39606">
+  <meta name="app-build" content="06fd5af0e65bc37d229f4c8edd4d3f0d3c4170b4b271a8f78cbcdee310a3094b">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -920,6 +920,8 @@
         <button type="button" data-qmode="theme" data-i18n="sciGameTheme" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Thème</button>
         <button type="button" data-qmode="errors" data-i18n="sciGameErrors" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mes erreurs</button>
         <button type="button" id="l6-myquiz" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500" data-i18n="l6MyQuiz">Mes quiz perso</button>
+        <button type="button" data-qmode="minigames" data-i18n="l7MiniGames" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mini-jeux</button>
+        <button type="button" data-qmode="lobby" data-i18n="l7Lobby" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Lobby</button>
       </div>
       <div id="quiz-game" class="hidden flex-1 flex flex-col gap-3"></div>
       <!-- Bandeau Score & Série -->
@@ -2181,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.40.0';
+    const APP_VERSION = '2.41.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2832,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.41.0', d: '2026-12-23', k: 'clLot7' },
       { v: '2.40.0', d: '2026-12-23', k: 'clLot6' },
       { v: '2.39.0', d: '2026-12-23', k: 'clLot5' },
       { v: '2.38.0', d: '2026-12-23', k: 'clLot4' },
@@ -3119,6 +3122,8 @@
         l6ReportTitle: 'Signaler une erreur', l6MyQuiz: 'Mes quiz perso',
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
+        l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot7: 'Lot 7 des idées : 12 mini-jeux sciences (Intrus, Association, Frise, Symboles, Plus grand ou plus petit, Bonne unité, Bon instrument, Ordre de grandeur, Vrai/Faux éclair, Quelle discipline ?, Memory des symboles, Surprise chimique) et un lobby multijoueur en ligne : code d’invitation à 6 caractères, duel sciences ou maths avec discipline, difficulté, temps par question et nombre de vies choisis par l’hôte.',
         clLot6: 'Lot 6 des idées : sauvegarde complète JSON datée avec restauration, quiz personnalisés (tes propres questions à 4 réponses, réutilisables et jouables dans le quiz), effacement sélectif des données (statistiques, favoris, historique, erreurs, cartes, quiz perso, apparence ou tout sauf les clés API), ouverture directe d’une vue par lien (#quiz, #math-calc, #progress…), bouton Signaler une erreur sur chaque question avec le contexte copié automatiquement, et barre de progression pendant le téléchargement d’une mise à jour.',
         clLot5: 'Lot 5 des idées : 14 nouveaux thèmes (Cahier, Ardoise, Nuit étoilée, Océan profond, Labo, Rétro, Aurore, Désert, Automne, Hiver, Bonbon, Circuit imprimé, Parchemin, Vif), motif de fond au choix (grille, points, étoiles, circuit, aucun), création de son propre thème avec deux couleurs et aperçu en direct, thème automatique selon l’heure, thèmes favoris épinglés (3 maximum), couleurs sciences et maths distinctes, police dyslexie, interligne réglable, bouton Écouter sur les questions de quiz et dictée vocale des nombres et des mots.',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
@@ -3312,6 +3317,8 @@
         l6ReportTitle: 'Report an error', l6MyQuiz: 'My quizzes',
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
+        l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot7: 'Batch 7 of the ideas: 12 science mini-games (Odd one out, Matching, Timeline, Symbols, Bigger or smaller, Right unit, Right instrument, Order of magnitude, True/False flash, Which subject?, Symbol memory, Chemical surprise) and an online multiplayer lobby: 6-character invitation code, science or maths duel with subject, difficulty, time per question and number of lives chosen by the host.',
         clLot6: 'Batch 6 of the ideas: full dated JSON backup with restore, custom quizzes (your own 4-answer questions, reusable and playable in the quiz), selective data erase (statistics, favourites, history, mistakes, cards, own quizzes, appearance or everything except API keys), direct view links (#quiz, #math-calc, #progress…), Report an error button on every question with the context copied automatically, and a progress bar while an update downloads.',
         clLot5: 'Batch 5 of the ideas: 14 new themes (Notebook, Slate, Starry night, Deep ocean, Lab, Retro, Aurora, Desert, Autumn, Winter, Candy, Circuit board, Parchment, Vivid), background pattern of your choice (grid, dots, stars, circuit, none), your own theme with two colours and a live preview, automatic theme by time of day, pinned favourite themes (up to 3), distinct science and maths colours, dyslexia font, adjustable line spacing, Listen button on quiz questions and voice dictation for numbers and words.',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
@@ -19831,6 +19838,1513 @@
       const uni = document.getElementById('btn-universal-search');
       if (uni && !uni.dataset.l3bound) { uni.dataset.l3bound = '1'; uni.addEventListener('click', () => { try { v5SheetSearch(); } catch (e) { showToast(S('Recherche indisponible.', 'Search unavailable.')); } }); }
     }
+    /* ===================== v2.41.0 : MINI-JEUX SCIENCES + LOBBY MULTIJOUEUR (lot 7) =====================
+       12 mini-jeux sciences (intrus, association, frise, symboles, comparaison, unités, instruments,
+       ordre de grandeur, vrai/faux éclair, discipline, memory, surprise chimique) et un lobby
+       multijoueur en ligne : code d’invitation à 6 caractères, duel sciences ou maths avec
+       discipline, difficulté, temps par question et nombre de vies choisis par l’hôte. */
+    const L7_GAMES = [
+      { id: 'intrus', icon: '🕵️', fr: 'Intrus', en: 'Odd one out', dfr: 'Trouve l’élément qui ne va pas avec les 3 autres.', den: 'Find the item that does not belong with the other 3.', ia: true },
+      { id: 'assoc', icon: '🔗', fr: 'Association', en: 'Matching', dfr: 'Relie chaque mot à sa définition, par paires.', den: 'Match each word with its definition, in pairs.' },
+      { id: 'frise', icon: '🕰️', fr: 'Frise', en: 'Timeline', dfr: 'Remets 5 découvertes dans l’ordre, de la plus ancienne à la plus récente.', den: 'Put 5 discoveries in order, from oldest to newest.', ia: true },
+      { id: 'symboles', icon: '⚛️', fr: 'Symboles', en: 'Symbols', dfr: 'Associe chaque élément à son symbole chimique.', den: 'Match each element with its chemical symbol.' },
+      { id: 'compare', icon: '⚖️', fr: 'Plus grand, plus petit', en: 'Bigger or smaller', dfr: 'Compare deux grandeurs : planètes, vitesses, températures, masses.', den: 'Compare two quantities: planets, speeds, temperatures, masses.' },
+      { id: 'unites', icon: '📏', fr: 'Bonne unité', en: 'Right unit', dfr: 'Choisis l’unité qui va avec une grandeur.', den: 'Pick the unit that goes with a quantity.' },
+      { id: 'instrument', icon: '🔬', fr: 'Bon instrument', en: 'Right instrument', dfr: 'Trouve l’instrument qui mesure une grandeur.', den: 'Find the instrument that measures a quantity.' },
+      { id: 'magnitude', icon: '🔢', fr: 'Ordre de grandeur', en: 'Order of magnitude', dfr: 'Choisis la valeur la plus proche, sans calculer.', den: 'Pick the closest value, without calculating.' },
+      { id: 'vf', icon: '⚡', fr: 'Vrai/Faux éclair', en: 'True/False flash', dfr: '10 affirmations à juger en 60 secondes.', den: '10 statements to judge in 60 seconds.' },
+      { id: 'discipline', icon: '🧪', fr: 'Quelle discipline ?', en: 'Which subject?', dfr: 'Physique, chimie, biologie… devine la discipline de la question.', den: 'Physics, chemistry, biology… guess the subject of the question.', ia: true },
+      { id: 'memory', icon: '🃏', fr: 'Memory des symboles', en: 'Symbol memory', dfr: 'Retrouve les paires symbole ↔ élément.', den: 'Find the symbol ↔ element pairs.' },
+      { id: 'chimie', icon: '🌡️', fr: 'Surprise chimique', en: 'Chemical surprise', dfr: 'Prévois ce qu’on voit lors d’une réaction : couleur, gaz, dépôt.', den: 'Predict what you see in a reaction: colour, gas, deposit.', ia: true }
+    ];
+    const L7G_KEY = 'sciscroll_minigames_best_v1';
+    const L7G_ELEM_POOL = [1, 2, 3, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 24, 25, 26, 27, 28, 29, 30, 35, 47, 50, 53, 79, 80, 82, 92];
+    const L7G_MEM_POOL = [1, 6, 7, 8, 11, 13, 14, 15, 16, 17, 19, 20, 26, 29, 30, 47, 79, 80, 82, 92];
+    const L7G_UNITS = [
+      { fr: 'Quelle est l’unité de la masse ?', en: 'What is the unit of mass?', good: 'kg', bad: ['m', 's', 'N'] },
+      { fr: 'Quelle est l’unité de la longueur ?', en: 'What is the unit of length?', good: 'm', bad: ['kg', 'L', 's'] },
+      { fr: 'Quelle est l’unité du temps ?', en: 'What is the unit of time?', good: 's', bad: ['m', 'Hz', 'K'] },
+      { fr: 'Quelle est l’unité de l’intensité électrique ?', en: 'What is the unit of electric current?', good: 'A', bad: ['V', 'Ω', 'W'] },
+      { fr: 'Quelle est l’unité de la tension électrique ?', en: 'What is the unit of voltage?', good: 'V', bad: ['A', 'C', 'J'] },
+      { fr: 'Quelle est l’unité de la résistance électrique ?', en: 'What is the unit of electrical resistance?', good: 'Ω', bad: ['V', 'W', 'A'] },
+      { fr: 'Quelle est l’unité de l’énergie ?', en: 'What is the unit of energy?', good: 'J', bad: ['N', 'W', 'Pa'] },
+      { fr: 'Quelle est l’unité de la puissance ?', en: 'What is the unit of power?', good: 'W', bad: ['J', 'V', 'N'] },
+      { fr: 'Quelle est l’unité de la force ?', en: 'What is the unit of force?', good: 'N', bad: ['J', 'kg', 'Pa'] },
+      { fr: 'Quelle est l’unité de la pression ?', en: 'What is the unit of pressure?', good: 'Pa', bad: ['N', 'J', 'm'] },
+      { fr: 'Quelle est l’unité de la fréquence ?', en: 'What is the unit of frequency?', good: 'Hz', bad: ['s', 'Bq', 'W'] },
+      { fr: 'Quelle est l’unité officielle (SI) de la température ?', en: 'What is the official (SI) unit of temperature?', good: 'K', bad: ['°C', 'J', 'm'], why: { fr: 'L’unité officielle de température est le kelvin (K).', en: 'The official unit of temperature is the kelvin (K).' } },
+      { fr: 'Quelle est l’unité de la quantité de matière ?', en: 'What is the unit of amount of substance?', good: 'mol', bad: ['kg', 'cd', 'L'] },
+      { fr: 'Quelle est l’unité de la charge électrique ?', en: 'What is the unit of electric charge?', good: 'C', bad: ['A', 'V', 'J'] },
+      { fr: 'Quelle unité utilise-t-on couramment pour le volume d’un liquide ?', en: 'Which unit is commonly used for the volume of a liquid?', good: 'L', bad: ['m', 'kg', 's'], why: { fr: 'Le litre (L) est l’unité courante de volume pour les liquides.', en: 'The litre (L) is the common volume unit for liquids.' } },
+      { fr: 'Quelle est l’unité de la vitesse ?', en: 'What is the unit of speed?', good: 'm/s', bad: ['m', 's', 'km'] }
+    ];
+    const L7G_INSTR = [
+      { fr: 'Quel instrument mesure la tension électrique ?', en: 'Which instrument measures voltage?', good: { fr: 'le voltmètre', en: 'the voltmeter' }, bad: [{ fr: 'l’ampèremètre', en: 'the ammeter' }, { fr: 'l’ohmmètre', en: 'the ohmmeter' }, { fr: 'le thermomètre', en: 'the thermometer' }] },
+      { fr: 'Quel instrument mesure l’intensité électrique ?', en: 'Which instrument measures electric current?', good: { fr: 'l’ampèremètre', en: 'the ammeter' }, bad: [{ fr: 'le voltmètre', en: 'the voltmeter' }, { fr: 'l’ohmmètre', en: 'the ohmmeter' }, { fr: 'le baromètre', en: 'the barometer' }] },
+      { fr: 'Quel instrument mesure une résistance électrique ?', en: 'Which instrument measures electrical resistance?', good: { fr: 'l’ohmmètre', en: 'the ohmmeter' }, bad: [{ fr: 'le voltmètre', en: 'the voltmeter' }, { fr: 'l’ampèremètre', en: 'the ammeter' }, { fr: 'le dynamomètre', en: 'the dynamometer' }] },
+      { fr: 'Quel instrument mesure une masse ?', en: 'Which instrument measures a mass?', good: { fr: 'la balance', en: 'the balance' }, bad: [{ fr: 'le thermomètre', en: 'the thermometer' }, { fr: 'le chronomètre', en: 'the stopwatch' }, { fr: 'l’éprouvette graduée', en: 'the graduated cylinder' }] },
+      { fr: 'Quel instrument mesure la température ?', en: 'Which instrument measures temperature?', good: { fr: 'le thermomètre', en: 'the thermometer' }, bad: [{ fr: 'le baromètre', en: 'the barometer' }, { fr: 'la balance', en: 'the balance' }, { fr: 'l’hygromètre', en: 'the hygrometer' }] },
+      { fr: 'Quel instrument mesure la pression atmosphérique ?', en: 'Which instrument measures atmospheric pressure?', good: { fr: 'le baromètre', en: 'the barometer' }, bad: [{ fr: 'le thermomètre', en: 'the thermometer' }, { fr: 'l’hygromètre', en: 'the hygrometer' }, { fr: 'l’anémomètre', en: 'the anemometer' }] },
+      { fr: 'Quel instrument mesure la durée d’une course ?', en: 'Which instrument measures the time of a race?', good: { fr: 'le chronomètre', en: 'the stopwatch' }, bad: [{ fr: 'la balance', en: 'the balance' }, { fr: 'le thermomètre', en: 'the thermometer' }, { fr: 'le sismographe', en: 'the seismograph' }] },
+      { fr: 'Quel instrument mesure le volume précis d’un liquide ?', en: 'Which instrument measures the exact volume of a liquid?', good: { fr: 'l’éprouvette graduée', en: 'the graduated cylinder' }, bad: [{ fr: 'la balance', en: 'the balance' }, { fr: 'le dynamomètre', en: 'the dynamometer' }, { fr: 'le pH-mètre', en: 'the pH meter' }] },
+      { fr: 'Quel instrument mesure l’acidité d’une solution ?', en: 'Which instrument measures the acidity of a solution?', good: { fr: 'le pH-mètre', en: 'the pH meter' }, bad: [{ fr: 'le voltmètre', en: 'the voltmeter' }, { fr: 'le luxmètre', en: 'the light meter' }, { fr: 'l’anémomètre', en: 'the anemometer' }] },
+      { fr: 'Quel instrument mesure une force ?', en: 'Which instrument measures a force?', good: { fr: 'le dynamomètre', en: 'the dynamometer' }, bad: [{ fr: 'le voltmètre', en: 'the voltmeter' }, { fr: 'le thermomètre', en: 'the thermometer' }, { fr: 'l’hygromètre', en: 'the hygrometer' }] },
+      { fr: 'Quel instrument mesure la vitesse du vent ?', en: 'Which instrument measures wind speed?', good: { fr: 'l’anémomètre', en: 'the anemometer' }, bad: [{ fr: 'l’hygromètre', en: 'the hygrometer' }, { fr: 'le baromètre', en: 'the barometer' }, { fr: 'le luxmètre', en: 'the light meter' }] },
+      { fr: 'Quel instrument mesure l’humidité de l’air ?', en: 'Which instrument measures air humidity?', good: { fr: 'l’hygromètre', en: 'the hygrometer' }, bad: [{ fr: 'l’anémomètre', en: 'the anemometer' }, { fr: 'le baromètre', en: 'the barometer' }, { fr: 'le thermomètre', en: 'the thermometer' }] },
+      { fr: 'Quel instrument enregistre les séismes ?', en: 'Which instrument records earthquakes?', good: { fr: 'le sismographe', en: 'the seismograph' }, bad: [{ fr: 'le baromètre', en: 'the barometer' }, { fr: 'le luxmètre', en: 'the light meter' }, { fr: 'le chronomètre', en: 'the stopwatch' }] },
+      { fr: 'Quel instrument mesure l’intensité lumineuse ?', en: 'Which instrument measures light intensity?', good: { fr: 'le luxmètre', en: 'the light meter' }, bad: [{ fr: 'l’anémomètre', en: 'the anemometer' }, { fr: 'l’hygromètre', en: 'the hygrometer' }, { fr: 'le pH-mètre', en: 'the pH meter' }] }
+    ];
+    const L7G_MAG = [
+      { fr: 'Combien d’os compte le corps humain adulte ?', en: 'How many bones are in an adult human body?', good: '206', wrong: ['106', '306', '406'], why: { fr: '206 os chez l’adulte (environ 270 chez le bébé).', en: '206 bones in an adult (about 270 in a baby).' } },
+      { fr: 'Combien de planètes compte le Système solaire ?', en: 'How many planets are in the Solar System?', good: '8', wrong: ['6', '9', '12'], why: { fr: '8 planètes depuis 2006 ; Pluton est une planète naine.', en: '8 planets since 2006; Pluto is a dwarf planet.' } },
+      { fr: 'Combien de chromosomes compte une cellule humaine ?', en: 'How many chromosomes are in a human cell?', good: '46', wrong: ['23', '44', '92'], why: { fr: '46 chromosomes, soit 23 paires.', en: '46 chromosomes, that is 23 pairs.' } },
+      { fr: 'Combien de dents a un adulte en général ?', en: 'How many teeth does an adult usually have?', good: '32', wrong: ['20', '28', '36'], why: { fr: '32 dents chez l’adulte, 20 dents de lait chez l’enfant.', en: '32 teeth in an adult, 20 milk teeth in a child.' } },
+      { fr: 'Combien de secondes y a-t-il dans une heure ?', en: 'How many seconds are in an hour?', good: '3 600', wrong: ['60', '600', '60 000'], why: { fr: '60 minutes × 60 secondes = 3 600 secondes.', en: '60 minutes × 60 seconds = 3,600 seconds.' } },
+      { fr: 'Quel est l’âge de la Terre, en milliards d’années ?', en: 'How old is the Earth, in billion years?', good: '4,54', wrong: ['0,45', '45,4', '454'], why: { fr: 'La Terre s’est formée il y a environ 4,54 milliards d’années.', en: 'The Earth formed about 4.54 billion years ago.' } },
+      { fr: 'Quelle est la vitesse de la lumière dans le vide, en km/s ?', en: 'What is the speed of light in vacuum, in km/s?', good: '300 000', wrong: ['3 000', '30 000', '3 000 000'], why: { fr: 'Environ 300 000 km par seconde.', en: 'About 300,000 km per second.' } },
+      { fr: 'Quelle est la distance moyenne Terre-Lune, en km ?', en: 'What is the average Earth-Moon distance, in km?', good: '384 000', wrong: ['38 400', '3 840 000', '38 400 000'], why: { fr: 'Environ 384 400 km.', en: 'About 384,400 km.' } },
+      { fr: 'Quelle est la température normale du corps humain, en °C ?', en: 'What is the normal human body temperature, in °C?', good: '37', wrong: ['7', '27', '97'], why: { fr: 'Environ 37 °C.', en: 'About 37 °C.' } },
+      { fr: 'Combien de neurones compte environ un cerveau humain ?', en: 'About how many neurons are in a human brain?', good: '86 milliards', wrong: ['86 millions', '860 millions', '860 milliards'], why: { fr: 'Environ 86 milliards de neurones.', en: 'About 86 billion neurons.' } },
+      { fr: 'Combien de litres de sang circule chez un adulte ?', en: 'How many litres of blood circulate in an adult?', good: '5', wrong: ['0,5', '15', '50'], why: { fr: 'Environ 5 litres de sang.', en: 'About 5 litres of blood.' } },
+      { fr: 'Combien de jours compte une année bissextile ?', en: 'How many days are in a leap year?', good: '366', wrong: ['364', '365', '367'], why: { fr: '366 jours, avec le 29 février.', en: '366 days, with 29 February.' } },
+      { fr: 'En combien de minutes la lumière du Soleil arrive-t-elle sur Terre ?', en: 'How many minutes does sunlight take to reach the Earth?', good: '8 minutes', wrong: ['8 secondes', '8 heures', '8 jours'], why: { fr: 'Environ 8 minutes et 20 secondes.', en: 'About 8 minutes and 20 seconds.' } },
+      { fr: 'Combien de muscles compte environ le corps humain ?', en: 'About how many muscles are in the human body?', good: '600', wrong: ['6', '60', '6 000'], why: { fr: 'Environ 600 muscles.', en: 'About 600 muscles.' } },
+      { fr: 'Combien de pays compte environ le monde ?', en: 'About how many countries are in the world?', good: '195', wrong: ['19', '95', '1 950'], why: { fr: 'Environ 195 pays reconnus.', en: 'About 195 recognised countries.' } },
+      { fr: 'Combien de kilogrammes y a-t-il dans une tonne ?', en: 'How many kilograms are in a tonne?', good: '1 000', wrong: ['10', '100', '10 000'], why: { fr: '1 tonne = 1 000 kg.', en: '1 tonne = 1,000 kg.' } },
+      { fr: 'Quelle part de l’eau de la Terre est de l’eau douce, en % ?', en: 'What share of the Earth’s water is fresh water, in %?', good: '2,5', wrong: ['0,25', '25', '50'], why: { fr: 'Environ 2,5 % de l’eau est douce ; le reste est salé.', en: 'About 2.5% of water is fresh; the rest is salty.' } }
+    ];
+    const L7G_VF = [
+      { fr: 'La Terre tourne autour du Soleil en un an.', en: 'The Earth goes around the Sun in one year.', ok: true },
+      { fr: 'L’eau bout à 100 °C au niveau de la mer.', en: 'Water boils at 100 °C at sea level.', ok: true },
+      { fr: 'Le Soleil est une étoile.', en: 'The Sun is a star.', ok: true },
+      { fr: 'L’ADN a la forme d’une double hélice.', en: 'DNA has the shape of a double helix.', ok: true },
+      { fr: 'La lumière voyage plus vite que le son.', en: 'Light travels faster than sound.', ok: true },
+      { fr: 'Les végétaux produisent de l’oxygène grâce à la photosynthèse.', en: 'Plants make oxygen thanks to photosynthesis.', ok: true },
+      { fr: 'Un atome est électriquement neutre.', en: 'An atom is electrically neutral.', ok: true },
+      { fr: 'Le cœur pompe le sang dans tout le corps.', en: 'The heart pumps blood around the whole body.', ok: true },
+      { fr: 'La Lune est un satellite naturel de la Terre.', en: 'The Moon is a natural satellite of the Earth.', ok: true },
+      { fr: 'Le son ne se propage pas dans le vide.', en: 'Sound does not travel in vacuum.', ok: true },
+      { fr: 'Vénus est la planète la plus chaude du Système solaire.', en: 'Venus is the hottest planet in the Solar System.', ok: true },
+      { fr: 'Un aimant a deux pôles, un nord et un sud.', en: 'A magnet has two poles, a north and a south.', ok: true },
+      { fr: 'Le corps humain est composé d’environ 60 % d’eau.', en: 'The human body is about 60% water.', ok: true },
+      { fr: 'Une année bissextile dure 366 jours.', en: 'A leap year lasts 366 days.', ok: true },
+      { fr: 'Le courant électrique circule dans un circuit fermé.', en: 'Electric current flows in a closed circuit.', ok: true },
+      { fr: 'Le sang est rouge à cause de l’hémoglobine.', en: 'Blood is red because of haemoglobin.', ok: true },
+      { fr: 'La Terre est plus proche du Soleil en hiver dans l’hémisphère nord.', en: 'The Earth is closer to the Sun in winter in the northern hemisphere.', ok: true },
+      { fr: 'Les bactéries sont des êtres vivants unicellulaires.', en: 'Bacteria are single-celled living things.', ok: true },
+      { fr: 'La Lune produit de la lumière par elle-même.', en: 'The Moon makes its own light.', ok: false },
+      { fr: 'Le Soleil tourne autour de la Terre.', en: 'The Sun goes around the Earth.', ok: false },
+      { fr: 'Chaque cellule humaine contient 23 chromosomes.', en: 'Each human cell contains 23 chromosomes.', ok: false },
+      { fr: 'L’eau bout à 50 °C au niveau de la mer.', en: 'Water boils at 50 °C at sea level.', ok: false },
+      { fr: 'Le son voyage plus vite que la lumière.', en: 'Sound travels faster than light.', ok: false },
+      { fr: 'Les chauves-souris sont des oiseaux.', en: 'Bats are birds.', ok: false },
+      { fr: 'Jupiter est la planète la plus proche du Soleil.', en: 'Jupiter is the closest planet to the Sun.', ok: false },
+      { fr: 'Le sang est bleu dans les veines.', en: 'Blood is blue in the veins.', ok: false },
+      { fr: 'Le fer est plus léger que l’aluminium.', en: 'Iron is lighter than aluminium.', ok: false },
+      { fr: 'La Terre est le centre de l’Univers.', en: 'The Earth is the centre of the Universe.', ok: false },
+      { fr: 'Les dinosaures et les humains ont vécu en même temps.', en: 'Dinosaurs and humans lived at the same time.', ok: false },
+      { fr: 'La masse d’un objet change quand on le déplace sur la Lune.', en: 'The mass of an object changes when you move it to the Moon.', ok: false },
+      { fr: 'Le diamant est fait de silicium.', en: 'Diamond is made of silicon.', ok: false },
+      { fr: 'L’air est composé uniquement d’oxygène.', en: 'Air is made only of oxygen.', ok: false },
+      { fr: 'Toutes les bactéries sont dangereuses pour l’homme.', en: 'All bacteria are dangerous for humans.', ok: false },
+      { fr: 'La vitesse de la lumière est infinie.', en: 'The speed of light is infinite.', ok: false },
+      { fr: 'Une molécule d’eau contient trois atomes d’hydrogène.', en: 'A water molecule contains three hydrogen atoms.', ok: false },
+      { fr: 'Le pôle Nord magnétique reste toujours au même endroit.', en: 'The magnetic North Pole always stays in the same place.', ok: false },
+      { fr: 'Les planètes produisent leur propre lumière.', en: 'Planets make their own light.', ok: false }
+    ];
+    const L7G_ASSOC = [
+      [
+        { t: { fr: 'Soleil', en: 'Sun' }, d: { fr: 'Étoile au centre du Système solaire', en: 'Star at the centre of the Solar System' } },
+        { t: { fr: 'Lune', en: 'Moon' }, d: { fr: 'Satellite naturel de la Terre', en: 'Natural satellite of the Earth' } },
+        { t: { fr: 'Terre', en: 'Earth' }, d: { fr: 'Troisième planète en partant du Soleil', en: 'Third planet from the Sun' } },
+        { t: { fr: 'Jupiter', en: 'Jupiter' }, d: { fr: 'Plus grande planète du Système solaire', en: 'Largest planet in the Solar System' } },
+        { t: { fr: 'Galaxie', en: 'Galaxy' }, d: { fr: 'Ensemble de milliards d’étoiles', en: 'Group of billions of stars' } }
+      ],
+      [
+        { t: { fr: 'Cœur', en: 'Heart' }, d: { fr: 'Organe qui pompe le sang', en: 'Organ that pumps blood' } },
+        { t: { fr: 'Poumon', en: 'Lung' }, d: { fr: 'Organe où le sang prend l’oxygène', en: 'Organ where blood takes oxygen' } },
+        { t: { fr: 'Cerveau', en: 'Brain' }, d: { fr: 'Organe qui commande le corps', en: 'Organ that controls the body' } },
+        { t: { fr: 'Rein', en: 'Kidney' }, d: { fr: 'Organe qui filtre le sang et fabrique l’urine', en: 'Organ that filters blood and makes urine' } },
+        { t: { fr: 'Estomac', en: 'Stomach' }, d: { fr: 'Poche où commence la digestion des aliments', en: 'Pouch where food digestion starts' } }
+      ],
+      [
+        { t: { fr: 'Atome', en: 'Atom' }, d: { fr: 'Plus petite brique de la matière', en: 'Smallest building block of matter' } },
+        { t: { fr: 'Molécule', en: 'Molecule' }, d: { fr: 'Groupe d’atomes liés entre eux', en: 'Group of atoms linked together' } },
+        { t: { fr: 'Électron', en: 'Electron' }, d: { fr: 'Particule de charge négative autour du noyau', en: 'Negatively charged particle around the nucleus' } },
+        { t: { fr: 'Proton', en: 'Proton' }, d: { fr: 'Particule positive du noyau', en: 'Positive particle of the nucleus' } },
+        { t: { fr: 'Isotope', en: 'Isotope' }, d: { fr: 'Même élément avec un nombre de neutrons différent', en: 'Same element with a different number of neutrons' } }
+      ],
+      [
+        { t: { fr: 'Tension', en: 'Voltage' }, d: { fr: 'Différence de potentiel, en volts', en: 'Potential difference, in volts' } },
+        { t: { fr: 'Intensité', en: 'Current' }, d: { fr: 'Débit de charges, en ampères', en: 'Flow of charges, in amperes' } },
+        { t: { fr: 'Résistance', en: 'Resistance' }, d: { fr: 'Opposition au passage du courant, en ohms', en: 'Opposition to current flow, in ohms' } },
+        { t: { fr: 'Conducteur', en: 'Conductor' }, d: { fr: 'Matériau qui laisse passer le courant', en: 'Material that lets current pass' } },
+        { t: { fr: 'Isolant', en: 'Insulator' }, d: { fr: 'Matériau qui bloque le courant', en: 'Material that blocks current' } }
+      ],
+      [
+        { t: { fr: 'ADN', en: 'DNA' }, d: { fr: 'Molécule qui porte l’information génétique', en: 'Molecule that carries genetic information' } },
+        { t: { fr: 'Gène', en: 'Gene' }, d: { fr: 'Morceau d’ADN qui code un caractère', en: 'Piece of DNA that codes a trait' } },
+        { t: { fr: 'Chromosome', en: 'Chromosome' }, d: { fr: 'Structure qui range l’ADN dans le noyau', en: 'Structure that stores DNA in the nucleus' } },
+        { t: { fr: 'Mutation', en: 'Mutation' }, d: { fr: 'Changement dans la séquence de l’ADN', en: 'Change in the DNA sequence' } },
+        { t: { fr: 'Sélection naturelle', en: 'Natural selection' }, d: { fr: 'Les mieux adaptés se reproduisent plus', en: 'The best adapted reproduce more' } }
+      ],
+      [
+        { t: { fr: 'Énergie', en: 'Energy' }, d: { fr: 'Capacité à produire un travail ou de la chaleur', en: 'Ability to produce work or heat' } },
+        { t: { fr: 'Effet de serre', en: 'Greenhouse effect' }, d: { fr: 'Piégeage de la chaleur par certains gaz', en: 'Trapping of heat by some gases' } },
+        { t: { fr: 'Photosynthèse', en: 'Photosynthesis' }, d: { fr: 'Les plantes fabriquent du sucre avec la lumière', en: 'Plants make sugar using light' } },
+        { t: { fr: 'Énergie renouvelable', en: 'Renewable energy' }, d: { fr: 'Énergie qui se reconstitue naturellement', en: 'Energy that naturally renews itself' } },
+        { t: { fr: 'Joule', en: 'Joule' }, d: { fr: 'Unité d’énergie', en: 'Unit of energy' } }
+      ]
+    ];
+    const L7G_COMPARE = [
+      { id: 'planets', unit: { fr: 'km de diamètre', en: 'km in diameter' },
+        qMax: { fr: 'Quelle planète est la plus grande ?', en: 'Which planet is the largest?' },
+        qMin: { fr: 'Quelle planète est la plus petite ?', en: 'Which planet is the smallest?' },
+        items: [
+          { fr: 'Jupiter', en: 'Jupiter', v: 139820 }, { fr: 'Saturne', en: 'Saturn', v: 116460 }, { fr: 'Uranus', en: 'Uranus', v: 50724 },
+          { fr: 'Neptune', en: 'Neptune', v: 49244 }, { fr: 'La Terre', en: 'The Earth', v: 12742 }, { fr: 'Vénus', en: 'Venus', v: 12104 },
+          { fr: 'Mars', en: 'Mars', v: 6779 }, { fr: 'Mercure', en: 'Mercury', v: 4879 }
+        ] },
+      { id: 'dist', unit: { fr: 'millions de km du Soleil', en: 'million km from the Sun' },
+        qMax: { fr: 'Quelle planète est la plus éloignée du Soleil ?', en: 'Which planet is farthest from the Sun?' },
+        qMin: { fr: 'Quelle planète est la plus proche du Soleil ?', en: 'Which planet is closest to the Sun?' },
+        items: [
+          { fr: 'Neptune', en: 'Neptune', v: 4495 }, { fr: 'Uranus', en: 'Uranus', v: 2871 }, { fr: 'Saturne', en: 'Saturn', v: 1434 },
+          { fr: 'Jupiter', en: 'Jupiter', v: 778 }, { fr: 'Mars', en: 'Mars', v: 228 }, { fr: 'La Terre', en: 'The Earth', v: 150 },
+          { fr: 'Vénus', en: 'Venus', v: 108 }, { fr: 'Mercure', en: 'Mercury', v: 58 }
+        ] },
+      { id: 'speed', unit: { fr: 'km/h', en: 'km/h' },
+        qMax: { fr: 'Qui va le plus vite ?', en: 'Who goes the fastest?' },
+        qMin: { fr: 'Qui va le moins vite ?', en: 'Who goes the slowest?' },
+        items: [
+          { fr: 'Le guépard', en: 'The cheetah', v: 110 }, { fr: 'Le lion', en: 'The lion', v: 80 }, { fr: 'Un cycliste', en: 'A cyclist', v: 45 },
+          { fr: 'Un marcheur', en: 'A walker', v: 5 }, { fr: 'Un escargot', en: 'A snail', v: 0.05 }, { fr: 'Un TGV', en: 'A high-speed train', v: 320 },
+          { fr: 'Un avion de ligne', en: 'An airliner', v: 900 }, { fr: 'Une voiture sur autoroute', en: 'A car on a motorway', v: 130 }
+        ] },
+      { id: 'heat', unit: { fr: '°C', en: '°C' },
+        qMax: { fr: 'Qu’est-ce qui est le plus chaud ?', en: 'What is the hottest?' },
+        qMin: { fr: 'Qu’est-ce qui est le plus froid ?', en: 'What is the coldest?' },
+        items: [
+          { fr: 'La surface du Soleil', en: 'The Sun’s surface', v: 5500 }, { fr: 'De la lave', en: 'Lava', v: 1200 },
+          { fr: 'De l’eau qui bout', en: 'Boiling water', v: 100 }, { fr: 'Le corps humain', en: 'The human body', v: 37 },
+          { fr: 'De l’eau qui gèle', en: 'Freezing water', v: 0 }, { fr: 'De l’azote liquide', en: 'Liquid nitrogen', v: -196 }
+        ] },
+      { id: 'mass', unit: { fr: 'kg', en: 'kg' },
+        qMax: { fr: 'Qu’est-ce qui est le plus lourd ?', en: 'What is the heaviest?' },
+        qMin: { fr: 'Qu’est-ce qui est le plus léger ?', en: 'What is the lightest?' },
+        items: [
+          { fr: 'Une baleine bleue', en: 'A blue whale', v: 150000 }, { fr: 'Un éléphant', en: 'An elephant', v: 5000 },
+          { fr: 'Un être humain', en: 'A human', v: 70 }, { fr: 'Un chat', en: 'A cat', v: 4 },
+          { fr: 'Une souris', en: 'A mouse', v: 0.02 }, { fr: 'Une voiture', en: 'A car', v: 1200 }
+        ] },
+      { id: 'dur', unit: { fr: 'secondes', en: 'seconds' },
+        qMax: { fr: 'Quelle durée est la plus longue ?', en: 'Which duration is the longest?' },
+        qMin: { fr: 'Quelle durée est la plus courte ?', en: 'Which duration is the shortest?' },
+        items: [
+          { fr: 'Un jour', en: 'One day', v: 86400 }, { fr: 'Une heure', en: 'One hour', v: 3600 }, { fr: 'Une minute', en: 'One minute', v: 60 },
+          { fr: 'Un battement de cœur', en: 'One heartbeat', v: 0.8 }, { fr: 'Un mois (30 jours)', en: 'One month (30 days)', v: 2592000 }
+        ] }
+    ];
+    // __L7_DATA_END__
+    const L7G = {
+      game: '', active: false, view: 'hub', token: 0, bound: false,
+      round: 0, total: 0, score: 0, errors: 0, best: 0, newBest: false,
+      q: null, picked: -1, answered: false, ok: false,
+      loading: false, error: '', needKey: false, ended: false,
+      deck: [], timerId: null, nextId: null, flipTimer: null, deadline: 0, startAt: 0, elapsed: 0,
+      matched: [], selTerm: -1, wrongDef: -1, lock: false, defOrder: [],
+      cards: [], flipped: [], moves: 0, pairs: [],
+      items: [], friseOrder: [], selected: [], lastOrder: null, lastOk: false
+    };
+    function l7Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l7Bi(o) { return S(o && o.fr, o && o.en); }
+    function l7Pick(arr) { return arr && arr.length ? arr[Math.floor(Math.random() * arr.length)] : null; }
+    function l7NumStr(v) {
+      const n = Number(v);
+      if (!isFinite(n)) return String(v);
+      const neg = n < 0 ? '-' : '';
+      const parts = (Math.round(Math.abs(n) * 1000) / 1000).toString().split('.');
+      let ip = parts[0];
+      if (currentLang === 'fr') { ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return neg + ip + (parts[1] ? ',' + parts[1] : ''); }
+      ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return neg + ip + (parts[1] ? '.' + parts[1] : '');
+    }
+    function l7gMeta(id) { return L7_GAMES.filter(g => g.id === id)[0] || null; }
+    function l7gBestAll() {
+      try { const raw = JSON.parse(localStorage.getItem(L7G_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; }
+    }
+    function l7gStopTimer() {
+      const g = L7G;
+      if (g.timerId) { clearInterval(g.timerId); g.timerId = null; }
+      if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
+      if (g.flipTimer) { clearTimeout(g.flipTimer); g.flipTimer = null; }
+    }
+    function l7MiniOpen() {
+      sciGameAbort();
+      const g = L7G;
+      l7gStopTimer(); g.token += 1;
+      g.active = true; g.view = 'hub'; g.game = ''; g.ended = false; g.loading = false; g.error = ''; g.needKey = false; g.q = null;
+      g.round = 0; g.total = 0; g.score = 0; g.errors = 0;
+      SCI_GAME.mode = 'minigames';
+      sciGamePaintBar();
+      sciGameShow(true);
+      l7gRender();
+    }
+    function l7ModeLeave() {
+      const g = L7G;
+      if (g.active) { l7gStopTimer(); g.token += 1; g.active = false; g.view = 'hub'; g.game = ''; g.q = null; }
+      if (L7B.active) {
+        if (L7B.conn) l7bSend({ t: 'bye' });
+        L7B.view = 'home'; L7B.role = ''; L7B.code = ''; L7B.error = ''; L7B.token += 1; L7B.active = false;
+        l7bCloseNet();
+      }
+    }
+    function l7gGoHub() {
+      const g = L7G; l7gStopTimer(); g.token += 1;
+      g.active = true; g.game = ''; g.view = 'hub'; g.ended = false; g.q = null; g.loading = false; g.error = ''; g.needKey = false;
+      l7gRender();
+    }
+    /* ---------- Construction des questions locales ---------- */
+    function l7gDeckSymbols() {
+      const pool = L7G_ELEM_POOL.map(z => ELEMENTS_BY_Z[z]).filter(Boolean);
+      const out = []; const used = {};
+      for (let n = 0; n < 10; n++) {
+        let el = null, guard = 0;
+        do { el = l7Pick(pool); guard++; } while (el && used[el.z] && guard < 40);
+        if (!el || used[el.z]) el = pool.filter(e => !used[e.z])[0] || pool[0];
+        used[el.z] = 1;
+        const others = shuffleArray(pool.filter(e => e.z !== el.z)).slice(0, 3);
+        const name = elementName(el);
+        const isSym = Math.random() < 0.5;
+        let question, correctText, explanation;
+        const options = isSym
+          ? shuffleArray([el.symbol].concat(others.map(e => e.symbol)))
+          : shuffleArray([name].concat(others.map(e => elementName(e))));
+        if (isSym) {
+          question = S('Quel est le symbole de « {n} » ?', 'What is the symbol of “{n}”?').replace('{n}', name);
+          correctText = el.symbol;
+          explanation = S('{n} : symbole {s}.', '{n}: symbol {s}.').replace('{n}', name).replace('{s}', el.symbol);
+        } else {
+          question = S('Quel élément a pour symbole {s} ?', 'Which element has the symbol {s}?').replace('{s}', el.symbol);
+          correctText = name;
+          explanation = S('{s} est le symbole de {n}.', '{s} is the symbol of {n}.').replace('{s}', el.symbol).replace('{n}', name);
+        }
+        out.push({ question, options, correctIndex: Math.max(0, options.indexOf(correctText)), explanation });
+      }
+      return out;
+    }
+    function l7gDeckCompare() {
+      const out = []; const groups = shuffleArray(L7G_COMPARE);
+      for (let n = 0; n < 10; n++) {
+        const grp = groups[n % groups.length];
+        const two = shuffleArray(grp.items).slice(0, 2);
+        const a = two[0], b = two[1];
+        const bigger = a.v >= b.v ? a : b;
+        const max = Math.random() < 0.5;
+        const correct = max ? bigger : (bigger === a ? b : a);
+        const options = shuffleArray([l7Bi(a), l7Bi(b)]);
+        const unit = l7Bi(grp.unit);
+        const line = x => l7Bi(x) + ' : ' + l7NumStr(x.v) + ' ' + unit;
+        out.push({ question: l7Bi(max ? grp.qMax : grp.qMin), options, correctIndex: Math.max(0, options.indexOf(l7Bi(correct))), explanation: line(a) + ' · ' + line(b) + '.' });
+      }
+      return out;
+    }
+    function l7gUnitQ(it) {
+      const options = shuffleArray([it.good].concat(it.bad));
+      return { question: l7Bi(it), options, correctIndex: options.indexOf(it.good), explanation: it.why ? l7Bi(it.why) : S('Unité de cette grandeur : {u}.', 'Unit for this quantity: {u}.').replace('{u}', it.good) };
+    }
+    function l7gInstrQ(it) {
+      const all = shuffleArray([it.good].concat(it.bad));
+      const labels = all.map(x => l7Bi(x));
+      return { question: l7Bi(it), options: labels, correctIndex: Math.max(0, labels.indexOf(l7Bi(it.good))), explanation: '' };
+    }
+    function l7gMagQ(it) {
+      const opts = shuffleArray([it.good].concat(it.wrong));
+      return { question: l7Bi(it), options: opts, correctIndex: opts.indexOf(it.good), explanation: l7Bi(it.why) };
+    }
+    function l7gVfDeck() {
+      return shuffleArray(L7G_VF).slice(0, 10).map(it => ({ question: l7Bi(it), options: [S('VRAI', 'TRUE'), S('FAUX', 'FALSE')], correctIndex: it.ok ? 0 : 1, explanation: '' }));
+    }
+    function l7gBuildDeck(game) {
+      if (game === 'symboles') return l7gDeckSymbols();
+      if (game === 'compare') return l7gDeckCompare();
+      if (game === 'unites') return shuffleArray(L7G_UNITS).slice(0, 10).map(l7gUnitQ);
+      if (game === 'instrument') return shuffleArray(L7G_INSTR).slice(0, 10).map(l7gInstrQ);
+      if (game === 'magnitude') return shuffleArray(L7G_MAG).slice(0, 10).map(l7gMagQ);
+      return [];
+    }
+    /* ---------- Démarrage et fin d’un mini-jeu ---------- */
+    function l7gStart(id) {
+      const meta = l7gMeta(id); if (!meta) return;
+      const g = L7G;
+      l7gStopTimer();
+      g.active = true; g.game = id; g.view = 'game'; g.token += 1;
+      g.total = 0; g.score = 0; g.errors = 0; g.round = 0; g.picked = -1; g.answered = false; g.ok = false;
+      g.loading = false; g.error = ''; g.needKey = false; g.ended = false; g.q = null; g.deck = []; g.newBest = false;
+      g.matched = []; g.selTerm = -1; g.wrongDef = -1; g.lock = false;
+      g.cards = []; g.flipped = []; g.moves = 0; g.pairs = [];
+      g.items = []; g.friseOrder = []; g.selected = []; g.lastOrder = null; g.lastOk = false;
+      g.startAt = performance.now(); g.deadline = 0; g.elapsed = 0;
+      try { logAdd('CLIC', 'Mini-jeu sciences', id); } catch (e) {}
+      if (id === 'assoc') {
+        const set = l7Pick(L7G_ASSOC) || [];
+        g.total = 5; g.score = 0; g.matched = []; g.selTerm = -1;
+        g.deck = set.map((p, i) => ({ i, term: l7Bi(p.t), def: l7Bi(p.d) }));
+        g.defOrder = shuffleArray(g.deck.map(p => p.i));
+        l7gRender(); return;
+      }
+      if (id === 'memory') {
+        const els = shuffleArray(L7G_MEM_POOL).slice(0, 6).map(z => ELEMENTS_BY_Z[z]).filter(Boolean);
+        g.total = els.length; g.score = 0;
+        g.pairs = els.map((el, i) => ({ i, sym: el.symbol, name: elementName(el) }));
+        const cards = [];
+        g.pairs.forEach(p => { cards.push({ pid: p.i, kind: 'sym', text: p.sym }); cards.push({ pid: p.i, kind: 'name', text: p.name }); });
+        g.cards = shuffleArray(cards);
+        l7gRender(); return;
+      }
+      if (id === 'frise') { g.total = 3; g.round = 0; l7gRender(); l7gLoadFrise(); return; }
+      if (id === 'vf') {
+        g.total = 10; g.deck = l7gVfDeck(); g.deadline = performance.now() + 60000;
+        g.timerId = setInterval(l7gTick, 200);
+      } else if (meta.ia) {
+        if (!isConfigured()) { g.needKey = true; g.error = t('noKeyTitle'); g.loading = false; l7gRender(); return; }
+        g.total = 8; g.round = 0; l7gRender(); l7gLoadAiCurrent(); return;
+      } else {
+        g.deck = l7gBuildDeck(id); g.total = g.deck.length; g.deadline = 0;
+      }
+      g.round = 0; g.q = g.deck[0] || null;
+      if (!g.q) g.error = S('Aucune question disponible.', 'No question available.');
+      l7gRender();
+    }
+    function l7gRetry() {
+      const g = L7G; if (!g.game) return;
+      g.error = ''; g.needKey = false;
+      if (g.game === 'frise') { l7gLoadFrise(); return; }
+      if (l7gMeta(g.game) && l7gMeta(g.game).ia) { l7gLoadAiCurrent(); return; }
+      l7gStart(g.game);
+    }
+    function l7gTick() {
+      const g = L7G;
+      if (!g.active || g.game !== 'vf' || g.ended || g.view !== 'game') return;
+      const left = g.deadline - performance.now();
+      if (left <= 0) { l7gEnd(); return; }
+      const tEl = document.getElementById('l7g-time'); if (tEl) tEl.textContent = String(Math.max(0, Math.ceil(left / 1000)));
+      const bar = document.getElementById('l7g-bar'); if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
+    }
+    function l7gAnswer(idx) {
+      const g = L7G;
+      if (!g.active || g.loading || g.answered || g.ended || g.view !== 'game' || !g.q) return;
+      if (!(idx >= 0 && idx < g.q.options.length)) return;
+      g.answered = true; g.picked = idx; g.ok = idx === g.q.correctIndex;
+      if (g.ok) g.score += 1; else g.errors += 1;
+      if (g.game === 'vf') {
+        g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended) l7gNext(); }, 600);
+      }
+      l7gRender();
+    }
+    function l7gNext() {
+      const g = L7G;
+      if (!g.active || g.ended || g.loading) return;
+      if (g.game === 'frise') { l7gFriseNext(); return; }
+      if (!g.answered) return;
+      if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
+      if (g.game === 'vf' && g.deadline && performance.now() >= g.deadline) { l7gEnd(); return; }
+      g.round += 1;
+      if (g.round >= g.total) { l7gEnd(); return; }
+      g.picked = -1; g.answered = false; g.ok = false;
+      if (l7gMeta(g.game) && l7gMeta(g.game).ia) { l7gLoadAiCurrent(); return; }
+      g.q = g.deck[g.round] || null;
+      l7gRender();
+    }
+    function l7gEnd() {
+      const g = L7G;
+      if (!g.active || g.ended) return;
+      l7gStopTimer();
+      g.ended = true; g.loading = false;
+      g.elapsed = Math.max(0, Math.round((performance.now() - g.startAt) / 1000));
+      const best = l7gBestAll();
+      if (g.game === 'memory' || g.game === 'assoc') {
+        const val = g.game === 'memory' ? g.moves : g.errors;
+        const prev = Number(best[g.game]) || 0;
+        if (!prev || val < prev) { best[g.game] = val; g.newBest = true; } else g.newBest = false;
+        g.best = Number(best[g.game]) || val;
+      } else {
+        const prev = Number(best[g.game]) || 0;
+        if (g.score > prev) { best[g.game] = g.score; g.newBest = true; } else g.newBest = false;
+        g.best = Number(best[g.game]) || g.score;
+      }
+      try { localStorage.setItem(L7G_KEY, JSON.stringify(best)); } catch (e) {}
+      try { logAdd('INFO', 'Mini-jeu sciences', g.game + ' · ' + g.score + (g.total ? '/' + g.total : '')); } catch (e) {}
+      l7gRender();
+    }
+    // __L7_MINI_END__
+    const L7_DISC = [
+      { id: 'physics', fr: 'Physique', en: 'Physics' },
+      { id: 'chemistry', fr: 'Chimie', en: 'Chemistry' },
+      { id: 'biology', fr: 'Biologie', en: 'Biology' },
+      { id: 'geology', fr: 'Géologie', en: 'Geology' },
+      { id: 'astronomy', fr: 'Astronomie', en: 'Astronomy' },
+      { id: 'computing', fr: 'Informatique', en: 'Computing' }
+    ];
+    async function l7gAskIntrus() {
+      const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'STRING' } }, odd: { type: 'INTEGER' }, explanation: { type: 'STRING' } }, required: ['items', 'odd', 'explanation'] };
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const data = await callGeminiAPI({
+          prompt: 'Donne 4 éléments courts (1 à 5 mots chacun) en sciences : 3 appartiennent à une même famille ou partagent une propriété claire, et 1 est l’intrus. Indique "odd" = l’indice (0 à 3) de l’intrus dans le tableau "items" AVANT tout mélange, et "explanation" = une phrase simple qui dit pourquoi. Les 4 éléments doivent être du même type (par exemple 4 animaux, 4 planètes, 4 organes, 4 unités) pour que l’intrus soit juste. Ne mets pas l’indice dans le texte des éléments.',
+          systemInstruction: 'Tu es un créateur de mini-jeux scientifiques pour le grand public. Réponses courtes, exactes, sans ambiguïté. ' + langLine(),
+          responseSchema: schema, temperature: 0.9
+        });
+        const items = (Array.isArray(data.items) ? data.items : []).map(x => String(x || '').trim().slice(0, 80)).filter(Boolean);
+        const odd = Number(data.odd);
+        if (items.length !== 4 || !(odd >= 0 && odd <= 3 && Math.floor(odd) === odd)) continue;
+        const mixed = shuffleArray(items.map((text, i) => ({ text, odd: i === odd })));
+        return { question: S('Quel élément est l’intrus ?', 'Which item is the odd one out?'), options: mixed.map(x => x.text), correctIndex: mixed.findIndex(x => x.odd), explanation: String(data.explanation || '').trim().slice(0, 500) };
+      }
+      throw new Error('BAD_AI');
+    }
+    async function l7gAskDiscipline() {
+      const schema = { type: 'OBJECT', properties: { statement: { type: 'STRING' }, domain: { type: 'STRING' }, explanation: { type: 'STRING' } }, required: ['statement', 'domain', 'explanation'] };
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const data = await callGeminiAPI({
+          prompt: 'Écris une question scientifique courte et vraie (une phrase, avec point d’interrogation) qui appartient clairement à UNE seule discipline parmi exactement : physics, chemistry, biology, geology, astronomy, computing. "domain" doit être l’un de ces 6 mots exactement (en anglais, minuscules). "explanation" = une phrase simple qui dit pourquoi cette question appartient à cette discipline. N’écris pas le nom de la discipline dans "statement".',
+          systemInstruction: 'Tu es un créateur de quiz scientifiques. Une seule discipline correcte par question, sans ambiguïté. ' + langLine(),
+          responseSchema: schema, temperature: 0.95
+        });
+        const st = String(data.statement || '').trim().slice(0, 260);
+        const dom = L7_DISC.filter(d => d.id === String(data.domain || '').trim().toLowerCase())[0];
+        if (!st || !dom) continue;
+        const opts = [dom].concat(shuffleArray(L7_DISC.filter(d => d.id !== dom.id)).slice(0, 3));
+        const mixed = shuffleArray(opts);
+        return {
+          question: S('À quelle discipline appartient cette question : « {q} » ?', 'Which subject does this question belong to: “{q}”?').replace('{q}', st),
+          options: mixed.map(d => l7Bi(d)), correctIndex: mixed.indexOf(dom), explanation: String(data.explanation || '').trim().slice(0, 400)
+        };
+      }
+      throw new Error('BAD_AI');
+    }
+    function l7gLoadAiCurrent() {
+      const g = L7G, id = g.game, tk = ++g.token;
+      g.loading = true; g.q = null; g.answered = false; g.picked = -1; g.ok = false; g.error = ''; g.needKey = false;
+      if (!isConfigured()) { g.loading = false; g.needKey = true; g.error = t('noKeyTitle'); l7gRender(); return; }
+      l7gRender();
+      let promise;
+      if (id === 'chimie') {
+        promise = generateUniqueQuizViaGemini('Chimie', undefined, { topic: 'les transformations chimiques spectaculaires : changement de couleur, dégagement de gaz, précipité, flamme, dissolution, effervescence' }).then(quiz => ({
+          question: String(quiz.question || ''), options: (quiz.options || []).slice(0, 4), correctIndex: Math.max(0, Number(quiz.correctIndex) || 0), explanation: String(quiz.explanation || '')
+        }));
+      } else if (id === 'intrus') promise = l7gAskIntrus();
+      else if (id === 'discipline') promise = l7gAskDiscipline();
+      else promise = Promise.reject(new Error('BAD_AI'));
+      promise.then(q => {
+        if (tk !== g.token || !g.active || g.game !== id) return;
+        if (!q || !q.question || !Array.isArray(q.options) || q.options.length < 2) throw new Error('BAD_AI');
+        g.loading = false; g.q = q; g.error = ''; l7gRender();
+      }).catch(err => {
+        if (tk !== g.token || !g.active || g.game !== id) return;
+        g.loading = false; g.q = null;
+        g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+        g.error = formatGeminiError(err);
+        l7gRender();
+      });
+    }
+    /* ---------- Frise : 5 découvertes à remettre dans l’ordre ---------- */
+    function l7gLoadFrise() {
+      const g = L7G, tk = ++g.token;
+      g.loading = true; g.error = ''; g.needKey = false; g.answered = false; g.selected = []; g.items = []; g.friseOrder = []; g.lastOrder = null; g.lastOk = false;
+      if (!isConfigured()) { g.loading = false; g.needKey = true; g.error = t('noKeyTitle'); l7gRender(); return; }
+      l7gRender();
+      const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, year: { type: 'INTEGER' } }, required: ['label', 'year'] } } }, required: ['items'] };
+      let attempt = 0;
+      const ask = () => callGeminiAPI({
+        prompt: 'Donne 5 découvertes ou inventions scientifiques célèbres et bien datées, très espacées dans le temps (de l’Antiquité à aujourd’hui). Pour chacune : "label" = un libellé court en 4 à 8 mots, et "year" = l’année (nombre entier, négatif pour avant Jésus-Christ si besoin). Les 5 années doivent être différentes et sans ambiguïté. Ne classe pas la liste dans l’ordre.',
+        systemInstruction: 'Tu es un créateur de frises chronologiques scientifiques. Dates exactes et consensuelles, libellés courts. ' + langLine(),
+        responseSchema: schema, temperature: 0.9
+      });
+      const run = () => ask().then(data => {
+        if (tk !== g.token || !g.active || g.game !== 'frise') return;
+        const items = (Array.isArray(data.items) ? data.items : []).map(it => ({ label: String(it && it.label || '').trim().slice(0, 80), year: Math.round(Number(it && it.year)) })).filter(it => it.label && isFinite(it.year)).slice(0, 5);
+        const years = items.map(it => it.year);
+        const distinct = years.every((y, i) => years.indexOf(y) === i);
+        if (items.length !== 5 || !distinct) {
+          attempt++;
+          if (attempt < 3) { run(); return; }
+          g.loading = false; g.error = S('L’IA n’a pas renvoyé une frise valide. Réessaie.', 'The AI did not return a valid timeline. Try again.'); l7gRender(); return;
+        }
+        g.items = items; g.friseOrder = shuffleArray([0, 1, 2, 3, 4]); g.loading = false; g.selected = []; l7gRender();
+      }).catch(err => {
+        if (tk !== g.token || !g.active || g.game !== 'frise') return;
+        g.loading = false;
+        g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+        g.error = formatGeminiError(err);
+        l7gRender();
+      });
+      run();
+    }
+    function l7gFrisePick(idx) {
+      const g = L7G;
+      if (!g.active || g.game !== 'frise' || g.loading || g.answered || g.ended || !g.items.length) return;
+      if (!(idx >= 0 && idx < g.items.length)) return;
+      if (g.selected.indexOf(idx) >= 0) return;
+      if (g.selected.length >= 5) return;
+      g.selected.push(idx); l7gRender();
+    }
+    function l7gFriseUndo() {
+      const g = L7G;
+      if (!g.active || g.game !== 'frise' || g.loading || g.answered || g.ended) return;
+      g.selected.pop(); l7gRender();
+    }
+    function l7gFriseCheck() {
+      const g = L7G;
+      if (!g.active || g.game !== 'frise' || g.loading || g.answered || g.ended || g.selected.length !== 5 || g.items.length !== 5) return;
+      const correct = g.items.map((it, i) => i).sort((a, b) => g.items[a].year - g.items[b].year);
+      g.lastOrder = correct; g.lastOk = g.selected.every((v, i) => v === correct[i]);
+      g.answered = true; if (g.lastOk) g.score += 1; else g.errors += 1;
+      l7gRender();
+    }
+    function l7gFriseNext() {
+      const g = L7G;
+      if (!g.active || g.game !== 'frise' || g.ended || !g.answered) return;
+      g.round += 1;
+      if (g.round >= g.total) { l7gEnd(); return; }
+      l7gLoadFrise();
+    }
+    /* ---------- Association : relier 5 mots à 5 définitions ---------- */
+    function l7gAssocPick(kind, i) {
+      const g = L7G;
+      if (!g.active || g.game !== 'assoc' || g.ended || g.lock) return;
+      if (!(i >= 0 && i < g.deck.length) || g.matched.indexOf(i) >= 0) return;
+      if (kind === 'term') { g.selTerm = i; l7gRender(); return; }
+      if (g.selTerm < 0) { showToast(S('Choisis d’abord un mot à gauche.', 'Pick a word on the left first.')); return; }
+      if (g.selTerm === i) {
+        g.matched.push(i); g.score = g.matched.length; g.selTerm = -1;
+        if (g.matched.length >= g.deck.length) { l7gEnd(); return; }
+        l7gRender(); return;
+      }
+      g.errors += 1; g.wrongDef = i; g.selTerm = -1; g.lock = true;
+      l7gRender();
+      g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended) l7gRender(); }, 550);
+    }
+    /* ---------- Memory des symboles ---------- */
+    function l7gMemFlip(idx) {
+      const g = L7G;
+      if (!g.active || g.game !== 'memory' || g.ended || g.lock) return;
+      if (!(idx >= 0 && idx < g.cards.length)) return;
+      if (g.flipped.indexOf(idx) >= 0 || g.matched.some(m => m.indexOf(idx) >= 0)) return;
+      g.flipped.push(idx);
+      if (g.flipped.length === 2) {
+        g.moves += 1;
+        const a = g.flipped[0], b = g.flipped[1];
+        if (g.cards[a].pid === g.cards[b].pid) {
+          g.matched.push([a, b]); g.flipped = []; g.score = g.matched.length;
+          if (g.matched.length >= 6) { l7gEnd(); return; }
+          l7gRender(); return;
+        }
+        g.errors += 1; g.lock = true;
+        l7gRender();
+        g.flipTimer = setTimeout(() => { g.lock = false; g.flipped = []; if (g.active && g.game === 'memory' && !g.ended) l7gRender(); }, 800);
+        return;
+      }
+      l7gRender();
+    }
+    // __L7_MINI2_END__
+    function l7gHeader(right) {
+      const g = L7G, meta = l7gMeta(g.game);
+      return '<div class="flex items-center justify-between gap-2">' +
+        '<button type="button" data-l7g="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l7Esc(S('Tous les jeux', 'All games')) + '</button>' +
+        (meta ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + meta.icon + ' ' + l7Esc(l7Bi({ fr: meta.fr, en: meta.en })) + '</span>' : '') +
+        (right || '') + '</div>';
+    }
+    function l7gErrorCard() {
+      const g = L7G;
+      return '<div class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[13px] font-extrabold text-white">' + l7Esc(g.error || S('Erreur', 'Error')) + '</p>' +
+        (g.needKey ? '<p class="text-[11.5px] text-slate-400 leading-snug">' + l7Esc(t('noKeyBody')) + '</p>' : '') +
+        '<div class="flex flex-wrap gap-2">' +
+        '<button type="button" data-l7g="retry" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">' + l7Esc(t('sciGameRetry')) + '</button>' +
+        (g.needKey ? '<button type="button" data-l7g="settings" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l7Esc(t('noKeyCta')) + '</button>' : '') +
+        '</div></div>';
+    }
+    function l7gLoadingCard() {
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow animate-pulse">' +
+        '<p class="text-[13px] text-slate-300">' + l7Esc(S('Préparation de la question…', 'Preparing the question…')) + '</p></div>';
+    }
+    function l7gRenderHub() {
+      const best = l7gBestAll();
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 card-glow">' +
+        '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Mini-jeux sciences', 'Science mini-games')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('12 petits jeux rapides. Les jeux marqués IA utilisent ta clé API.', '12 quick little games. Games marked AI use your API key.')) + '</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' + L7_GAMES.map(gm => {
+          const b = Number(best[gm.id]) || 0;
+          let bestTxt = '';
+          if (b) bestTxt = gm.id === 'memory' ? S('Record : {n} coups', 'Best: {n} moves').replace('{n}', b) : gm.id === 'assoc' ? S('Record : {n} erreurs', 'Best: {n} mistakes').replace('{n}', b) : S('Record : {n}', 'Best: {n}').replace('{n}', b);
+          return '<button type="button" data-l7g="start" data-l7-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 transition active:scale-[0.98]">' +
+            '<div class="flex items-center justify-between gap-1"><span class="text-lg leading-none">' + gm.icon + '</span>' + (gm.ia ? '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">IA</span>' : '') + '</div>' +
+            '<p class="text-[12px] font-extrabold text-cyan-200 mt-1.5 leading-tight">' + l7Esc(l7Bi({ fr: gm.fr, en: gm.en })) + '</p>' +
+            '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(l7Bi({ fr: gm.dfr, en: gm.den })) + '</p>' +
+            (bestTxt ? '<p class="text-[9.5px] font-bold text-amber-300/90 mt-1">' + l7Esc(bestTxt) + '</p>' : '') + '</button>';
+        }).join('') + '</div>';
+    }
+    function l7gRenderQuestion() {
+      const g = L7G, q = g.q, letters = ['A', 'B', 'C', 'D'];
+      const isVf = g.game === 'vf';
+      const status = isVf
+        ? '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l7g-time">' + Math.max(0, Math.ceil((g.deadline - performance.now()) / 1000)) + '</b> s</span>'
+        : '<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Question {i} / {n}', 'Question {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>';
+      const bar = isVf ? '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l7g-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + (g.deadline ? Math.max(0, Math.min(100, (g.deadline - performance.now()) / 600)) : 100) + '%"></div></div>' : '';
+      const head = l7gHeader(status);
+      if (isVf) {
+        const opts = q.options.map((opt, idx) => {
+          let cls = 'flex-1 py-5 rounded-2xl text-sm font-extrabold transition active:scale-95 border-2 ';
+          if (g.answered) {
+            if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+            else if (idx === g.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+            else cls += 'bg-[#0d1320] border-slate-800 text-slate-500 opacity-60';
+          } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:bg-slate-800';
+          return '<button type="button" data-l7g="opt" data-l7-idx="' + idx + '" ' + (g.answered ? 'disabled' : '') + ' class="' + cls + '">' + l7Esc(opt) + '</button>';
+        }).join('');
+        const fb = g.answered ? '<p class="text-center text-[12px] font-bold ' + (g.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(g.ok ? t('sciGameCorrect') : t('sciGameWrong', { letter: q.options[q.correctIndex] || '' })) + '</p>' : '';
+        return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' + bar +
+          '<p class="text-[11px] font-semibold text-slate-300">' + l7Esc(S('Score', 'Score')) + ' : <b>' + g.score + '</b></p>' +
+          '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l7Esc(q.question) + '</p>' +
+          '<div class="flex gap-2">' + opts + '</div>' + fb + '</div>';
+      }
+      const opts = q.options.map((opt, idx) => {
+        let cls = 'w-full text-left p-3 rounded-2xl border flex items-start gap-3 transition active:scale-[0.99] ';
+        if (g.answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold';
+          else if (idx === g.picked) cls += 'bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 font-medium';
+          else cls += 'bg-[#0d1320] border-slate-800 text-[13px] text-slate-500 font-medium opacity-60';
+        } else cls += 'bg-[#0d1320] hover:bg-slate-800 border-slate-700/80 text-[13px] text-slate-200 font-medium';
+        return '<button type="button" data-l7g="opt" data-l7-idx="' + idx + '" ' + (g.answered ? 'disabled' : '') + ' class="' + cls + '"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">' + letters[idx] + '</span><span class="leading-snug flex-1">' + l7Esc(opt || '') + '</span></button>';
+      }).join('');
+      let fb = '';
+      if (g.answered) {
+        const verdict = g.ok ? t('sciGameCorrect') : t('sciGameWrong', { letter: letters[q.correctIndex] || 'A' });
+        fb = '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12.5px] leading-relaxed ' + (g.ok ? 'text-emerald-200' : 'text-rose-200') + '">' +
+          '<p class="font-bold mb-1">' + l7Esc(verdict) + '</p>' + (q.explanation ? '<p class="text-slate-300">' + l7Esc(q.explanation) + '</p>' : '') + '</div>' +
+          '<button type="button" data-l7g="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">' + l7Esc(g.round + 1 >= g.total ? t('sciGameSeeResult') : t('sciGameNextQ')) + '</button>';
+      }
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[11px] font-semibold text-slate-300">' + l7Esc(S('Score', 'Score')) + ' : <b>' + g.score + '</b></p>' +
+        '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l7Esc(q.question) + '</p>' +
+        '<div class="flex flex-col gap-2">' + opts + '</div>' + fb + '</div>';
+    }
+    function l7gRenderAssoc() {
+      const g = L7G;
+      const termOf = i => (g.deck.filter(p => p.i === i)[0] || { term: '', def: '' });
+      const btn = (kind, i) => {
+        const p = termOf(i);
+        const done = g.matched.indexOf(i) >= 0;
+        const sel = kind === 'term' && g.selTerm === i;
+        const bad = kind === 'def' && g.wrongDef === i;
+        let cls = 'w-full text-left p-2.5 rounded-xl border text-[11px] leading-snug font-semibold transition active:scale-[0.98] ';
+        if (done) cls += 'bg-emerald-950/50 border-emerald-700/50 text-emerald-300/70';
+        else if (bad) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+        else if (sel) cls += 'bg-cyan-950/60 border-cyan-400 text-cyan-100';
+        else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
+        return '<button type="button" data-l7g="' + kind + '" data-l7-idx="' + i + '" ' + (done ? 'disabled' : '') + ' class="' + cls + '">' + l7Esc(kind === 'term' ? p.term : p.def) + (done ? ' ✓' : '') + '</button>';
+      };
+      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Paires : {a} / {b}', 'Pairs: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.deck.length)) + '</span>');
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Relie chaque mot à sa définition. Touche un mot, puis sa définition.', 'Match each word with its definition. Tap a word, then its definition.')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2"><div class="flex flex-col gap-2">' + g.deck.map(p => btn('term', p.i)).join('') + '</div>' +
+        '<div class="flex flex-col gap-2">' + g.defOrder.map(i => btn('def', i)).join('') + '</div></div>' +
+        '<p class="text-[10.5px] text-slate-500">' + l7Esc(S('Erreurs : {n}', 'Mistakes: {n}').replace('{n}', g.errors)) + '</p></div>';
+    }
+    function l7gRenderFrise() {
+      const g = L7G;
+      if (g.needKey || (g.error && !g.loading)) return l7gHeader('') + l7gErrorCard();
+      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Manche {i} / {n}', 'Round {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>');
+      if (g.loading || !g.items.length) return head + l7gLoadingCard();
+      const rankOf = i => g.selected.indexOf(i);
+      if (g.answered) {
+        const good = g.lastOk;
+        const list = (g.lastOrder || []).map((i, k) => '<li class="flex items-center gap-2 text-[12px] text-slate-200"><span class="w-5 h-5 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 text-[10px] font-black flex items-center justify-center">' + (k + 1) + '</span><b class="text-amber-300">' + (g.items[i].year < 0 ? Math.abs(g.items[i].year) + ' av. J.-C.' : g.items[i].year) + '</b><span>' + l7Esc(g.items[i].label) + '</span></li>').join('');
+        return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+          '<p class="text-[13px] font-extrabold ' + (good ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(good ? t('sciGameCorrect') : S('Pas tout à fait. Voici le bon ordre :', 'Not quite. Here is the right order:')) + '</p>' +
+          '<ol class="flex flex-col gap-1.5">' + list + '</ol>' +
+          '<button type="button" data-l7g="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">' + l7Esc(g.round + 1 >= g.total ? t('sciGameSeeResult') : t('sciGameNextQ')) + '</button></div>';
+      }
+      const slots = [0, 1, 2, 3, 4].map(k => {
+        const i = g.selected[k];
+        const txt = i == null ? S('Case {n}', 'Slot {n}').replace('{n}', k + 1) : g.items[i].label;
+        return '<div class="flex-1 min-w-0 p-2 rounded-xl border text-[10px] leading-tight ' + (i == null ? 'bg-[#0d1320] border-dashed border-slate-700 text-slate-500' : 'bg-cyan-950/40 border-cyan-700/60 text-cyan-100') + '"><b>' + (k + 1) + '.</b> ' + l7Esc(txt) + '</div>';
+      }).join('');
+      const items = g.friseOrder.map(i => {
+        const rank = rankOf(i);
+        const on = rank >= 0;
+        return '<button type="button" data-l7g="frise" data-l7-idx="' + i + '" ' + (on ? 'disabled' : '') + ' class="w-full text-left px-3 py-2.5 rounded-2xl border text-[12px] font-bold transition active:scale-[0.99] ' +
+          (on ? 'bg-cyan-950/50 border-cyan-700/60 text-cyan-200' : 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800') + '">' +
+          (on ? '<span class="inline-flex w-5 h-5 mr-1.5 rounded-lg bg-cyan-500 text-slate-950 text-[10px] font-black items-center justify-center align-middle">' + (rank + 1) + '</span>' : '') + l7Esc(g.items[i].label) + '</button>';
+      }).join('');
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Touche les découvertes dans l’ordre, de la plus ancienne (1) à la plus récente (5).', 'Tap the discoveries in order, from the oldest (1) to the newest (5).')) + '</p>' +
+        '<div class="flex gap-1.5">' + slots + '</div>' +
+        '<div class="flex flex-col gap-2">' + items + '</div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l7g="frise-undo" ' + (g.selected.length ? '' : 'disabled') + ' class="py-2.5 rounded-xl border text-[11px] font-bold transition active:scale-95 ' + (g.selected.length ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-slate-900 border-slate-800 text-slate-600') + '">' + l7Esc(S('Annuler', 'Undo')) + '</button>' +
+        '<button type="button" data-l7g="frise-check" ' + (g.selected.length === 5 ? '' : 'disabled') + ' class="py-2.5 rounded-xl text-[11px] font-extrabold transition active:scale-95 ' + (g.selected.length === 5 ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 border border-slate-700 text-slate-500') + '">' + l7Esc(S('Valider', 'Check')) + '</button></div></div>';
+    }
+    function l7gRenderMemory() {
+      const g = L7G;
+      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Coups : {n}', 'Moves: {n}').replace('{n}', g.moves)) + '</span>');
+      const cards = g.cards.map((c, idx) => {
+        const matched = g.matched.some(m => m.indexOf(idx) >= 0);
+        const open = matched || g.flipped.indexOf(idx) >= 0;
+        let cls = 'h-16 rounded-2xl border flex items-center justify-center text-center px-1.5 transition active:scale-[0.97] ';
+        if (matched) cls += 'bg-emerald-950/60 border-emerald-600/60 text-emerald-200';
+        else if (open) cls += 'bg-cyan-950/60 border-cyan-500 text-cyan-100';
+        else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-500 hover:bg-slate-800';
+        const size = c.kind === 'sym' ? 'text-lg font-black' : 'text-[10px] font-bold leading-tight';
+        return '<button type="button" data-l7g="mem" data-l7-idx="' + idx + '" ' + (matched ? 'disabled' : '') + ' class="' + cls + '"><span class="' + size + '">' + l7Esc(open ? c.text : '?') + '</span></button>';
+      }).join('');
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Retrouve les 6 paires : un symbole et son élément.', 'Find the 6 pairs: a symbol and its element.')) + '</p>' +
+        '<div class="grid grid-cols-3 sm:grid-cols-4 gap-2">' + cards + '</div>' +
+        '<p class="text-[10.5px] text-slate-500">' + l7Esc(S('Paires trouvées : {a} / {b}', 'Pairs found: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.total)) + '</p></div>';
+    }
+    function l7gRenderEnd() {
+      const g = L7G, meta = l7gMeta(g.game) || { icon: '', fr: '', en: '' };
+      let sub = '', bestTxt = '';
+      if (g.game === 'memory') {
+        sub = S('{n} coups · {t} s', '{n} moves · {t} s').replace('{n}', g.moves).replace('{t}', g.elapsed);
+        bestTxt = S('Record : {n} coups', 'Best: {n} moves').replace('{n}', g.best);
+      } else if (g.game === 'assoc') {
+        sub = S('{n} erreurs · {t} s', '{n} mistakes · {t} s').replace('{n}', g.errors).replace('{t}', g.elapsed);
+        bestTxt = S('Record : {n} erreurs', 'Best: {n} mistakes').replace('{n}', g.best);
+      } else if (g.game === 'vf') {
+        sub = S('{n} bonnes réponses en 60 s', '{n} right answers in 60 s').replace('{n}', g.score);
+        bestTxt = S('Record : {n}', 'Best: {n}').replace('{n}', g.best);
+      } else {
+        sub = S('{a} / {b} bonnes réponses · {t} s', '{a} / {b} right answers · {t} s').replace('{a}', g.score).replace('{b}', g.total).replace('{t}', g.elapsed);
+        bestTxt = S('Record : {n}', 'Best: {n}').replace('{n}', g.best);
+      }
+      const showTotal = g.game !== 'vf';
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + meta.icon + ' ' + l7Esc(l7Bi({ fr: meta.fr, en: meta.en })) + '</p>' +
+        '<p class="text-xl font-extrabold text-white">' + l7Esc(S('Jeu terminé', 'Game over')) + '</p>' +
+        '<p class="text-3xl font-black text-cyan-200 py-1">' + g.score + (showTotal ? '<span class="text-base text-slate-400"> / ' + g.total + '</span>' : '') + '</p>' +
+        '<p class="text-[12px] text-slate-300 font-semibold">' + l7Esc(sub) + '</p>' +
+        '<p class="text-[11px] ' + (g.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l7Esc((g.newBest ? '★ ' : '') + bestTxt) + '</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l7g="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l7Esc(S('Rejouer', 'Play again')) + '</button>' +
+        '<button type="button" data-l7g="hub" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200 transition active:scale-95">' + l7Esc(S('Tous les jeux', 'All games')) + '</button></div>';
+    }
+    function l7gRender() {
+      const box = document.getElementById('quiz-game');
+      if (!box || !L7G.active) return;
+      const g = L7G;
+      if (g.view === 'hub') { box.innerHTML = l7gRenderHub(); return; }
+      if (g.ended) { box.innerHTML = l7gRenderEnd(); return; }
+      if (g.needKey || (g.error && !g.loading && !g.q)) { box.innerHTML = l7gHeader('') + l7gErrorCard(); return; }
+      if (g.game === 'assoc') { box.innerHTML = l7gRenderAssoc(); return; }
+      if (g.game === 'memory') { box.innerHTML = l7gRenderMemory(); return; }
+      if (g.game === 'frise') { box.innerHTML = l7gRenderFrise(); return; }
+      if (g.loading || !g.q) { box.innerHTML = l7gHeader('') + l7gLoadingCard(); return; }
+      box.innerHTML = l7gRenderQuestion();
+    }
+    function l7Click(e) {
+      const el = e.target && e.target.closest ? e.target.closest('[data-l7g]') : null;
+      if (el) {
+        const a = el.getAttribute('data-l7g');
+        if (a === 'start') { l7gStart(el.getAttribute('data-l7-id')); return; }
+        if (a === 'opt') { l7gAnswer(Number(el.getAttribute('data-l7-idx'))); return; }
+        if (a === 'next') { l7gNext(); return; }
+        if (a === 'replay') { l7gStart(L7G.game); return; }
+        if (a === 'hub') { l7gGoHub(); return; }
+        if (a === 'retry') { l7gRetry(); return; }
+        if (a === 'settings') { openApiSettings(); return; }
+        if (a === 'term' || a === 'def') { l7gAssocPick(a, Number(el.getAttribute('data-l7-idx'))); return; }
+        if (a === 'frise') { l7gFrisePick(Number(el.getAttribute('data-l7-idx'))); return; }
+        if (a === 'frise-undo') { l7gFriseUndo(); return; }
+        if (a === 'frise-check') { l7gFriseCheck(); return; }
+        if (a === 'mem') { l7gMemFlip(Number(el.getAttribute('data-l7-idx'))); return; }
+        return;
+      }
+      if (typeof l7bClick === 'function') l7bClick(e);
+    }
+    // __L7_RENDER_END__
+    const L7B = {
+      active: false, view: 'home', role: '', code: '', peer: null, conn: null,
+      connected: false, guestReady: false, status: 'idle', error: '',
+      settings: { subject: 'sciences', diff: 1, time: 20, lives: 3 },
+      round: 0, maxRounds: 20, q: null, myPick: -1, myAnswered: false, oppPick: -1, oppAnswered: false,
+      correct: -1, explanation: '', showResult: false, result: null, end: null,
+      myLives: 3, oppLives: 3, myScore: 0, oppScore: 0,
+      deadline: 0, timerId: null, nextId: null, joinTimeout: null, token: 0, netToken: 0, busy: false
+    };
+    const L7B_CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const L7B_PEER_PREFIX = 'sciscroll-lb-';
+    function l7bNewCode() {
+      let out = '';
+      for (let i = 0; i < 6; i++) out += L7B_CODE_ALPHA.charAt(Math.floor(Math.random() * L7B_CODE_ALPHA.length));
+      return out;
+    }
+    function l7bCleanSettings(s) {
+      const x = s || {};
+      const subject = x.subject === 'maths' ? 'maths' : 'sciences';
+      const diff = [0, 1, 2].indexOf(Number(x.diff)) >= 0 ? Number(x.diff) : 1;
+      const time = [10, 15, 20, 30, 60].indexOf(Number(x.time)) >= 0 ? Number(x.time) : 20;
+      const lives = [1, 2, 3, 5].indexOf(Number(x.lives)) >= 0 ? Number(x.lives) : 3;
+      return { subject: subject, diff: diff, time: time, lives: lives };
+    }
+    function l7bStopTimer() {
+      const b = L7B;
+      if (b.timerId) { clearInterval(b.timerId); b.timerId = null; }
+      if (b.nextId) { clearTimeout(b.nextId); b.nextId = null; }
+    }
+    function l7bSend(obj) {
+      const b = L7B;
+      if (!b.conn) return false;
+      try { b.conn.send(obj); return true; } catch (e) { return false; }
+    }
+    function l7bCloseNet() {
+      const b = L7B;
+      l7bStopTimer();
+      if (b.joinTimeout) { clearTimeout(b.joinTimeout); b.joinTimeout = null; }
+      if (b.conn) { const c = b.conn; b.conn = null; try { c.close(); } catch (e) {} }
+      if (b.peer) { const p = b.peer; b.peer = null; try { if (!p.destroyed) p.destroy(); } catch (e) {} }
+      b.connected = false; b.guestReady = false; b.status = 'idle';
+    }
+    function l7bLoadPeer() {
+      return new Promise((resolve, reject) => {
+        if (typeof window.Peer === 'function') { resolve(window.Peer); return; }
+        const urls = ['https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js'];
+        let i = 0;
+        const next = () => {
+          if (i >= urls.length) { reject(new Error('PEERJS_UNAVAILABLE')); return; }
+          const s = document.createElement('script');
+          s.src = urls[i++]; s.async = true;
+          s.onload = () => { if (typeof window.Peer === 'function') resolve(window.Peer); else next(); };
+          s.onerror = () => { try { s.remove(); } catch (e) {} next(); };
+          try { document.head.appendChild(s); } catch (e) { reject(new Error('PEERJS_UNAVAILABLE')); }
+        };
+        next();
+      });
+    }
+    function l7LobbyOpen() {
+      sciGameAbort();
+      const b = L7B;
+      l7bStopTimer(); b.token += 1;
+      b.active = true; b.view = 'home'; b.role = ''; b.code = ''; b.error = ''; b.status = 'idle';
+      b.connected = false; b.guestReady = false; b.q = null; b.showResult = false; b.result = null; b.end = null; b.busy = false;
+      SCI_GAME.mode = 'lobby';
+      sciGamePaintBar();
+      sciGameShow(true);
+      l7bRender();
+    }
+    function l7bGoHome() {
+      const b = L7B;
+      b.token += 1;
+      if (b.conn) l7bSend({ t: 'bye' });
+      b.view = 'home'; b.role = ''; b.code = ''; b.error = ''; b.q = null; b.showResult = false; b.result = null; b.end = null; b.busy = false; b.status = 'idle';
+      l7bCloseNet();
+      l7bRender();
+    }
+    function l7bFail(msg) {
+      const b = L7B;
+      b.token += 1;
+      l7bCloseNet();
+      b.view = 'home'; b.role = ''; b.code = ''; b.error = msg; b.busy = false;
+      l7bRender();
+    }
+    function l7bOnClose() {
+      const b = L7B;
+      if (!b.active) return;
+      if (b.view === 'home' || b.view === 'dropped') return;
+      l7bStopTimer();
+      b.view = 'dropped'; b.connected = false; b.q = null; b.showResult = false;
+      b.error = S('La connexion avec ton ami s’est arrêtée.', 'The connection with your friend stopped.');
+      l7bCloseNet();
+      l7bRender();
+    }
+    function l7bRemoteLeft() {
+      const b = L7B;
+      if (!b.active) return;
+      l7bStopTimer();
+      b.view = 'dropped';
+      b.error = b.role === 'host' ? S('Ton ami a quitté le lobby.', 'Your friend left the lobby.') : S('L’hôte a quitté le lobby.', 'The host left the lobby.');
+      b.q = null; b.showResult = false;
+      l7bCloseNet();
+      l7bRender();
+    }
+    function l7bBindConn(conn) {
+      const b = L7B;
+      if (!conn) { l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.')); return; }
+      if (b.conn && b.conn !== conn) { try { b.conn.close(); } catch (e) {} }
+      b.conn = conn;
+      const opened = () => {
+        if (b.conn !== conn || !b.active || b.connected) return;
+        if (b.joinTimeout) { clearTimeout(b.joinTimeout); b.joinTimeout = null; }
+        b.connected = true; b.status = 'ready';
+        if (b.role === 'host') {
+          b.view = 'host';
+          b.error = '';
+          l7bSend({ t: 'settings', settings: l7bCleanSettings(b.settings) });
+        } else {
+          b.view = 'guest';
+          b.error = '';
+          l7bSend({ t: 'hello' });
+        }
+        l7bRender();
+      };
+      if (conn.open) opened(); else conn.on('open', opened);
+      conn.on('data', data => { if (b.conn === conn) l7bOnData(data); });
+      conn.on('close', () => { if (b.conn === conn) l7bOnClose(); });
+      conn.on('error', () => {});
+    }
+    function l7bCreate() {
+      l7bCloseNet();
+      const b = L7B;
+      b.token += 1;
+      b.role = 'host'; b.code = l7bNewCode(); b.view = 'host'; b.connected = false; b.guestReady = false; b.status = 'connecting'; b.error = ''; b.q = null; b.showResult = false; b.end = null;
+      l7bRender();
+      const netTk = ++b.netToken;
+      l7bLoadPeer().then(PeerCtor => {
+        if (netTk !== b.netToken || b.role !== 'host' || !b.active) return;
+        let tries = 0;
+        const spawn = () => {
+          let peer;
+          try { peer = new PeerCtor(L7B_PEER_PREFIX + b.code, { debug: 1 }); }
+          catch (e) { l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.')); return; }
+          b.peer = peer;
+          peer.on('open', () => { if (netTk !== b.netToken) return; b.status = 'waiting'; if (b.view === 'host' && !b.connected) l7bRender(); });
+          peer.on('connection', conn => {
+            if (netTk !== b.netToken || b.role !== 'host') { try { conn.close(); } catch (e) {} return; }
+            l7bBindConn(conn);
+          });
+          peer.on('error', err => {
+            if (netTk !== b.netToken) return;
+            const type = err && err.type;
+            if (type === 'unavailable-id' && tries < 5) { tries++; try { peer.destroy(); } catch (e) {} b.code = l7bNewCode(); if (b.view === 'host' && !b.connected) l7bRender(); spawn(); return; }
+            if (type === 'peer-unavailable') return;
+            if (!b.connected && b.role === 'host') l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.'));
+          });
+          peer.on('disconnected', () => { if (netTk === b.netToken && b.peer === peer && !peer.destroyed) { try { peer.reconnect(); } catch (e) {} } });
+        };
+        spawn();
+      }).catch(() => {
+        if (netTk !== b.netToken || b.role !== 'host') return;
+        l7bFail(S('Impossible de charger le module en ligne. Vérifie Internet, puis réessaie.', 'Could not load the online module. Check the Internet connection, then try again.'));
+      });
+    }
+    function l7bJoin() {
+      const input = document.getElementById('l7b-code');
+      const code = String(input && input.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (code.length !== 6) { L7B.error = S('Entre un code de 6 caractères.', 'Enter a 6-character code.'); l7bRender(); return; }
+      l7bCloseNet();
+      const b = L7B;
+      b.token += 1;
+      b.role = 'guest'; b.code = code; b.view = 'guest'; b.connected = false; b.guestReady = false; b.status = 'connecting'; b.error = ''; b.q = null; b.showResult = false; b.end = null;
+      l7bRender();
+      const netTk = ++b.netToken;
+      l7bLoadPeer().then(PeerCtor => {
+        if (netTk !== b.netToken || b.role !== 'guest' || !b.active) return;
+        let peer;
+        try { peer = new PeerCtor(undefined, { debug: 1 }); }
+        catch (e) { l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.')); return; }
+        b.peer = peer;
+        b.joinTimeout = setTimeout(() => {
+          if (netTk === b.netToken && b.role === 'guest' && !b.connected) l7bFail(S('Aucun lobby trouvé avec ce code. Vérifie le code et réessaie.', 'No lobby found with this code. Check the code and try again.'));
+        }, 12000);
+        peer.on('open', () => {
+          if (netTk !== b.netToken || b.role !== 'guest') return;
+          let conn;
+          try { conn = peer.connect(L7B_PEER_PREFIX + code, { reliable: true }); }
+          catch (e) { l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.')); return; }
+          l7bBindConn(conn);
+        });
+        peer.on('error', err => {
+          if (netTk !== b.netToken || b.role !== 'guest') return;
+          if (b.connected) return;
+          const type = err && err.type;
+          if (type === 'peer-unavailable') l7bFail(S('Aucun lobby trouvé avec ce code. Vérifie le code et réessaie.', 'No lobby found with this code. Check the code and try again.'));
+          else if (type !== 'unavailable-id') l7bFail(S('Connexion impossible. Vérifie Internet, puis réessaie.', 'Connection failed. Check your Internet connection, then try again.'));
+        });
+      }).catch(() => {
+        if (netTk !== b.netToken || b.role !== 'guest') return;
+        l7bFail(S('Impossible de charger le module en ligne. Vérifie Internet, puis réessaie.', 'Could not load the online module. Check the Internet connection, then try again.'));
+      });
+    }
+    function l7bOnData(raw) {
+      let d = raw;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+      if (!d || typeof d !== 'object') return;
+      const b = L7B, t = d.t;
+      if (t === 'bye') { l7bRemoteLeft(); return; }
+      if (b.role === 'guest') {
+        if (t === 'settings') { b.settings = l7bCleanSettings(d.settings); if (b.view === 'guest') l7bRender(); return; }
+        if (t === 'start') { l7bGuestStart(d); return; }
+        if (t === 'q') { l7bGuestQuestion(d); return; }
+        if (t === 'res') { l7bApplyResult(d); return; }
+        if (t === 'end') { l7bApplyEnd(d); return; }
+        return;
+      }
+      if (b.role === 'host') {
+        if (t === 'hello') { l7bSend({ t: 'settings', settings: l7bCleanSettings(b.settings) }); return; }
+        if (t === 'ready') { b.guestReady = !!d.ready; if (b.view === 'host') l7bRender(); return; }
+        if (t === 'ans') {
+          if (!b.q || b.showResult || !b.active || b.view !== 'play') return;
+          if (Number(d.round) !== b.round) return;
+          const pick = Number(d.pick);
+          b.oppAnswered = true;
+          b.oppPick = (pick >= 0 && pick <= 3 && Math.floor(pick) === pick) ? pick : -1;
+          l7bRender();
+          l7bHostMaybeFinalize();
+          return;
+        }
+        return;
+      }
+    }
+    function l7bSet(set, val) {
+      const b = L7B;
+      if (b.role !== 'host' || !b.active || b.view !== 'host') return;
+      const patch = {}; patch[set] = val;
+      b.settings = l7bCleanSettings(Object.assign({}, b.settings, patch));
+      if (b.connected) l7bSend({ t: 'settings', settings: b.settings });
+      l7bRender();
+    }
+    function l7bReady() {
+      const b = L7B;
+      if (b.role !== 'guest' || !b.connected || !b.active) return;
+      b.guestReady = !b.guestReady;
+      l7bSend({ t: 'ready', ready: b.guestReady });
+      l7bRender();
+    }
+    function l7bDistractors(ans, L) {
+      const out = [];
+      const span = Math.max(2, Math.round(Math.abs(ans) * 0.2), L === 0 ? 3 : 6);
+      let guard = 0;
+      while (out.length < 3 && guard++ < 120) {
+        let d = ans + (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * span));
+        if (d === ans || d < 0 || out.indexOf(d) >= 0) continue;
+        out.push(d);
+      }
+      let k = 1;
+      while (out.length < 3) { if (ans + k !== ans && out.indexOf(ans + k) < 0) out.push(ans + k); k++; }
+      return out;
+    }
+    function l7bMathQuestion(diff) {
+      const L = [0, 1, 2].indexOf(Number(diff)) >= 0 ? Number(diff) : 1;
+      const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const kinds = L === 0 ? ['add', 'sub', 'mul', 'pct'] : L === 1 ? ['mul', 'div', 'pct', 'add', 'eq'] : ['mul2', 'div', 'pct', 'square', 'eq', 'neg'];
+      const kind = l7Pick(kinds);
+      let text = '', ans = 0, why = '';
+      if (kind === 'add') { const a = ri(2, 30), b = ri(2, 30); text = a + ' + ' + b + ' = ?'; ans = a + b; }
+      else if (kind === 'sub') { const a = ri(10, 40), b = ri(1, a); text = a + ' − ' + b + ' = ?'; ans = a - b; }
+      else if (kind === 'mul') { const a = ri(2, 9), b = ri(2, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
+      else if (kind === 'mul2') { const a = ri(11, 29), b = ri(3, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
+      else if (kind === 'div') { const b = ri(2, 9), q = ri(2, 12); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
+      else if (kind === 'pct') { const p = l7Pick(L === 0 ? [10, 50, 100] : [10, 20, 25, 50]); const n = ri(2, 10) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
+      else if (kind === 'square') { const n = ri(11, 20); text = n + '² = ?'; ans = n * n; }
+      else if (kind === 'eq') { const a = ri(2, 9), x = ri(2, 12), b = ri(1, 15); text = a + 'x + ' + b + ' = ' + (a * x + b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
+      else { const a = ri(2, 20), b = ri(2, 20); text = '−' + a + ' + ' + b + ' = ?'; ans = -a + b; }
+      const options = shuffleArray([ans].concat(l7bDistractors(ans, L))).map(v => String(v));
+      return { question: text, options: options, correctIndex: options.indexOf(String(ans)), explanation: S('La réponse est {a}.', 'The answer is {a}.').replace('{a}', ans) };
+    }
+    // __L7_LOBBY_END__
+    function l7bHostStart() {
+      const b = L7B;
+      if (b.role !== 'host' || !b.connected || !b.guestReady || b.busy || !b.active) return;
+      const s = l7bCleanSettings(b.settings); b.settings = s;
+      if (s.subject === 'sciences' && !isConfigured()) { b.error = t('noKeyTitle'); l7bRender(); return; }
+      l7bStopTimer(); b.token += 1;
+      b.view = 'play'; b.round = 0; b.maxRounds = 20;
+      b.myLives = s.lives; b.oppLives = s.lives; b.myScore = 0; b.oppScore = 0;
+      b.q = null; b.myPick = -1; b.oppPick = -1; b.myAnswered = false; b.oppAnswered = false;
+      b.showResult = false; b.result = null; b.end = null; b.error = ''; b.busy = false; b.correct = -1; b.explanation = '';
+      l7bSend({ t: 'start', settings: s });
+      l7bRender();
+      l7bHostNext(false);
+    }
+    function l7bGuestStart(d) {
+      const b = L7B;
+      if (b.role !== 'guest') return;
+      const s = l7bCleanSettings(d.settings); b.settings = s;
+      l7bStopTimer(); b.token += 1;
+      b.view = 'play'; b.round = 0; b.maxRounds = 20;
+      b.myLives = s.lives; b.oppLives = s.lives; b.myScore = 0; b.oppScore = 0;
+      b.q = null; b.showResult = false; b.result = null; b.end = null; b.error = '';
+      b.myPick = -1; b.oppPick = -1; b.myAnswered = false; b.oppAnswered = false; b.correct = -1; b.explanation = '';
+      l7bRender();
+    }
+    async function l7bHostNext(retry) {
+      const b = L7B;
+      if (b.role !== 'host' || !b.active || b.view !== 'play') return;
+      l7bStopTimer();
+      if (!retry) b.round += 1;
+      const tk = ++b.token;
+      b.q = null; b.myPick = -1; b.oppPick = -1; b.myAnswered = false; b.oppAnswered = false;
+      b.showResult = false; b.result = null; b.correct = -1; b.explanation = ''; b.error = ''; b.busy = true;
+      l7bRender();
+      let quiz = null;
+      try {
+        if (b.settings.subject === 'maths') quiz = l7bMathQuestion(b.settings.diff);
+        else {
+          const diffId = ['debutant', 'intermediaire', 'expert'][b.settings.diff] || 'intermediaire';
+          const prev = state.difficulty;
+          state.difficulty = diffId;
+          try { quiz = await generateUniqueQuizViaGemini('Tout'); }
+          finally { state.difficulty = prev; }
+        }
+      } catch (err) {
+        if (tk !== b.token || b.role !== 'host' || b.view !== 'play') return;
+        b.busy = false;
+        b.error = formatGeminiError(err);
+        b.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+        l7bRender();
+        return;
+      }
+      if (tk !== b.token || b.role !== 'host' || b.view !== 'play') return;
+      const opts = (quiz && Array.isArray(quiz.options) ? quiz.options : []).slice(0, 4).map(o => String(o == null ? '' : o));
+      if (!quiz || !String(quiz.question || '').trim() || opts.length < 2) {
+        b.busy = false; b.error = S('L’IA n’a pas renvoyé de question valide. Réessaie.', 'The AI did not return a valid question. Try again.'); b.needKey = false;
+        l7bRender();
+        return;
+      }
+      const correct = Math.max(0, Math.min(opts.length - 1, Number(quiz.correctIndex) || 0));
+      b.busy = false; b.needKey = false; b.correct = correct; b.explanation = String(quiz.explanation || '').slice(0, 600);
+      b.q = { round: b.round, question: String(quiz.question || '').slice(0, 600), options: opts, time: b.settings.time };
+      l7bSend({ t: 'q', round: b.round, question: b.q.question, options: b.q.options, time: b.q.time });
+      l7bBeginQuestion();
+    }
+    function l7bBeginQuestion() {
+      const b = L7B;
+      if (!b.q) return;
+      l7bStopTimer();
+      b.showResult = false; b.myAnswered = false; b.oppAnswered = false; b.myPick = -1; b.oppPick = -1; b.result = null;
+      b.deadline = performance.now() + (b.q.time || 20) * 1000;
+      b.timerId = setInterval(l7bTick, 200);
+      l7bRender();
+    }
+    function l7bTick() {
+      const b = L7B;
+      if (!b.active || b.view !== 'play' || b.showResult || !b.q) return;
+      const left = b.deadline - performance.now();
+      const tEl = document.getElementById('l7b-time');
+      if (tEl) tEl.textContent = String(Math.max(0, Math.ceil(left / 1000)));
+      const bar = document.getElementById('l7b-bar');
+      if (bar) bar.style.width = Math.max(0, Math.min(100, (left / ((b.q.time || 20) * 1000)) * 100)) + '%';
+      if (left > 0) return;
+      l7bStopTimer();
+      if (!b.myAnswered) {
+        b.myPick = -1; b.myAnswered = true;
+        if (b.role === 'guest') l7bSend({ t: 'ans', round: b.round, pick: -1 });
+      }
+      if (b.role === 'host') {
+        const roundNow = b.round;
+        b.nextId = setTimeout(() => {
+          if (!b.active || b.role !== 'host' || b.view !== 'play' || b.showResult || !b.q || b.round !== roundNow) return;
+          if (!b.oppAnswered) { b.oppAnswered = true; b.oppPick = -1; }
+          l7bHostFinalize();
+        }, b.oppAnswered ? 0 : 1500);
+      }
+      l7bRender();
+    }
+    function l7bPick(idx) {
+      const b = L7B;
+      if (!b.active || b.view !== 'play' || b.showResult || b.myAnswered || !b.q) return;
+      if (!(idx >= 0 && idx < b.q.options.length)) return;
+      b.myPick = idx; b.myAnswered = true;
+      if (b.role === 'guest') { l7bSend({ t: 'ans', round: b.round, pick: idx }); l7bRender(); return; }
+      l7bRender();
+      l7bHostMaybeFinalize();
+    }
+    function l7bHostMaybeFinalize() {
+      const b = L7B;
+      if (b.role !== 'host' || !b.q || b.showResult || !b.myAnswered || !b.oppAnswered) return;
+      l7bHostFinalize();
+    }
+    function l7bHostFinalize() {
+      const b = L7B;
+      if (b.role !== 'host' || !b.q || b.showResult) return;
+      l7bStopTimer();
+      const good = b.correct;
+      const myOk = b.myPick === good, oppOk = b.oppPick === good;
+      if (myOk) b.myScore += 1; else b.myLives = Math.max(0, b.myLives - 1);
+      if (oppOk) b.oppScore += 1; else b.oppLives = Math.max(0, b.oppLives - 1);
+      const res = {
+        t: 'res', round: b.round, correct: good, explanation: b.explanation || '',
+        hostPick: b.myPick, guestPick: b.oppPick, hostLives: b.myLives, guestLives: b.oppLives, hostScore: b.myScore, guestScore: b.oppScore
+      };
+      l7bSend(res);
+      l7bApplyResult(res);
+      if (!b.active || b.view !== 'play' || !b.showResult) return;
+      l7bStopTimer();
+      const over = b.myLives <= 0 || b.oppLives <= 0 || b.round >= b.maxRounds;
+      const roundNow = b.round;
+      b.nextId = setTimeout(() => {
+        if (!b.active || b.role !== 'host' || b.view !== 'play' || !b.showResult || b.round !== roundNow) return;
+        if (over) l7bHostEnd(); else l7bHostNext(false);
+      }, 2600);
+    }
+    function l7bHostEnd() {
+      const b = L7B;
+      if (b.role !== 'host') return;
+      l7bStopTimer();
+      const e = { t: 'end', hostScore: b.myScore, guestScore: b.oppScore, hostLives: b.myLives, guestLives: b.oppLives, rounds: b.round };
+      l7bSend(e);
+      l7bApplyEnd(e);
+    }
+    function l7bApplyResult(res) {
+      const b = L7B;
+      if (!b.active || !b.q || b.view !== 'play') return;
+      if (Number(res.round) !== b.round) return;
+      const hostPick = Number(res.hostPick), guestPick = Number(res.guestPick);
+      const hostLives = Math.max(0, Number(res.hostLives) || 0), guestLives = Math.max(0, Number(res.guestLives) || 0);
+      const hostScore = Math.max(0, Number(res.hostScore) || 0), guestScore = Math.max(0, Number(res.guestScore) || 0);
+      b.showResult = true; b.myAnswered = true; b.oppAnswered = true;
+      b.myPick = b.role === 'host' ? hostPick : guestPick;
+      b.oppPick = b.role === 'host' ? guestPick : hostPick;
+      b.myLives = b.role === 'host' ? hostLives : guestLives;
+      b.oppLives = b.role === 'host' ? guestLives : hostLives;
+      b.myScore = b.role === 'host' ? hostScore : guestScore;
+      b.oppScore = b.role === 'host' ? guestScore : hostScore;
+      b.result = { round: b.round, correct: Number(res.correct), explanation: String(res.explanation || '').slice(0, 600), hostPick: hostPick, guestPick: guestPick };
+      l7bStopTimer();
+      l7bRender();
+    }
+    function l7bApplyEnd(e) {
+      const b = L7B;
+      if (!b.active) return;
+      l7bStopTimer();
+      const hostScore = Math.max(0, Number(e.hostScore) || 0), guestScore = Math.max(0, Number(e.guestScore) || 0);
+      const hostLives = Math.max(0, Number(e.hostLives) || 0), guestLives = Math.max(0, Number(e.guestLives) || 0);
+      b.end = { rounds: Math.max(0, Number(e.rounds) || b.round) };
+      b.myScore = b.role === 'host' ? hostScore : guestScore;
+      b.oppScore = b.role === 'host' ? guestScore : hostScore;
+      b.myLives = b.role === 'host' ? hostLives : guestLives;
+      b.oppLives = b.role === 'host' ? guestLives : hostLives;
+      b.view = 'ended'; b.showResult = false;
+      l7bRender();
+    }
+    function l7bGuestQuestion(d) {
+      const b = L7B;
+      if (b.role !== 'guest' || b.view !== 'play') return;
+      const round = Math.floor(Number(d.round) || 0);
+      if (round < 1) return;
+      if (round <= b.round && b.q) return;
+      const opts = (Array.isArray(d.options) ? d.options : []).slice(0, 4).map(o => String(o == null ? '' : o).slice(0, 300));
+      const question = String(d.question == null ? '' : d.question).slice(0, 600);
+      if (!question.trim() || opts.length < 2) return;
+      b.round = round;
+      b.q = { round: round, question: question, options: opts, time: Math.max(5, Math.min(120, Number(d.time) || 20)) };
+      l7bBeginQuestion();
+    }
+    function l7bLeaveBtn() {
+      const b = L7B;
+      if (!b.active) return;
+      b.token += 1;
+      if (b.conn) l7bSend({ t: 'bye' });
+      b.view = 'home'; b.role = ''; b.code = ''; b.error = ''; b.q = null; b.showResult = false; b.result = null; b.end = null; b.busy = false; b.status = 'idle';
+      l7bCloseNet();
+      l7bRender();
+    }
+    function l7bClick(e) {
+      const setEl = e.target && e.target.closest ? e.target.closest('[data-l7b-set]') : null;
+      if (setEl) {
+        if (setEl.disabled) return;
+        l7bSet(setEl.getAttribute('data-l7b-set'), setEl.getAttribute('data-l7b-val'));
+        return;
+      }
+      const act = e.target && e.target.closest ? e.target.closest('[data-l7b]') : null;
+      if (!act) return;
+      const a = act.getAttribute('data-l7b');
+      if (a === 'create') { l7bCreate(); return; }
+      if (a === 'join') { l7bJoin(); return; }
+      if (a === 'copy') { try { if (typeof v4Copy === 'function') v4Copy(L7B.code); } catch (err) {} return; }
+      if (a === 'start') { l7bHostStart(); return; }
+      if (a === 'ready') { l7bReady(); return; }
+      if (a === 'leave') { l7bLeaveBtn(); return; }
+      if (a === 'home') { l7bGoHome(); return; }
+      if (a === 'pick') { l7bPick(Number(act.getAttribute('data-l7b-idx'))); return; }
+      if (a === 'retry') { l7bHostNext(true); return; }
+      if (a === 'rematch') { l7bHostStart(); return; }
+      if (a === 'settings') { openApiSettings(); return; }
+    }
+    function lot7Init() {
+      if (L7G.bound) return;
+      L7G.bound = true;
+      const bar = document.getElementById('quiz-mode-bar');
+      if (bar) bar.addEventListener('click', e => {
+        const b = e.target && e.target.closest ? e.target.closest('[data-qmode]') : null;
+        if (!b) return;
+        const m = b.getAttribute('data-qmode');
+        if (m === 'minigames') l7MiniOpen();
+        else if (m === 'lobby') { if (!(L7B.active && SCI_GAME.mode === 'lobby')) l7LobbyOpen(); }
+        else l7ModeLeave();
+      }, true);
+      const game = document.getElementById('quiz-game');
+      if (game) {
+        game.addEventListener('click', e => { try { l7Click(e); } catch (err) { logAdd('ERREUR', 'Lot 7', String(err && err.message || err)); } });
+        game.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && e.target && e.target.id === 'l7b-code') { try { l7bJoin(); } catch (err) {} }
+        });
+      }
+    }
+    // __L7_LOBBY2_END__
+    function l7bHearts(n, max) {
+      const total = Math.max(1, Number(max) || 1);
+      const left = Math.max(0, Math.min(total, Number(n) || 0));
+      return '❤'.repeat(left) + '♡'.repeat(total - left);
+    }
+    function l7bRender() {
+      const box = document.getElementById('quiz-game');
+      if (!box || !L7B.active) return;
+      const b = L7B;
+      if (b.view === 'home') box.innerHTML = l7bHomeHtml();
+      else if (b.view === 'host' || b.view === 'guest') box.innerHTML = l7bRoomHtml();
+      else if (b.view === 'play') box.innerHTML = l7bPlayHtml();
+      else if (b.view === 'ended') box.innerHTML = l7bEndHtml();
+      else box.innerHTML = l7bDroppedHtml();
+    }
+    function l7bHomeHtml() {
+      const b = L7B;
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">' +
+        '<div><p class="text-sm font-extrabold text-white">' + l7Esc(S('Lobby multijoueur', 'Multiplayer lobby')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Crée un lobby, donne le code à ton ami, puis jouez chacun sur votre appareil. L’hôte choisit les règles : sciences ou maths, difficulté, temps par question et nombre de vies.', 'Create a lobby, give the code to your friend, then play each on your own device. The host picks the rules: science or maths, difficulty, time per question and number of lives.')) + '</p></div>' +
+        (b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '') +
+        '<button type="button" data-l7b="create" class="py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l7Esc(S('Créer un lobby', 'Create a lobby')) + '</button>' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 flex flex-col gap-2">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(S('Rejoindre un lobby', 'Join a lobby')) + '</p>' +
+        '<input id="l7b-code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="' + l7Esc(S('Code à 6 caractères', '6-character code')) + '" class="w-full px-3 py-2.5 rounded-xl bg-[#131a2a] border border-slate-700 text-sm text-white tracking-[0.3em] font-mono uppercase placeholder:tracking-normal placeholder:text-slate-600 outline-none focus:border-cyan-500/60" />' +
+        '<button type="button" data-l7b="join" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-cyan-200 transition active:scale-95">' + l7Esc(S('Rejoindre', 'Join')) + '</button></div>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l7Esc(S('Connexion directe entre appareils (WebRTC). Internet nécessaire pour le lobby. En sciences, l’hôte doit avoir une clé API.', 'Direct connection between devices (WebRTC). Internet is needed for the lobby. In science, the host needs an API key.')) + '</p></div>';
+    }
+    function l7bRoomHtml() {
+      const b = L7B, isHost = b.role === 'host', s = b.settings;
+      const pill = (set, val, label) => {
+        const on = String(s[set]) === String(val);
+        const cls = 'px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition active:scale-95 ' + (on ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700');
+        return '<button type="button" data-l7b-set="' + set + '" data-l7b-val="' + val + '" ' + (isHost ? '' : 'disabled') + ' class="' + cls + '">' + l7Esc(label) + '</button>';
+      };
+      const row = (title, pills) => '<div class="flex flex-col gap-1.5"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(title) + '</p><div class="flex flex-wrap gap-1.5">' + pills + '</div></div>';
+      const codeBox = '<div class="rounded-2xl bg-[#0d1320] border border-cyan-900/60 p-4 text-center flex flex-col gap-2">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(S('Code d’invitation', 'Invitation code')) + '</p>' +
+        '<p id="l7b-code-show" class="text-3xl font-black tracking-[0.3em] text-cyan-300 font-mono">' + l7Esc(b.code) + '</p>' +
+        '<div class="flex justify-center gap-2"><button type="button" data-l7b="copy" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + l7Esc(S('Copier le code', 'Copy the code')) + '</button></div>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l7Esc(isHost ? S('Donne ce code à ton ami. Il le tape dans « Rejoindre un lobby ».', 'Give this code to your friend. They type it in “Join a lobby”.') : S('Tu as rejoint le lobby de ton ami.', 'You joined your friend’s lobby.')) + '</p></div>';
+      let statusTxt;
+      if (b.connected) {
+        if (isHost) statusTxt = b.guestReady ? S('Ton ami est prêt ! Tu peux lancer la partie.', 'Your friend is ready! You can start the game.') : S('Ton ami est connecté. Attends qu’il appuie sur « Je suis prêt ».', 'Your friend is connected. Wait for them to tap “I am ready”.');
+        else statusTxt = b.guestReady ? S('Tu es prêt. L’hôte peut lancer la partie.', 'You are ready. The host can start the game.') : S('Connecté. Appuie sur « Je suis prêt » quand tu as fini.', 'Connected. Tap “I am ready” when you are done.');
+      } else statusTxt = isHost ? S('En attente de ton ami…', 'Waiting for your friend…') : S('Connexion au lobby…', 'Connecting to the lobby…');
+      const status = '<div class="rounded-2xl p-3 text-center text-[12px] font-bold ' + (b.connected ? 'bg-emerald-950/40 border border-emerald-800/50 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200') + '">' + l7Esc(statusTxt) + '</div>';
+      const err = b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '';
+      const needKey = isHost && s.subject === 'sciences' && !isConfigured();
+      const settingsBlock = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        row(S('Discipline', 'Subject'), pill('subject', 'sciences', S('Sciences', 'Science')) + pill('subject', 'maths', S('Maths', 'Maths'))) +
+        row(S('Difficulté', 'Difficulty'), pill('diff', 0, S('Facile', 'Easy')) + pill('diff', 1, S('Moyen', 'Medium')) + pill('diff', 2, S('Difficile', 'Hard'))) +
+        row(S('Temps par question', 'Time per question'), [10, 15, 20, 30, 60].map(n => pill('time', n, n + ' s')).join('')) +
+        row(S('Vies', 'Lives'), [1, 2, 3, 5].map(n => pill('lives', n, n + ' ❤')).join('')) +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l7Esc(isHost ? S('Les réglages sont envoyés à ton ami à chaque changement.', 'Settings are sent to your friend at each change.') : S('C’est l’hôte qui choisit les règles.', 'The host picks the rules.')) + '</p></div>';
+      const actions = [];
+      if (isHost) {
+        if (needKey) {
+          actions.push('<p class="p-3 rounded-2xl bg-amber-950/30 border border-amber-800/40 text-[11.5px] text-amber-200 leading-snug">' + l7Esc(S('En sciences, l’hôte a besoin d’une clé API pour créer les questions.', 'In science, the host needs an API key to create the questions.')) + '</p>');
+          actions.push('<button type="button" data-l7b="settings" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200">' + l7Esc(t('noKeyCta')) + '</button>');
+        }
+        const canStart = b.connected && b.guestReady && !needKey && !b.busy;
+        actions.push('<button type="button" data-l7b="start" ' + (canStart ? '' : 'disabled') + ' class="py-3 rounded-2xl text-xs font-extrabold transition active:scale-95 ' + (canStart ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-500 border border-slate-700') + '">' + l7Esc(S('Lancer la partie', 'Start the game')) + '</button>');
+      } else {
+        const canReady = b.connected;
+        const cls = !canReady ? 'bg-slate-800 text-slate-500 border border-slate-700' : (b.guestReady ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950');
+        actions.push('<button type="button" data-l7b="ready" ' + (canReady ? '' : 'disabled') + ' class="py-3 rounded-2xl text-xs font-extrabold transition active:scale-95 ' + cls + '">' + l7Esc(b.guestReady ? S('Je ne suis plus prêt', 'Not ready any more') : S('Je suis prêt', 'I am ready')) + '</button>');
+      }
+      actions.push('<button type="button" data-l7b="leave" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-rose-300">' + l7Esc(S('Quitter le lobby', 'Leave the lobby')) + '</button>');
+      return codeBox + status + err + settingsBlock + '<div class="flex flex-col gap-2">' + actions.join('') + '</div>';
+    }
+    function l7bPlayHtml() {
+      const b = L7B, s = b.settings;
+      const subj = s.subject === 'maths' ? S('Maths', 'Maths') : S('Sciences', 'Science');
+      const head = '<div class="flex items-center justify-between gap-2">' +
+        '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">' + l7Esc(S('Duel en ligne', 'Online duel')) + ' · ' + l7Esc(subj) + '</span>' +
+        '<button type="button" data-l7b="leave" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
+      if (!b.q) {
+        if (b.error) {
+          return head + '<div class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">' +
+            '<p class="text-[13px] font-extrabold text-white">' + l7Esc(b.error) + '</p>' +
+            (b.needKey ? '<p class="text-[11.5px] text-slate-400 leading-snug">' + l7Esc(t('noKeyBody')) + '</p>' : '') +
+            '<div class="flex flex-wrap gap-2">' +
+            (b.role === 'host' ? '<button type="button" data-l7b="retry" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">' + l7Esc(t('sciGameRetry')) + '</button>' : '') +
+            (b.needKey ? '<button type="button" data-l7b="settings" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l7Esc(t('noKeyCta')) + '</button>' : '') +
+            '</div></div>';
+        }
+        return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-2 card-glow animate-pulse">' +
+          '<p class="text-[13px] font-bold text-white">' + l7Esc(b.role === 'host' ? S('Préparation de la question…', 'Preparing the question…') : S('L’hôte prépare la question…', 'The host is preparing the question…')) + '</p>' +
+          '<p class="text-[11px] text-slate-400">' + l7Esc(S('Question {i} sur {n}', 'Question {i} of {n}').replace('{i}', Math.max(1, b.round)).replace('{n}', b.maxRounds)) + '</p></div>';
+      }
+      const q = b.q, letters = ['A', 'B', 'C', 'D'];
+      const livesLine = '<div class="flex items-center justify-between gap-2 text-[11px] font-bold">' +
+        '<span class="text-cyan-200">' + l7Esc(S('Toi', 'You')) + ' · ' + l7bHearts(b.myLives, s.lives) + ' <span class="text-slate-300">' + b.myScore + '</span></span>' +
+        '<span class="text-fuchsia-200">' + l7Esc(S('Ami', 'Friend')) + ' · ' + l7bHearts(b.oppLives, s.lives) + ' <span class="text-slate-300">' + b.oppScore + '</span></span></div>';
+      if (b.showResult) {
+        const r = b.result || {};
+        const correct = Number(r.correct);
+        const hostPick = Number(r.hostPick), guestPick = Number(r.guestPick);
+        const myPick = b.role === 'host' ? hostPick : guestPick;
+        const oppPick = b.role === 'host' ? guestPick : hostPick;
+        const opts = q.options.map((opt, idx) => {
+          let cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] border border-slate-800 text-[13px] text-slate-400 flex items-start gap-3';
+          if (idx === correct) cls = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold flex items-start gap-3';
+          else if (idx === myPick) cls = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 flex items-start gap-3';
+          const tags = [];
+          if (idx === myPick) tags.push(S('Toi', 'You'));
+          if (idx === oppPick) tags.push(S('Ami', 'Friend'));
+          const tagHtml = tags.length ? '<span class="text-[9.5px] font-bold text-slate-200 self-center shrink-0">' + l7Esc(tags.join(' · ')) + '</span>' : (idx === correct ? '<span class="text-[9.5px] font-black text-emerald-300 self-center shrink-0">✓</span>' : '');
+          return '<div class="' + cls + '"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">' + (letters[idx] || '') + '</span><span class="leading-snug flex-1">' + l7Esc(opt || '') + '</span>' + tagHtml + '</div>';
+        }).join('');
+        const myOk = myPick === correct, oppOk = oppPick === correct;
+        const verdict = '<p class="text-[12.5px] font-bold ' + (myOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(myOk ? t('sciGameCorrect') : t('sciGameWrong', { letter: letters[correct] || 'A' })) + '</p>' +
+          '<p class="text-[11.5px] font-semibold ' + (oppOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(S('Ton ami : {v}', 'Your friend: {v}').replace('{v}', oppOk ? '✓' : '✕')) + '</p>';
+        const last = b.myLives <= 0 || b.oppLives <= 0 || b.round >= b.maxRounds;
+        const footer = '<p class="text-[11px] text-slate-400 text-center">' + l7Esc(last ? S('Fin de la partie…', 'Game over…') : S('Question suivante dans un instant…', 'Next question in a moment…')) + '</p>';
+        return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' + livesLine +
+          '<p class="text-[14px] font-extrabold text-white leading-snug">' + l7Esc(q.question || '') + '</p>' + opts +
+          '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12px] leading-relaxed">' + verdict +
+          (r.explanation ? '<p class="text-slate-300 mt-1.5">' + l7Esc(r.explanation) + '</p>' : '') + '</div>' + footer + '</div>';
+      }
+      const left = b.deadline - performance.now();
+      const timeLine = '<p class="text-[11px] font-bold text-amber-300 text-center">⏱ <b id="l7b-time">' + Math.max(0, Math.ceil(left / 1000)) + '</b> s</p>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l7b-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + Math.max(0, Math.min(100, (left / ((q.time || 20) * 1000)) * 100)) + '%"></div></div>';
+      const opts = q.options.map((opt, idx) => {
+        let cls = 'w-full text-left p-3 rounded-2xl border flex items-start gap-3 transition active:scale-[0.99] ';
+        if (b.myAnswered && idx === b.myPick) cls += 'bg-cyan-950/60 border-2 border-cyan-500 text-[13px] text-cyan-100 font-semibold';
+        else if (b.myAnswered) cls += 'bg-[#0d1320] border-slate-800 text-[13px] text-slate-500 opacity-60';
+        else cls += 'bg-[#0d1320] hover:bg-slate-800 border-slate-700/80 text-[13px] text-slate-200 font-medium';
+        return '<button type="button" data-l7b="pick" data-l7b-idx="' + idx + '" ' + (b.myAnswered ? 'disabled' : '') + ' class="' + cls + '"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">' + (letters[idx] || '') + '</span><span class="leading-snug flex-1">' + l7Esc(opt || '') + '</span></button>';
+      }).join('');
+      const waitLine = b.myAnswered ? '<p class="text-[11px] text-slate-400 text-center">' + l7Esc(S('Réponse envoyée. En attente de ton ami…', 'Answer sent. Waiting for your friend…')) + '</p>' : '';
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' + livesLine + timeLine +
+        '<p class="text-[11px] text-slate-500 text-center">' + l7Esc(S('Question {i} sur {n}', 'Question {i} of {n}').replace('{i}', b.round).replace('{n}', b.maxRounds)) + '</p>' +
+        '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l7Esc(q.question || '') + '</p>' +
+        '<div class="flex flex-col gap-2">' + opts + '</div>' + waitLine + '</div>';
+    }
+    function l7bEndHtml() {
+      const b = L7B;
+      let myWin = 0;
+      if (b.myLives !== b.oppLives) myWin = b.myLives > b.oppLives ? 1 : -1;
+      else if (b.myScore !== b.oppScore) myWin = b.myScore > b.oppScore ? 1 : -1;
+      const title = myWin > 0 ? S('Tu gagnes !', 'You win!') : myWin < 0 ? S('Ton ami gagne !', 'Your friend wins!') : S('Égalité !', 'Draw!');
+      const color = myWin > 0 ? 'text-emerald-300' : myWin < 0 ? 'text-rose-300' : 'text-amber-300';
+      const cards = '<div class="grid grid-cols-2 gap-2">' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 text-center"><p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">' + l7Esc(S('Toi', 'You')) + '</p><p class="text-2xl font-black text-white">' + b.myScore + '</p><p class="text-[11px] text-slate-400">' + l7bHearts(b.myLives, b.settings.lives) + '</p></div>' +
+        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 text-center"><p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">' + l7Esc(S('Ami', 'Friend')) + '</p><p class="text-2xl font-black text-white">' + b.oppScore + '</p><p class="text-[11px] text-slate-400">' + l7bHearts(b.oppLives, b.settings.lives) + '</p></div></div>';
+      const buttons = b.role === 'host'
+        ? '<div class="grid grid-cols-2 gap-2"><button type="button" data-l7b="rematch" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold">' + l7Esc(S('Rejouer', 'Play again')) + '</button><button type="button" data-l7b="leave" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>'
+        : '<div class="flex flex-col gap-2"><p class="text-[11px] text-slate-400 text-center">' + l7Esc(S('Attends que l’hôte relance la partie.', 'Wait for the host to start a new game.')) + '</p><button type="button" data-l7b="leave" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
+      const rounds = b.end && b.end.rounds ? b.end.rounds : b.round;
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 text-center flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">' + l7Esc(S('Duel en ligne', 'Online duel')) + ' · ' + l7Esc(S('{n} questions', '{n} questions').replace('{n}', rounds)) + '</p>' +
+        '<p class="text-xl font-extrabold ' + color + '">' + l7Esc(title) + '</p>' + cards + '</div>' + buttons;
+    }
+    function l7bDroppedHtml() {
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">' +
+        '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Partie interrompue', 'Game interrupted')) + '</p>' +
+        '<p class="text-[12px] text-rose-200 leading-snug">' + l7Esc(L7B.error || S('La connexion s’est arrêtée.', 'The connection stopped.')) + '</p>' +
+        '<button type="button" data-l7b="home" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold">' + l7Esc(S('Retour au lobby', 'Back to the lobby')) + '</button></div>';
+    }
+    // __L7_LOBBY_RENDER_END__
+
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
@@ -25568,6 +27082,8 @@
       if (typeof lot5Init === 'function') { try { lot5Init(); } catch (e) {} }
       // v2.40 : données et robustesse (lot 6).
       if (typeof lot6Init === 'function') { try { lot6Init(); } catch (e) {} }
+      // v2.41 : mini-jeux sciences et lobby multijoueur (lot 7).
+      if (typeof lot7Init === 'function') { try { lot7Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
