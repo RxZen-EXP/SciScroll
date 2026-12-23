@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="f266c43e5ddf217a1f7b066e655d5756ba5885e31c9ca2a1c870255d3eda31e5">
+  <meta name="app-build" content="e14220564b01dd9a5a3bfb0b5d774d66a75ffa828e9cecc80d5fa145b8410c97">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1375,6 +1375,18 @@
       <div id="math-tools-body" class="flex flex-col gap-3"></div>
     </section>
 
+    <!-- VUE M8 : STATISTIQUES MATHS -->
+    <section id="math-stats-view" class="math-view hidden flex-1 flex flex-col gap-3 pb-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 class="text-sm font-extrabold text-white" data-i18n="mathStatsTitle">Statistiques maths</h2>
+          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathStatsSub">Tes progrès en maths, gardés sur cet appareil.</p>
+        </div>
+        <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="math-stats" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+      </div>
+      <div id="math-stats-body" class="flex flex-col gap-3"></div>
+    </section>
+
   </main>
 
   <!-- Bandeau de mise à jour (affiché seulement si une version différente est publiée) -->
@@ -1525,7 +1537,7 @@
 
   <!-- ==================== BARRE DE NAVIGATION BASSE : PAGE MATHS ==================== -->
   <nav id="math-nav" class="hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-t border-slate-800/90 px-1 py-2">
-    <div class="max-w-xl mx-auto grid grid-cols-7 gap-0">
+    <div class="max-w-xl mx-auto grid grid-cols-8 gap-0">
       <button id="mnav-feed" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14M5 8h14M5 12h9M5 16h11" /></svg>
         <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavFeed">Formules</span>
@@ -1553,6 +1565,10 @@
       <button id="mnav-tools" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7l3-3 13 13-3 3L4 7zm4 1.5l1.5 1.5M10 10.5l1.5 1.5M13 13.5l1.5 1.5" /></svg>
         <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavTools">Outils</span>
+      </button>
+      <button id="mnav-stats" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 20v-8M10 20V5M15 20v-6M20 20V9" /></svg>
+        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavStats">Stats</span>
       </button>
     </div>
   </nav>
@@ -1930,7 +1946,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.32.0';
+    const APP_VERSION = '2.33.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2542,6 +2558,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.33.0', d: '2026-12-23', k: 'clMathStats' },
       { v: '2.32.0', d: '2026-12-23', k: 'clMathAI' },
       { v: '2.31.0', d: '2026-12-23', k: 'clMathGen' },
       { v: '2.30.0', d: '2026-12-22', k: 'clMath' },
@@ -2685,6 +2702,7 @@
         clPerf: 'Questions rééquilibrées : le niveau Intermédiaire (et Débutant) vise des questions claires réussies par la plupart des curieux, sans piège savant ni chiffre à mémoriser. IA plus rapide : réponse directe sans réflexion cachée, bascule immédiate vers un autre modèle Gemini en cas de surcharge, vérification plus courte. Nouveautés : 5 thèmes de couleur (Corail, Royal, Menthe, Aube, Lagon), 2 paquets (Corps humain, Climat & énergie), 4 calculs (vitesse, énergie cinétique, poids, loi d’Ohm), boutons Écouter la correction et Garder en carte dans le quiz, vibration sur la réponse.',
         quizVerifying: 'Vérification des sources…',
         clMathGen: 'Calcul mental : générateur entièrement aléatoire. Le type de calcul est tiré au hasard selon la difficulté (additions, soustractions, multiplications, divisions, calculs décimaux, fractions, pourcentages, puissances, racines, priorités, nombres négatifs, équations avec x, moyennes…), puis les nombres sont tirés au hasard. Les réponses à virgule et négatives sont acceptées, avec une touche virgule sur le pavé. Les questions récentes ne se répètent plus. Problèmes : plusieurs formes et contextes tirés au hasard par thème et par niveau, sans répétition immédiate.',
+        clMathStats: 'Statistiques maths : précision, nombre de réponses et graphique des 7 derniers jours (calcul mental, problèmes, compte est bon, défi, quiz des fiches). Calcul mental : les questions ratées reviennent plus souvent jusqu’à ce qu’elles soient réussies. Chaque fiche IA propose un quiz de 3 questions à choix multiples généré par l’IA, avec correction immédiate.',
         clMathAI: 'Fil de formules et problèmes désormais générés par l’IA (Gemini ou autre fournisseur configuré) : chaque nouvelle fiche et chaque nouveau problème est créé à la demande, mis en cache et varié pour éviter les répétitions. Convertisseur d’unités étendu des préfixes atto, femto, pico, nano et micro jusqu’à méga, giga, téra, péta et exa (longueur, masse, volume, aire, durée), avec affichage scientifique des très petites et très grandes valeurs. Compte est bon enrichi : mode rapide (4 nombres, 60 s) et classique (6 nombres, 150 s), chronomètre, points, série, record, indices progressifs et solution qui termine la manche. Calcul mental fiabilisé et diversifié.',
         clMath: 'Page Maths : un sélecteur en haut change de page (Sciences ou Maths), et chaque page garde ses propres onglets en bas. Côté maths : fil de formules (Pythagore, Thalès, Fibonacci, nombres premiers, factorielle, puissances…), recherche limitée aux maths, calcul mental local avec calculs et chrono réglables (Facile 45 s, Moyen 30 s, Difficile 20 s, Extrême 10 s) et trois modes (Classique, Sprint 60 s, Survie avec 3 erreurs et décompte 3-2-1), problèmes corrigés étape par étape, défi du jour, Compte est bon et convertisseur d’unités.',
         pageSciences: 'Sciences', pageMaths: 'Maths', pageSwitchTitle: 'Changer de page',
@@ -2693,7 +2711,7 @@
         pagePickerMathDesc: 'Formules, calcul mental, problèmes, défis et outils.',
         pageClose: 'Fermer', pageCurrent: 'Page actuelle',
         mathHeaderHint: 'Formules · Calcul · Problèmes',
-        mathNavFeed: 'Formules', mathNavSearch: 'Recherche', mathNavCalc: 'Calcul mental', mathNavProblems: 'Problèmes', mathNavDaily: 'Défi', mathNavCount: 'Compte est bon', mathNavTools: 'Outils',
+        mathNavFeed: 'Formules', mathNavSearch: 'Recherche', mathNavCalc: 'Calcul mental', mathNavProblems: 'Problèmes', mathNavDaily: 'Défi', mathNavCount: 'Compte est bon', mathNavTools: 'Outils', mathNavStats: 'Stats',
         mathAll: 'Tout', mathFavs: 'Favoris', mathFavNone: 'Aucune formule en favori. Touche l’étoile sur une carte pour la retrouver ici.',
         mathFeedTitle: 'Formules', mathFeedSub: 'Fiches de maths générées par l’IA, à la demande.',
         mathAiBadge: 'IA', mathAiFeedTitle: 'Fiches générées par l’IA', mathFeedGenerating: 'L’IA rédige une nouvelle fiche…', mathFeedNextAi: 'Nouvelle fiche IA', mathFeedEmpty: 'Aucune fiche pour l’instant.',
@@ -2703,6 +2721,7 @@
         mathFormula: 'Formule', mathInShort: 'En clair', mathExample: 'Exemple', mathTip: 'À retenir',
         mathFavAdd: 'Ajouter aux favoris', mathFavRemove: 'Retirer des favoris', mathCopyFormula: 'Copier la formule',
         mathPrevFormula: 'Précédente', mathNextFormula: 'Suivante', mathCardOf: 'Formule {i} / {n}',
+        mathQuizBtn: '3 questions pour vérifier', mathQuizTitle: 'Quiz de la fiche', mathQuizLoading: 'L’IA prépare 3 questions…', mathQuizBad: 'L’IA n’a pas renvoyé de quiz valide. Réessaie.', mathQuizScore: 'Score : {a} / {n}', mathQuizRestart: 'Recommencer', mathQuizClose: 'Fermer', mathQuizCorrect: '✓ Exact !', mathQuizWrong: '✕ Pas tout à fait.',
         mathSearchTitle: 'Recherche maths', mathSearchSub: 'Formules, définitions et types de problèmes.',
         mathSearchPh: 'Cherche une formule, un théorème, un mot…',
         mathSearchHint: 'Recherche uniquement dans les maths : formules, définitions et problèmes. Une question hors maths ne donne rien.',
@@ -2722,6 +2741,7 @@
         mathCalcScore: 'Score', mathCalcErrors: 'Erreurs', mathCalcQuestionN: 'Question {i} / 10',
         mathValidate: 'Valider', mathQuit: 'Arrêter', mathBack: 'Retour', mathReplay: 'Rejouer',
         mathCalcCorrect: '✓ Exact !', mathCalcWrong: '✕ La réponse était {a}', mathCalcTimeout: '⏱ Temps écoulé — la réponse était {a}',
+        mathCalcReviewBadge: 'Question à revoir', mathCalcReviewNote: 'Les questions ratées reviennent plus souvent jusqu’à ce qu’elles soient réussies.', mathCalcReviewCount: '{n} question(s) à revoir',
         mathCalcEnd: 'Partie terminée', mathResultClassic: '{n} / 10 bonnes réponses', mathResultCount: '{n} bonnes réponses',
         mathNewBest: 'Nouveau record !', mathSurvivalOver: 'Perdu !',
         mathSurvivalRulesTitle: 'Mode Survie', mathSurvivalRulesBody: 'Réponds juste le plus longtemps possible. Chaque question a le temps du chrono choisi. Au bout de 3 erreurs, la partie s’arrête.',
@@ -2750,6 +2770,8 @@
         mathCountSolved: 'Comptes réussis : {n}', mathCountHistory: 'Tes calculs',
         mathCountRecord: 'Record : {n}', mathCountStreakLine: 'Série : {n}', mathCountBestStreak: 'Meilleure série : {n}', mathCountTimeLeftShort: '{t} restant', mathCountHideSolution: 'Masquer la solution',
         mathCountRevealedShort: 'Solution affichée', mathCountRevealed: 'Solution affichée : manche terminée, aucun point.', mathCountTimeUp: 'Temps écoulé !', mathCountTimeUpMsg: 'Temps écoulé : la manche est terminée.', mathCountNoCredit: 'Pas de point cette fois. Retente une manche !',
+        mathStatsTitle: 'Statistiques maths', mathStatsSub: 'Tes progrès en maths, gardés sur cet appareil.', mathStatsWeek: '7 derniers jours', mathStatsAll: 'Depuis le début', mathStatsToday: 'Aujourd’hui', mathStatsEmpty: 'Réponds à quelques questions (calcul mental, problèmes, défi…) pour voir tes statistiques ici.',
+        mathStatsLine: '{ok} / {n} · {p} % de réussite', mathStatsCountLine: '{w} gagnées / {n} parties', mathStatsWeekLine: '{n} réponses · {p} % de réussite', mathStatsAllLine: '{n} réponses · {p} % de réussite', mathStatsQuiz: 'Quiz des fiches',
         mathToolsTitle: 'Outils maths', mathToolsSub: 'Tape une valeur : le résultat s’affiche tout de suite. Aucune donnée ne quitte l’appareil.',
         mathCatLongueur: 'Longueur', mathCatMasse: 'Masse', mathCatDuree: 'Durée', mathCatTemperature: 'Température', mathCatAngles: 'Angles', mathCatVolume: 'Volume', mathCatAire: 'Aire',
         mathToolsFrom: 'De', mathToolsTo: 'Vers', mathToolsValue: 'Valeur', mathToolsResult: 'Résultat', mathToolsSwap: 'Inverser les unités',
@@ -2834,6 +2856,7 @@
         clPerf: 'Rebalanced questions: the Intermediate (and Beginner) level now aims at clear questions most curious people get right, with no expert trap and no number to memorise. Faster AI: direct answer without hidden thinking, instant switch to another Gemini model on overload, shorter check. New: 5 colour themes (Coral, Royal, Mint, Dawn, Lagoon), 2 packs (Human body, Climate & energy), 4 calculators (speed, kinetic energy, weight, Ohm law), Listen to the correction and Save as card buttons in the quiz, vibration on the answer.',
         quizVerifying: 'Checking the sources…',
         clMathGen: 'Mental maths: a fully random generator. The calculation type is drawn at random for the current level (additions, subtractions, multiplications, divisions, decimal sums, fractions, percentages, powers, roots, order of operations, negative numbers, equations with x, averages…), then the numbers are drawn at random. Decimal and negative answers are accepted, with a comma key on the keypad. Recent questions no longer repeat. Problems: several forms and contexts drawn at random for each theme and level, without immediate repeats.',
+        clMathStats: 'Maths statistics: accuracy, number of answers and a 7-day chart (mental maths, problems, Countdown numbers, daily challenge, card quizzes). Mental maths: missed questions come back more often until you get them right. Each AI card offers a 3-question multiple-choice quiz generated by AI, with instant feedback.',
         clMathAI: 'Formula feed and problems are now generated by AI (Gemini or another configured provider): each new card and problem is created on demand, cached and varied to avoid repeats. Unit converter extended from atto, femto, pico, nano and micro up to mega, giga, tera, peta and exa (length, mass, volume, area, time), with scientific display for very small and very large values. Enriched Countdown numbers game: quick mode (4 numbers, 60 s) and classic mode (6 numbers, 150 s), timer, points, streak, record, progressive hints and a solution that ends the round. Mental arithmetic made more reliable and varied.',
         clMath: 'Maths page: a selector at the top switches page (Science or Maths), and each page keeps its own bottom tabs. In Maths: formula feed (Pythagoras, Thales, Fibonacci, primes, factorial, powers…), maths-only search, local mental arithmetic with adjustable calculations and timer (Easy 45 s, Medium 30 s, Hard 20 s, Extreme 10 s) and three modes (Classic, 60 s Sprint, Survival with 3 mistakes and a 3-2-1 countdown), problems with step-by-step solutions, daily challenge, Countdown numbers and unit converter.',
         pageSciences: 'Science', pageMaths: 'Maths', pageSwitchTitle: 'Switch page',
@@ -2842,7 +2865,7 @@
         pagePickerMathDesc: 'Formulas, mental arithmetic, problems, challenges and tools.',
         pageClose: 'Close', pageCurrent: 'Current page',
         mathHeaderHint: 'Formulas · Arithmetic · Problems',
-        mathNavFeed: 'Formulas', mathNavSearch: 'Search', mathNavCalc: 'Mental maths', mathNavProblems: 'Problems', mathNavDaily: 'Daily', mathNavCount: 'Numbers', mathNavTools: 'Tools',
+        mathNavFeed: 'Formulas', mathNavSearch: 'Search', mathNavCalc: 'Mental maths', mathNavProblems: 'Problems', mathNavDaily: 'Daily', mathNavCount: 'Numbers', mathNavTools: 'Tools', mathNavStats: 'Stats',
         mathAll: 'All', mathFavs: 'Favourites', mathFavNone: 'No favourite formula yet. Tap the star on a card to find it here.',
         mathFeedTitle: 'Formulas', mathFeedSub: 'Maths cards generated by AI, on demand.',
         mathAiBadge: 'AI', mathAiFeedTitle: 'Cards generated by AI', mathFeedGenerating: 'AI is writing a new card…', mathFeedNextAi: 'New AI card', mathFeedEmpty: 'No card yet.',
@@ -2852,6 +2875,7 @@
         mathFormula: 'Formula', mathInShort: 'In plain words', mathExample: 'Example', mathTip: 'Remember',
         mathFavAdd: 'Add to favourites', mathFavRemove: 'Remove from favourites', mathCopyFormula: 'Copy formula',
         mathPrevFormula: 'Previous', mathNextFormula: 'Next', mathCardOf: 'Formula {i} / {n}',
+        mathQuizBtn: '3 questions to check', mathQuizTitle: 'Card quiz', mathQuizLoading: 'AI is writing 3 questions…', mathQuizBad: 'AI did not return a valid quiz. Try again.', mathQuizScore: 'Score: {a} / {n}', mathQuizRestart: 'Restart', mathQuizClose: 'Close', mathQuizCorrect: '✓ Right!', mathQuizWrong: '✕ Not quite.',
         mathSearchTitle: 'Maths search', mathSearchSub: 'Formulas, definitions and problem types.',
         mathSearchPh: 'Search a formula, a theorem, a word…',
         mathSearchHint: 'Searches maths only: formulas, definitions and problems. A non-maths question gives nothing.',
@@ -2871,6 +2895,7 @@
         mathCalcScore: 'Score', mathCalcErrors: 'Mistakes', mathCalcQuestionN: 'Question {i} / 10',
         mathValidate: 'Check', mathQuit: 'Stop', mathBack: 'Back', mathReplay: 'Play again',
         mathCalcCorrect: '✓ Right!', mathCalcWrong: '✕ The answer was {a}', mathCalcTimeout: '⏱ Time is up — the answer was {a}',
+        mathCalcReviewBadge: 'Question to review', mathCalcReviewNote: 'Missed questions come back more often until you get them right.', mathCalcReviewCount: '{n} question(s) to review',
         mathCalcEnd: 'Run over', mathResultClassic: '{n} / 10 right answers', mathResultCount: '{n} right answers',
         mathNewBest: 'New record!', mathSurvivalOver: 'Lost!',
         mathSurvivalRulesTitle: 'Survival mode', mathSurvivalRulesBody: 'Answer right for as long as you can. Each question gets the timer you chose. After 3 mistakes, the run ends.',
@@ -2899,6 +2924,8 @@
         mathCountSolved: 'Puzzles solved: {n}', mathCountHistory: 'Your steps',
         mathCountRecord: 'Record: {n}', mathCountStreakLine: 'Streak: {n}', mathCountBestStreak: 'Best streak: {n}', mathCountTimeLeftShort: '{t} left', mathCountHideSolution: 'Hide solution',
         mathCountRevealedShort: 'Solution shown', mathCountRevealed: 'Solution shown: round over, no points.', mathCountTimeUp: 'Time is up!', mathCountTimeUpMsg: 'Time is up: the round is over.', mathCountNoCredit: 'No points this time. Try another round!',
+        mathStatsTitle: 'Maths statistics', mathStatsSub: 'Your maths progress, kept on this device.', mathStatsWeek: 'Last 7 days', mathStatsAll: 'All time', mathStatsToday: 'Today', mathStatsEmpty: 'Answer a few questions (mental maths, problems, daily challenge…) to see your statistics here.',
+        mathStatsLine: '{ok} / {n} · {p} % right', mathStatsCountLine: '{w} won / {n} rounds', mathStatsWeekLine: '{n} answers · {p} % right', mathStatsAllLine: '{n} answers · {p} % right', mathStatsQuiz: 'Card quizzes',
         mathToolsTitle: 'Maths tools', mathToolsSub: 'Type a value: the result appears at once. No data leaves the device.',
         mathCatLongueur: 'Length', mathCatMasse: 'Mass', mathCatDuree: 'Time', mathCatTemperature: 'Temperature', mathCatAngles: 'Angles', mathCatVolume: 'Volume', mathCatAire: 'Area',
         mathToolsFrom: 'From', mathToolsTo: 'To', mathToolsValue: 'Value', mathToolsResult: 'Result', mathToolsSwap: 'Swap units',
@@ -18241,10 +18268,11 @@
       ];
       const MATH = {
         favs: [], aiCards: [], feedCurrentId: '',
-        calc: { diff: 1, chrono: 1, mode: 'classique', seen: [] },
+        calc: { diff: 1, chrono: 1, mode: 'classique', seen: [], review: [] },
         best: {},
         daily: { last: '', streak: 0, best: 0, score: 0 },
         problemsSolved: 0, countSolved: 0,
+        stats: { calc: { n: 0, ok: 0 }, problems: { n: 0, ok: 0 }, count: { n: 0, ok: 0 }, daily: { n: 0, ok: 0 }, quiz: { n: 0, ok: 0 }, days: {} },
         count: { lastMode: 'classic', best: {}, streak: 0, bestStreak: 0, totalWins: 0 }
       };
       let ready = false;
@@ -18327,6 +18355,10 @@
           MATH.calc.diff = clampInt(saved.calc.diff, 0, 3, 1);
           MATH.calc.chrono = clampInt(saved.calc.chrono, 0, 3, 1);
           MATH.calc.seen = Array.isArray(saved.calc.seen) ? saved.calc.seen.filter(x => typeof x === 'string').slice(-160) : [];
+          MATH.calc.review = Array.isArray(saved.calc.review) ? saved.calc.review.map(r => {
+            if (!r || typeof r !== 'object' || typeof r.text !== 'string' || !r.text || !isFinite(Number(r.answer))) return null;
+            return { text: r.text.slice(0, 160), answer: Number(r.answer), level: clampInt(r.level, 0, 3, 1) };
+          }).filter(Boolean).slice(-40) : [];
         }
         if (saved.best && typeof saved.best === 'object') {
           Object.keys(saved.best).forEach(k => {
@@ -18354,14 +18386,51 @@
         }
         MATH.problemsSolved = Number(saved.problemsSolved) || 0;
         MATH.countSolved = Number(saved.countSolved) || 0;
+        if (saved.stats && typeof saved.stats === 'object') {
+          MATH.stats = saved.stats;
+          statsEnsure();
+          const days = {};
+          Object.keys(MATH.stats.days).forEach(k => {
+            const r = MATH.stats.days[k];
+            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && r && typeof r === 'object') days[k] = { n: statsNum(r.n), ok: statsNum(r.ok) };
+          });
+          MATH.stats.days = days;
+        }
       }
       function save() {
         trimAiCards();
         extraWrite(FORMULA_KEY, {
           favs: MATH.favs, aiCards: MATH.aiCards, feedCurrentId: MATH.feedCurrentId,
           calc: MATH.calc, best: MATH.best, daily: MATH.daily,
-          problemsSolved: MATH.problemsSolved, countSolved: MATH.countSolved, count: MATH.count
+          problemsSolved: MATH.problemsSolved, countSolved: MATH.countSolved, count: MATH.count,
+          stats: MATH.stats
         });
+      }
+      /* ---------- STATISTIQUES LOCALES ---------- */
+      function statsNum(v) { const n = Number(v); return isFinite(n) && n > 0 ? Math.round(n) : 0; }
+      function statsEnsure() {
+        if (!MATH.stats || typeof MATH.stats !== 'object') MATH.stats = {};
+        const s = MATH.stats;
+        ['calc', 'problems', 'count', 'daily', 'quiz'].forEach(k => {
+          if (!s[k] || typeof s[k] !== 'object') s[k] = { n: 0, ok: 0 };
+          s[k].n = statsNum(s[k].n);
+          s[k].ok = Math.min(s[k].n, statsNum(s[k].ok));
+        });
+        if (!s.days || typeof s.days !== 'object') s.days = {};
+        return s;
+      }
+      function statsTrack(kind, ok) {
+        const s = statsEnsure();
+        const k = ['calc', 'problems', 'count', 'daily', 'quiz'].indexOf(kind) >= 0 ? kind : 'calc';
+        s[k].n += 1;
+        if (ok) s[k].ok += 1;
+        const today = dayStamp();
+        const rec = s.days[today] || (s.days[today] = { n: 0, ok: 0 });
+        rec.n = statsNum(rec.n) + 1;
+        if (ok) rec.ok = statsNum(rec.ok) + 1;
+        const keys = Object.keys(s.days).sort();
+        while (keys.length > 60) delete s.days[keys.shift()];
+        save();
       }
 
       /* ---------- FIL DES FORMULES : généré par l’IA ---------- */
@@ -18427,7 +18496,8 @@
         if (msg === 'NO_API_KEY') return t('mathAiNoKey');
         if (msg === 'BAD_AI_CARD') return t('mathAiBadCard');
         if (msg === 'BAD_AI_PROBLEM') return t('mathAiBadProblem');
-        try { return formatGeminiError(err); } catch (e) { return t(kind === 'problem' ? 'mathAiBadProblem' : 'mathAiBadCard'); }
+        if (msg === 'BAD_AI_QUIZ') return t('mathQuizBad');
+        try { return formatGeminiError(err); } catch (e) { return t(kind === 'problem' ? 'mathAiBadProblem' : kind === 'quiz' ? 'mathQuizBad' : 'mathAiBadCard'); }
       }
       async function generateAiFeedCard(catId, topic) {
         const isAll = !catId || catId === 'all';
@@ -19250,15 +19320,17 @@
         page: 'sciences', lastView: 'feed', lastScience: 'feed', lastMath: '',
         feed: { cat: 'all', favOnly: false, currentId: '', loading: false, error: '', needKey: false, promise: null, topicPending: '', token: 0 },
         calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
-        problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
+        problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, tried: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
         daily: { date: '', items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
         count: { inited: false },
+        quiz: { cardId: '', loading: false, error: '', needKey: false, items: null, picked: [], token: 0 },
+        quizCache: {},
         tools: { cat: 'longueur', from: 'm', to: 'km', value: '1' },
         countdownTimers: []
       };
       const CHRONOS = [45, 30, 20, 10];
       const CALC_DIFF_KEYS = ['mathDiffFacile', 'mathDiffMoyen', 'mathDiffDifficile', 'mathDiffExtreme'];
-      const NAV_TABS = [['mnav-feed', 'math-feed'], ['mnav-search', 'math-search'], ['mnav-calc', 'math-calc'], ['mnav-problems', 'math-problems'], ['mnav-daily', 'math-daily'], ['mnav-count', 'math-count'], ['mnav-tools', 'math-tools']];
+      const NAV_TABS = [['mnav-feed', 'math-feed'], ['mnav-search', 'math-search'], ['mnav-calc', 'math-calc'], ['mnav-problems', 'math-problems'], ['mnav-daily', 'math-daily'], ['mnav-count', 'math-count'], ['mnav-tools', 'math-tools'], ['mnav-stats', 'math-stats']];
 
       function chipCls(active) {
         return 'px-2.5 py-1.5 rounded-xl border text-[10.5px] font-bold transition active:scale-95 ' +
@@ -19384,6 +19456,7 @@
               <p class="mt-1 text-[13px] text-emerald-100 leading-relaxed select-text">${esc(cur.example)}</p>
             </div>
             ${cur.more ? `<div class="mt-3 rounded-2xl bg-[#0d1320] border border-slate-800 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathTip'))}</p><p class="mt-1 text-[12px] text-slate-400 leading-relaxed select-text">${esc(cur.more)}</p></div>` : ''}
+            ${feedQuizHtml(cur)}
           </article>
           <div class="flex items-center justify-between gap-2">
             <button type="button" data-feed-act="prev" ${prevDisabled ? 'disabled' : ''} class="flex-1 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 text-xs font-bold transition active:scale-95 disabled:opacity-35 disabled:active:scale-100">← ${esc(t('mathPrevFormula'))}</button>
@@ -19534,6 +19607,186 @@
         else feedEnsure();
       }
 
+      /* ---------- QUIZ D’UNE FICHE (IA) ---------- */
+      const QUIZ_AI_SCHEMA = {
+        type: 'OBJECT',
+        properties: {
+          questions: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                q: { type: 'STRING' },
+                options: { type: 'ARRAY', items: { type: 'STRING' } },
+                answer: { type: 'INTEGER' },
+                why: { type: 'STRING' }
+              },
+              required: ['q', 'options', 'answer', 'why'],
+              propertyOrdering: ['q', 'options', 'answer', 'why']
+            }
+          }
+        },
+        required: ['questions'],
+        propertyOrdering: ['questions']
+      };
+      function normalizeAiQuiz(raw) {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.questions)) return null;
+        const items = [];
+        raw.questions.forEach(x => {
+          if (!x || typeof x !== 'object' || items.length >= 3) return;
+          const q = String(x.q == null ? '' : x.q).trim().slice(0, 320);
+          if (q.length < 6) return;
+          const seen = {};
+          const opts = [];
+          (Array.isArray(x.options) ? x.options : []).forEach(o => {
+            const s = String(o == null ? '' : o).trim().slice(0, 160);
+            if (!s || seen[norm(s)]) return;
+            seen[norm(s)] = 1;
+            if (opts.length < 4) opts.push(s);
+          });
+          if (opts.length < 3) return;
+          const ans = Number(x.answer);
+          if (!Number.isInteger(ans) || ans < 0 || ans >= opts.length) return;
+          const why = String(x.why == null ? '' : x.why).trim().slice(0, 360);
+          items.push({ q, options: opts, answer: ans, why });
+        });
+        return items.length >= 3 ? items.slice(0, 3) : null;
+      }
+      async function generateAiQuiz(card) {
+        const system = 'Tu es un professeur de mathématiques qui prépare un petit quiz de vérification sur une fiche. ' + langLine() +
+          ' Tu réponds uniquement avec un objet JSON valide, sans texte autour et sans Markdown. Chaque question a une seule bonne réponse, mathématiquement exacte.';
+        const prompt = `Crée un quiz de 3 questions à choix multiples pour vérifier qu’un élève a compris cette fiche de maths.\n` +
+          `Fiche :\n- Titre : ${card.title}\n- Formule : ${card.formula}\n- Explication : ${card.plain}\n- Exemple : ${card.example}\n` +
+          (card.more ? `- Astuce : ${card.more}\n` : '') +
+          `\nRègles :\n` +
+          `- "questions" : exactement 3 questions portant sur cette fiche (sens de la formule, application simple, piège classique). Varie les formes.\n` +
+          `- "q" : question courte et claire, sans LaTeX ni Markdown.\n` +
+          `- "options" : exactement 4 réponses courtes, plausibles, différentes, dont une seule est juste.\n` +
+          `- "answer" : l’indice (0 à 3) de la bonne réponse dans "options".\n` +
+          `- "why" : une phrase courte qui explique pourquoi la bonne réponse est juste.\n` +
+          `Rédige tout dans la langue imposée par la consigne système. Vérifie deux fois chaque calcul.`;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const parsed = await mathAI({ prompt, systemInstruction: system, responseSchema: QUIZ_AI_SCHEMA, temperature: 0.6 + attempt * 0.08, timeoutMs: 30000 });
+          const items = normalizeAiQuiz(parsed);
+          if (items) return items;
+        }
+        throw new Error('BAD_AI_QUIZ');
+      }
+      function feedQuizClose() {
+        const qz = rt.quiz;
+        qz.cardId = ''; qz.loading = false; qz.error = ''; qz.needKey = false; qz.items = null; qz.picked = [];
+        qz.token = (qz.token || 0) + 1;
+      }
+      async function feedQuizStart() {
+        const cur = feedCurrent();
+        if (!cur) return;
+        const qz = rt.quiz;
+        if (qz.loading && qz.cardId === cur.id) return;
+        const cached = rt.quizCache && rt.quizCache[cur.id];
+        if (cached && cached.length) {
+          qz.cardId = cur.id; qz.loading = false; qz.error = ''; qz.needKey = false;
+          qz.items = cached; qz.picked = cached.map(() => -1);
+          renderFeed();
+          return;
+        }
+        qz.cardId = cur.id; qz.items = null; qz.picked = []; qz.error = ''; qz.needKey = false;
+        if (!isConfigured()) {
+          qz.loading = false; qz.error = t('mathAiNoKey'); qz.needKey = true;
+          renderFeed();
+          return;
+        }
+        qz.loading = true;
+        const token = (qz.token = (qz.token || 0) + 1);
+        renderFeed();
+        try {
+          const items = await generateAiQuiz(cur);
+          if (!rt.quizCache) rt.quizCache = {};
+          rt.quizCache[cur.id] = items;
+          if (token !== qz.token || qz.cardId !== cur.id) return;
+          qz.loading = false; qz.error = ''; qz.needKey = false;
+          qz.items = items; qz.picked = items.map(() => -1);
+          logAdd('IA', 'Maths', 'Quiz fiche', cur.title);
+          if (state.activeView === 'math-feed') renderFeed();
+        } catch (err) {
+          if (token !== qz.token || qz.cardId !== cur.id) return;
+          qz.loading = false;
+          qz.error = mathAiErrorText(err, 'quiz');
+          qz.needKey = !!(err && err.message === 'NO_API_KEY');
+          if (state.activeView === 'math-feed') renderFeed();
+        }
+      }
+      function feedQuizAnswer(qi, oi) {
+        const cur = feedCurrent();
+        const qz = rt.quiz;
+        if (!cur || qz.cardId !== cur.id || !Array.isArray(qz.items)) return;
+        const item = qz.items[qi];
+        if (!item || !Array.isArray(qz.picked) || qz.picked[qi] >= 0) return;
+        if (!Number.isInteger(oi) || oi < 0 || oi >= item.options.length) return;
+        qz.picked[qi] = oi;
+        statsTrack('quiz', oi === item.answer);
+        renderFeed();
+      }
+      function feedQuizHtml(cur) {
+        const qz = rt.quiz;
+        const mine = qz.cardId === cur.id;
+        if (!mine || (!qz.loading && !qz.items && !qz.error)) {
+          return `<button type="button" data-feed-act="quiz" class="mt-4 w-full py-2.5 rounded-2xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 text-[11.5px] font-extrabold transition active:scale-95">✨ ${esc(t('mathQuizBtn'))}</button>`;
+        }
+        let inner = '';
+        if (qz.loading) {
+          inner = `<div class="flex flex-col gap-2 animate-pulse">
+              <p class="text-[11.5px] font-semibold text-cyan-200">✨ ${esc(t('mathQuizLoading'))}</p>
+              <div class="h-3 w-full rounded bg-slate-800"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-800"></div>
+              <div class="h-8 w-full rounded-xl bg-slate-800"></div>
+            </div>`;
+        } else if (qz.error) {
+          inner = `<p class="text-[11.5px] text-rose-100 leading-snug text-center">${esc(qz.error)}</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" data-feed-quiz="retry" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/40 text-[10.5px] font-bold text-fuchsia-100 transition active:scale-95">${esc(t('mathAiRetry'))}</button>
+              ${qz.needKey ? `<button type="button" data-feed-quiz="settings" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200 transition active:scale-95">${esc(t('mathAiSettings'))}</button>` : ''}
+            </div>`;
+        } else if (Array.isArray(qz.items) && qz.items.length) {
+          const items = qz.items;
+          const picked = Array.isArray(qz.picked) ? qz.picked : [];
+          const answered = picked.filter(i => i >= 0).length;
+          const good = items.reduce((a, it, i) => a + (picked[i] === it.answer ? 1 : 0), 0);
+          let list = '';
+          items.forEach((it, i) => {
+            const p = picked[i] == null ? -1 : picked[i];
+            const done = p >= 0;
+            const opts = it.options.map((o, j) => {
+              let cls = 'bg-[#0d1320] border-slate-700 text-slate-200 hover:border-cyan-500/50';
+              if (done) {
+                if (j === it.answer) cls = 'bg-emerald-950/40 border-emerald-600/60 text-emerald-100';
+                else if (j === p) cls = 'bg-rose-950/40 border-rose-600/60 text-rose-100';
+                else cls = 'bg-[#0d1320] border-slate-800 text-slate-500';
+              }
+              return `<button type="button" data-feed-quiz-opt="${i}:${j}" ${done ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-xl border text-[12px] font-semibold leading-snug transition active:scale-95 ${cls}">${esc(o)}</button>`;
+            }).join('');
+            const fb = done ? `<p class="text-[11px] font-semibold leading-snug ${p === it.answer ? 'text-emerald-300' : 'text-rose-300'}">${esc(t(p === it.answer ? 'mathQuizCorrect' : 'mathQuizWrong'))}${it.why ? ' ' + esc(it.why) : ''}</p>` : '';
+            list += `<div class="flex flex-col gap-1.5">
+                <p class="text-[12.5px] font-bold text-white leading-snug">${i + 1}. ${esc(it.q)}</p>
+                <div class="flex flex-col gap-1.5">${opts}</div>
+                ${fb}
+              </div>`;
+          });
+          const score = answered >= items.length ? `<p class="text-center text-[12.5px] font-extrabold text-cyan-200">${esc(t('mathQuizScore', { a: good, n: items.length }))}</p>` : '';
+          inner = `${list}${score}
+            <div class="flex gap-2">
+              <button type="button" data-feed-quiz="restart" class="flex-1 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200 transition active:scale-95">${esc(t('mathQuizRestart'))}</button>
+              <button type="button" data-feed-quiz="close" class="flex-1 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">${esc(t('mathQuizClose'))}</button>
+            </div>`;
+        }
+        return `<div class="mt-4 rounded-2xl bg-[#0d1320] border border-cyan-900/50 p-3.5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-cyan-300">✨ ${esc(t('mathQuizTitle'))}</span>
+              <button type="button" data-feed-quiz="close" class="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-[10px] font-bold text-slate-300 transition active:scale-95">${esc(t('mathQuizClose'))}</button>
+            </div>
+            ${inner}
+          </div>`;
+      }
+
       /* ===================== RECHERCHE MATHS ===================== */
       function searchFormulas(q) {
         const tokens = norm(q).split(' ').filter(Boolean);
@@ -19637,6 +19890,8 @@
         const modeChips = ['classique', 'sprint', 'survie'].map(m => `<button type="button" data-calc-act="mode" data-calc-val="${m}" class="${chipCls(mode === m)} text-center">${esc(modeLabel(m))}</button>`).join('');
         const best = calcBestFor(mode, diff, chrono);
         const bestLine = best > 0 ? `<p class="text-center text-[11px] text-slate-400">${esc(t('mathBest', { n: best }))}</p>` : '';
+        const reviewCount = Array.isArray(MATH.calc.review) ? MATH.calc.review.length : 0;
+        const reviewLine = reviewCount > 0 ? `<p class="text-center text-[11px] font-semibold text-amber-300">↻ ${esc(t('mathCalcReviewCount', { n: reviewCount }))}</p>` : '';
         return `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
             <div>
               <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathCalcDiffLabel'))}</p>
@@ -19653,6 +19908,8 @@
             </div>
           </div>
           ${bestLine}
+          ${reviewLine}
+          <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcReviewNote'))}</p>
           <button type="button" data-calc-act="start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-500/20 transition active:scale-[0.98]">${esc(t(mode === 'survie' ? 'mathStartSurvival' : 'mathStart'))}</button>
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcSub'))}</p>`;
       }
@@ -19669,6 +19926,7 @@
           : `<span class="text-slate-400">${esc(t('mathCalcErrors'))} : <span id="math-calc-errors">${c.errors}</span></span>`;
         const progressLine = mode === 'classique' ? `<p class="text-center text-[10px] text-slate-500">${esc(t('mathCalcQuestionN', { i: Math.min(c.qNumber, 10) }))}</p>`
           : mode === 'sprint' ? `<p class="text-center text-[10px] text-slate-500">${esc(t('mathModeSprint'))} · 60 s</p>` : '';
+        const reviewLine = c.q && c.q.review ? `<p class="text-center text-[10px] font-bold text-amber-300">↻ ${esc(t('mathCalcReviewBadge'))}</p>` : '';
         return `<div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(modeLabel(mode))} · ${CHRONOS[MATH.calc.chrono]} s</span>
             <button type="button" data-calc-act="quit" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">${esc(t('mathQuit'))}</button>
@@ -19681,6 +19939,7 @@
             </div>
             <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="math-calc-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:100%"></div></div>
             ${progressLine}
+            ${reviewLine}
             <p id="math-calc-question" class="text-center ${qCls} font-extrabold text-white leading-snug py-2 break-words select-text">${esc(qText)}</p>
             <div id="math-calc-input" class="min-h-[52px] flex items-center justify-center rounded-2xl bg-[#0d1320] border ${fb ? (fb.ok ? 'border-emerald-500/60' : 'border-rose-500/60') : 'border-slate-700'} text-2xl font-black text-cyan-200 tracking-wider">${esc(c.input || '—')}</div>
             <p id="math-calc-feedback" class="text-center text-[12px] font-semibold min-h-[18px] leading-snug ${fb ? (fb.ok ? 'text-emerald-300' : 'text-rose-300') : 'text-transparent'}">${esc(fb ? fb.text : '·')}</p>
@@ -19736,15 +19995,39 @@
           calcPaint();
         }
       }
+      function calcReviewAdd(q) {
+        if (!q || typeof q.text !== 'string' || !q.text || !isFinite(q.answer)) return;
+        if (!Array.isArray(MATH.calc.review)) MATH.calc.review = [];
+        const text = q.text.slice(0, 160);
+        if (MATH.calc.review.some(r => r && r.text === text)) return;
+        MATH.calc.review.push({ text, answer: q.answer, level: clampInt(MATH.calc.diff, 0, 3, 1) });
+        if (MATH.calc.review.length > 40) MATH.calc.review.shift();
+      }
+      function calcReviewResolve(text) {
+        if (!Array.isArray(MATH.calc.review)) return;
+        const i = MATH.calc.review.findIndex(r => r && r.text === text);
+        if (i >= 0) { MATH.calc.review.splice(i, 1); save(); }
+      }
       function calcAsk() {
         const c = rt.calc;
         c.qNumber++;
         if (!Array.isArray(c.history)) c.history = [];
         if (!Array.isArray(MATH.calc.seen)) MATH.calc.seen = [];
-        let q = calcQuestion(MATH.calc.diff);
-        for (let t = 0; t < 60; t++) {
-          if (c.history.indexOf(q.text) < 0 && MATH.calc.seen.indexOf(q.text) < 0) break;
-          q = calcQuestion(MATH.calc.diff);
+        const diff = MATH.calc.diff;
+        const last = c.history.length ? c.history[c.history.length - 1] : '';
+        const review = Array.isArray(MATH.calc.review) ? MATH.calc.review.filter(r => r && typeof r.text === 'string' && r.text !== last) : [];
+        const samePick = review.filter(r => r.level === diff);
+        const lowerPick = review.filter(r => r.level < diff);
+        let q = null;
+        if (samePick.length && (c.qNumber % 3 === 0 || Math.random() < 0.35)) q = pick(samePick);
+        else if (lowerPick.length && c.qNumber % 4 === 0) q = pick(lowerPick);
+        if (q) q = { text: q.text, answer: q.answer, review: true };
+        else {
+          q = calcQuestion(diff);
+          for (let t = 0; t < 60; t++) {
+            if (c.history.indexOf(q.text) < 0 && MATH.calc.seen.indexOf(q.text) < 0) break;
+            q = calcQuestion(diff);
+          }
         }
         c.history.push(q.text);
         if (c.history.length > 80) c.history.shift();
@@ -19809,8 +20092,9 @@
         if (!isFinite(val)) return;
         const good = matchesAnswer(c.q.answer, val);
         c.locked = true;
-        if (good) { c.score++; c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
-        else { c.errors++; c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
+        statsTrack('calc', good);
+        if (good) { c.score++; calcReviewResolve(c.q.text); c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
+        else { c.errors++; calcReviewAdd(c.q); c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
         renderCalc();
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, good ? 480 : 1100);
       }
@@ -19818,6 +20102,8 @@
         const c = rt.calc;
         if (!c.running || c.locked || !c.q) return;
         c.locked = true; c.errors++;
+        statsTrack('calc', false);
+        calcReviewAdd(c.q);
         c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 3) }) };
         renderCalc();
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, 1300);
@@ -20063,6 +20349,7 @@
         const pre = st.prefetched[key];
         const token = ++st.token;
         st.input = ''; st.feedback = ''; st.feedbackOk = false; st.showHint = false; st.showSolution = false; st.solved = false;
+        st.tried = false;
         st.error = ''; st.needKey = false;
         if (pre) {
           delete st.prefetched[key];
@@ -20104,7 +20391,9 @@
         if (!p || st.solved) return;
         const val = num(st.input);
         if (!isFinite(val)) { st.feedback = t('mathProblemNoAnswer'); st.feedbackOk = false; renderProblems(); return; }
-        if (matchesAnswer(p.answer, val)) {
+        const okAns = matchesAnswer(p.answer, val);
+        if (!st.tried) { st.tried = true; statsTrack('problems', okAns); }
+        if (okAns) {
           st.solved = true; st.feedbackOk = true; st.feedback = t('mathProblemCorrect');
           st.showSolution = true;
           MATH.problemsSolved++;
@@ -20190,6 +20479,7 @@
         if (!isFinite(val)) return;
         const ok = matchesAnswer(item.answer, val);
         d.ok = ok;
+        statsTrack('daily', ok);
         d.feedback = ok ? t('mathDailyCorrect') : t('mathDailyWrong', { a: answerLabel(item) });
         d.next = true;
         if (ok) d.correct++;
@@ -20296,6 +20586,7 @@
         countStopTimer();
         if (!c.credited) {
           c.credited = true;
+          statsTrack('count', true);
           MATH.countSolved = (MATH.countSolved || 0) + 1;
           if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
           if (!MATH.count.best || typeof MATH.count.best !== 'object') MATH.count.best = {};
@@ -20313,6 +20604,7 @@
         c.remainingMs = 0;
         c.ended = true; c.lost = true; c.won = false;
         countStopTimer();
+        if (!c.credited) { c.credited = true; statsTrack('count', false); }
         if (MATH.count) { MATH.count.streak = 0; save(); }
         renderCount();
         showToast(t('mathCountTimeUp'));
@@ -20443,6 +20735,7 @@
           c.remainingMs = Math.max(0, c.deadline - Date.now());
           c.ended = true; c.revealed = true; c.won = false;
           countStopTimer();
+          if (!c.credited) { c.credited = true; statsTrack('count', false); }
           if (MATH.count) { MATH.count.streak = 0; save(); }
           c.showSolution = true;
         } else {
@@ -20491,6 +20784,69 @@
         c.numbers = snap.numbers; c.history = snap.history;
         c.selected = null; c.op = null; c.message = '';
         renderCount();
+      }
+
+      /* ===================== STATISTIQUES ===================== */
+      function renderStats() {
+        const body = document.getElementById('math-stats-body');
+        if (!body) return;
+        const s = statsEnsure();
+        const now = new Date();
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const key = dayStamp(d);
+          const rec = s.days[key] || { n: 0, ok: 0 };
+          days.push({ day: d.getDate(), n: statsNum(rec.n), ok: statsNum(rec.ok), today: i === 0 });
+        }
+        const weekN = days.reduce((a, d) => a + d.n, 0);
+        const weekOk = days.reduce((a, d) => a + d.ok, 0);
+        const maxN = Math.max(1, ...days.map(d => d.n));
+        const bars = days.map(d => {
+          const h = d.n > 0 ? Math.max(8, Math.round(d.n / maxN * 100)) : 0;
+          return `<div class="flex-1 flex flex-col items-center justify-end gap-1 h-full">
+              <span class="text-[9px] font-bold ${d.n > 0 ? 'text-cyan-200' : 'text-slate-600'}">${d.n}</span>
+              <div class="w-full rounded-t-lg ${d.today ? 'bg-gradient-to-t from-fuchsia-500 to-cyan-400' : 'bg-gradient-to-t from-cyan-700/70 to-cyan-400/70'}" style="height:${h}%"></div>
+              <span class="text-[9px] ${d.today ? 'text-fuchsia-300 font-bold' : 'text-slate-500'}">${d.day}</span>
+            </div>`;
+        }).join('');
+        const pct = o => { const n = statsNum(o && o.n); return n ? Math.round(statsNum(o && o.ok) / n * 100) : 0; };
+        const defs = [
+          ['calc', 'mathCalcTitle'],
+          ['problems', 'mathProblemsTitle'],
+          ['count', 'mathCountTitle'],
+          ['daily', 'mathDailyTitle'],
+          ['quiz', 'mathStatsQuiz']
+        ];
+        const cardHtml = defs.map(pair => {
+          const k = pair[0], o = s[k];
+          const line = k === 'count'
+            ? t('mathStatsCountLine', { w: statsNum(o.ok), n: statsNum(o.n) })
+            : t('mathStatsLine', { ok: statsNum(o.ok), n: statsNum(o.n), p: pct(o) });
+          return `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex flex-col gap-1 card-glow">
+              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t(pair[1]))}</p>
+              <p class="text-[12.5px] font-extrabold text-white leading-snug">${esc(line)}</p>
+            </div>`;
+        }).join('');
+        const allN = defs.reduce((a, pair) => a + statsNum(s[pair[0]].n), 0);
+        const allOk = defs.reduce((a, pair) => a + statsNum(s[pair[0]].ok), 0);
+        const allPct = allN ? Math.round(allOk / allN * 100) : 0;
+        const weekPct = weekN ? Math.round(weekOk / weekN * 100) : 0;
+        body.innerHTML = `<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathStatsWeek'))}</p>
+              <span class="text-[10px] font-semibold text-slate-400">${esc(t('mathStatsToday'))} : ${days[6].n}</span>
+            </div>
+            <div class="flex items-end gap-1.5 h-28">${bars}</div>
+            <p class="text-center text-[11px] text-slate-300 font-semibold">${esc(t('mathStatsWeekLine', { n: weekN, p: weekPct }))}</p>
+          </div>
+          ${allN === 0 ? `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-5 text-center text-[12px] text-slate-400 leading-relaxed card-glow">${esc(t('mathStatsEmpty'))}</div>` : ''}
+          <div class="grid grid-cols-2 gap-2">${cardHtml}</div>
+          <div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex flex-col gap-1 card-glow">
+            <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathStatsAll'))}</p>
+            <p class="text-[13px] font-extrabold text-cyan-200">${esc(t('mathStatsAllLine', { n: allN, p: allPct }))}</p>
+          </div>
+          <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathStatsSub'))}</p>`;
       }
 
       /* ===================== OUTILS : CONVERTISSEUR ===================== */
@@ -20603,6 +20959,7 @@
         else if (viewName === 'math-daily') renderDaily();
         else if (viewName === 'math-count') { if (!rt.count.inited) countNew(); else { countResume(); renderCount(); } }
         else if (viewName === 'math-tools') renderTools();
+        else if (viewName === 'math-stats') renderStats();
       }
       function onView(viewName) {
         const isMath = typeof viewName === 'string' && viewName.indexOf('math-') === 0;
@@ -20678,7 +21035,7 @@
           if (rt.problems.showSolution) parts.push(t('mathProblemSolution'), (p.steps || []).join(' '));
           return clean(parts.join('. '));
         }
-        const map = { 'math-daily': 'math-daily-body', 'math-count': 'math-count-body', 'math-tools': 'math-tools-body' };
+        const map = { 'math-daily': 'math-daily-body', 'math-count': 'math-count-body', 'math-tools': 'math-tools-body', 'math-stats': 'math-stats-body' };
         if (map[name]) return visibleSpeechText(document.getElementById(map[name]));
         return '';
       }
@@ -20733,6 +21090,26 @@
             rt.feed.error = ''; rt.feed.needKey = false; rt.feed.currentId = '';
             feedEnsure(); return;
           }
+          const qOpt = e.target.closest('[data-feed-quiz-opt]');
+          if (qOpt) {
+            const parts = String(qOpt.getAttribute('data-feed-quiz-opt') || '').split(':');
+            feedQuizAnswer(Number(parts[0]), Number(parts[1]));
+            return;
+          }
+          const qAct = e.target.closest('[data-feed-quiz]');
+          if (qAct) {
+            const qa = qAct.getAttribute('data-feed-quiz');
+            const qz = rt.quiz;
+            if (qa === 'close') { feedQuizClose(); renderFeed(); }
+            else if (qa === 'restart') {
+              if (Array.isArray(qz.items)) qz.picked = qz.items.map(() => -1);
+              renderFeed();
+            } else if (qa === 'retry') {
+              qz.error = ''; qz.needKey = false; qz.cardId = ''; qz.loading = false;
+              feedQuizStart();
+            } else if (qa === 'settings') openApiSettings();
+            return;
+          }
           const act = e.target.closest('[data-feed-act]');
           if (!act) return;
           const a = act.getAttribute('data-feed-act');
@@ -20740,6 +21117,7 @@
           else if (a === 'next') feedMove(1);
           else if (a === 'fav') toggleFeedFav();
           else if (a === 'copy') copyFeedFormula();
+          else if (a === 'quiz') feedQuizStart();
           else if (a === 'retry') { rt.feed.error = ''; rt.feed.needKey = false; feedGenerate({ prefetch: false }); }
           else if (a === 'settings') openApiSettings();
         });
