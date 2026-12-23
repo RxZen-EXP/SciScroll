@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="639f481de484b90cc4b93a10c9f7c58b2c228ac9b45ccb8fdee16b35bd5634ed">
+  <meta name="app-build" content="f266c43e5ddf217a1f7b066e655d5756ba5885e31c9ca2a1c870255d3eda31e5">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1291,7 +1291,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 class="text-sm font-extrabold text-white" data-i18n="mathFeedTitle">Formules</h2>
-          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathFeedSub">Les maths, carte par carte.</p>
+          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathFeedSub">Fiches de maths générées par l’IA.</p>
         </div>
         <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="math-feed" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
       </div>
@@ -1332,7 +1332,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 class="text-sm font-extrabold text-white" data-i18n="mathProblemsTitle">Problèmes</h2>
-          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathProblemsSub">Des problèmes à étapes, corrigés en détail.</p>
+          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathProblemsSub">Des problèmes générés par l’IA, corrigés en détail.</p>
         </div>
         <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="math-problems" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
       </div>
@@ -1930,7 +1930,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.31.0';
+    const APP_VERSION = '2.32.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2542,6 +2542,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.32.0', d: '2026-12-23', k: 'clMathAI' },
       { v: '2.31.0', d: '2026-12-23', k: 'clMathGen' },
       { v: '2.30.0', d: '2026-12-22', k: 'clMath' },
       { v: '2.29.0', d: '2026-12-21', k: 'clPerf' },
@@ -2684,6 +2685,7 @@
         clPerf: 'Questions rééquilibrées : le niveau Intermédiaire (et Débutant) vise des questions claires réussies par la plupart des curieux, sans piège savant ni chiffre à mémoriser. IA plus rapide : réponse directe sans réflexion cachée, bascule immédiate vers un autre modèle Gemini en cas de surcharge, vérification plus courte. Nouveautés : 5 thèmes de couleur (Corail, Royal, Menthe, Aube, Lagon), 2 paquets (Corps humain, Climat & énergie), 4 calculs (vitesse, énergie cinétique, poids, loi d’Ohm), boutons Écouter la correction et Garder en carte dans le quiz, vibration sur la réponse.',
         quizVerifying: 'Vérification des sources…',
         clMathGen: 'Calcul mental : générateur entièrement aléatoire. Le type de calcul est tiré au hasard selon la difficulté (additions, soustractions, multiplications, divisions, calculs décimaux, fractions, pourcentages, puissances, racines, priorités, nombres négatifs, équations avec x, moyennes…), puis les nombres sont tirés au hasard. Les réponses à virgule et négatives sont acceptées, avec une touche virgule sur le pavé. Les questions récentes ne se répètent plus. Problèmes : plusieurs formes et contextes tirés au hasard par thème et par niveau, sans répétition immédiate.',
+        clMathAI: 'Fil de formules et problèmes désormais générés par l’IA (Gemini ou autre fournisseur configuré) : chaque nouvelle fiche et chaque nouveau problème est créé à la demande, mis en cache et varié pour éviter les répétitions. Convertisseur d’unités étendu des préfixes atto, femto, pico, nano et micro jusqu’à méga, giga, téra, péta et exa (longueur, masse, volume, aire, durée), avec affichage scientifique des très petites et très grandes valeurs. Compte est bon enrichi : mode rapide (4 nombres, 60 s) et classique (6 nombres, 150 s), chronomètre, points, série, record, indices progressifs et solution qui termine la manche. Calcul mental fiabilisé et diversifié.',
         clMath: 'Page Maths : un sélecteur en haut change de page (Sciences ou Maths), et chaque page garde ses propres onglets en bas. Côté maths : fil de formules (Pythagore, Thalès, Fibonacci, nombres premiers, factorielle, puissances…), recherche limitée aux maths, calcul mental local avec calculs et chrono réglables (Facile 45 s, Moyen 30 s, Difficile 20 s, Extrême 10 s) et trois modes (Classique, Sprint 60 s, Survie avec 3 erreurs et décompte 3-2-1), problèmes corrigés étape par étape, défi du jour, Compte est bon et convertisseur d’unités.',
         pageSciences: 'Sciences', pageMaths: 'Maths', pageSwitchTitle: 'Changer de page',
         pagePickerTitle: 'Choisir une page', pagePickerSub: 'Chaque page garde ses propres onglets en bas.',
@@ -2693,7 +2695,10 @@
         mathHeaderHint: 'Formules · Calcul · Problèmes',
         mathNavFeed: 'Formules', mathNavSearch: 'Recherche', mathNavCalc: 'Calcul mental', mathNavProblems: 'Problèmes', mathNavDaily: 'Défi', mathNavCount: 'Compte est bon', mathNavTools: 'Outils',
         mathAll: 'Tout', mathFavs: 'Favoris', mathFavNone: 'Aucune formule en favori. Touche l’étoile sur une carte pour la retrouver ici.',
-        mathFeedTitle: 'Formules', mathFeedSub: 'Les maths, carte par carte. Tout est local, rien à attendre.',
+        mathFeedTitle: 'Formules', mathFeedSub: 'Fiches de maths générées par l’IA, à la demande.',
+        mathAiBadge: 'IA', mathAiFeedTitle: 'Fiches générées par l’IA', mathFeedGenerating: 'L’IA rédige une nouvelle fiche…', mathFeedNextAi: 'Nouvelle fiche IA', mathFeedEmpty: 'Aucune fiche pour l’instant.',
+        mathAiNoKey: 'Ajoute une clé d’IA dans les réglages pour générer les fiches et les problèmes.', mathAiBadCard: 'L’IA n’a pas renvoyé de fiche valide. Réessaie.', mathAiBadProblem: 'L’IA n’a pas renvoyé de problème valide. Réessaie.',
+        mathAiRetry: 'Réessayer', mathAiSettings: 'Ouvrir les réglages', mathSearchAskAi: 'Demander une nouvelle fiche à l’IA', mathProblemGenerating: 'L’IA rédige un nouveau problème…',
         mathFeedCatArith: 'Arithmétique', mathFeedCatAlgebre: 'Algèbre', mathFeedCatGeometrie: 'Géométrie', mathFeedCatProba: 'Probabilités & stats', mathFeedCatAnalyse: 'Analyse',
         mathFormula: 'Formule', mathInShort: 'En clair', mathExample: 'Exemple', mathTip: 'À retenir',
         mathFavAdd: 'Ajouter aux favoris', mathFavRemove: 'Retirer des favoris', mathCopyFormula: 'Copier la formule',
@@ -2705,7 +2710,7 @@
         mathSearchEmpty: 'Aucun résultat en maths pour « {q} ».', mathSearchOnlyMath: 'La recherche reste limitée aux mathématiques.',
         mathSearchNoQuery: 'Tape un mot pour chercher dans les maths : Pythagore, nombres premiers, fraction, moyenne…',
         mathSearchFormula: 'Formule', mathSearchGlossary: 'Définition', mathSearchProblem: 'Problème',
-        mathSearchOpen: 'Voir la carte', mathSearchTrain: 'S’entraîner', mathSearchProblemText: 'Des problèmes générés à l’infini, avec indice et solution étape par étape.',
+        mathSearchOpen: 'Voir la carte', mathSearchTrain: 'S’entraîner', mathSearchProblemText: 'Des problèmes générés par l’IA, avec indice et solution étape par étape.',
         mathCalcTitle: 'Calcul mental', mathCalcSub: 'Généré dans l’appli : instantané, hors ligne, sans IA.',
         mathCalcDiffLabel: 'Calculs', mathCalcChronoLabel: 'Chrono', mathCalcModeLabel: 'Mode',
         mathDiffFacile: 'Facile', mathDiffMoyen: 'Moyen', mathDiffDifficile: 'Difficile', mathDiffExtreme: 'Extrême',
@@ -2721,7 +2726,7 @@
         mathNewBest: 'Nouveau record !', mathSurvivalOver: 'Perdu !',
         mathSurvivalRulesTitle: 'Mode Survie', mathSurvivalRulesBody: 'Réponds juste le plus longtemps possible. Chaque question a le temps du chrono choisi. Au bout de 3 erreurs, la partie s’arrête.',
         mathContinue: 'Continuer', mathGetReady: 'Prépare-toi…', mathGo: 'C’est parti !',
-        mathProblemsTitle: 'Problèmes', mathProblemsSub: 'Des problèmes à étapes, corrigés en détail.',
+        mathProblemsTitle: 'Problèmes', mathProblemsSub: 'Des problèmes générés par l’IA, corrigés en détail.',
         mathTheme: 'Thème', mathLevel: 'Niveau', mathLevelShort: 'Niv.', mathThemeAll: 'Tous',
         mathThemePythagore: 'Pythagore', mathThemeThales: 'Thalès', mathThemeProportion: 'Proportionnalité', mathThemePercent: 'Pourcentages', mathThemeSpeed: 'Vitesse', mathThemeAreas: 'Aires & volumes', mathThemeEquations: 'Équations', mathThemeProbability: 'Probabilités', mathThemeStats: 'Statistiques', mathThemeArithmetic: 'Arithmétique',
         mathProblemHintBtn: 'Indice', mathProblemSolutionBtn: 'Voir la solution', mathProblemHideSolution: 'Masquer la solution', mathProblemNew: 'Autre problème',
@@ -2738,10 +2743,13 @@
         mathDailyCorrect: '✓ Bonne réponse !', mathDailyWrong: '✕ La bonne réponse était {a}.',
         mathCountTitle: 'Le compte est bon', mathCountSub: 'Combine les 4 nombres avec +, −, ×, ÷ pour atteindre la cible.',
         mathCountTarget: 'Cible', mathCountPickA: 'Choisis un premier nombre.', mathCountPickOp: 'Choisis une opération.', mathCountPickB: 'Choisis un deuxième nombre.',
+        mathCountModeQuick: 'Rapide · 4 nombres · 60 s', mathCountModeClassic: 'Classique · 6 nombres · 150 s', mathCountTimeLeft: 'Temps restant', mathCountPoints: 'Points', mathCountPointsUnit: 'points',
         mathCountPositive: 'Le résultat doit être un entier positif.', mathCountNoZero: 'On ne divise pas par zéro.', mathCountNoExact: 'La division doit être exacte.',
         mathCountWin: 'Compte est bon !', mathCountWinSub: 'Tu as atteint {t} avec les nombres de départ.', mathCountLost: 'Raté : il ne reste plus qu’un nombre. Annule ou prends un nouveau tirage.',
         mathCountHint: 'Indice', mathCountSolution: 'Solution', mathCountNew: 'Nouveau tirage', mathCountUndo: 'Annuler',
         mathCountSolved: 'Comptes réussis : {n}', mathCountHistory: 'Tes calculs',
+        mathCountRecord: 'Record : {n}', mathCountStreakLine: 'Série : {n}', mathCountBestStreak: 'Meilleure série : {n}', mathCountTimeLeftShort: '{t} restant', mathCountHideSolution: 'Masquer la solution',
+        mathCountRevealedShort: 'Solution affichée', mathCountRevealed: 'Solution affichée : manche terminée, aucun point.', mathCountTimeUp: 'Temps écoulé !', mathCountTimeUpMsg: 'Temps écoulé : la manche est terminée.', mathCountNoCredit: 'Pas de point cette fois. Retente une manche !',
         mathToolsTitle: 'Outils maths', mathToolsSub: 'Tape une valeur : le résultat s’affiche tout de suite. Aucune donnée ne quitte l’appareil.',
         mathCatLongueur: 'Longueur', mathCatMasse: 'Masse', mathCatDuree: 'Durée', mathCatTemperature: 'Température', mathCatAngles: 'Angles', mathCatVolume: 'Volume', mathCatAire: 'Aire',
         mathToolsFrom: 'De', mathToolsTo: 'Vers', mathToolsValue: 'Valeur', mathToolsResult: 'Résultat', mathToolsSwap: 'Inverser les unités',
@@ -2826,6 +2834,7 @@
         clPerf: 'Rebalanced questions: the Intermediate (and Beginner) level now aims at clear questions most curious people get right, with no expert trap and no number to memorise. Faster AI: direct answer without hidden thinking, instant switch to another Gemini model on overload, shorter check. New: 5 colour themes (Coral, Royal, Mint, Dawn, Lagoon), 2 packs (Human body, Climate & energy), 4 calculators (speed, kinetic energy, weight, Ohm law), Listen to the correction and Save as card buttons in the quiz, vibration on the answer.',
         quizVerifying: 'Checking the sources…',
         clMathGen: 'Mental maths: a fully random generator. The calculation type is drawn at random for the current level (additions, subtractions, multiplications, divisions, decimal sums, fractions, percentages, powers, roots, order of operations, negative numbers, equations with x, averages…), then the numbers are drawn at random. Decimal and negative answers are accepted, with a comma key on the keypad. Recent questions no longer repeat. Problems: several forms and contexts drawn at random for each theme and level, without immediate repeats.',
+        clMathAI: 'Formula feed and problems are now generated by AI (Gemini or another configured provider): each new card and problem is created on demand, cached and varied to avoid repeats. Unit converter extended from atto, femto, pico, nano and micro up to mega, giga, tera, peta and exa (length, mass, volume, area, time), with scientific display for very small and very large values. Enriched Countdown numbers game: quick mode (4 numbers, 60 s) and classic mode (6 numbers, 150 s), timer, points, streak, record, progressive hints and a solution that ends the round. Mental arithmetic made more reliable and varied.',
         clMath: 'Maths page: a selector at the top switches page (Science or Maths), and each page keeps its own bottom tabs. In Maths: formula feed (Pythagoras, Thales, Fibonacci, primes, factorial, powers…), maths-only search, local mental arithmetic with adjustable calculations and timer (Easy 45 s, Medium 30 s, Hard 20 s, Extreme 10 s) and three modes (Classic, 60 s Sprint, Survival with 3 mistakes and a 3-2-1 countdown), problems with step-by-step solutions, daily challenge, Countdown numbers and unit converter.',
         pageSciences: 'Science', pageMaths: 'Maths', pageSwitchTitle: 'Switch page',
         pagePickerTitle: 'Choose a page', pagePickerSub: 'Each page keeps its own bottom tabs.',
@@ -2835,7 +2844,10 @@
         mathHeaderHint: 'Formulas · Arithmetic · Problems',
         mathNavFeed: 'Formulas', mathNavSearch: 'Search', mathNavCalc: 'Mental maths', mathNavProblems: 'Problems', mathNavDaily: 'Daily', mathNavCount: 'Numbers', mathNavTools: 'Tools',
         mathAll: 'All', mathFavs: 'Favourites', mathFavNone: 'No favourite formula yet. Tap the star on a card to find it here.',
-        mathFeedTitle: 'Formulas', mathFeedSub: 'Maths, card by card. Everything is local and instant.',
+        mathFeedTitle: 'Formulas', mathFeedSub: 'Maths cards generated by AI, on demand.',
+        mathAiBadge: 'AI', mathAiFeedTitle: 'Cards generated by AI', mathFeedGenerating: 'AI is writing a new card…', mathFeedNextAi: 'New AI card', mathFeedEmpty: 'No card yet.',
+        mathAiNoKey: 'Add an AI key in Settings to generate cards and problems.', mathAiBadCard: 'AI did not return a valid card. Try again.', mathAiBadProblem: 'AI did not return a valid problem. Try again.',
+        mathAiRetry: 'Try again', mathAiSettings: 'Open settings', mathSearchAskAi: 'Ask AI for a new card', mathProblemGenerating: 'AI is writing a new problem…',
         mathFeedCatArith: 'Arithmetic', mathFeedCatAlgebre: 'Algebra', mathFeedCatGeometrie: 'Geometry', mathFeedCatProba: 'Probability & stats', mathFeedCatAnalyse: 'Calculus',
         mathFormula: 'Formula', mathInShort: 'In plain words', mathExample: 'Example', mathTip: 'Remember',
         mathFavAdd: 'Add to favourites', mathFavRemove: 'Remove from favourites', mathCopyFormula: 'Copy formula',
@@ -2847,7 +2859,7 @@
         mathSearchEmpty: 'No maths result for “{q}”.', mathSearchOnlyMath: 'Search is limited to mathematics.',
         mathSearchNoQuery: 'Type a word to search maths: Pythagoras, primes, fraction, average…',
         mathSearchFormula: 'Formula', mathSearchGlossary: 'Definition', mathSearchProblem: 'Problem',
-        mathSearchOpen: 'Open card', mathSearchTrain: 'Practise', mathSearchProblemText: 'Endless generated problems, with a hint and a step-by-step solution.',
+        mathSearchOpen: 'Open card', mathSearchTrain: 'Practise', mathSearchProblemText: 'Problems generated by AI, with hints and step-by-step solutions.',
         mathCalcTitle: 'Mental maths', mathCalcSub: 'Generated in the app: instant, offline, no AI.',
         mathCalcDiffLabel: 'Calculations', mathCalcChronoLabel: 'Timer', mathCalcModeLabel: 'Mode',
         mathDiffFacile: 'Easy', mathDiffMoyen: 'Medium', mathDiffDifficile: 'Hard', mathDiffExtreme: 'Extreme',
@@ -2863,7 +2875,7 @@
         mathNewBest: 'New record!', mathSurvivalOver: 'Lost!',
         mathSurvivalRulesTitle: 'Survival mode', mathSurvivalRulesBody: 'Answer right for as long as you can. Each question gets the timer you chose. After 3 mistakes, the run ends.',
         mathContinue: 'Continue', mathGetReady: 'Get ready…', mathGo: 'Go!',
-        mathProblemsTitle: 'Problems', mathProblemsSub: 'Step-by-step problems, corrected in detail.',
+        mathProblemsTitle: 'Problems', mathProblemsSub: 'Problems generated by AI, with detailed solutions.',
         mathTheme: 'Topic', mathLevel: 'Level', mathLevelShort: 'Lv.', mathThemeAll: 'All',
         mathThemePythagore: 'Pythagoras', mathThemeThales: 'Thales', mathThemeProportion: 'Proportionality', mathThemePercent: 'Percentages', mathThemeSpeed: 'Speed', mathThemeAreas: 'Areas & volumes', mathThemeEquations: 'Equations', mathThemeProbability: 'Probability', mathThemeStats: 'Statistics', mathThemeArithmetic: 'Arithmetic',
         mathProblemHintBtn: 'Hint', mathProblemSolutionBtn: 'Show solution', mathProblemHideSolution: 'Hide solution', mathProblemNew: 'Another problem',
@@ -2880,10 +2892,13 @@
         mathDailyCorrect: '✓ Right answer!', mathDailyWrong: '✕ The right answer was {a}.',
         mathCountTitle: 'Countdown numbers', mathCountSub: 'Combine the 4 numbers with +, −, ×, ÷ to reach the target.',
         mathCountTarget: 'Target', mathCountPickA: 'Pick a first number.', mathCountPickOp: 'Pick an operation.', mathCountPickB: 'Pick a second number.',
+        mathCountModeQuick: 'Quick · 4 numbers · 60 s', mathCountModeClassic: 'Classic · 6 numbers · 150 s', mathCountTimeLeft: 'Time left', mathCountPoints: 'Points', mathCountPointsUnit: 'points',
         mathCountPositive: 'The result must be a positive whole number.', mathCountNoZero: 'You cannot divide by zero.', mathCountNoExact: 'The division must be exact.',
         mathCountWin: 'Target reached!', mathCountWinSub: 'You reached {t} with the starting numbers.', mathCountLost: 'Missed: only one number is left. Undo or draw a new puzzle.',
         mathCountHint: 'Hint', mathCountSolution: 'Solution', mathCountNew: 'New puzzle', mathCountUndo: 'Undo',
         mathCountSolved: 'Puzzles solved: {n}', mathCountHistory: 'Your steps',
+        mathCountRecord: 'Record: {n}', mathCountStreakLine: 'Streak: {n}', mathCountBestStreak: 'Best streak: {n}', mathCountTimeLeftShort: '{t} left', mathCountHideSolution: 'Hide solution',
+        mathCountRevealedShort: 'Solution shown', mathCountRevealed: 'Solution shown: round over, no points.', mathCountTimeUp: 'Time is up!', mathCountTimeUpMsg: 'Time is up: the round is over.', mathCountNoCredit: 'No points this time. Try another round!',
         mathToolsTitle: 'Maths tools', mathToolsSub: 'Type a value: the result appears at once. No data leaves the device.',
         mathCatLongueur: 'Length', mathCatMasse: 'Mass', mathCatDuree: 'Time', mathCatTemperature: 'Temperature', mathCatAngles: 'Angles', mathCatVolume: 'Volume', mathCatAire: 'Area',
         mathToolsFrom: 'From', mathToolsTo: 'To', mathToolsValue: 'Value', mathToolsResult: 'Result', mathToolsSwap: 'Swap units',
@@ -18225,11 +18240,12 @@
         { id: 'analyse', key: 'mathFeedCatAnalyse' }
       ];
       const MATH = {
-        favs: [], feedIdx: 0,
-        calc: { diff: 1, chrono: 1, mode: 'classique' },
+        favs: [], aiCards: [], feedCurrentId: '',
+        calc: { diff: 1, chrono: 1, mode: 'classique', seen: [] },
         best: {},
         daily: { last: '', streak: 0, best: 0, score: 0 },
-        problemsSolved: 0, countSolved: 0
+        problemsSolved: 0, countSolved: 0,
+        count: { lastMode: 'classic', best: {}, streak: 0, bestStreak: 0, totalWins: 0 }
       };
       let ready = false;
 
@@ -18249,7 +18265,25 @@
         return s.replace('.', ',');
       }
       function sup(n) {
-        return String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(Number(d)) || d).join('');
+        const map = { '-': '⁻', '+': '⁺', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+        return String(n).split('').map(d => map[d] || d).join('');
+      }
+      // Affichage intelligent : notation scientifique pour les très petits ou très grands nombres.
+      function fmtSmart(n, digits) {
+        if (!isFinite(n)) return '—';
+        if (n === 0) return '0';
+        const a = Math.abs(n);
+        if (a >= 1e8 || a < 1e-4) {
+          let e = Math.floor(Math.log10(a));
+          let mant = n / Math.pow(10, e);
+          const maxDec = digits == null ? 3 : digits;
+          let ms = fmt(mant, maxDec);
+          if (Math.abs(parseFloat(ms.replace(',', '.'))) >= 10) {
+            mant = mant / 10; e += 1; ms = fmt(mant, maxDec);
+          }
+          return `${ms} × 10${sup(e)}`;
+        }
+        return fmt(n, digits == null ? 6 : digits);
       }
       function norm(s) {
         return String(s == null ? '' : s).toLowerCase().normalize('NFD')
@@ -18272,11 +18306,27 @@
         const saved = extraRead(FORMULA_KEY, null);
         if (!saved || typeof saved !== 'object') return;
         if (Array.isArray(saved.favs)) MATH.favs = saved.favs.filter(x => typeof x === 'string');
-        if (Number.isFinite(saved.feedIdx)) MATH.feedIdx = saved.feedIdx;
+        if (Array.isArray(saved.aiCards)) {
+          MATH.aiCards = saved.aiCards.map(c => {
+            if (!c || typeof c !== 'object' || typeof c.id !== 'string' || typeof c.title !== 'string' || typeof c.formula !== 'string') return null;
+            return {
+              id: c.id, cat: feedCatId(c.cat, 'arithmetique'), tag: typeof c.tag === 'string' ? c.tag : '',
+              title: c.title, formula: c.formula,
+              plain: typeof c.plain === 'string' ? c.plain : '',
+              example: typeof c.example === 'string' ? c.example : '',
+              more: typeof c.more === 'string' ? c.more : '',
+              keys: typeof c.keys === 'string' ? c.keys : '',
+              sig: typeof c.sig === 'string' && c.sig ? c.sig : normKey(c.title + ' ' + c.formula),
+              createdAt: Number(c.createdAt) || 0
+            };
+          }).filter(Boolean).slice(-120);
+        }
+        if (typeof saved.feedCurrentId === 'string') MATH.feedCurrentId = saved.feedCurrentId;
         if (saved.calc && typeof saved.calc === 'object') {
           MATH.calc.mode = ['classique', 'sprint', 'survie'].indexOf(saved.calc.mode) >= 0 ? saved.calc.mode : 'classique';
           MATH.calc.diff = clampInt(saved.calc.diff, 0, 3, 1);
           MATH.calc.chrono = clampInt(saved.calc.chrono, 0, 3, 1);
+          MATH.calc.seen = Array.isArray(saved.calc.seen) ? saved.calc.seen.filter(x => typeof x === 'string').slice(-160) : [];
         }
         if (saved.best && typeof saved.best === 'object') {
           Object.keys(saved.best).forEach(k => {
@@ -18290,267 +18340,131 @@
           MATH.daily.best = Number(saved.daily.best) || 0;
           MATH.daily.score = Number(saved.daily.score) || 0;
         }
+        if (saved.count && typeof saved.count === 'object') {
+          MATH.count.lastMode = saved.count.lastMode === 'quick' ? 'quick' : 'classic';
+          MATH.count.streak = Number(saved.count.streak) || 0;
+          MATH.count.bestStreak = Number(saved.count.bestStreak) || 0;
+          MATH.count.totalWins = Number(saved.count.totalWins) || 0;
+          if (saved.count.best && typeof saved.count.best === 'object') {
+            ['quick', 'classic'].forEach(m => {
+              const n = Number(saved.count.best[m]);
+              if (isFinite(n) && n > 0) MATH.count.best[m] = Math.round(n);
+            });
+          }
+        }
         MATH.problemsSolved = Number(saved.problemsSolved) || 0;
         MATH.countSolved = Number(saved.countSolved) || 0;
       }
       function save() {
+        trimAiCards();
         extraWrite(FORMULA_KEY, {
-          favs: MATH.favs, feedIdx: MATH.feedIdx, calc: MATH.calc, best: MATH.best,
-          daily: MATH.daily, problemsSolved: MATH.problemsSolved, countSolved: MATH.countSolved
+          favs: MATH.favs, aiCards: MATH.aiCards, feedCurrentId: MATH.feedCurrentId,
+          calc: MATH.calc, best: MATH.best, daily: MATH.daily,
+          problemsSolved: MATH.problemsSolved, countSolved: MATH.countSolved, count: MATH.count
         });
       }
 
-      /* ---------- FORMULES (fil) ---------- */
-      function F(id, cat, title, formula, plain, example, more, keys) {
-        return { id, cat, title, formula, plain, example, more: more || '', keys: keys || '' };
+      /* ---------- FIL DES FORMULES : généré par l’IA ---------- */
+      const FEED_AI_SCHEMA = {
+        type: 'OBJECT',
+        properties: {
+          cat: { type: 'STRING' }, tag: { type: 'STRING' }, title: { type: 'STRING' },
+          formula: { type: 'STRING' }, plain: { type: 'STRING' }, example: { type: 'STRING' },
+          more: { type: 'STRING' }, keys: { type: 'STRING' }
+        },
+        required: ['cat', 'tag', 'title', 'formula', 'plain', 'example', 'more', 'keys'],
+        propertyOrdering: ['cat', 'tag', 'title', 'formula', 'plain', 'example', 'more', 'keys']
+      };
+      const FEED_CAT_BRIEFS = {
+        arithmetique: 'arithmétique : nombres, opérations, fractions, pourcentages, puissances, racines, PGCD, nombres premiers, divisibilité, suites numériques',
+        algebre: 'algèbre : équations, inégalités, développements, factorisations, identités remarquables, fonctions, systèmes, proportionnalité',
+        geometrie: 'géométrie : théorèmes, aires, périmètres, volumes, angles, triangles, cercles, Pythagore, Thalès, trigonométrie, repérage',
+        proba: 'probabilités et statistiques : probabilités, combinatoire, moyenne, médiane, étendue, fréquence, dénombrement',
+        analyse: 'analyse et fonctions : dérivées, limites, intégrales, logarithmes, exponentielles, suites, variations, tangentes'
+      };
+      // Enveloppe unique des appels IA de la page Maths (remplacée par un mock dans les tests).
+      async function mathAI(opts) { return callGeminiAPI(opts); }
+      function normKey(s) { return norm(s).slice(0, 120); }
+      function feedCatId(v, fallback) {
+        const s = String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        if (s.indexOf('arith') >= 0) return 'arithmetique';
+        if (s.indexOf('algeb') >= 0) return 'algebre';
+        if (s.indexOf('geom') >= 0) return 'geometrie';
+        if (s.indexOf('prob') >= 0 || s.indexOf('stat') >= 0) return 'proba';
+        if (s.indexOf('anal') >= 0) return 'analyse';
+        return fallback || 'arithmetique';
       }
-      const FORMULAS = [
-        /* Arithmétique */
-        F('priorites', 'arithmetique', 'Priorité des opérations',
-          'a + b × c = a + (b × c)',
-          'On calcule d’abord les parenthèses, puis les puissances et les racines, puis les multiplications et divisions, et enfin les additions et soustractions.',
-          '2 + 3 × 4 = 2 + 12 = 14 (et non 20).',
-          '(2 + 3) × 4 = 20 : les parenthèses changent tout.',
-          'priorite operations ordre calcul pemdas'),
-        F('premiers', 'arithmetique', 'Nombres premiers',
-          '2, 3, 5, 7, 11, 13, 17, 19, 23, 29…',
-          'Un nombre premier n’a que deux diviseurs : 1 et lui-même. Pour tester un nombre n, on essaie de le diviser par les nombres premiers jusqu’à √n. S’il n’est divisible par aucun, il est premier.',
-          '91 n’est pas premier : 91 = 7 × 13. 97 est premier : aucun premier jusqu’à √97 ≈ 9,8 ne le divise.',
-          'Liste jusqu’à 100 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97. Crible d’Ératosthène : on barre les multiples de 2, puis de 3, de 5… et on recommence jusqu’à 10.',
-          'premier nombres premiers liste crible eratosthene divisibility'),
-        F('factorielle', 'arithmetique', 'Factorielle',
-          'n! = 1 × 2 × 3 × … × n',
-          'La factorielle de n est le produit de tous les entiers de 1 à n. Par convention, 0! = 1.',
-          '5! = 1 × 2 × 3 × 4 × 5 = 120.',
-          'Elle sert à compter des rangements : 5 personnes ont 5! = 120 ordres possibles. 10! = 3 628 800.',
-          'factorielle produit arrangement'),
-        F('puissances', 'arithmetique', 'Puissances',
-          'aⁿ = a × a × … × a (n facteurs)',
-          'aⁿ se lit « a puissance n ». a⁰ = 1 pour a ≠ 0. Pour multiplier des puissances de même base, on additionne les exposants.',
-          '2⁵ = 2 × 2 × 2 × 2 × 2 = 32. 2³ × 2² = 2⁵ = 32.',
-          '(aⁿ)ᵐ = aⁿˣᵐ ; a⁻ⁿ = 1/aⁿ. Exemple : 10⁻³ = 0,001.',
-          'puissance exposant carre cube'),
-        F('racine', 'arithmetique', 'Racine carrée',
-          '√a = x  ⇔  x² = a et x ≥ 0',
-          'La racine carrée du nombre positif a est le nombre positif dont le carré vaut a. C’est l’opération inverse du carré.',
-          '√144 = 12 car 12² = 144. √0 = 0.',
-          '√2 ≈ 1,414 : c’est un nombre irrationnel, il a une infinité de décimales sans répétition.',
-          'racine carre radical'),
-        F('pgcd', 'arithmetique', 'PGCD et PPCM',
-          'PPCM(a, b) = a × b ÷ PGCD(a, b)',
-          'Le PGCD est le plus grand nombre qui divise à la fois a et b. Le PPCM est le plus petit multiple commun non nul. On calcule le PGCD avec l’algorithme d’Euclide : on remplace (a, b) par (b, reste de a ÷ b) jusqu’à un reste nul.',
-          'PGCD(12, 18) = 6 (diviseurs communs : 1, 2, 3, 6). PPCM(12, 18) = 12 × 18 ÷ 6 = 36.',
-          'PGCD(84, 126) : 126 = 1 × 84 + 42 ; 84 = 2 × 42 + 0, donc PGCD = 42.',
-          'pgcd ppcm diviseur multiple euclide'),
-        F('divisibilite', 'arithmetique', 'Règles de divisibilité',
-          '2 : dernier chiffre pair • 3 : somme des chiffres divisible par 3 • 5 : finit par 0 ou 5 • 9 : somme divisible par 9 • 10 : finit par 0',
-          'Ces règles permettent de tester une division sans calculer. Pour 4, on regarde les deux derniers chiffres. Pour 11, on alterne les chiffres : (somme des rangs impairs) − (somme des rangs pairs).',
-          '4 731 : 4 + 7 + 3 + 1 = 15, divisible par 3, donc 4 731 = 3 × 1 577.',
-          'Un nombre est divisible par 6 s’il est divisible par 2 et par 3.',
-          'divisibilite divisible regle test'),
-        F('fractions', 'arithmetique', 'Fractions',
-          'a/b + c/d = (ad + bc)/(bd)  •  a/b × c/d = ac/bd  •  a/b ÷ c/d = ad/bc',
-          'Pour additionner, on met au même dénominateur. Pour diviser par une fraction, on multiplie par son inverse. On simplifie ensuite en divisant le numérateur et le dénominateur par leur PGCD.',
-          '1/2 + 1/3 = 3/6 + 2/6 = 5/6. 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6.',
-          'Fraction irréductible : le numérateur et le dénominateur n’ont plus de diviseur commun autre que 1.',
-          'fraction numerateur denominateur simplifier'),
-        F('pourcentage', 'arithmetique', 'Pourcentages',
-          'p % de x = (p ÷ 100) × x',
-          'Un pourcentage est une fraction de dénominateur 100. Augmenter de p %, c’est multiplier par (1 + p/100). Diminuer de p %, c’est multiplier par (1 − p/100).',
-          '15 % de 240 = 0,15 × 240 = 36. Un prix de 80 € qui augmente de 25 % passe à 80 × 1,25 = 100 €.',
-          'Augmenter de 20 % puis baisser de 20 % ne rend pas le prix de départ : 100 → 120 → 96.',
-          'pourcentage remise baisse hausse proportion'),
-        F('division-euclidienne', 'arithmetique', 'Division euclidienne',
-          'a = b × q + r, avec 0 ≤ r < b',
-          'Diviser a par b, c’est trouver le quotient q et le reste r. Le reste est toujours plus petit que le diviseur.',
-          '17 = 5 × 3 + 2 : quotient 3, reste 2.',
-          'Si r = 0, alors b divise a.',
-          'division reste quotient euclidienne'),
-        F('fibonacci', 'arithmetique', 'Suite de Fibonacci',
-          'F₀ = 0, F₁ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂',
-          'Chaque terme est la somme des deux précédents. La suite apparaît dans les spirales des tournesols, les pommes de pin et les coquillages.',
-          '0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55… F₁₀ = 55.',
-          'Le rapport Fₙ₊₁/Fₙ tend vers le nombre d’or φ ≈ 1,618.',
-          'fibonacci suite nombre d or spirale'),
-        F('suites-arith', 'arithmetique', 'Suites arithmétiques',
-          'uₙ = u₀ + n × r',
-          'Une suite arithmétique avance toujours du même écart r. On passe d’un terme au suivant en ajoutant r.',
-          '3, 7, 11, 15… : raison r = 4. u₁₀ = 3 + 10 × 4 = 43.',
-          'Somme des n premiers termes : n × (u₀ + uₙ₋₁) ÷ 2.',
-          'suite arithmetique raison terme'),
-        F('suites-geo', 'arithmetique', 'Suites géométriques',
-          'uₙ = u₀ × qⁿ',
-          'Une suite géométrique multiplie toujours par le même nombre q. On passe d’un terme au suivant en multipliant par q.',
-          '2, 6, 18, 54… : raison q = 3. u₅ = 2 × 3⁵ = 486.',
-          'Somme des n premiers termes (q ≠ 1) : u₀ × (1 − qⁿ) ÷ (1 − q).',
-          'suite geometrique raison terme'),
-        F('signes', 'arithmetique', 'Règle des signes',
-          '(+) × (+) = (+)  •  (−) × (−) = (+)  •  (+) × (−) = (−)',
-          'Quand on multiplie ou divise deux nombres : même signe donne positif, signes contraires donnent négatif. Pour additionner, on regarde les signes et on soustrait les valeurs.',
-          '(−3) × (−4) = 12. (−3) + (−5) = −8. (−3) + (+5) = 2.',
-          'Soustraire un nombre, c’est ajouter son opposé : 7 − (−2) = 7 + 2 = 9.',
-          'signe negatif positif oppose'),
-        F('notation-scientifique', 'arithmetique', 'Notation scientifique',
-          'a × 10ⁿ, avec 1 ≤ a < 10 et n entier',
-          'Elle écrit les très grands ou très petits nombres avec un seul chiffre avant la virgule. On compte les rangs de décalage de la virgule.',
-          '3 000 000 = 3 × 10⁶. 0,0045 = 4,5 × 10⁻³.',
-          'Pour multiplier : on multiplie les a et on additionne les exposants.',
-          'notation scientifique puissance de 10 ordre de grandeur'),
-        /* Algèbre */
-        F('identites', 'algebre', 'Identités remarquables',
-          '(a + b)² = a² + 2ab + b²  •  (a − b)² = a² − 2ab + b²  •  (a + b)(a − b) = a² − b²',
-          'Ces trois formules évitent de développer à la main. Attention : (a + b)² n’est pas égal à a² + b².',
-          '(x + 3)² = x² + 6x + 9. (x − 5)(x + 5) = x² − 25.',
-          'Elles servent aussi à factoriser : x² − 9 = (x − 3)(x + 3).',
-          'identite remarquable carre difference produit'),
-        F('distributivite', 'algebre', 'Développer et factoriser',
-          'k(a + b) = ka + kb  •  (a + b)(c + d) = ac + ad + bc + bd',
-          'Développer, c’est supprimer les parenthèses en multipliant chaque terme. Factoriser, c’est trouver un facteur commun et l’écrire devant une parenthèse.',
-          '3(x + 4) = 3x + 12. (x + 2)(x + 5) = x² + 7x + 10. 5x + 10 = 5(x + 2).',
-          'Vérifie toujours en redéveloppant mentalement.',
-          'developper factoriser distributivite facteur commun'),
-        F('equation-1er', 'algebre', 'Équation du premier degré',
-          'ax + b = c  ⇒  x = (c − b) ÷ a  (a ≠ 0)',
-          'On isole x : on ajoute ou retire le même nombre des deux côtés, puis on divise par le coefficient de x. Toute l’équation reste équilibrée.',
-          '3x + 5 = 20 → 3x = 15 → x = 5.',
-          'Vérification : 3 × 5 + 5 = 20.',
-          'equation premier degre inconnue isoler'),
-        F('equation-2nd', 'algebre', 'Équation du second degré',
-          'ax² + bx + c = 0  •  Δ = b² − 4ac  •  x = (−b ± √Δ) ÷ 2a',
-          'Le discriminant Δ dit combien de solutions il y a : Δ > 0 → deux solutions, Δ = 0 → une solution double, Δ < 0 → aucune solution réelle.',
-          'x² − 5x + 6 = 0 : Δ = 25 − 24 = 1, solutions x = (5 − 1)/2 = 2 et x = (5 + 1)/2 = 3.',
-          'Si Δ > 0, le trinôme se factorise en a(x − x₁)(x − x₂).',
-          'equation second degre discriminant quadratique'),
-        F('inegalites', 'algebre', 'Inégalités',
-          'Si a < b : a + c < b + c. Si c > 0 : ac < bc. Si c < 0 : ac > bc',
-          'On peut ajouter ou retirer le même nombre des deux côtés. On peut multiplier ou diviser par un nombre positif. Par un nombre négatif, il faut changer le sens de l’inégalité.',
-          '−2x > 6 → x < 6 ÷ (−2) → x < −3.',
-          'Résoudre une inéquation, c’est donner l’ensemble des valeurs de x qui la vérifient.',
-          'inegalite inéquation ordre'),
-        F('systemes', 'algebre', 'Système de deux équations',
-          'x + y = S  •  x − y = D  ⇒  x = (S + D) ÷ 2, y = (S − D) ÷ 2',
-          'Pour deux équations à deux inconnues, on peut substituer (exprimer y en fonction de x) ou additionner les équations pour éliminer une inconnue.',
-          'x + y = 7 et x − y = 1 : en additionnant, 2x = 8, donc x = 4 et y = 3.',
-          'Méthode par substitution : écris y = 7 − x, puis remplace y dans l’autre équation.',
-          'systeme equations substitution elimination'),
-        F('fonction-affine', 'algebre', 'Fonction affine',
-          'f(x) = ax + b',
-          'a est le coefficient directeur (la pente) : il indique de combien f(x) change quand x augmente de 1. b est l’ordonnée à l’origine : la valeur de f(0).',
-          'f(x) = 2x + 3 : f(0) = 3, f(5) = 13. La droite monte de 2 quand x avance de 1.',
-          'La courbe d’une fonction affine est une droite. Si b = 0, la fonction est linéaire (proportionnalité).',
-          'fonction affine pente droite ordonnee'),
-        F('proportionnalite', 'algebre', 'Proportionnalité et règle de trois',
-          'Si a ↔ b, alors c ↔ (c × b) ÷ a',
-          'Deux grandeurs sont proportionnelles si l’on passe de l’une à l’autre en multipliant toujours par le même nombre. La règle de trois trouve la quatrième valeur.',
-          '3 kg de pommes coûtent 6 €. 5 kg coûtent (5 × 6) ÷ 3 = 10 €.',
-          'Astuce : ramène d’abord à l’unité (1 kg → 2 €).',
-          'proportionnalite regle de trois produit en croix'),
-        /* Géométrie */
-        F('pythagore', 'geometrie', 'Théorème de Pythagore',
-          'h² = a² + b²',
-          'Dans un triangle rectangle, le carré de l’hypoténuse (le côté opposé à l’angle droit) est égal à la somme des carrés des deux autres côtés. La réciproque permet de prouver qu’un triangle est rectangle.',
-          'Côtés 3 cm et 4 cm : h² = 9 + 16 = 25, donc h = 5 cm.',
-          'Pour trouver un côté de l’angle droit : a² = h² − b². Les triplets 3-4-5, 6-8-10 et 5-12-13 forment des triangles rectangles à côtés entiers.',
-          'pythagore hypotenuse triangle rectangle'),
-        F('thales', 'geometrie', 'Théorème de Thalès',
-          'AM/AB = AN/AC = MN/BC',
-          'Si une droite (MN) est parallèle à un côté (BC) d’un triangle et coupe les deux autres côtés en M et N, alors les rapports de longueurs sont égaux. C’est utile pour les triangles agrandis ou réduits.',
-          'AM = 2 cm, AB = 6 cm, MN = 3 cm → 2/6 = 3/BC → BC = 9 cm.',
-          'Configuration « papillon » : deux droites sécantes et deux droites parallèles donnent les mêmes rapports.',
-          'thales parallel triangle homothetie rapports'),
-        F('rectangle', 'geometrie', 'Périmètre et aire du rectangle',
-          'P = 2 × (L + l)  •  A = L × l',
-          'Le périmètre est la longueur du tour. L’aire est la surface intérieure, en unités carrées.',
-          'Rectangle 5 cm × 3 cm : P = 2 × (5 + 3) = 16 cm, A = 5 × 3 = 15 cm².',
-          'Pour un carré de côté c : P = 4c et A = c².',
-          'rectangle perimetre aire carre'),
-        F('aire-triangle', 'geometrie', 'Aire du triangle',
-          'A = (b × h) ÷ 2',
-          'On multiplie la base par la hauteur correspondante, puis on divise par 2. La hauteur est perpendiculaire à la base.',
-          'Base 8 cm, hauteur 5 cm : A = (8 × 5) ÷ 2 = 20 cm².',
-          'Un triangle rectangle est la moitié d’un rectangle : A = (côté 1 × côté 2) ÷ 2.',
-          'triangle aire base hauteur'),
-        F('cercle', 'geometrie', 'Cercle : périmètre et aire',
-          'P = 2 × π × r  •  A = π × r²',
-          'r est le rayon (du centre au bord). π (pi) vaut environ 3,14159. Le périmètre s’appelle aussi circonférence.',
-          'Rayon 5 cm : P = 2 × π × 5 ≈ 31,4 cm et A = π × 25 ≈ 78,5 cm².',
-          'Avec le diamètre d : P = π × d et r = d ÷ 2.',
-          'cercle circonference disque rayon diametre pi'),
-        F('volumes', 'geometrie', 'Volume du cube et du pavé',
-          'Cube : V = c³  •  Pavé : V = L × l × h',
-          'Le volume mesure l’espace occupé, en unités cubes. Pour un cube, les trois dimensions sont égales.',
-          'Cube de 4 cm : V = 4³ = 64 cm³. Pavé 5 × 3 × 2 cm : V = 30 cm³.',
-          '1 L = 1 dm³ = 1 000 cm³.',
-          'volume cube pave parallelepipede'),
-        F('cylindre', 'geometrie', 'Volume du cylindre et du cône',
-          'Cylindre : V = π × r² × h  •  Cône : V = (π × r² × h) ÷ 3',
-          'On calcule l’aire de la base (π r²) puis on multiplie par la hauteur. Pour un cône, on divise le résultat par 3.',
-          'Cylindre r = 3 cm, h = 10 cm : V = π × 9 × 10 ≈ 282,7 cm³.',
-          'Le volume du cône est le tiers de celui du cylindre de mêmes base et hauteur.',
-          'cylindre cone volume base hauteur'),
-        F('angles', 'geometrie', 'Angles d’un triangle',
-          'α + β + γ = 180°',
-          'La somme des trois angles d’un triangle vaut toujours 180°. Dans un triangle isocèle, les angles à la base sont égaux ; dans un triangle équilatéral, ils valent 60° chacun.',
-          'Deux angles valent 50° et 60° : le troisième vaut 180 − 50 − 60 = 70°.',
-          'Un angle plat mesure 180°, un tour complet 360°. La somme des angles d’un quadrilatère vaut 360°.',
-          'angle triangle somme isocele equilateral'),
-        F('trigo', 'geometrie', 'Trigonométrie : SOH CAH TOA',
-          'sin θ = opposé/hypoténuse  •  cos θ = adjacent/hypoténuse  •  tan θ = opposé/adjacent',
-          'Dans un triangle rectangle, ces trois rapports relient un angle aigu aux longueurs des côtés. SOH CAH TOA aide à retenir les formules.',
-          'sin 30° = 0,5 : le côté opposé à un angle de 30° fait la moitié de l’hypoténuse.',
-          'Valeurs à connaître : cos 0° = 1, sin 90° = 1, tan 45° = 1.',
-          'trigonometrie sinus cosinus tangente angle'),
-        /* Probabilités et statistiques */
-        F('probabilite', 'proba', 'Probabilité d’un événement',
-          'P(A) = cas favorables ÷ cas possibles',
-          'La probabilité est un nombre entre 0 et 1. Elle s’exprime aussi en fraction, en décimal ou en pourcentage. La somme des probabilités de tous les résultats vaut 1.',
-          'Un dé à 6 faces : P(nombre pair) = 3/6 = 0,5 = 50 %.',
-          'P(événement contraire) = 1 − P(A). P(impossible) = 0, P(certain) = 1.',
-          'probabilite hasard chance evenement'),
-        F('moyenne', 'proba', 'Moyenne',
-          'moyenne = somme des valeurs ÷ nombre de valeurs',
-          'On additionne toutes les valeurs, puis on divise par leur nombre. La moyenne est sensible aux valeurs très grandes ou très petites.',
-          'Notes 12, 15, 9 : moyenne = (12 + 15 + 9) ÷ 3 = 36 ÷ 3 = 12.',
-          'Moyenne pondérée : chaque valeur compte selon son coefficient.',
-          'moyenne statistique notes somme'),
-        F('mediane', 'proba', 'Médiane',
-          'médiane = valeur du milieu (après tri)',
-          'On range les valeurs dans l’ordre croissant. Si le nombre de valeurs est impair, la médiane est celle du milieu. S’il est pair, c’est la moyenne des deux valeurs centrales.',
-          '3, 5, 7, 9 → (5 + 7) ÷ 2 = 6. 2, 4, 4, 7, 9 → médiane 4.',
-          'La médiane partage la série en deux moitiés : autant de valeurs au-dessous qu’au-dessus.',
-          'mediane statistique milieu serie'),
-        F('etendue', 'proba', 'Étendue',
-          'étendue = valeur maximale − valeur minimale',
-          'L’étendue mesure l’écart entre la plus grande et la plus petite valeur d’une série. Elle indique si les valeurs sont dispersées.',
-          'Série 4, 9, 15 : étendue = 15 − 4 = 11.',
-          'Ne pas confondre étendue (écart max − min) et écart type (dispersion autour de la moyenne).',
-          'etendue statistique ecart max min'),
-        F('combinaisons', 'proba', 'Combinaisons',
-          'C(n, k) = n! ÷ (k! × (n − k)!)',
-          'Une combinaison compte les façons de choisir k objets parmi n, sans tenir compte de l’ordre. C’est le nombre de tirages possibles quand l’ordre n’importe pas.',
-          'C(5, 2) = 5! ÷ (2! × 3!) = 120 ÷ (2 × 6) = 10.',
-          'Avec l’ordre, on parle d’arrangements : n! ÷ (n − k)!.',
-          'combinaison arrangement denombrement tirage'),
-        /* Analyse */
-        F('derivee', 'analyse', 'Dérivée',
-          '(xⁿ)’ = n × xⁿ⁻¹  •  (ax + b)’ = a  •  (u + v)’ = u’ + v’',
-          'La dérivée mesure la vitesse de variation d’une fonction : c’est la pente de la tangente à la courbe. Elle sert à étudier les variations et à trouver les extrema.',
-          '(x³)’ = 3x². (5x² − 2x + 1)’ = 10x − 2.',
-          '(uv)’ = u’v + uv’ ; (u/v)’ = (u’v − uv’)/v². La dérivée est nulle au sommet d’une courbe.',
-          'derivee derivation tangente pente fonction'),
-        F('logarithme', 'analyse', 'Logarithme et exponentielle',
-          'ln(eˣ) = x  •  e^(ln x) = x  •  ln(ab) = ln a + ln b',
-          'L’exponentielle eˣ et le logarithme népérien ln sont deux fonctions réciproques : l’une défait l’autre. ln(x) n’existe que pour x > 0.',
-          'ln(e³) = 3. ln(2 × 5) = ln 2 + ln 5.',
-          'log₁₀(1 000) = 3. ln(1) = 0 et e⁰ = 1.',
-          'logarithme ln exponentielle reciproque'),
-        F('integrale', 'analyse', 'Intégrale',
-          '∫ₐᵇ f(x) dx = aire sous la courbe entre a et b',
-          'L’intégrale additionne des tranches infiniment fines sous une courbe. C’est l’opération inverse de la dérivée : une primitive F vérifie F’ = f.',
-          '∫₀¹ 2x dx = [x²]₀¹ = 1.',
-          'Pour une fonction positive, l’intégrale donne une aire. Si la courbe passe sous l’axe, l’aire est comptée négativement.',
-          'integrale primitive aire courbe')
-      ];
+      function normalizeAiCard(raw, fallbackCat) {
+        if (!raw || typeof raw !== 'object') return null;
+        const title = String(raw.title == null ? '' : raw.title).trim().slice(0, 140);
+        const formula = String(raw.formula == null ? '' : raw.formula).trim().slice(0, 240);
+        const plain = String(raw.plain == null ? '' : raw.plain).trim().slice(0, 900);
+        const example = String(raw.example == null ? '' : raw.example).trim().slice(0, 520);
+        if (title.length < 3 || !formula || plain.length < 10 || example.length < 4) return null;
+        const cat = feedCatId(raw.cat, fallbackCat);
+        const tagRaw = String(raw.tag == null ? '' : raw.tag).trim().replace(/^#+/, '').replace(/\s+/g, '').slice(0, 32);
+        const more = String(raw.more == null ? '' : raw.more).trim().slice(0, 520);
+        const keys = String(raw.keys == null ? '' : raw.keys).trim().slice(0, 220);
+        const sig = normKey(title + ' ' + formula);
+        return {
+          id: 'ai-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+          cat, tag: tagRaw ? '#' + tagRaw : '', title, formula, plain, example, more, keys, sig,
+          createdAt: Date.now()
+        };
+      }
+      function trimAiCards() {
+        const cards = Array.isArray(MATH.aiCards) ? MATH.aiCards : [];
+        if (cards.length <= 100) return;
+        const keep = {};
+        cards.slice(-80).forEach(c => { if (c && c.id) keep[c.id] = 1; });
+        (MATH.favs || []).forEach(id => {
+          if (!keep[id] && cards.some(c => c && c.id === id)) keep[id] = 1;
+        });
+        MATH.aiCards = cards.filter(c => c && keep[c.id]);
+      }
+      function mathAiErrorText(err, kind) {
+        const msg = err && err.message ? String(err.message) : '';
+        if (msg === 'NO_API_KEY') return t('mathAiNoKey');
+        if (msg === 'BAD_AI_CARD') return t('mathAiBadCard');
+        if (msg === 'BAD_AI_PROBLEM') return t('mathAiBadProblem');
+        try { return formatGeminiError(err); } catch (e) { return t(kind === 'problem' ? 'mathAiBadProblem' : 'mathAiBadCard'); }
+      }
+      async function generateAiFeedCard(catId, topic) {
+        const isAll = !catId || catId === 'all';
+        const cat = isAll ? pick(['arithmetique', 'algebre', 'geometrie', 'proba', 'analyse']) : catId;
+        const cards = Array.isArray(MATH.aiCards) ? MATH.aiCards : [];
+        const seen = {};
+        cards.forEach(c => { if (c && c.sig) seen[c.sig] = 1; });
+        const recent = cards.slice(-25).map(c => c && c.title).filter(Boolean);
+        const exclusion = recent.length ? `\nNe reprends surtout pas ces fiches déjà proposées : ${recent.join(' ; ')}.` : '';
+        const topicLine = topic ? `\nSujet précis demandé par l’utilisateur : « ${topic} ». La fiche doit porter sur ce sujet (reste dans les mathématiques).` : '';
+        const system = 'Tu es un professeur de mathématiques qui rédige des fiches courtes, claires et rigoureuses pour une application de révision. ' + langLine() +
+          ' Tu réponds uniquement avec un objet JSON valide, sans texte autour, sans Markdown et sans LaTeX.';
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const prompt = `Rédige une nouvelle fiche de maths originale pour le fil de formules.\n` +
+            `Catégorie imposée : "${cat}" (${FEED_CAT_BRIEFS[cat]}).\n` +
+            `Choisis un thème précis, utile et varié ; évite les fiches trop générales ou déjà vues.` + topicLine + exclusion + `\n` +
+            `Règles de contenu :\n` +
+            `- "cat" : exactement "${cat}".\n` +
+            `- "tag" : un hashtag court sans espace (ex. "#Fractions").\n` +
+            `- "title" : titre court et précis (max 8 mots).\n` +
+            `- "formula" : la formule en texte lisible avec caractères Unicode (× ÷ − ² ³ √ π ≈ ≤ ≥, fractions avec /). Jamais de LaTeX, ni $, ni Markdown.\n` +
+            `- "plain" : 2 à 4 phrases simples qui expliquent ce que dit la formule et quand l’utiliser.\n` +
+            `- "example" : un exemple numérique concret avec le calcul complet et exact.\n` +
+            `- "more" : une astuce, un piège classique ou un cas particulier en 1 ou 2 phrases.\n` +
+            `- "keys" : 3 à 6 mots-clés séparés par des espaces (pour la recherche).\n` +
+            `Vérifie deux fois chaque formule et chaque calcul : tout doit être mathématiquement exact. Varie le thème par rapport aux fiches précédentes.`;
+          const parsed = await mathAI({
+            prompt, systemInstruction: system, responseSchema: FEED_AI_SCHEMA,
+            temperature: 0.98 + attempt * 0.05, timeoutMs: 30000
+          });
+          const card = normalizeAiCard(parsed, cat);
+          if (!card) continue;
+          if (seen[card.sig] || cards.some(c => c && c.sig === card.sig)) continue;
+          return card;
+        }
+        throw new Error('BAD_AI_CARD');
+      }
 
       /* ---------- GLOSSAIRE MATHS (pour la recherche) ---------- */
       const GLOSSARY = [
@@ -18576,535 +18490,36 @@
         { term: 'Abscisse et ordonnée', def: 'Dans un repère, l’abscisse est la position horizontale (axe des x) et l’ordonnée la position verticale (axe des y).', keys: 'abscisse ordonnee repere axe' }
       ];
 
-      /* ---------- PROBLÈMES (générés localement, avec étapes) ---------- */
-      const FIRST_NAMES = ['Léa', 'Tom', 'Inès', 'Noah', 'Chloé', 'Lucas', 'Emma', 'Hugo', 'Sarah', 'Adam', 'Lina', 'Jules', 'Zoé', 'Nathan', 'Camille', 'Yanis'];
-      const randName = () => pick(FIRST_NAMES);
-      function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-      function pythTriples(maxC) {
-        const seen = {}, out = [];
-        for (let m = 2; m <= 9; m++) {
-          for (let n = 1; n < m; n++) {
-            const a = m * m - n * n, b = 2 * m * n, c = m * m + n * n;
-            for (let k = 1; k * c <= maxC; k++) {
-              const x = Math.min(a * k, b * k), y = Math.max(a * k, b * k), z = c * k;
-              const key = x + ',' + y + ',' + z;
-              if (!seen[key]) { seen[key] = 1; out.push([x, y, z]); }
-            }
-          }
-        }
-        return out.length ? out : [[3, 4, 5]];
-      }
-      function makePythagore(level) {
-        const findHyp = level <= 2;
-        const maxC = findHyp ? (level === 1 ? 15 : 30) : (level === 3 ? 30 : 65);
-        const tri = pick(pythTriples(maxC));
-        const a = tri[0], b = tri[1], c = tri[2];
-        const ctx = ri(0, 3);
-        if (findHyp) {
-          if (ctx === 0) return {
-            statement: `Un triangle est rectangle. Les deux côtés de l’angle droit mesurent ${a} cm et ${b} cm. Quelle est la longueur de l’hypoténuse ?`,
-            answer: c, unit: 'cm', hint: 'Théorème de Pythagore : h² = a² + b².',
-            steps: ['Le triangle est rectangle, donc h² = a² + b².', `h² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `h = √${c * c} = ${c} cm.`]
-          };
-          if (ctx === 1) return {
-            statement: `Un terrain rectangulaire mesure ${a} m de long et ${b} m de large. Quelle est la longueur de sa diagonale ?`,
-            answer: c, unit: 'm', hint: 'La diagonale d’un rectangle est l’hypoténuse d’un triangle rectangle.',
-            steps: ['La diagonale forme un triangle rectangle avec la longueur et la largeur.', `d² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `d = √${c * c} = ${c} m.`]
-          };
-          if (ctx === 2) return {
-            statement: `Une échelle est posée contre un mur. Son pied est à ${a} m du mur et le haut de l’échelle est à ${b} m du sol. Quelle est la longueur de l’échelle ?`,
-            answer: c, unit: 'm', hint: 'L’échelle est l’hypoténuse d’un triangle rectangle.',
-            steps: ['Le mur, le sol et l’échelle forment un triangle rectangle.', `L² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `L = √${c * c} = ${c} m.`]
-          };
-          return {
-            statement: `Un avion vole ${a} km vers le nord, puis ${b} km vers l’est. À quelle distance en ligne droite est-il de son point de départ ?`,
-            answer: c, unit: 'km', hint: 'Les deux trajets forment un triangle rectangle.',
-            steps: ['Les trajets vers le nord et vers l’est forment un angle droit.', `d² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `d = √${c * c} = ${c} km.`]
-          };
-        }
-        const g = ctx === 3 ? a : pick([a, b]);
-        const other = g === a ? b : a;
-        const labels = [
-          { where: `L’hypoténuse d’un triangle rectangle mesure ${c} cm. Un des côtés de l’angle droit mesure ${g} cm. Combien mesure l’autre côté ?`, unit: 'cm', primer: 'Le triangle est rectangle, donc h² = a² + b².' },
-          { where: `La diagonale d’un terrain rectangulaire mesure ${c} m. Le terrain mesure ${g} m de long. Quelle est sa largeur ?`, unit: 'm', primer: 'La diagonale forme un triangle rectangle avec la longueur et la largeur.' },
-          { where: `Une échelle de ${c} m est appuyée contre un mur. Son pied est à ${g} m du mur. Quelle hauteur atteint le haut de l’échelle ?`, unit: 'm', primer: 'Le mur, le sol et l’échelle forment un triangle rectangle.' },
-          { where: `Un avion est à ${c} km de son point de départ. Il a volé ${g} km vers le nord. Combien de km a-t-il volés vers l’est ?`, unit: 'km', primer: 'Les trajets vers le nord et vers l’est forment un angle droit.' }
-        ];
-        const L = labels[ctx];
-        return {
-          statement: L.where, answer: other, unit: L.unit,
-          hint: 'Théorème de Pythagore : h² = a² + b², donc côté² = h² − côté connu².',
-          steps: [L.primer, `côté² = h² − côté² = ${c}² − ${g}² = ${c * c} − ${g * g} = ${other * other}.`, `côté = √${other * other} = ${other} ${L.unit}.`]
-        };
-      }
-      function makeThales(level) {
-        const k = level <= 2 ? ri(2, 5) : ri(2, 7);
-        const am = ri(2, level <= 2 ? 9 : 14);
-        const ab = am * k;
-        const mn = ri(2, level <= 2 ? 10 : 16);
-        const bc = mn * k;
-        const mode = level <= 2 ? pick(['bc', 'mn']) : pick(['bc', 'mn', 'am']);
-        const intro = pick([
-          `Dans un triangle ABC, M est sur [AB] et N est sur [AC]. La droite (MN) est parallèle à (BC).`,
-          `Dans un triangle ABC, les points M et N appartiennent à [AB] et [AC]. Les droites (MN) et (BC) sont parallèles.`
-        ]);
-        if (mode === 'bc') return {
-          statement: `${intro} On donne AM = ${am} cm, AB = ${ab} cm et MN = ${mn} cm. Quelle est la longueur BC ?`,
-          answer: bc, unit: 'cm', hint: 'Thalès : AM/AB = AN/AC = MN/BC.',
-          steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `BC = MN × AB ÷ AM = ${mn} × ${ab} ÷ ${am} = ${bc} cm.`]
-        };
-        if (mode === 'mn') return {
-          statement: `${intro} On donne AM = ${am} cm, AB = ${ab} cm et BC = ${bc} cm. Quelle est la longueur MN ?`,
-          answer: mn, unit: 'cm', hint: 'Thalès : AM/AB = AN/AC = MN/BC.',
-          steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `MN = BC × AM ÷ AB = ${bc} × ${am} ÷ ${ab} = ${mn} cm.`]
-        };
-        return {
-          statement: `${intro} On donne AB = ${ab} cm, MN = ${mn} cm et BC = ${bc} cm. Quelle est la longueur AM ?`,
-          answer: am, unit: 'cm', hint: 'Thalès : AM/AB = MN/BC.',
-          steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `AM = AB × MN ÷ BC = ${ab} × ${mn} ÷ ${bc} = ${am} cm.`]
-        };
-      }
-      function makeProportion(level) {
-        const lo = level <= 2 ? 2 : 4, hi = level <= 2 ? 6 : 14;
-        const u = ri(lo, hi);
-        let a = ri(2, level <= 2 ? 5 : 9);
-        let b = ri(2, level <= 2 ? 7 : 12);
-        if (b === a) b += 1;
-        const ctx = ri(0, 5);
-        if (ctx === 0) {
-          const item = pick(['pommes', 'poires', 'cerises', 'fraises', 'tomates', 'abricots', 'prunes']);
-          return {
-            statement: `${a} kg de ${item} coûtent ${a * u} €. Combien coûtent ${b} kg ?`,
-            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un kg.',
-            steps: [`Prix d’un kg : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} kg : ${b} × ${u} = ${b * u} €.`]
-          };
-        }
-        if (ctx === 1) {
-          return {
-            statement: `${a} L d’essence coûtent ${a * u} €. Combien coûtent ${b} L ?`,
-            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un litre.',
-            steps: [`Prix d’un litre : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} L : ${b} × ${u} = ${b * u} €.`]
-          };
-        }
-        if (ctx === 2) {
-          const ing = pick(['farine', 'sucre', 'riz', 'semoule', 'lentilles', 'chocolat']);
-          const per = ri(level <= 2 ? 30 : 40, level <= 2 ? 120 : 180);
-          return {
-            statement: `Une recette pour ${a} personnes demande ${a * per} g de ${ing}. Combien faut-il de ${ing} pour ${b} personnes ?`,
-            answer: b * per, unit: 'g', hint: 'Règle de trois : commence par la quantité pour une personne.',
-            steps: [`Quantité pour une personne : ${a * per} ÷ ${a} = ${per} g.`, `Pour ${b} personnes : ${b} × ${per} = ${b * per} g.`]
-          };
-        }
-        if (ctx === 3) {
-          const obj = pick(['pots de peinture', 'cahiers', 'stylos', 'livres', 'bouteilles']);
-          return {
-            statement: `${a} ${obj} coûtent ${a * u} €. Combien coûtent ${b} ${obj} ?`,
-            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un objet.',
-            steps: [`Prix d’un objet : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} : ${b} × ${u} = ${b * u} €.`]
-          };
-        }
-        if (ctx === 4) {
-          const mov = pick(['Un coureur', 'Un cycliste', 'Un automobiliste']);
-          return {
-            statement: `${mov} parcourt ${a * u} km en ${a} min. Combien de km parcourt-il en ${b} min à la même vitesse ?`,
-            answer: b * u, unit: 'km', hint: 'Règle de trois : trouve la distance parcourue en 1 minute.',
-            steps: [`Distance en 1 min : ${a * u} ÷ ${a} = ${u} km.`, `En ${b} min : ${b} × ${u} = ${b * u} km.`]
-          };
-        }
-        const obj = pick(['bouteilles', 'paquets', 'œufs', 'bonbons']);
-        return {
-          statement: `${a} cartons contiennent ${a * u} ${obj}. Combien en contiennent ${b} cartons ?`,
-          answer: b * u, unit: '', hint: 'Règle de trois : trouve le contenu d’un carton.',
-          steps: [`Contenu d’un carton : ${a * u} ÷ ${a} = ${u}.`, `Pour ${b} cartons : ${b} × ${u} = ${b * u} ${obj}.`]
-        };
-      }
-      function makePercent(level) {
-        const items = ['un vélo', 'un casque', 'un livre', 'un téléphone', 'un sac', 'une montre', 'un jeu', 'un appareil photo', 'une trottinette'];
-        const item = pick(items);
-        const Item = capFirst(item);
-        if (level === 1) {
-          const p = pick([10, 20, 25, 50]);
-          const P = ri(2, 15) * 20;
-          const up = Math.random() < 0.5;
-          const part = P * p / 100;
-          const ans = r2d(P * (100 + (up ? p : -p)) / 100);
-          return {
-            statement: `${Item} coûte ${P} €. Son prix ${up ? 'augmente' : 'baisse'} de ${p} %. Quel est son nouveau prix ?`,
-            answer: ans, unit: '€', hint: 'p % de P = (p ÷ 100) × P.',
-            steps: [`${up ? 'Hausse' : 'Baisse'} : ${p} % de ${P} = ${fmt(p / 100, 2)} × ${P} = ${fmt(part, 2)} €.`, `Nouveau prix : ${P} ${up ? '+' : '−'} ${fmt(part, 2)} = ${fmt(ans, 2)} €.`]
-          };
-        }
-        if (level === 2) {
-          const n = ri(2, 20) * 20;
-          const p = pick([10, 15, 20, 25, 30, 40, 50, 60, 75]);
-          const ans = n * p / 100;
-          const k = ri(0, 2);
-          const name = randName();
-          if (k === 0) return {
-            statement: `Dans un collège de ${n} élèves, ${p} % sont des filles. Combien y a-t-il de filles ?`,
-            answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
-            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il y a ${ans} filles.`]
-          };
-          if (k === 1) return {
-            statement: `Sur un parking de ${n} voitures, ${p} % sont électriques. Combien de voitures sont électriques ?`,
-            answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
-            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il y a ${ans} voitures électriques.`]
-          };
-          return {
-            statement: `${name} a ${n} € sur son compte. Il dépense ${p} % de cette somme. Combien dépense-t-il ?`,
-            answer: ans, unit: '€', hint: 'p % de N = (p ÷ 100) × N.',
-            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans} €.`]
-          };
-        }
-        if (level === 3) {
-          if (Math.random() < 0.5) {
-            const p = pick([10, 20, 25, 50]);
-            const P = ri(2, 20) * 100;
-            const up = Math.random() < 0.5;
-            const A = P * (100 + (up ? p : -p)) / 100;
-            return {
-              statement: `Après une ${up ? 'hausse' : 'baisse'} de ${p} %, ${item} coûte ${A} €. Quel était son prix avant la ${up ? 'hausse' : 'baisse'} ?`,
-              answer: P, unit: '€', hint: `Le prix final vaut ${up ? 100 + p : 100 - p} % du prix de départ.`,
-              steps: [`Le prix final représente ${100 + (up ? p : -p)} % du prix de départ.`, `Prix de départ : ${A} × 100 ÷ ${100 + (up ? p : -p)} = ${P} €.`]
-            };
-          }
-          const n = ri(4, 40) * 20;
-          const p = pick([10, 20, 25, 30, 40, 50, 60, 75]);
-          const ans = n * p / 100;
-          const name = randName();
-          return {
-            statement: `${name} possède ${n} timbres. Il en donne ${p} % à un ami. Combien de timbres donne-t-il ?`,
-            answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
-            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il donne ${ans} timbres.`]
-          };
-        }
-        const p = pick([10, 20, 25, 30, 40, 50]);
-        const P = ri(3, 25) * 100;
-        const A = P * (100 - p) / 100;
-        if (Math.random() < 0.5) {
-          return {
-            statement: `Après une baisse de ${p} %, ${item} coûte ${A} €. Quel était son prix avant la baisse ?`,
-            answer: P, unit: '€', hint: 'Le prix final vaut (1 − p/100) × prix de départ.',
-            steps: [`Le prix final représente ${100 - p} % du prix de départ.`, `Prix de départ : ${A} × 100 ÷ ${100 - p} = ${P} €.`]
-          };
-        }
-        return {
-          statement: `${Item} coûtait ${P} €. Il coûte maintenant ${A} €. Quelle est la remise en pourcentage ?`,
-          answer: p, unit: '%', hint: 'Remise en % = (remise ÷ prix de départ) × 100.',
-          steps: [`Remise : ${P} − ${A} = ${P - A} €.`, `Pourcentage : (${P - A} ÷ ${P}) × 100 = ${p} %.`]
-        };
-      }
-      function makeSpeed(level) {
-        const ctx = pick([
-          { name: 'cycliste', vmin: 12, vmax: 35 },
-          { name: 'automobiliste', vmin: 50, vmax: 130 },
-          { name: 'train', vmin: 80, vmax: 300 },
-          { name: 'bus', vmin: 40, vmax: 90 },
-          { name: 'camion', vmin: 50, vmax: 90 },
-          { name: 'marcheur', vmin: 4, vmax: 7 },
-          { name: 'motard', vmin: 60, vmax: 120 }
-        ]);
-        const v = ri(ctx.vmin, ctx.vmax);
-        const t = level >= 3 && Math.random() < 0.3 ? ri(2, 9) / 2 : ri(2, level <= 2 ? 4 : 6);
-        const d = r2d(v * t);
-        const modes = level <= 2 ? ['speed', 'dist'] : level === 3 ? ['speed', 'dist', 'time'] : ['speed', 'dist', 'time', 'convert'];
-        const mode = pick(modes);
-        if (mode === 'speed') return {
-          statement: `Un ${ctx.name} parcourt ${fmt(d, 2)} km en ${fmt(t, 1)} h. Quelle est sa vitesse moyenne en km/h ?`,
-          answer: v, unit: 'km/h', hint: 'Vitesse = distance ÷ temps.',
-          steps: [`v = d ÷ t = ${fmt(d, 2)} ÷ ${fmt(t, 1)} = ${v} km/h.`]
-        };
-        if (mode === 'dist') return {
-          statement: `Un ${ctx.name} roule à la vitesse moyenne de ${v} km/h pendant ${fmt(t, 1)} h. Quelle distance parcourt-il ?`,
-          answer: d, unit: 'km', hint: 'Distance = vitesse × temps.',
-          steps: [`d = v × t = ${v} × ${fmt(t, 1)} = ${fmt(d, 2)} km.`]
-        };
-        if (mode === 'time') return {
-          statement: `Un ${ctx.name} parcourt ${fmt(d, 2)} km à la vitesse moyenne de ${v} km/h. Combien de temps met-il ? (en heures)`,
-          answer: t, unit: 'h', hint: 'Temps = distance ÷ vitesse.',
-          steps: [`t = d ÷ v = ${fmt(d, 2)} ÷ ${v} = ${fmt(t, 2)} h.`]
-        };
-        const ms = ri(4, level === 4 ? 35 : 20);
-        const vm = r2d(ms * 3.6);
-        return {
-          statement: `Un ${ctx.name} se déplace à ${ms} m/s. Quelle est sa vitesse en km/h ?`,
-          answer: vm, unit: 'km/h', hint: '1 m/s = 3,6 km/h.',
-          steps: ['1 heure = 3 600 s, donc 1 m/s = 3,6 km/h.', `${ms} × 3,6 = ${fmt(vm, 2)} km/h.`]
-        };
-      }
-      function makeAreas(level) {
-        if (level === 1) {
-          const k = ri(0, 3);
-          const L = ri(4, 15), l = ri(2, 9);
-          if (k === 0) return { statement: `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quelle est son aire en cm² ?`, answer: L * l, unit: 'cm²', hint: 'Aire du rectangle = longueur × largeur.', steps: [`A = L × l = ${L} × ${l} = ${L * l} cm².`] };
-          if (k === 1) return { statement: `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quel est son périmètre en cm ?`, answer: 2 * (L + l), unit: 'cm', hint: 'Périmètre du rectangle = 2 × (longueur + largeur).', steps: [`P = 2 × (${L} + ${l}) = 2 × ${L + l} = ${2 * (L + l)} cm.`] };
-          const c = ri(3, 15);
-          if (k === 2) return { statement: `Un carré a un côté de ${c} cm. Quelle est son aire en cm² ?`, answer: c * c, unit: 'cm²', hint: 'Aire du carré = côté × côté.', steps: [`A = c × c = ${c} × ${c} = ${c * c} cm².`] };
-          return { statement: `Un carré a un côté de ${c} cm. Quel est son périmètre en cm ?`, answer: 4 * c, unit: 'cm', hint: 'Périmètre du carré = 4 × côté.', steps: [`P = 4 × c = 4 × ${c} = ${4 * c} cm.`] };
-        }
-        if (level === 2) {
-          const k = ri(0, 2);
-          if (k === 0) {
-            const L = ri(5, 20), l = ri(3, 12);
-            return { statement: `Un jardin rectangulaire mesure ${L} m de long et ${l} m de large. Quelle est la longueur de sa clôture (périmètre) en m ?`, answer: 2 * (L + l), unit: 'm', hint: 'Périmètre du rectangle = 2 × (longueur + largeur).', steps: [`P = 2 × (${L} + ${l}) = 2 × ${L + l} = ${2 * (L + l)} m.`] };
-          }
-          if (k === 1) {
-            const b = ri(2, 12) * 2, h = ri(3, 15);
-            return { statement: `Un triangle a une base de ${b} cm et une hauteur de ${h} cm. Quelle est son aire en cm² ?`, answer: b * h / 2, unit: 'cm²', hint: 'Aire du triangle = (base × hauteur) ÷ 2.', steps: [`A = (b × h) ÷ 2 = (${b} × ${h}) ÷ 2 = ${b * h / 2} cm².`] };
-          }
-          const a = ri(3, 14), b = ri(2, 10) * 2;
-          return { statement: `Un triangle rectangle a des côtés de l’angle droit mesurant ${a} cm et ${b} cm. Quelle est son aire en cm² ?`, answer: a * b / 2, unit: 'cm²', hint: 'Aire du triangle rectangle = (côté 1 × côté 2) ÷ 2.', steps: [`A = (${a} × ${b}) ÷ 2 = ${a * b / 2} cm².`] };
-        }
-        if (level === 3) {
-          const k = ri(0, 2);
-          if (k === 0) { const a = ri(2, 10); return { statement: `Un cube a une arête de ${a} cm. Quel est son volume en cm³ ?`, answer: a * a * a, unit: 'cm³', hint: 'Volume d’un cube = arête × arête × arête.', steps: [`V = c³ = ${a}³ = ${a * a * a} cm³.`] }; }
-          if (k === 1) { const L = ri(3, 10), l = ri(2, 8), h = ri(2, 8); return { statement: `Un pavé droit mesure ${L} cm de long, ${l} cm de large et ${h} cm de haut. Quel est son volume en cm³ ?`, answer: L * l * h, unit: 'cm³', hint: 'Volume d’un pavé = longueur × largeur × hauteur.', steps: [`V = L × l × h = ${L} × ${l} × ${h} = ${L * l * h} cm³.`] }; }
-          const a = ri(2, 9);
-          return { statement: `Un cube a une arête de ${a} cm. Quelle est son aire totale en cm² ?`, answer: 6 * a * a, unit: 'cm²', hint: 'Un cube a 6 faces carrées : aire totale = 6 × côté².', steps: [`A = 6 × c² = 6 × ${a}² = 6 × ${a * a} = ${6 * a * a} cm².`] };
-        }
-        const k = ri(0, 3);
-        const r = ri(2, 10);
-        if (k === 0) { const ans = r2d(3.14 * r * r); return { statement: `Un cercle a un rayon de ${r} cm. Quelle est son aire en cm² ? (π ≈ 3,14)`, answer: ans, unit: 'cm²', hint: 'Aire du cercle = π × r².', steps: [`A = π × r² ≈ 3,14 × ${r}² = ${fmt(ans, 2)} cm².`] }; }
-        if (k === 1) { const ans = r2d(2 * 3.14 * r); return { statement: `Un cercle a un rayon de ${r} cm. Quelle est la longueur de son périmètre en cm ? (π ≈ 3,14)`, answer: ans, unit: 'cm', hint: 'Périmètre du cercle = 2 × π × r.', steps: [`P = 2 × π × r ≈ 2 × 3,14 × ${r} = ${fmt(ans, 2)} cm.`] }; }
-        if (k === 2) { const h = ri(3, 12); const ans = r2d(3.14 * r * r * h); return { statement: `Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quel est son volume en cm³ ? (π ≈ 3,14)`, answer: ans, unit: 'cm³', hint: 'Volume du cylindre = π × r² × hauteur.', steps: [`V = π × r² × h ≈ 3,14 × ${r}² × ${h} = ${fmt(ans, 2)} cm³.`] }; }
-        const h = ri(2, 10) * 3, ans = r2d(3.14 * r * r * h / 3);
-        return { statement: `Un cône a un rayon de ${r} cm et une hauteur de ${h} cm. Quel est son volume en cm³ ? (π ≈ 3,14)`, answer: ans, unit: 'cm³', hint: 'Volume du cône = (π × r² × hauteur) ÷ 3.', steps: [`V = (π × r² × h) ÷ 3 ≈ (3,14 × ${r}² × ${h}) ÷ 3 = ${fmt(ans, 2)} cm³.`] };
-      }
-      function makeEquations(level) {
-        if (level === 1) {
-          const k = ri(0, 2);
-          if (k === 0) { const a = ri(2, 9), x = ri(2, 10); return { statement: `Résous l’équation : ${a}x = ${a * x}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise les deux côtés par le coefficient de x.', steps: [`${a}x = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] }; }
-          if (k === 1) { const a = ri(2, 20), x = ri(2, 20); return { statement: `Résous l’équation : x + ${a} = ${a + x}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Retire le même nombre des deux côtés.', steps: [`x = ${a + x} − ${a} = ${x}.`] }; }
-          const a = ri(2, 15), x = ri(a + 1, a + 20);
-          return { statement: `Résous l’équation : x − ${a} = ${x - a}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Ajoute le même nombre des deux côtés.', steps: [`x = ${x - a} + ${a} = ${x}.`] };
-        }
-        if (level === 2) {
-          const k = ri(0, 3);
-          const a = ri(2, 9), x = ri(2, 10), b = ri(1, 15);
-          if (k === 0) return { statement: `Résous l’équation : ${a}x + ${b} = ${a * x + b}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Retire b des deux côtés, puis divise par a.', steps: [`${a}x = ${a * x + b} − ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] };
-          if (k === 1) { const xx = ri(b + 1, b + 15); return { statement: `Résous l’équation : ${a}x − ${b} = ${a * xx - b}. Quelle est la valeur de x ?`, answer: xx, unit: '', hint: 'Ajoute b des deux côtés, puis divise par a.', steps: [`${a}x = ${a * xx - b} + ${b} = ${a * xx}`, `x = ${a * xx} ÷ ${a} = ${xx}.`] }; }
-          if (k === 2) { const c = ri(2, 8), xx = ri(2, 12); return { statement: `Résous l’équation : ${a}(x + ${c}) = ${a * (xx + c)}. Quelle est la valeur de x ?`, answer: xx, unit: '', hint: 'Divise d’abord les deux côtés par le facteur devant la parenthèse.', steps: [`On divise par ${a} : x + ${c} = ${xx + c}`, `x = ${xx + c} − ${c} = ${xx}.`] }; }
-          const q = ri(2, 12), bb = ri(2, 10);
-          return { statement: `Résous l’équation : x ÷ ${bb} = ${q}. Quelle est la valeur de x ?`, answer: bb * q, unit: '', hint: 'Multiplie les deux côtés par le diviseur.', steps: [`x = ${bb} × ${q} = ${bb * q}.`] };
-        }
-        if (level === 3) {
-          const k = ri(0, 2);
-          if (k === 0) { const a = ri(3, 9), c = ri(2, 12), x = ri(2, 10); return { statement: `Résous l’équation : ${a}(x + ${c}) = ${a * (x + c)}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise d’abord les deux côtés par le facteur devant la parenthèse.', steps: [`On divise par ${a} : x + ${c} = ${x + c}`, `x = ${x + c} − ${c} = ${x}.`] }; }
-          if (k === 1) { const a = ri(3, 9), x = ri(2, 12), b = ri(2, Math.max(2, a * x - 1)); return { statement: `Je pense à un nombre. Je le multiplie par ${a}, puis j’ajoute ${b}. J’obtiens ${a * x + b}. Quel est ce nombre ?`, answer: x, unit: '', hint: 'Écris l’équation, puis isole x.', steps: [`On appelle x le nombre cherché : ${a}x + ${b} = ${a * x + b}.`, `${a}x = ${a * x + b} − ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] }; }
-          const b = ri(2, 9), q = ri(2, 12), a = ri(2, Math.max(2, b * q - 1));
-          return { statement: `Résous l’équation : (x + ${a}) ÷ ${b} = ${q}. Quelle est la valeur de x ?`, answer: b * q - a, unit: '', hint: 'Multiplie par b, puis retire a.', steps: [`x + ${a} = ${b} × ${q} = ${b * q}`, `x = ${b * q} − ${a} = ${b * q - a}.`] };
-        }
-        const k = ri(0, 2);
-        if (k === 0) {
-          const a = ri(4, 9), c = ri(1, a - 1), x = ri(2, 10), b = ri(2, 20), d = (a - c) * x + b;
-          return { statement: `Résous l’équation : ${a}x + ${b} = ${c}x + ${d}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Regroupe les termes en x d’un côté et les nombres de l’autre.', steps: [`On regroupe les x à gauche : ${a}x − ${c}x = ${d} − ${b}`, `${a - c}x = ${(a - c) * x}`, `x = ${(a - c) * x} ÷ ${a - c} = ${x}.`] };
-        }
-        if (k === 1) {
-          const a = ri(3, 9), x = ri(2, 12), b = ri(2, Math.max(2, a * x - 1));
-          return { statement: `Je pense à un nombre. Je le multiplie par ${a}, puis je retire ${b}. J’obtiens ${a * x - b}. Quel est ce nombre ?`, answer: x, unit: '', hint: 'Écris l’équation, puis isole x.', steps: [`On appelle x le nombre cherché : ${a}x − ${b} = ${a * x - b}.`, `${a}x = ${a * x - b} + ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] };
-        }
-        const a = ri(3, 12), x = ri(3, 14), b = ri(1, x - 1);
-        return { statement: `Résous l’équation : ${a}(x − ${b}) = ${a * (x - b)}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise par le facteur, puis ajoute b.', steps: [`On divise par ${a} : x − ${b} = ${x - b}`, `x = ${x - b} + ${b} = ${x}.`] };
-      }
-      function makeProbability(level) {
-        const mode = level <= 1 ? 'balls' : pick(['balls', 'balls', 'die', 'spinner']);
-        if (mode === 'balls') {
-          const colors = [['rouges', 'rouge'], ['bleues', 'bleue'], ['vertes', 'verte'], ['jaunes', 'jaune'], ['noires', 'noire']];
-          const col = pick(colors);
-          const other = pick(colors.filter(c => c[0] !== col[0]));
-          let total, fav;
-          if (level <= 2) { total = pick([10, 20]); fav = ri(1, total - 1); }
-          else { total = pick([20, 25, 50, 100]); fav = ri(Math.max(2, Math.round(total * 0.15)), total - 2); }
-          const rest = total - fav;
-          const ans = r2d(fav / total * 100);
-          return {
-            statement: `Un sac contient ${fav} boules ${col[0]} et ${rest} boules ${other[0]}, identiques au toucher. On tire une boule au hasard. Quelle est la probabilité d’obtenir une boule ${col[1]}, en pourcentage ?`,
-            answer: ans, unit: '%', hint: 'P = cas favorables ÷ cas possibles, puis × 100.',
-            steps: [`Cas favorables : ${fav}. Cas possibles : ${fav} + ${rest} = ${total}.`, `P = ${fav}/${total} = ${fmt(fav / total, 4)} = ${fmt(ans, 2)} %.`]
-          };
-        }
-        if (mode === 'die') {
-          const events = [
-            { txt: 'un nombre pair', fav: 3, den: 6, why: '2, 4 et 6 sont pairs : 3 cas sur 6.' },
-            { txt: 'un nombre impair', fav: 3, den: 6, why: '1, 3 et 5 sont impairs : 3 cas sur 6.' },
-            { txt: 'un nombre supérieur ou égal à 5', fav: 2, den: 6, why: '5 et 6 conviennent : 2 cas sur 6.' },
-            { txt: 'un multiple de 3', fav: 2, den: 6, why: '3 et 6 sont des multiples de 3 : 2 cas sur 6.' },
-            { txt: 'la face 6', fav: 1, den: 6, why: 'Une seule face porte le 6 : 1 cas sur 6.' },
-            { txt: 'un nombre inférieur à 3', fav: 2, den: 6, why: '1 et 2 conviennent : 2 cas sur 6.' }
-          ];
-          const ev = pick(events);
-          const ans = ev.fav / ev.den * 100;
-          return {
-            statement: `On lance un dé à 6 faces bien équilibré. Quelle est la probabilité d’obtenir ${ev.txt}, en pourcentage ? (arrondis au centième)`,
-            answer: ans, unit: '%', hint: 'P = cas favorables ÷ cas possibles, puis × 100.',
-            steps: [ev.why, `P = ${ev.fav}/${ev.den} = ${fmt(ans, 2)} %.`]
-          };
-        }
-        const total = pick([4, 5, 8, 10, 20]);
-        const fav = ri(1, total - 1);
-        const col = pick([['rouges', 'rouge'], ['bleus', 'bleu'], ['verts', 'vert'], ['jaunes', 'jaune']]);
-        const ans = fav / total * 100;
-        return {
-          statement: `Une roue est partagée en ${total} secteurs égaux. ${fav} secteurs sont ${col[0]}. On tourne la roue. Quelle est la probabilité de tomber sur ${col[1]}, en pourcentage ?`,
-          answer: ans, unit: '%', hint: 'P = secteurs favorables ÷ secteurs possibles, puis × 100.',
-          steps: [`Secteurs favorables : ${fav}. Secteurs possibles : ${total}.`, `P = ${fav}/${total} = ${fmt(ans, 2)} %.`]
-        };
-      }
-      function makeStats(level) {
-        const name = randName();
-        if (level <= 2) {
-          const n = level === 1 ? 4 : 5;
-          let notes = null, m = 12;
-          for (let t = 0; t < 100 && !notes; t++) {
-            const target = ri(8, 16);
-            const tmp = [];
-            let sum = 0;
-            for (let i = 0; i < n - 1; i++) { const v = ri(6, 18); tmp.push(v); sum += v; }
-            const last = target * n - sum;
-            if (last >= 0 && last <= 20) { tmp.push(last); notes = tmp; m = target; }
-          }
-          if (!notes) { m = 12; notes = n === 4 ? [10, 14, 12, 12] : [10, 12, 14, 12, 12]; }
-          for (let i = notes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [notes[i], notes[j]] = [notes[j], notes[i]]; }
-          const k = ri(0, 3);
-          const list = notes.join(', ');
-          if (k === 0) return {
-            statement: `Voici les notes de ${name} : ${list}. Quelle est sa moyenne ?`,
-            answer: m, unit: '', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
-            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m}.`]
-          };
-          if (k === 1) return {
-            statement: `Voici les températures relevées pendant ${n} jours : ${list} (en °C). Quelle est la température moyenne ?`,
-            answer: m, unit: '°C', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
-            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} °C.`]
-          };
-          if (k === 2) return {
-            statement: `${name} a mis ${list} minutes pour ses ${n} trajets. Quelle est la durée moyenne d’un trajet ?`,
-            answer: m, unit: 'min', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
-            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} min.`]
-          };
-          return {
-            statement: `${name} a dépensé ${list} € pendant ${n} jours. Combien a-t-il dépensé en moyenne par jour ?`,
-            answer: m, unit: '€', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
-            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} €.`]
-          };
-        }
-        if (level === 3) {
-          const count = pick([4, 5]);
-          const pool = [];
-          for (let i = 0; i < count; i++) pool.push(ri(5, 18));
-          pool.sort((a, b) => a - b);
-          const med = count === 5 ? pool[2] : r2d((pool[1] + pool[2]) / 2);
-          const list = pool.join(', ');
-          if (Math.random() < 0.5) return {
-            statement: `Voici les notes de ${name} : ${list}. Quelle est la médiane ?`,
-            answer: med, unit: '', hint: 'Range les valeurs dans l’ordre, puis prends la valeur du milieu (ou la moyenne des deux valeurs centrales).',
-            steps: [`Série triée : ${list}.`, count === 5 ? `Il y a 5 valeurs : la médiane est la 3e, soit ${med}.` : `Il y a 4 valeurs : la médiane est (${pool[1]} + ${pool[2]}) ÷ 2 = ${fmt(med, 2)}.`]
-          };
-          return {
-            statement: `Voici les temps de trajet de ${name} pendant ${count} jours (en minutes) : ${list}. Quelle est la médiane ?`,
-            answer: med, unit: '', hint: 'Range les valeurs dans l’ordre, puis prends la valeur du milieu (ou la moyenne des deux valeurs centrales).',
-            steps: [`Série triée : ${list}.`, count === 5 ? `Il y a 5 valeurs : la médiane est la 3e, soit ${med}.` : `Il y a 4 valeurs : la médiane est (${pool[1]} + ${pool[2]}) ÷ 2 = ${fmt(med, 2)}.`]
-          };
-        }
-        if (Math.random() < 0.5) {
-          for (let t = 0; t < 200; t++) {
-            const coeffs = pick([[1, 2, 3], [1, 2, 2], [2, 3, 5], [1, 1, 3], [1, 2, 4], [2, 2, 1]]);
-            const notes = [ri(6, 18), ri(6, 18), ri(6, 18)];
-            const sumC = coeffs[0] + coeffs[1] + coeffs[2];
-            const total = notes[0] * coeffs[0] + notes[1] * coeffs[1] + notes[2] * coeffs[2];
-            if ((total * 100) % sumC !== 0) continue;
-            const mean = r2d(total / sumC);
-            const parts = notes.map((v, i) => `${v} (coefficient ${coeffs[i]})`).join(', ');
-            return {
-              statement: `${name} a obtenu ${parts}. Quelle est sa moyenne pondérée ?`,
-              answer: mean, unit: '', hint: 'Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.',
-              steps: [`Total des coefficients : ${coeffs[0]} + ${coeffs[1]} + ${coeffs[2]} = ${sumC}.`, `Moyenne = (${notes[0]}×${coeffs[0]} + ${notes[1]}×${coeffs[1]} + ${notes[2]}×${coeffs[2]}) ÷ ${sumC} = ${total} ÷ ${sumC} = ${fmt(mean, 2)}.`]
-            };
-          }
-        }
-        for (let t = 0; t < 120; t++) {
-          const m = ri(8, 16);
-          const vals = [ri(4, 18), ri(4, 18), ri(4, 18)];
-          const sum = vals.reduce((s, x) => s + x, 0);
-          const last = m * 4 - sum;
-          if (last >= 0 && last <= 20) return {
-            statement: `La moyenne de 4 notes est ${m}. Trois notes sont ${vals.join(', ')}. Quelle est la quatrième note ?`,
-            answer: last, unit: '', hint: 'La somme des 4 notes vaut moyenne × 4.',
-            steps: [`Somme des 4 notes : ${m} × 4 = ${m * 4}.`, `Somme connue : ${vals.join(' + ')} = ${sum}.`, `Quatrième note : ${m * 4} − ${sum} = ${last}.`]
-          };
-        }
-        return {
-          statement: `Un élève a obtenu 12 (coefficient 1), 15 (coefficient 2) et 9 (coefficient 2). Quelle est sa moyenne pondérée ?`,
-          answer: 12, unit: '', hint: 'Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.',
-          steps: ['Total des coefficients : 1 + 2 + 2 = 5.', 'Moyenne = (12×1 + 15×2 + 9×2) ÷ 5 = 60 ÷ 5 = 12.']
-        };
-      }
-      function makeArithmetic(level) {
-        const pairs = [[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [5, 6], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [5, 8], [3, 8], [7, 8], [2, 9], [4, 9], [5, 9], [7, 9], [8, 9], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11], [5, 12], [7, 12], [11, 12]];
-        if (level === 1) {
-          const b = ri(3, 12), q = ri(4, 20), r = ri(1, b - 1);
-          const a = b * q + r;
-          if (Math.random() < 0.5) return {
-            statement: `Quel est le reste de la division euclidienne de ${a} par ${b} ?`,
-            answer: r, unit: '', hint: 'a = b × q + r, avec 0 ≤ r < b.',
-            steps: [`${b} × ${q} = ${b * q}.`, `${a} − ${b * q} = ${r}, et ${r} < ${b}. Le reste est ${r}.`]
-          };
-          return {
-            statement: `Dans la division euclidienne de ${a} par ${b}, quel est le quotient entier ?`,
-            answer: q, unit: '', hint: 'a = b × q + r, avec 0 ≤ r < b.',
-            steps: [`${b} × ${q} = ${b * q} et ${b} × ${q + 1} = ${b * (q + 1)}.`, `${a} est compris entre ces deux produits : le quotient est ${q} (et le reste ${r}).`]
-          };
-        }
-        if (level === 2) {
-          const g = ri(2, 15), pr = pick(pairs);
-          const a = g * pr[0], b = g * pr[1];
-          if (Math.random() < 0.5) return {
-            statement: `Quel est le PGCD de ${a} et ${b} ?`,
-            answer: g, unit: '', hint: 'Le PGCD est le plus grand nombre qui divise les deux.',
-            steps: ['On cherche le plus grand diviseur commun (algorithme d’Euclide).', `PGCD(${a}, ${b}) = ${g}.`]
-          };
-          return {
-            statement: `Simplifie la fraction ${a}/${b}. Par quel nombre faut-il diviser le numérateur et le dénominateur pour obtenir une fraction irréductible ?`,
-            answer: g, unit: '', hint: 'Divise le numérateur et le dénominateur par leur PGCD.',
-            steps: [`PGCD(${a}, ${b}) = ${g}.`, `${a} ÷ ${g} = ${a / g} et ${b} ÷ ${g} = ${b / g}, donc ${a}/${b} = ${a / g}/${b / g}.`]
-          };
-        }
-        if (level === 3) {
-          const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149];
-          const n = ri(12, 130);
-          const next = primes.find(p => p > n);
-          if (Math.random() < 0.5) return {
-            statement: `Quel est le plus petit nombre premier strictement supérieur à ${n} ?`,
-            answer: next, unit: '', hint: 'Teste les divisions par les nombres premiers jusqu’à la racine carrée.',
-            steps: [`On teste les nombres après ${n} : un nombre premier n’a aucun diviseur autre que 1 et lui-même.`, `Le premier qui convient est ${next}.`]
-          };
-          const prev = primes.slice().reverse().find(p => p < n);
-          return {
-            statement: `Quel est le plus grand nombre premier strictement inférieur à ${n} ?`,
-            answer: prev, unit: '', hint: 'Teste les divisions par les nombres premiers jusqu’à la racine carrée.',
-            steps: [`On teste les nombres avant ${n} : un nombre premier n’a aucun diviseur autre que 1 et lui-même.`, `Le premier qui convient est ${prev}.`]
-          };
-        }
-        const g = ri(2, 12), pr = pick(pairs);
-        const a = g * pr[0], b = g * pr[1];
-        const lcm = g * pr[0] * pr[1];
-        return {
-          statement: `Quel est le PPCM de ${a} et ${b} ?`,
-          answer: lcm, unit: '', hint: 'PPCM = (a × b) ÷ PGCD(a, b).',
-          steps: [`PGCD(${a}, ${b}) = ${g}.`, `PPCM = ${a} × ${b} ÷ ${g} = ${lcm}.`]
-        };
-      }
+      /* ---------- PROBLÈMES : générés par l’IA ---------- */
+      const PROBLEM_AI_SCHEMA = {
+        type: 'OBJECT',
+        properties: {
+          statement: { type: 'STRING' },
+          answer: { type: 'NUMBER' },
+          unit: { type: 'STRING' },
+          hint: { type: 'STRING' },
+          steps: { type: 'ARRAY', items: { type: 'STRING' } }
+        },
+        required: ['statement', 'answer', 'unit', 'hint', 'steps'],
+        propertyOrdering: ['statement', 'answer', 'unit', 'hint', 'steps']
+      };
+      const PROBLEM_LEVEL_GUIDE = {
+        1: 'Niveau 1 (facile) : une seule étape de calcul, nombres petits et simples, réponse entière positive.',
+        2: 'Niveau 2 (moyen) : deux étapes de calcul, nombres raisonnables, réponse entière ou avec une décimale simple.',
+        3: 'Niveau 3 (difficile) : trois étapes ou un raisonnement complet, nombres plus grands ou pourcentage, réponse entière ou avec au plus deux décimales.',
+        4: 'Niveau 4 (expert) : plusieurs étapes, raisonnement complet et rédaction soignée, réponse entière ou avec au plus deux décimales.'
+      };
       const PROBLEM_THEMES = [
-        { id: 'pythagore', key: 'mathThemePythagore', make: makePythagore, keys: 'pythagore hypotenuse triangle rectangle' },
-        { id: 'thales', key: 'mathThemeThales', make: makeThales, keys: 'thales parallel triangle' },
-        { id: 'proportion', key: 'mathThemeProportion', make: makeProportion, keys: 'proportionnalite regle de trois produit en croix' },
-        { id: 'percent', key: 'mathThemePercent', make: makePercent, keys: 'pourcentage remise baisse hausse' },
-        { id: 'speed', key: 'mathThemeSpeed', make: makeSpeed, keys: 'vitesse distance duree km/h' },
-        { id: 'areas', key: 'mathThemeAreas', make: makeAreas, keys: 'aire perimetre volume rectangle triangle cercle cube cylindre' },
-        { id: 'equations', key: 'mathThemeEquations', make: makeEquations, keys: 'equation inconnue x resoudre' },
-        { id: 'probability', key: 'mathThemeProbability', make: makeProbability, keys: 'probabilite hasard pourcentage tirage boules' },
-        { id: 'stats', key: 'mathThemeStats', make: makeStats, keys: 'statistiques moyenne mediane etendue notes' },
-        { id: 'arithmetic', key: 'mathThemeArithmetic', make: makeArithmetic, keys: 'pgcd ppcm reste division premier arithmetique' }
+        { id: 'pythagore', key: 'mathThemePythagore', keys: 'pythagore hypotenuse triangle rectangle', brief: 'Théorème de Pythagore dans un triangle rectangle : calculer l’hypoténuse ou un côté de l’angle droit, dans un contexte concret (échelle, terrain, rampe, écran, tyrolienne…).' },
+        { id: 'thales', key: 'mathThemeThales', keys: 'thales parallel triangle', brief: 'Théorème de Thalès ou triangles semblables : calculer une longueur inconnue avec des droites parallèles, dans un contexte concret (ombre, mât, plan, rivière…).' },
+        { id: 'proportion', key: 'mathThemeProportion', keys: 'proportionnalite regle de trois produit en croix', brief: 'Proportionnalité, règle de trois ou produit en croix : prix, quantités, recettes, échelles, conversions simples.' },
+        { id: 'percent', key: 'mathThemePercent', keys: 'pourcentage remise baisse hausse', brief: 'Pourcentages : calculer un pourcentage d’une quantité, une remise, une augmentation, une réduction ou un prix final.' },
+        { id: 'speed', key: 'mathThemeSpeed', keys: 'vitesse distance duree km/h', brief: 'Vitesse, distance et durée (v = d ÷ t) : trajets, trains, cyclistes, randonnées, avec conversions h/min ou km/m.' },
+        { id: 'areas', key: 'mathThemeAreas', keys: 'aire perimetre volume rectangle triangle cercle cube cylindre', brief: 'Aires, périmètres et volumes : rectangle, triangle, cercle, disque, cube, pavé droit, cylindre ; unités cm, cm², m², cm³, L.' },
+        { id: 'equations', key: 'mathThemeEquations', keys: 'equation inconnue x resoudre', brief: 'Équations du premier degré à une inconnue x : résoudre une équation simple, puis vérifier la solution dans le contexte.' },
+        { id: 'probability', key: 'mathThemeProbability', keys: 'probabilite hasard pourcentage tirage boules', brief: 'Probabilités simples : tirages au hasard, dés, cartes, boules colorées, roue ; réponse numérique exacte (fraction décimale, pourcentage ou nombre).' },
+        { id: 'stats', key: 'mathThemeStats', keys: 'statistiques moyenne mediane etendue notes', brief: 'Statistiques : moyenne, médiane, étendue ou fréquence à partir d’une petite liste de valeurs ou de notes.' },
+        { id: 'arithmetic', key: 'mathThemeArithmetic', keys: 'pgcd ppcm reste division premier arithmetique', brief: 'Arithmétique : PGCD, PPCM, division euclidienne, reste, nombres premiers, divisibilité, décomposition en facteurs premiers.' }
       ];
 
       /* ---------- CALCUL MENTAL : générateur local aléatoire ---------- */
@@ -19533,11 +18948,11 @@
         return { text: '1/2 + 1/4', answer: 0.75 };
       }
       function gRemainder(L) {
-        if (L === 0) { const b = ri(2, 5), q = ri(2, 6), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
-        if (L === 1) { const b = ri(3, 9), q = ri(3, 10), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
-        if (L === 2) { const b = ri(4, 12), q = ri(6, 30), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
+        if (L === 0) { const b = ri(2, 5), q = ri(2, 6), r = ri(1, b - 1); return { text: `Quel est le reste de la division ${b * q + r} ÷ ${b} ?`, answer: r }; }
+        if (L === 1) { const b = ri(3, 9), q = ri(3, 10), r = ri(1, b - 1); return { text: `Quel est le reste de la division ${b * q + r} ÷ ${b} ?`, answer: r }; }
+        if (L === 2) { const b = ri(4, 12), q = ri(6, 30), r = ri(1, b - 1); return { text: `Quel est le reste de la division ${b * q + r} ÷ ${b} ?`, answer: r }; }
         const b = ri(6, 15), q = ri(10, 50), r = ri(1, b - 1);
-        return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r };
+        return { text: `Quel est le reste de la division ${b * q + r} ÷ ${b} ?`, answer: r };
       }
       function gDoubleHalf(L) {
         if (L === 0) {
@@ -19709,54 +19124,107 @@
         }
         return s;
       }
-      function countGen() {
-        for (let attempt = 0; attempt < 500; attempt++) {
-          const start = [ri(2, 12), ri(2, 12), ri(2, 12), ri(2, 12)];
+      function countGen(mode) {
+        const m = mode === 'quick' ? 'quick' : 'classic';
+        const targetMin = m === 'quick' ? 20 : 100;
+        const targetMax = m === 'quick' ? 250 : 999;
+        for (let attempt = 0; attempt < 900; attempt++) {
+          let start;
+          if (m === 'quick') {
+            start = [ri(1, 10), ri(1, 10), ri(2, 15), ri(2, 15)];
+          } else {
+            const bigPool = [25, 50, 75, 100];
+            const bigCount = Math.random() < 0.6 ? 1 : 2;
+            const bigs = [];
+            while (bigs.length < bigCount) {
+              const b = pick(bigPool);
+              if (bigs.indexOf(b) < 0) bigs.push(b);
+            }
+            const smalls = [];
+            let prev = 0;
+            for (let i = 0; i < 6 - bigCount; i++) {
+              let v = ri(1, 10);
+              if (v === prev) v = (v % 10) + 1;
+              prev = v;
+              smalls.push(v);
+            }
+            start = smalls.concat(bigs);
+          }
           let nums = start.map((v, i) => ({ id: i + 1, val: v, expr: String(v) }));
           const steps = [];
           const mids = [];
-          for (let k = 0; k < 3; k++) {
-            let i = Math.floor(Math.random() * nums.length);
-            let j = Math.floor(Math.random() * (nums.length - 1));
-            if (j >= i) j++;
-            const A = nums[i], B = nums[j];
-            const cands = [];
-            cands.push({ val: A.val + B.val, expr: `(${A.expr} + ${B.expr})`, step: `${A.val} + ${B.val} = ${A.val + B.val}` });
-            if (A.val > B.val) cands.push({ val: A.val - B.val, expr: `(${A.expr} − ${B.expr})`, step: `${A.val} − ${B.val} = ${A.val - B.val}` });
-            if (B.val > A.val) cands.push({ val: B.val - A.val, expr: `(${B.expr} − ${A.expr})`, step: `${B.val} − ${A.val} = ${B.val - A.val}` });
-            cands.push({ val: A.val * B.val, expr: `(${A.expr} × ${B.expr})`, step: `${A.val} × ${B.val} = ${A.val * B.val}` });
-            if (B.val !== 0 && A.val % B.val === 0 && A.val / B.val > 0) cands.push({ val: A.val / B.val, expr: `(${A.expr} ÷ ${B.expr})`, step: `${A.val} ÷ ${B.val} = ${A.val / B.val}` });
-            if (A.val !== 0 && B.val % A.val === 0 && B.val / A.val > 0) cands.push({ val: B.val / A.val, expr: `(${B.expr} ÷ ${A.expr})`, step: `${B.val} ÷ ${A.val} = ${B.val / A.val}` });
-            const c = pick(cands);
-            if (!c) break;
-            steps.push(c.step);
-            if (k < 2) mids.push(c.val);
-            const keep = nums.filter((_, idx) => idx !== i && idx !== j);
-            keep.push({ id: countId++, val: c.val, expr: c.expr });
-            nums = keep;
+          const needSteps = start.length - 1;
+          let ok = true;
+          for (let k = 0; k < needSteps; k++) {
+            let found = false;
+            for (let tries = 0; tries < 50; tries++) {
+              let i = Math.floor(Math.random() * nums.length);
+              let j = Math.floor(Math.random() * (nums.length - 1));
+              if (j >= i) j++;
+              const A = nums[i], B = nums[j];
+              const cands = [];
+              if (A.val + B.val <= 2000) cands.push({ val: A.val + B.val, expr: `(${A.expr} + ${B.expr})`, step: `${A.val} + ${B.val} = ${A.val + B.val}` });
+              if (A.val > B.val) cands.push({ val: A.val - B.val, expr: `(${A.expr} − ${B.expr})`, step: `${A.val} − ${B.val} = ${A.val - B.val}` });
+              if (B.val > A.val) cands.push({ val: B.val - A.val, expr: `(${B.expr} − ${A.expr})`, step: `${B.val} − ${A.val} = ${B.val - A.val}` });
+              if (A.val * B.val <= 5000) cands.push({ val: A.val * B.val, expr: `(${A.expr} × ${B.expr})`, step: `${A.val} × ${B.val} = ${A.val * B.val}` });
+              if (B.val > 1 && A.val % B.val === 0 && A.val / B.val > 1) cands.push({ val: A.val / B.val, expr: `(${A.expr} ÷ ${B.expr})`, step: `${A.val} ÷ ${B.val} = ${A.val / B.val}` });
+              if (A.val > 1 && B.val % A.val === 0 && B.val / A.val > 1) cands.push({ val: B.val / A.val, expr: `(${B.expr} ÷ ${A.expr})`, step: `${B.val} ÷ ${A.val} = ${B.val / A.val}` });
+              const fresh = cands.filter(c => c.val !== A.val && c.val !== B.val && nums.every(n => n.val !== c.val));
+              const c = pick(fresh.length ? fresh : cands);
+              if (!c) continue;
+              if (k < needSteps - 1 && c.val >= targetMax + 200) continue;
+              steps.push(c.step);
+              if (k < needSteps - 1) mids.push(c.val);
+              const keep = nums.filter((_, idx) => idx !== i && idx !== j);
+              keep.push({ id: countId++, val: c.val, expr: c.expr });
+              nums = keep;
+              found = true;
+              break;
+            }
+            if (!found) { ok = false; break; }
           }
-          if (nums.length !== 1) continue;
+          if (!ok || nums.length !== 1) continue;
           const target = nums[0].val;
-          if (target < 5 || target > 200) continue;
+          if (!Number.isInteger(target) || target < targetMin || target > targetMax) continue;
           if (start.indexOf(target) >= 0) continue;
-          // Le but doit demander tous les nombres : pas de cible atteinte dès une étape intermédiaire.
           if (mids.indexOf(target) >= 0) continue;
           const solution = stripOuter(nums[0].expr);
-          if (steps.length !== 3) continue;
-          return { numbers: start, target, solution, steps };
+          if (steps.length !== needSteps) continue;
+          return { numbers: start, target, solution, steps, mode: m };
         }
-        return { numbers: [6, 1, 3, 3], target: 42, solution: '(6 + 1) × (3 + 3)', steps: ['6 + 1 = 7', '3 + 3 = 6', '7 × 6 = 42'] };
+        return m === 'quick'
+          ? { numbers: [3, 5, 4, 2], target: 30, solution: '((5 + 3) × 4) − 2', steps: ['5 + 3 = 8', '8 × 4 = 32', '32 − 2 = 30'], mode: m }
+          : { numbers: [2, 3, 5, 7, 25, 50], target: 175, solution: '((((7 + 3) − 5) + 2) × (50 − 25))', steps: ['50 − 25 = 25', '7 + 3 = 10', '10 − 5 = 5', '5 + 2 = 7', '7 × 25 = 175'], mode: m };
       }
 
       /* ---------- CONVERTISSEUR D’UNITÉS ---------- */
       const UNIT_CATS = [
-        { id: 'longueur', key: 'mathCatLongueur', defFrom: 'm', defTo: 'km', units: [['mm', 0.001], ['cm', 0.01], ['dm', 0.1], ['m', 1], ['dam', 10], ['hm', 100], ['km', 1000]] },
-        { id: 'masse', key: 'mathCatMasse', defFrom: 'kg', defTo: 'g', units: [['mg', 0.000001], ['g', 0.001], ['dag', 0.01], ['kg', 1], ['t', 1000]] },
-        { id: 'duree', key: 'mathCatDuree', defFrom: 'h', defTo: 'min', units: [['s', 1], ['min', 60], ['h', 3600], ['j', 86400], ['semaine', 604800]] },
+        { id: 'longueur', key: 'mathCatLongueur', defFrom: 'm', defTo: 'km', units: [
+          ['am', 1e-18], ['fm', 1e-15], ['pm', 1e-12], ['nm', 1e-9], ['µm', 1e-6],
+          ['mm', 0.001], ['cm', 0.01], ['dm', 0.1], ['m', 1], ['dam', 10], ['hm', 100], ['km', 1000],
+          ['Mm', 1e6], ['Gm', 1e9], ['Tm', 1e12], ['Pm', 1e15], ['Em', 1e18]
+        ] },
+        { id: 'masse', key: 'mathCatMasse', defFrom: 'kg', defTo: 'g', units: [
+          ['ag', 1e-21], ['fg', 1e-18], ['pg', 1e-15], ['ng', 1e-12], ['µg', 1e-9],
+          ['mg', 1e-6], ['cg', 1e-5], ['dg', 1e-4], ['g', 0.001], ['dag', 0.01], ['hg', 0.1],
+          ['kg', 1], ['t', 1000], ['kt', 1e6], ['Mt', 1e9], ['Gt', 1e12]
+        ] },
+        { id: 'volume', key: 'mathCatVolume', defFrom: 'L', defTo: 'm³', units: [
+          ['fL', 1e-15], ['pL', 1e-12], ['nL', 1e-9], ['µL', 1e-6], ['mL', 0.001],
+          ['cL', 0.01], ['dL', 0.1], ['L', 1], ['daL', 10], ['hL', 100], ['kL', 1000],
+          ['ML', 1e6], ['GL', 1e9], ['TL', 1e12],
+          ['mm³', 0.000001], ['cm³', 0.001], ['dm³', 1], ['m³', 1000]
+        ] },
+        { id: 'aire', key: 'mathCatAire', defFrom: 'm²', defTo: 'km²', units: [
+          ['µm²', 1e-12], ['mm²', 0.000001], ['cm²', 0.0001], ['dm²', 0.01], ['m²', 1],
+          ['a', 100], ['ha', 10000], ['km²', 1e6], ['Mm²', 1e12]
+        ] },
+        { id: 'duree', key: 'mathCatDuree', defFrom: 'h', defTo: 'min', units: [
+          ['ns', 1e-9], ['µs', 1e-6], ['ms', 0.001], ['s', 1], ['min', 60], ['h', 3600],
+          ['j', 86400], ['semaine', 604800], ['an', 31557600]
+        ] },
         { id: 'temperature', key: 'mathCatTemperature', defFrom: '°C', defTo: '°F', units: [['°C', null], ['°F', null], ['K', null]] },
-        { id: 'angles', key: 'mathCatAngles', defFrom: 'degré', defTo: 'radian', units: [['degré', 1], ['radian', 180 / Math.PI], ['grade', 0.9], ['tour', 360]] },
-        { id: 'volume', key: 'mathCatVolume', defFrom: 'L', defTo: 'm³', units: [['mL', 0.001], ['cL', 0.01], ['dL', 0.1], ['L', 1], ['cm³', 0.001], ['dm³', 1], ['m³', 1000]] },
-        { id: 'aire', key: 'mathCatAire', defFrom: 'm²', defTo: 'km²', units: [['mm²', 0.000001], ['cm²', 0.0001], ['dm²', 0.01], ['m²', 1], ['a', 100], ['ha', 10000], ['km²', 1000000]] }
+        { id: 'angles', key: 'mathCatAngles', defFrom: 'degré', defTo: 'radian', units: [['degré', 1], ['radian', 180 / Math.PI], ['grade', 0.9], ['tour', 360]] }
       ];
       function unitCat(id) { return UNIT_CATS.find(c => c.id === id) || UNIT_CATS[0]; }
       function convertUnit(catId, from, to, value) {
@@ -19780,9 +19248,9 @@
       /* ---------- état d’exécution (non enregistré) ---------- */
       const rt = {
         page: 'sciences', lastView: 'feed', lastScience: 'feed', lastMath: '',
-        feed: { cat: 'all', favOnly: false },
+        feed: { cat: 'all', favOnly: false, currentId: '', loading: false, error: '', needKey: false, promise: null, topicPending: '', token: 0 },
         calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
-        problems: { theme: 'all', level: 2, current: null, input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, history: [] },
+        problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
         daily: { date: '', items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
         count: { inited: false },
         tools: { cat: 'longueur', from: 'm', to: 'km', value: '1' },
@@ -19804,8 +19272,9 @@
         const c = FEED_CATS.find(x => x.id === id);
         return c ? t(c.key) : id;
       }
+      function feedAllCards() { return Array.isArray(MATH.aiCards) ? MATH.aiCards : []; }
       function feedList() {
-        let list = FORMULAS.slice();
+        let list = feedAllCards().slice();
         if (rt.feed.cat !== 'all') list = list.filter(c => c.cat === rt.feed.cat);
         if (rt.feed.favOnly) list = list.filter(c => MATH.favs.indexOf(c.id) >= 0);
         return list;
@@ -19813,28 +19282,84 @@
       function feedCurrent() {
         const list = feedList();
         if (!list.length) return null;
-        const id = (FORMULAS[MATH.feedIdx] || FORMULAS[0]).id;
-        return list.find(c => c.id === id) || list[0];
+        const id = rt.feed.currentId || MATH.feedCurrentId || '';
+        return list.find(c => c.id === id) || list[list.length - 1] || null;
+      }
+      function feedSetCurrent(id) {
+        rt.feed.currentId = id || '';
+        MATH.feedCurrentId = rt.feed.currentId;
+        save();
+      }
+      function feedSkeletonHtml() {
+        return `<article class="bg-[#131a2a] border border-fuchsia-500/25 rounded-3xl p-5 card-glow animate-pulse">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">✨ ${esc(t('mathAiBadge'))}</span>
+              <span class="text-[10px] font-semibold text-slate-500">${esc(t('mathFeedGenerating'))}</span>
+            </div>
+            <div class="h-5 w-2/3 rounded-lg bg-slate-800"></div>
+            <div class="mt-4 h-20 rounded-2xl bg-[#0d1320] border border-slate-800"></div>
+            <div class="mt-4 space-y-2">
+              <div class="h-3 w-full rounded bg-slate-800"></div>
+              <div class="h-3 w-5/6 rounded bg-slate-800"></div>
+              <div class="h-3 w-2/3 rounded bg-slate-800"></div>
+            </div>
+          </article>`;
       }
       function renderFeed() {
         const body = document.getElementById('math-feed-body');
         if (!body) return;
+        const st = rt.feed;
         const list = feedList();
         const cur = feedCurrent();
         const chips = '<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">' +
-          FEED_CATS.map(c => `<button type="button" data-feed-cat="${esc(c.id)}" class="${chipCls(rt.feed.cat === c.id && !rt.feed.favOnly)} whitespace-nowrap">${esc(t(c.key))}</button>`).join('') +
-          `<button type="button" data-feed-favonly="1" class="${chipCls(rt.feed.favOnly)} whitespace-nowrap">★ ${esc(t('mathFavs'))}</button>` +
+          FEED_CATS.map(c => `<button type="button" data-feed-cat="${esc(c.id)}" class="${chipCls(st.cat === c.id && !st.favOnly)} whitespace-nowrap">${esc(t(c.key))}</button>`).join('') +
+          `<button type="button" data-feed-favonly="1" class="${chipCls(st.favOnly)} whitespace-nowrap">★ ${esc(t('mathFavs'))}</button>` +
           '</div>';
-        if (!cur) {
-          body.innerHTML = chips + `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-6 text-center text-[12px] text-slate-400 leading-relaxed card-glow">${esc(t('mathFavNone'))}</div>`;
+        if (st.loading) {
+          body.innerHTML = chips + `<p class="text-center text-[10px] font-semibold text-fuchsia-300/90">✨ ${esc(t('mathFeedGenerating'))}</p>` + feedSkeletonHtml();
           return;
         }
-        const idx = list.findIndex(c => c.id === cur.id);
+        let html = chips;
+        if (st.error) {
+          html += `<div class="rounded-2xl bg-rose-950/30 border border-rose-800/40 p-4 text-center flex flex-col gap-2.5">
+              <p class="text-[12px] text-rose-100 leading-snug">${esc(st.error)}</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" data-feed-act="retry" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/20 border border-fuchsia-500/40 text-[11px] font-bold text-fuchsia-100 transition active:scale-95">${esc(t('mathAiRetry'))}</button>
+                ${st.needKey ? `<button type="button" data-feed-act="settings" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">${esc(t('mathAiSettings'))}</button>` : ''}
+              </div>
+            </div>`;
+        }
+        if (!cur) {
+          if (st.favOnly) {
+            html += `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-6 text-center text-[12px] text-slate-400 leading-relaxed card-glow">${esc(t('mathFavNone'))}</div>`;
+          } else if (!st.error) {
+            if (!isConfigured()) {
+              html += `<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-3 card-glow">
+                  <p class="text-2xl">✨</p>
+                  <p class="text-[13px] font-extrabold text-white">${esc(t('mathAiFeedTitle'))}</p>
+                  <p class="text-[11.5px] text-slate-400 leading-snug">${esc(t('mathAiNoKey'))}</p>
+                  <button type="button" data-feed-act="settings" class="self-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11.5px] font-extrabold transition active:scale-95">${esc(t('mathAiSettings'))}</button>
+                </div>`;
+            } else {
+              html += `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-6 text-center text-[12px] text-slate-400 leading-relaxed card-glow">${esc(t('mathFeedEmpty'))}</div>`;
+            }
+          }
+          body.innerHTML = html;
+          return;
+        }
+        const idx = Math.max(0, list.findIndex(c => c.id === cur.id));
         const isFav = MATH.favs.indexOf(cur.id) >= 0;
-        body.innerHTML = chips +
-          `<article class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow">
+        const atFrontier = idx >= list.length - 1;
+        const prevDisabled = idx <= 0;
+        const nextDisabled = st.favOnly && atFrontier;
+        const nextLabel = (!st.favOnly && atFrontier) ? t('mathFeedNextAi') : t('mathNextFormula');
+        const tagHtml = cur.tag ? `<span class="text-[10px] font-semibold text-fuchsia-300/80">${esc(cur.tag)}</span>` : '';
+        html += `<article class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(feedCatLabel(cur.cat))}</span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide uppercase bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(feedCatLabel(cur.cat))}</span>
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-[9px] font-bold tracking-wide uppercase bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">✨ ${esc(t('mathAiBadge'))}</span>
+              </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-feed-act="fav" class="p-2 rounded-xl border transition active:scale-95 ${isFav ? 'bg-amber-500/15 border-amber-500/40 text-amber-300' : 'bg-slate-800/80 border-slate-700 text-slate-300'}" title="${esc(t(isFav ? 'mathFavRemove' : 'mathFavAdd'))}" aria-label="${esc(t(isFav ? 'mathFavRemove' : 'mathFavAdd'))}">${isFav ? '★' : '☆'}</button>
                 <button type="button" data-feed-act="copy" class="p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 transition active:scale-95" title="${esc(t('mathCopyFormula'))}" aria-label="${esc(t('mathCopyFormula'))}">
@@ -19842,7 +19367,10 @@
                 </button>
               </div>
             </div>
-            <h3 class="text-lg font-extrabold text-white leading-snug">${esc(cur.title)}</h3>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-white leading-snug">${esc(cur.title)}</h3>
+              ${tagHtml}
+            </div>
             <div class="mt-3 rounded-2xl bg-[#0d1320] border border-cyan-900/50 px-3 py-4 text-center">
               <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathFormula'))}</p>
               <p class="mt-1.5 text-[19px] sm:text-xl font-extrabold text-cyan-200 leading-snug break-words select-text">${esc(cur.formula)}</p>
@@ -19858,20 +19386,131 @@
             ${cur.more ? `<div class="mt-3 rounded-2xl bg-[#0d1320] border border-slate-800 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathTip'))}</p><p class="mt-1 text-[12px] text-slate-400 leading-relaxed select-text">${esc(cur.more)}</p></div>` : ''}
           </article>
           <div class="flex items-center justify-between gap-2">
-            <button type="button" data-feed-act="prev" class="flex-1 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 text-xs font-bold transition active:scale-95">← ${esc(t('mathPrevFormula'))}</button>
-            <button type="button" data-feed-act="next" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white text-xs font-extrabold transition active:scale-95">${esc(t('mathNextFormula'))} →</button>
+            <button type="button" data-feed-act="prev" ${prevDisabled ? 'disabled' : ''} class="flex-1 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 text-xs font-bold transition active:scale-95 disabled:opacity-35 disabled:active:scale-100">← ${esc(t('mathPrevFormula'))}</button>
+            <button type="button" data-feed-act="next" ${nextDisabled ? 'disabled' : ''} class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white text-xs font-extrabold transition active:scale-95 disabled:opacity-35 disabled:active:scale-100">${esc(nextLabel)} →</button>
           </div>
           <p class="text-center text-[10px] text-slate-500">${esc(t('mathCardOf', { i: idx + 1, n: list.length }))}</p>`;
+        body.innerHTML = html;
+      }
+      async function feedGenerate(opts) {
+        opts = opts || {};
+        const prefetch = !!opts.prefetch;
+        const st = rt.feed;
+        if (!prefetch) {
+          if (st.loading) return null;
+          if (!isConfigured()) {
+            st.loading = false; st.error = t('mathAiNoKey'); st.needKey = true;
+            renderFeed();
+            return null;
+          }
+          st.loading = true; st.error = ''; st.needKey = false;
+          renderFeed();
+        }
+        const token = ++st.token;
+        const cat = opts.cat || st.cat;
+        const topic = opts.topic || '';
+        try {
+          if (!prefetch && st.promise) { try { await st.promise; } catch (e) {} }
+          const card = await generateAiFeedCard(cat, topic);
+          if (!Array.isArray(MATH.aiCards)) MATH.aiCards = [];
+          MATH.aiCards.push(card);
+          trimAiCards();
+          if (prefetch) {
+            save();
+            if (state.activeView === 'math-feed' && !st.loading) renderFeed();
+            return card;
+          }
+          if (token !== st.token) return null;
+          st.loading = false; st.error = ''; st.needKey = false;
+          feedSetCurrent(card.id);
+          logAdd('IA', 'Maths', 'Fiche', card.title);
+          renderFeed();
+          feedPrefetch();
+          return card;
+        } catch (err) {
+          if (prefetch) return null;
+          if (token !== st.token) return null;
+          st.loading = false;
+          st.error = mathAiErrorText(err, 'card');
+          st.needKey = !!(err && err.message === 'NO_API_KEY');
+          renderFeed();
+          return null;
+        }
+      }
+      function feedPrefetch() {
+        if (!ready) return;
+        const st = rt.feed;
+        if (st.loading || st.promise) return;
+        if (!isConfigured() || st.favOnly) return;
+        const list = feedList();
+        const cur = feedCurrent();
+        const idx = cur ? list.findIndex(c => c.id === cur.id) : -1;
+        if (idx >= 0 && idx < list.length - 1) return;
+        const cat = st.cat;
+        st.promise = feedGenerate({ prefetch: true, cat }).then(() => null, () => null).then(() => { st.promise = null; });
+      }
+      function feedEnsure() {
+        if (!ready) return;
+        const st = rt.feed;
+        if (st.loading) { renderFeed(); return; }
+        if (st.topicPending) {
+          const topic = st.topicPending;
+          st.topicPending = '';
+          st.error = ''; st.needKey = false;
+          if (!isConfigured()) { st.error = t('mathAiNoKey'); st.needKey = true; renderFeed(); return; }
+          feedGenerate({ prefetch: false, topic });
+          return;
+        }
+        const list = feedList();
+        if (!list.length && !st.favOnly) {
+          st.error = ''; st.needKey = false;
+          if (!isConfigured()) { st.needKey = true; renderFeed(); return; }
+          feedGenerate({ prefetch: false });
+          return;
+        }
+        renderFeed();
+        feedPrefetch();
       }
       function feedMove(delta) {
+        if (!ready) return;
+        const st = rt.feed;
+        if (st.loading) return;
         const list = feedList();
-        if (!list.length) return;
         const cur = feedCurrent();
-        const idx = list.findIndex(c => c.id === cur.id);
-        const nextCard = list[(idx + delta + list.length) % list.length];
-        const globalIdx = FORMULAS.findIndex(c => c.id === nextCard.id);
-        if (globalIdx >= 0) { MATH.feedIdx = globalIdx; save(); }
-        renderFeed();
+        const idx = cur ? list.findIndex(c => c.id === cur.id) : -1;
+        if (delta < 0) {
+          if (idx > 0) { feedSetCurrent(list[idx - 1].id); renderFeed(); }
+          return;
+        }
+        if (idx >= 0 && idx < list.length - 1) {
+          feedSetCurrent(list[idx + 1].id);
+          renderFeed();
+          feedPrefetch();
+          return;
+        }
+        if (st.favOnly) return;
+        if (st.promise) {
+          st.loading = true; st.error = ''; st.needKey = false;
+          renderFeed();
+          const p = st.promise;
+          p.then(() => {
+            if (!st.loading) return;
+            const l2 = feedList(); const c2 = feedCurrent(); const i2 = c2 ? l2.findIndex(x => x.id === c2.id) : -1;
+            st.loading = false;
+            if (i2 >= 0 && i2 < l2.length - 1) {
+              feedSetCurrent(l2[i2 + 1].id); renderFeed(); feedPrefetch();
+            } else {
+              feedGenerate({ prefetch: false });
+            }
+          });
+          return;
+        }
+        if (!isConfigured()) {
+          st.error = t('mathAiNoKey'); st.needKey = true;
+          renderFeed();
+          return;
+        }
+        feedGenerate({ prefetch: false });
       }
       function toggleFeedFav() {
         const cur = feedCurrent();
@@ -19886,6 +19525,14 @@
         if (!cur) return;
         copyTextToClipboard(`${cur.title}\n${cur.formula}\n\n${cur.plain}\n\n${t('mathExample')} : ${cur.example}`);
       }
+      function feedAskTopic(topic) {
+        const st = rt.feed;
+        st.cat = 'all'; st.favOnly = false; st.error = ''; st.needKey = false;
+        st.topicPending = String(topic || '').trim();
+        if (!st.topicPending) return;
+        if (state.activeView !== 'math-feed') switchView('math-feed');
+        else feedEnsure();
+      }
 
       /* ===================== RECHERCHE MATHS ===================== */
       function searchFormulas(q) {
@@ -19895,7 +19542,7 @@
           const hay = ' ' + norm(text) + ' ';
           return tokens.every(tok => hay.indexOf(' ' + tok) >= 0);
         };
-        const formulas = FORMULAS.filter(f => hit([f.title, f.formula, f.plain, f.example, f.more, f.keys, feedCatLabel(f.cat)].join(' ')));
+        const formulas = feedAllCards().filter(f => hit([f.title, f.formula, f.plain, f.example, f.more, f.keys, f.tag, feedCatLabel(f.cat)].join(' '))).slice(-40).reverse();
         const terms = GLOSSARY.filter(g => hit([g.term, g.def, g.keys].join(' ')));
         const themes = PROBLEM_THEMES.filter(th => hit([t(th.key), th.id, th.keys, 'probleme exercice entrainement'].join(' ')));
         return { tokens, formulas, terms, themes };
@@ -19906,6 +19553,10 @@
         const tags = ['Pythagore', 'Nombres premiers', 'PGCD', 'Fractions', 'Aires', 'Probabilités', 'Dérivée', 'Fibonacci'];
         box.innerHTML = `<span class="text-[10px] text-slate-500 self-center">${esc(t('mathSearchTags'))}</span>` +
           tags.map(tag => `<button type="button" data-math-tag="${esc(tag)}" class="px-2 py-1 rounded-lg bg-[#0d1320] border border-slate-700 text-[10px] font-semibold text-slate-300 hover:border-fuchsia-500/50 transition active:scale-95">${esc(tag)}</button>`).join('');
+      }
+      function searchAskAiHtml() {
+        if (!isConfigured()) return `<p class="text-center text-[10.5px] text-slate-500 leading-snug">${esc(t('mathAiNoKey'))}</p>`;
+        return `<button type="button" data-search-ai="1" class="self-center px-4 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">✨ ${esc(t('mathSearchAskAi'))}</button>`;
       }
       function renderSearchResults() {
         const box = document.getElementById('math-search-results');
@@ -19919,14 +19570,18 @@
         const res = searchFormulas(q);
         const total = res.formulas.length + res.terms.length + res.themes.length;
         if (!total) {
-          box.innerHTML = `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-5 text-center card-glow"><p class="text-[13px] font-bold text-white">${esc(t('mathSearchEmpty', { q: q }))}</p><p class="mt-1.5 text-[11px] text-slate-400 leading-snug">${esc(t('mathSearchOnlyMath'))}</p></div>`;
+          box.innerHTML = `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-5 text-center flex flex-col gap-3 card-glow">
+              <p class="text-[13px] font-bold text-white">${esc(t('mathSearchEmpty', { q: q }))}</p>
+              <p class="text-[11px] text-slate-400 leading-snug">${esc(t('mathSearchOnlyMath'))}</p>
+              ${searchAskAiHtml()}
+            </div>`;
           return;
         }
         let html = `<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathSearchResults', { n: total }))}</p>`;
         res.formulas.forEach(f => {
           html += `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex flex-col gap-1.5 card-glow">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${esc(t('mathSearchFormula'))}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${esc(t('mathSearchFormula'))} · ✨ ${esc(t('mathAiBadge'))}</span>
               <span class="text-[9.5px] text-slate-500">${esc(feedCatLabel(f.cat))}</span>
             </div>
             <p class="text-[13px] font-extrabold text-white">${esc(f.title)}</p>
@@ -19938,7 +19593,7 @@
         res.themes.forEach(th => {
           html += `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex flex-col gap-1.5 card-glow">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(t('mathSearchProblem'))}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(t('mathSearchProblem'))} · ✨ ${esc(t('mathAiBadge'))}</span>
             </div>
             <p class="text-[13px] font-extrabold text-white">${esc(t('mathProblemsTitle'))} · ${esc(t(th.key))}</p>
             <p class="text-[11.5px] text-slate-300 leading-snug">${esc(t('mathSearchProblemText'))}</p>
@@ -19954,6 +19609,7 @@
             <p class="text-[11.5px] text-slate-300 leading-snug">${esc(g.def)}</p>
           </div>`;
         });
+        html += `<div class="flex flex-col gap-2 pt-1">${searchAskAiHtml()}</div>`;
         box.innerHTML = html;
       }
 
@@ -20084,13 +19740,17 @@
         const c = rt.calc;
         c.qNumber++;
         if (!Array.isArray(c.history)) c.history = [];
+        if (!Array.isArray(MATH.calc.seen)) MATH.calc.seen = [];
         let q = calcQuestion(MATH.calc.diff);
-        for (let t = 0; t < 30; t++) {
-          if (c.history.indexOf(q.text) < 0) break;
+        for (let t = 0; t < 60; t++) {
+          if (c.history.indexOf(q.text) < 0 && MATH.calc.seen.indexOf(q.text) < 0) break;
           q = calcQuestion(MATH.calc.diff);
         }
         c.history.push(q.text);
         if (c.history.length > 80) c.history.shift();
+        MATH.calc.seen.push(q.text);
+        if (MATH.calc.seen.length > 160) MATH.calc.seen.shift();
+        save();
         c.q = q;
         c.input = '';
         c.feedback = null;
@@ -20241,6 +19901,92 @@
       }
 
       /* ===================== PROBLÈMES ===================== */
+      function problemSeenSet() {
+        const st = rt.problems;
+        const seen = {};
+        (st.history || []).forEach(s => { seen[norm(s).slice(0, 140)] = 1; });
+        if (st.current && st.current.statement) seen[norm(st.current.statement).slice(0, 140)] = 1;
+        if (st.prefetched) Object.keys(st.prefetched).forEach(k => {
+          const p = st.prefetched[k];
+          if (p && p.statement) seen[norm(p.statement).slice(0, 140)] = 1;
+        });
+        return seen;
+      }
+      function normalizeAiProblem(raw, def, level) {
+        if (!raw || typeof raw !== 'object') return null;
+        const statement = String(raw.statement == null ? '' : raw.statement).trim().slice(0, 900);
+        const hint = String(raw.hint == null ? '' : raw.hint).trim().slice(0, 400);
+        const unit = String(raw.unit == null ? '' : raw.unit).trim().slice(0, 16);
+        let ans = Number(raw.answer);
+        if (statement.length < 15 || !hint || !isFinite(ans) || Math.abs(ans) > 1e9) return null;
+        if (Math.abs(ans * 100 - Math.round(ans * 100)) > 1e-6) return null;
+        ans = Math.round(ans * 100) / 100;
+        let steps = [];
+        if (Array.isArray(raw.steps)) steps = raw.steps.map(s => String(s == null ? '' : s).trim()).filter(Boolean);
+        else if (typeof raw.steps === 'string') steps = raw.steps.split(/\n+/).map(s => s.replace(/^\s*[-•\d.)]+\s*/, '').trim()).filter(Boolean);
+        steps = steps.slice(0, 6);
+        if (!steps.length) return null;
+        return {
+          theme: def.id, themeLabel: t(def.key), level,
+          statement, answer: ans, unit, hint, steps,
+          sig: norm(statement).slice(0, 140), ai: true
+        };
+      }
+      async function generateAiProblem(themeId, level) {
+        const st = rt.problems;
+        const lvl = clampInt(level, 1, 4, 2);
+        const defs = PROBLEM_THEMES.filter(th => themeId === 'all' || th.id === themeId);
+        const pool = defs.length ? defs : PROBLEM_THEMES;
+        const def = pick(pool);
+        const themeLabel = t(def.key);
+        const seen = problemSeenSet();
+        const recent = (st.history || []).slice(-10);
+        const exclusion = recent.length ? `\nNe reprends pas ces énoncés déjà proposés (change le contexte, les prénoms, les objets et les nombres) : ${recent.join(' | ')}.` : '';
+        const system = 'Tu es un professeur de mathématiques qui invente des problèmes variés, réalistes et rigoureux pour une application de révision. ' + langLine() +
+          ' Tu réponds uniquement avec un objet JSON valide, sans texte autour et sans Markdown. Chaque problème a une solution numérique exacte.';
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const prompt = `Invente un problème de maths inédit et original.\n` +
+            `Thème imposé : "${themeLabel}" (${def.brief}).\n` +
+            `Niveau ${lvl}/4 : ${PROBLEM_LEVEL_GUIDE[lvl]}\n` +
+            `Rédige tout le texte dans la langue imposée par la consigne système.\n` +
+            `Contraintes de forme :\n` +
+            `- "statement" : énoncé complet en 1 à 3 phrases, donnant toutes les données nécessaires, avec une question claire. Utilise des personnages, objets, lieux et nombres variés et crédibles. N’écris jamais de LaTeX ni de Markdown.\n` +
+            `- "answer" : la réponse numérique exacte sous forme de nombre JSON (jamais de texte, jamais d’unité), avec au plus 2 décimales. Vérifie le calcul deux fois.\n` +
+            `- "unit" : l’unité de la réponse (par exemple "cm", "m", "cm²", "€", "%", "km/h", "g", "min") ou "" s’il n’y en a pas. N’inclus pas l’unité dans "answer".\n` +
+            `- "hint" : un indice court qui oriente sans donner la réponse.\n` +
+            `- "steps" : un tableau de 2 à 5 étapes de correction, chacune avec le calcul exact ; la dernière étape aboutit à la réponse "answer".\n` +
+            exclusion +
+            `\nNe recopie jamais un problème scolaire classique mot pour mot : change le contexte et les valeurs.`;
+          const parsed = await mathAI({ prompt, systemInstruction: system, responseSchema: PROBLEM_AI_SCHEMA, temperature: 0.96 + attempt * 0.05, timeoutMs: 30000 });
+          const p = normalizeAiProblem(parsed, def, lvl);
+          if (!p) continue;
+          if (seen[p.sig]) continue;
+          const preList = st.prefetched ? Object.keys(st.prefetched).map(k => st.prefetched[k]) : [];
+          if (preList.some(x => x && norm(x.statement).slice(0, 140) === p.sig)) continue;
+          return p;
+        }
+        throw new Error('BAD_AI_PROBLEM');
+      }
+      function problemsPrefetch() {
+        const st = rt.problems;
+        if (!isConfigured()) return;
+        const theme = st.theme, level = st.level, key = theme + ':' + level;
+        if (!st.prefetched) st.prefetched = {};
+        if (!st.pending) st.pending = {};
+        if (st.prefetched[key] || st.pending[key]) return;
+        st.pending[key] = true;
+        generateAiProblem(theme, level).then(p => {
+          if (!st.prefetched) st.prefetched = {};
+          const keys = Object.keys(st.prefetched);
+          if (keys.length >= 6) delete st.prefetched[keys[0]];
+          st.prefetched[key] = p;
+        }).catch(() => {}).then(() => { if (st.pending) delete st.pending[key]; });
+      }
+      function problemsEnter() {
+        const st = rt.problems;
+        if (!st.current && !st.loading && !st.error) problemsNew();
+        else { renderProblems(); if (st.current) problemsPrefetch(); }
+      }
       function renderProblems() {
         const body = document.getElementById('math-problems-body');
         if (!body) return;
@@ -20250,12 +19996,34 @@
           PROBLEM_THEMES.map(th => `<button type="button" data-prob-theme="${esc(th.id)}" class="${chipCls(st.theme === th.id)} whitespace-nowrap">${esc(t(th.key))}</button>`).join('');
         const levelChips = [1, 2, 3, 4].map(n => `<button type="button" data-prob-level="${n}" class="${chipCls(st.level === n)} flex-1 text-center">${esc(t('mathLevelShort'))} ${n}</button>`).join('');
         let card = '';
-        if (p) {
+        if (st.loading) {
+          card = `<article class="rounded-3xl bg-[#131a2a] border border-fuchsia-500/25 p-5 flex flex-col gap-3 card-glow animate-pulse">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">✨ ${esc(t('mathAiBadge'))}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${esc(t('mathProblemGenerating'))}</span>
+              </div>
+              <div class="h-3.5 w-full rounded bg-slate-800"></div>
+              <div class="h-3.5 w-5/6 rounded bg-slate-800"></div>
+              <div class="h-3.5 w-2/3 rounded bg-slate-800"></div>
+              <div class="h-10 mt-2 rounded-xl bg-[#0d1320] border border-slate-800"></div>
+            </article>`;
+        } else if (st.error) {
+          card = `<article class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">
+              <p class="text-[12px] text-rose-100 leading-snug text-center">${esc(st.error)}</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" data-prob-act="new" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">${esc(t('mathAiRetry'))}</button>
+                ${st.needKey ? `<button type="button" data-prob-act="settings" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">${esc(t('mathAiSettings'))}</button>` : ''}
+              </div>
+            </article>`;
+        } else if (p) {
           const fb = st.feedback;
           card = `<article class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(p.themeLabel || t('mathProblemsTitle'))}</span>
-                <span class="text-[10px] font-semibold text-slate-500">${esc(t('mathLevel'))} ${st.level}</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${esc(p.themeLabel || t('mathProblemsTitle'))}</span>
+                  <span class="px-2 py-1 rounded-full text-[9px] font-bold uppercase bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">✨ ${esc(t('mathAiBadge'))}</span>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-500 shrink-0">${esc(t('mathLevel'))} ${st.level}</span>
               </div>
               <p class="text-[15px] text-slate-100 leading-relaxed select-text">${esc(p.statement)}</p>
               ${st.showHint ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">${esc(t('mathProblemHint'))}</p><p class="mt-1 text-[12px] text-amber-100 leading-snug">${esc(p.hint)}</p></div>` : ''}
@@ -20288,22 +20056,47 @@
       }
       function problemsNew() {
         const st = rt.problems;
-        const defs = PROBLEM_THEMES.filter(th => st.theme === 'all' || th.id === st.theme);
         if (!Array.isArray(st.history)) st.history = [];
-        let p = null;
-        for (let tries = 0; tries < 20; tries++) {
-          const def = pick(defs.length ? defs : PROBLEM_THEMES);
-          const cand = def.make(st.level);
-          cand.theme = def.id;
-          cand.themeLabel = t(def.key);
-          p = cand;
-          if (st.history.indexOf(cand.statement) < 0) break;
-        }
-        st.history.push(p.statement);
-        if (st.history.length > 40) st.history.shift();
-        st.current = p;
+        if (!st.prefetched) st.prefetched = {};
+        if (!st.pending) st.pending = {};
+        const key = st.theme + ':' + st.level;
+        const pre = st.prefetched[key];
+        const token = ++st.token;
         st.input = ''; st.feedback = ''; st.feedbackOk = false; st.showHint = false; st.showSolution = false; st.solved = false;
+        st.error = ''; st.needKey = false;
+        if (pre) {
+          delete st.prefetched[key];
+          st.loading = false;
+          st.current = pre; st.currentKey = key;
+          st.history.push(pre.statement);
+          if (st.history.length > 40) st.history.shift();
+          renderProblems();
+          problemsPrefetch();
+          return;
+        }
+        st.loading = true; st.current = null; st.currentKey = key;
         renderProblems();
+        if (!isConfigured()) {
+          st.loading = false; st.error = t('mathAiNoKey'); st.needKey = true;
+          renderProblems();
+          return;
+        }
+        generateAiProblem(st.theme, st.level).then(p => {
+          if (token !== st.token) return;
+          st.loading = false; st.error = ''; st.needKey = false;
+          st.current = p; st.currentKey = key;
+          st.history.push(p.statement);
+          if (st.history.length > 40) st.history.shift();
+          logAdd('IA', 'Maths', 'Problème', p.themeLabel || '');
+          renderProblems();
+          problemsPrefetch();
+        }).catch(err => {
+          if (token !== st.token) return;
+          st.loading = false;
+          st.error = mathAiErrorText(err, 'problem');
+          st.needKey = !!(err && err.message === 'NO_API_KEY');
+          renderProblems();
+        });
       }
       function problemsCheck() {
         const st = rt.problems;
@@ -20430,38 +20223,154 @@
       }
 
       /* ===================== LE COMPTE EST BON ===================== */
-      function countNew() {
-        const g = countGen();
+      const COUNT_MODES = {
+        quick: { numbers: 4, seconds: 60, base: 20, perSec: 2 },
+        classic: { numbers: 6, seconds: 150, base: 50, perSec: 1.5 }
+      };
+      function countModeSpec(mode) { return COUNT_MODES[mode === 'quick' ? 'quick' : 'classic']; }
+      function countFmtTime(ms) {
+        const total = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(total / 60), s = total % 60;
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+      function countStopTimer() {
+        const c = rt.count;
+        if (c && c.timerId) { clearInterval(c.timerId); c.timerId = null; }
+      }
+      function countPotential(c) {
+        const spec = countModeSpec(c.mode);
+        const remMs = c.ended ? (c.remainingMs || 0) : (c.paused ? (c.remainingMs || 0) : Math.max(0, c.deadline - Date.now()));
+        const pts = Math.round((remMs / 1000) * spec.perSec + spec.base) - (c.hintsUsed || 0) * 8;
+        return Math.max(5, pts);
+      }
+      function countPaintTimer() {
+        const c = rt.count;
+        if (!c || !c.inited) return;
+        const rem = c.ended ? Math.max(0, c.remainingMs || 0) : (c.paused ? Math.max(0, c.remainingMs || 0) : Math.max(0, c.deadline - Date.now()));
+        const pct = Math.max(0, Math.min(100, c.durationMs > 0 ? rem / c.durationMs * 100 : 0));
+        const timeEl = document.getElementById('math-count-time');
+        if (timeEl) timeEl.textContent = countFmtTime(rem);
+        const bar = document.getElementById('math-count-bar');
+        if (bar) {
+          bar.style.width = pct + '%';
+          bar.className = 'h-full rounded-full transition-all duration-200 ' + (pct > 50 ? 'bg-gradient-to-r from-emerald-400 to-cyan-400' : pct > 20 ? 'bg-gradient-to-r from-amber-400 to-orange-400' : 'bg-gradient-to-r from-rose-400 to-rose-500');
+        }
+        const ptsEl = document.getElementById('math-count-pot');
+        if (ptsEl) ptsEl.textContent = '+' + (c.won ? c.earned : countPotential(c));
+      }
+      function countTick() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended || c.paused) return;
+        if (Date.now() >= c.deadline) { countTimeUp(); return; }
+        countPaintTimer();
+      }
+      function countStartTimer() {
+        const c = rt.count;
+        countStopTimer();
+        if (!c || c.ended) return;
+        c.paused = false;
+        c.timerId = setInterval(countTick, 200);
+      }
+      function countPause() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended || c.paused) return;
+        c.remainingMs = Math.max(0, c.deadline - Date.now());
+        c.paused = true;
+        countStopTimer();
+      }
+      function countResume() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended || !c.paused) return;
+        c.paused = false;
+        c.deadline = Date.now() + Math.max(0, c.remainingMs || 0);
+        countStartTimer();
+        countPaintTimer();
+      }
+      function countWin() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended) return;
+        c.remainingMs = Math.max(0, c.deadline - Date.now());
+        c.ended = true;
+        c.earned = countPotential(c);
+        c.won = true;
+        countStopTimer();
+        if (!c.credited) {
+          c.credited = true;
+          MATH.countSolved = (MATH.countSolved || 0) + 1;
+          if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+          if (!MATH.count.best || typeof MATH.count.best !== 'object') MATH.count.best = {};
+          MATH.count.totalWins = (MATH.count.totalWins || 0) + 1;
+          MATH.count.streak = (MATH.count.streak || 0) + 1;
+          MATH.count.bestStreak = Math.max(MATH.count.bestStreak || 0, MATH.count.streak);
+          MATH.count.best[c.mode] = Math.max(Number(MATH.count.best[c.mode]) || 0, c.earned);
+          save();
+        }
+        showToast(t('mathCountWin'));
+      }
+      function countTimeUp() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended) return;
+        c.remainingMs = 0;
+        c.ended = true; c.lost = true; c.won = false;
+        countStopTimer();
+        if (MATH.count) { MATH.count.streak = 0; save(); }
+        renderCount();
+        showToast(t('mathCountTimeUp'));
+      }
+      function countNew(mode) {
+        const chosen = (mode === 'quick' || mode === 'classic') ? mode : ((MATH.count && MATH.count.lastMode) || 'classic');
+        if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: chosen, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+        MATH.count.lastMode = chosen;
+        save();
+        countStopTimer();
+        const g = countGen(chosen);
+        const spec = countModeSpec(chosen);
+        const durationMs = spec.seconds * 1000;
+        const now = Date.now();
         rt.count = {
-          inited: true,
-          target: g.target,
-          solution: g.solution,
-          steps: g.steps || [],
+          inited: true, mode: chosen,
+          target: g.target, solution: g.solution, steps: g.steps || [],
           numbers: g.numbers.map((v, i) => ({ id: countId++, val: v, expr: String(v) })),
           selected: null, op: null, history: [], undoStack: [],
-          message: '', won: false, showHint: false, showSolution: false, credited: false
+          message: '', won: false, ended: false, revealed: false, lost: false, showSolution: false,
+          showHint: false, hintLevel: 0, hintsUsed: 0, credited: false, earned: 0,
+          durationMs, remainingMs: durationMs, deadline: now + durationMs, paused: false, timerId: null
         };
         renderCount();
+        countStartTimer();
       }
       function renderCount() {
         const body = document.getElementById('math-count-body');
         if (!body) return;
         const c = rt.count;
-        if (!c.inited) { countNew(); return; }
+        if (!c || !c.inited) { countNew(); return; }
+        if (!MATH.count) MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+        const modeChips = `<div class="flex gap-1.5">` +
+          ['quick', 'classic'].map(m => `<button type="button" data-count-mode="${m}" class="${chipCls(c.mode === m)} flex-1 text-center">${esc(t(m === 'quick' ? 'mathCountModeQuick' : 'mathCountModeClassic'))}</button>`).join('') + `</div>`;
+        const locked = c.ended || c.won;
+        const gridCls = c.mode === 'quick' ? 'grid-cols-4' : 'grid-cols-3';
         const tiles = c.numbers.map(n => {
           const sel = c.selected === n.id;
-          return `<button type="button" data-count-tile="${n.id}" ${c.won ? 'disabled' : ''} class="py-4 rounded-2xl border text-2xl font-black transition active:scale-95 ${sel ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500'}">${n.val}</button>`;
+          const base = sel ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : n.made ? 'bg-fuchsia-500/10 border-fuchsia-500/30 text-fuchsia-100 hover:border-fuchsia-400/60' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500';
+          return `<button type="button" data-count-tile="${n.id}" ${locked ? 'disabled' : ''} class="py-3.5 rounded-2xl border text-xl sm:text-2xl font-black transition active:scale-95 disabled:active:scale-100 ${base}">${n.val}</button>`;
         }).join('');
-        const ops = ['+', '−', '×', '÷'].map(o => `<button type="button" data-count-op="${esc(o)}" ${c.won ? 'disabled' : ''} class="py-3 rounded-2xl border text-xl font-black transition active:scale-95 ${c.op === o ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-500'}">${o}</button>`).join('');
+        const ops = ['+', '−', '×', '÷'].map(o => `<button type="button" data-count-op="${esc(o)}" ${locked ? 'disabled' : ''} class="py-3 rounded-2xl border text-xl font-black transition active:scale-95 disabled:opacity-50 ${c.op === o ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-200 hover:border-slate-500'}">${o}</button>`).join('');
         let hintText = t('mathCountPickA');
-        if (c.won) hintText = t('mathCountWin');
+        if (c.ended) hintText = c.won ? t('mathCountWin') : c.revealed ? t('mathCountRevealedShort') : t('mathCountTimeUp');
         else if (c.selected != null && c.op == null) hintText = t('mathCountPickOp');
         else if (c.selected != null && c.op != null) hintText = `${c.op} … : ${t('mathCountPickB')}`;
         let message = '';
         if (c.won) {
           message = `<div class="rounded-2xl bg-emerald-950/40 border border-emerald-700/50 p-3 text-center">
-              <p class="text-sm font-extrabold text-emerald-200">${esc(t('mathCountWin'))}</p>
+              <p class="text-sm font-extrabold text-emerald-200">${esc(t('mathCountWin'))} · +${c.earned} ${esc(t('mathCountPointsUnit'))}</p>
               <p class="mt-1 text-[11px] text-emerald-100/90">${esc(t('mathCountWinSub', { t: c.target }))}</p>
+              <p class="mt-1 text-[10.5px] text-emerald-200/80">${esc(t('mathCountStreakLine', { n: MATH.count.streak || 0 }))} · ${esc(t('mathCountTimeLeftShort', { t: countFmtTime(c.remainingMs || 0) }))}</p>
+            </div>`;
+        } else if (c.ended) {
+          const msg = c.revealed ? t('mathCountRevealed') : t('mathCountTimeUpMsg');
+          message = `<div class="rounded-2xl bg-slate-900/60 border border-slate-700 p-3 text-center">
+              <p class="text-[12px] font-extrabold ${c.revealed ? 'text-cyan-200' : 'text-amber-300'}">${esc(msg)}</p>
+              <p class="mt-1 text-[10.5px] text-slate-400">${esc(t('mathCountNoCredit'))}</p>
             </div>`;
         } else if (c.numbers.length === 1 && c.numbers[0].val !== c.target) {
           message = `<p class="text-center text-[12px] font-semibold text-amber-300">${esc(t('mathCountLost'))}</p>`;
@@ -20469,14 +20378,32 @@
           message = `<p class="text-center text-[12px] font-semibold text-rose-300">${esc(c.message)}</p>`;
         }
         const history = c.history.length ? `<p class="text-center text-[10.5px] text-slate-500 leading-snug">${esc(t('mathCountHistory'))} : ${esc(c.history.join(' · '))}</p>` : '';
-        const hintBox = c.showHint ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">${esc(t('mathCountHint'))}</p><p class="mt-1 text-[12px] text-amber-100 leading-snug">${esc((c.steps && c.steps[0]) || c.solution)}</p></div>` : '';
-        const solBox = c.showSolution ? `<div class="rounded-2xl bg-[#0d1320] border border-cyan-900/50 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-cyan-300">${esc(t('mathCountSolution'))}</p><p class="mt-1 text-[12px] text-slate-300 leading-relaxed">${esc((c.steps || []).join(' → ') || c.solution)} → ${esc(c.solution)} = ${c.target}</p></div>` : '';
-        body.innerHTML = `<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
+        const steps = c.steps || [];
+        const revealedSteps = steps.slice(0, c.hintLevel || 0);
+        const hintBox = (c.showHint && revealedSteps.length) ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3">
+            <p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">${esc(t('mathCountHint'))} ${c.hintLevel}/${steps.length}</p>
+            <ul class="mt-1 flex flex-col gap-1 text-[12px] text-amber-100 leading-snug">${revealedSteps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </div>` : '';
+        const solBox = c.showSolution ? `<div class="rounded-2xl bg-[#0d1320] border border-cyan-900/50 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-cyan-300">${esc(t('mathCountSolution'))}</p><p class="mt-1 text-[12px] text-slate-300 leading-relaxed">${esc(steps.join(' → ') || c.solution)} → ${esc(c.solution)} = ${c.target}</p></div>` : '';
+        const best = Number(MATH.count.best && MATH.count.best[c.mode]) || 0;
+        const streak = MATH.count.streak || 0;
+        const bestStreak = MATH.count.bestStreak || 0;
+        const remaining = c.ended ? Math.max(0, c.remainingMs || 0) : (c.paused ? Math.max(0, c.remainingMs || 0) : Math.max(0, c.deadline - Date.now()));
+        const pct = c.durationMs > 0 ? Math.max(0, Math.min(100, remaining / c.durationMs * 100)) : 0;
+        const barCls = pct > 50 ? 'bg-gradient-to-r from-emerald-400 to-cyan-400' : pct > 20 ? 'bg-gradient-to-r from-amber-400 to-orange-400' : 'bg-gradient-to-r from-rose-400 to-rose-500';
+        const hintBtnDisabled = locked || ((c.hintLevel || 0) >= steps.length);
+        body.innerHTML = `${modeChips}
+          <div class="rounded-3xl bg-[#131a2a] border ${c.won ? 'border-emerald-700/50' : 'border-slate-800'} p-4 flex flex-col gap-3 card-glow">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathCountTarget'))}</span>
               <span class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-xl font-black">${c.target}</span>
             </div>
-            <div class="grid grid-cols-4 gap-2">${tiles || `<p class="col-span-4 text-center text-[12px] text-slate-400">${esc(t('mathCountLost'))}</p>`}</div>
+            <div class="flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
+              <span>⏱ ${esc(t('mathCountTimeLeft'))} <b id="math-count-time" class="text-slate-100">${esc(countFmtTime(remaining))}</b></span>
+              <span>${esc(t('mathCountPoints'))} <b id="math-count-pot" class="text-amber-300">+${c.won ? c.earned : countPotential(c)}</b></span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden"><div id="math-count-bar" class="h-full rounded-full transition-all duration-200 ${barCls}" style="width:${pct}%"></div></div>
+            <div class="grid ${gridCls} gap-2">${tiles || `<p class="col-span-3 text-center text-[12px] text-slate-400">${esc(t('mathCountLost'))}</p>`}</div>
             <div class="grid grid-cols-4 gap-2">${ops}</div>
             <p class="text-center text-[11px] font-semibold text-slate-300 min-h-[16px]">${esc(hintText)}</p>
             ${message}
@@ -20485,22 +20412,54 @@
             ${solBox}
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-count-act="undo" ${c.undoStack.length ? '' : 'disabled'} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-slate-300 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountUndo'))}</button>
-            <button type="button" data-count-act="hint" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">${esc(t('mathCountHint'))}</button>
-            <button type="button" data-count-act="solution" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">${esc(t('mathCountSolution'))}</button>
+            <button type="button" data-count-act="undo" ${(!c.undoStack.length || locked) ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-slate-300 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountUndo'))}</button>
+            <button type="button" data-count-act="hint" ${hintBtnDisabled ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-amber-200 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountHint'))}${c.hintLevel ? ` (${c.hintLevel}/${steps.length})` : ''}</button>
+            <button type="button" data-count-act="solution" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">${esc(t(c.showSolution ? 'mathCountHideSolution' : 'mathCountSolution'))}</button>
             <button type="button" data-count-act="new" class="ml-auto px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[10.5px] font-extrabold transition active:scale-95">${esc(t('mathCountNew'))} →</button>
           </div>
-          <p class="text-center text-[10px] text-slate-500">${esc(t('mathCountSolved', { n: MATH.countSolved }))}</p>`;
+          <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-center text-[10px] text-slate-500">
+            <span>${esc(t('mathCountRecord', { n: best }))}</span>
+            <span>${esc(t('mathCountStreakLine', { n: streak }))}</span>
+            <span>${esc(t('mathCountBestStreak', { n: bestStreak }))}</span>
+            <span>${esc(t('mathCountSolved', { n: MATH.countSolved }))}</span>
+          </div>`;
+        countPaintTimer();
+      }
+      function countHint() {
+        const c = rt.count;
+        if (!c || !c.inited || c.ended) return;
+        const total = (c.steps || []).length;
+        if ((c.hintLevel || 0) >= total) { c.showHint = true; renderCount(); return; }
+        c.hintLevel = (c.hintLevel || 0) + 1;
+        c.hintsUsed = c.hintLevel;
+        c.showHint = true;
+        c.message = '';
+        renderCount();
+      }
+      function countReveal() {
+        const c = rt.count;
+        if (!c || !c.inited) return;
+        if (!c.ended) {
+          c.remainingMs = Math.max(0, c.deadline - Date.now());
+          c.ended = true; c.revealed = true; c.won = false;
+          countStopTimer();
+          if (MATH.count) { MATH.count.streak = 0; save(); }
+          c.showSolution = true;
+        } else {
+          c.showSolution = !c.showSolution;
+        }
+        renderCount();
       }
       function countSnapshot() {
         const c = rt.count;
-        c.undoStack.push({ numbers: c.numbers.map(n => ({ id: n.id, val: n.val, expr: n.expr })), history: c.history.slice() });
-        if (c.undoStack.length > 20) c.undoStack.shift();
+        c.undoStack.push({ numbers: c.numbers.map(n => ({ id: n.id, val: n.val, expr: n.expr, made: !!n.made })), history: c.history.slice() });
+        if (c.undoStack.length > 30) c.undoStack.shift();
       }
       function countCombine(b) {
         const c = rt.count;
+        if (!c || !c.inited || c.ended || c.won) return;
         const a = c.numbers.find(n => n.id === c.selected);
-        if (!a || !b) { c.selected = null; c.op = null; renderCount(); return; }
+        if (!a || !b || a.id === b.id) { c.selected = null; c.op = null; renderCount(); return; }
         const op = c.op;
         let val = null;
         if (op === '+') val = a.val + b.val;
@@ -20514,24 +20473,23 @@
         if (val == null || val <= 0 || !Number.isInteger(val)) { c.message = t('mathCountPositive'); c.selected = null; c.op = null; renderCount(); return; }
         countSnapshot();
         const keep = c.numbers.filter(n => n.id !== a.id && n.id !== b.id);
-        const tile = { id: countId++, val: val, expr: `(${a.expr} ${op} ${b.expr})` };
+        const tile = { id: countId++, val: val, expr: `(${a.expr} ${op} ${b.expr})`, made: true };
         keep.push(tile);
         c.numbers = keep;
         c.history.push(`${a.val} ${op} ${b.val} = ${val}`);
         c.selected = null; c.op = null; c.message = '';
         if (val === c.target || keep.some(n => n.val === c.target)) {
-          c.won = true;
-          if (!c.credited) { c.credited = true; MATH.countSolved++; save(); }
-          showToast(t('mathCountWin'));
+          countWin();
         }
         renderCount();
       }
       function countUndo() {
         const c = rt.count;
+        if (!c || !c.inited || c.ended || c.won) return;
         if (!c.undoStack.length) return;
         const snap = c.undoStack.pop();
         c.numbers = snap.numbers; c.history = snap.history;
-        c.won = false; c.selected = null; c.op = null; c.message = '';
+        c.selected = null; c.op = null; c.message = '';
         renderCount();
       }
 
@@ -20547,8 +20505,8 @@
         const res = convertUnit(tSt.cat, tSt.from, tSt.to, val);
         if (!isFinite(res)) { box.innerHTML = `<p class="text-[11px] text-slate-500">${esc(t('mathToolsInvalid'))}</p>`; return; }
         box.innerHTML = `<p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathToolsResult'))}</p>
-          <p class="mt-1 text-[22px] font-black text-cyan-200 leading-tight break-words">${esc(fmt(res, 6))} <span class="text-sm font-bold text-slate-300">${esc(tSt.to)}</span></p>
-          <p class="mt-1.5 text-[11px] text-slate-400 leading-snug">${esc(t('mathToolsFormula', { a: fmt(val, 6), u1: tSt.from, b: fmt(res, 6), u2: tSt.to }))}</p>`;
+          <p class="mt-1 text-[22px] font-black text-cyan-200 leading-tight break-words">${esc(fmtSmart(res, 4))} <span class="text-sm font-bold text-slate-300">${esc(tSt.to)}</span></p>
+          <p class="mt-1.5 text-[11px] text-slate-400 leading-snug">${esc(t('mathToolsFormula', { a: fmtSmart(val, 4), u1: tSt.from, b: fmtSmart(res, 4), u2: tSt.to }))}</p>`;
       }
       function renderTools() {
         const body = document.getElementById('math-tools-body');
@@ -20638,12 +20596,12 @@
         });
       }
       function renderView(viewName) {
-        if (viewName === 'math-feed') renderFeed();
+        if (viewName === 'math-feed') feedEnsure();
         else if (viewName === 'math-search') { renderSearchTags(); renderSearchResults(); }
         else if (viewName === 'math-calc') renderCalc();
-        else if (viewName === 'math-problems') { if (!rt.problems.current) problemsNew(); else renderProblems(); }
+        else if (viewName === 'math-problems') problemsEnter();
         else if (viewName === 'math-daily') renderDaily();
-        else if (viewName === 'math-count') { if (!rt.count.inited) countNew(); else renderCount(); }
+        else if (viewName === 'math-count') { if (!rt.count.inited) countNew(); else { countResume(); renderCount(); } }
         else if (viewName === 'math-tools') renderTools();
       }
       function onView(viewName) {
@@ -20657,6 +20615,7 @@
           closeModal();
           calcStop();
         }
+        if (prev === 'math-count' && viewName !== 'math-count') countPause();
         if (isMath && viewName !== 'math-calc') {
           const modal = document.getElementById('math-modal');
           if (modal && !modal.classList.contains('hidden')) closeModal();
@@ -20689,8 +20648,9 @@
         const clean = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
         if (!name || name.indexOf('math-') !== 0) return '';
         if (name === 'math-feed') {
+          if (rt.feed.loading) return clean(t('mathFeedGenerating'));
           const cur = feedCurrent();
-          if (!cur) return t('mathFavNone');
+          if (!cur) return rt.feed.error || (rt.feed.favOnly ? t('mathFavNone') : (rt.feed.needKey ? t('mathAiNoKey') : t('mathFeedEmpty')));
           return clean([t('mathFeedTitle'), cur.title, t('mathFormula'), cur.formula, t('mathInShort'), cur.plain, t('mathExample'), cur.example, cur.more].filter(Boolean).join('. '));
         }
         if (name === 'math-search') {
@@ -20710,8 +20670,9 @@
           return visibleSpeechText(body) || t('mathCalcSub');
         }
         if (name === 'math-problems') {
+          if (rt.problems.loading) return clean(t('mathProblemGenerating'));
           const p = rt.problems.current;
-          if (!p) return '';
+          if (!p) return clean(rt.problems.error || '');
           const parts = [t('mathProblemsTitle'), p.statement];
           if (rt.problems.showHint) parts.push(t('mathProblemHint'), p.hint);
           if (rt.problems.showSolution) parts.push(t('mathProblemSolution'), (p.steps || []).join(' '));
@@ -20761,9 +20722,17 @@
         const feedBody = document.getElementById('math-feed-body');
         if (feedBody) feedBody.addEventListener('click', e => {
           const cat = e.target.closest('[data-feed-cat]');
-          if (cat) { rt.feed.cat = cat.getAttribute('data-feed-cat'); rt.feed.favOnly = false; renderFeed(); return; }
+          if (cat) {
+            rt.feed.cat = cat.getAttribute('data-feed-cat'); rt.feed.favOnly = false;
+            rt.feed.error = ''; rt.feed.needKey = false; rt.feed.currentId = '';
+            feedEnsure(); return;
+          }
           const favOnly = e.target.closest('[data-feed-favonly]');
-          if (favOnly) { rt.feed.favOnly = !rt.feed.favOnly; renderFeed(); return; }
+          if (favOnly) {
+            rt.feed.favOnly = !rt.feed.favOnly;
+            rt.feed.error = ''; rt.feed.needKey = false; rt.feed.currentId = '';
+            feedEnsure(); return;
+          }
           const act = e.target.closest('[data-feed-act]');
           if (!act) return;
           const a = act.getAttribute('data-feed-act');
@@ -20771,6 +20740,8 @@
           else if (a === 'next') feedMove(1);
           else if (a === 'fav') toggleFeedFav();
           else if (a === 'copy') copyFeedFormula();
+          else if (a === 'retry') { rt.feed.error = ''; rt.feed.needKey = false; feedGenerate({ prefetch: false }); }
+          else if (a === 'settings') openApiSettings();
         });
 
         const searchInput = document.getElementById('math-search-input');
@@ -20785,10 +20756,17 @@
         });
         const searchRes = document.getElementById('math-search-results');
         if (searchRes) searchRes.addEventListener('click', e => {
+          const ask = e.target.closest('[data-search-ai]');
+          if (ask) {
+            const q = searchInput ? searchInput.value.trim() : '';
+            if (q) feedAskTopic(q);
+            return;
+          }
           const open = e.target.closest('[data-search-open]');
           if (open) {
-            const idx = FORMULAS.findIndex(f => f.id === open.getAttribute('data-search-open'));
-            if (idx >= 0) { MATH.feedIdx = idx; rt.feed.cat = 'all'; rt.feed.favOnly = false; save(); }
+            const id = open.getAttribute('data-search-open');
+            rt.feed.cat = 'all'; rt.feed.favOnly = false; rt.feed.error = ''; rt.feed.needKey = false;
+            if (feedAllCards().some(f => f.id === id)) feedSetCurrent(id);
             switchView('math-feed');
             return;
           }
@@ -20846,6 +20824,7 @@
             if (a === 'hint') { rt.problems.showHint = !rt.problems.showHint; renderProblems(); }
             else if (a === 'solution') { rt.problems.showSolution = !rt.problems.showSolution; renderProblems(); }
             else if (a === 'new') problemsNew();
+            else if (a === 'settings') openApiSettings();
             else if (a === 'check') problemsCheck();
           });
           probBody.addEventListener('input', e => { if (e.target && e.target.id === 'math-prob-input') rt.problems.input = e.target.value; });
@@ -20875,9 +20854,15 @@
         if (countBody) countBody.addEventListener('click', e => {
           const c = rt.count;
           if (!c.inited) return;
+          const modeEl = e.target.closest('[data-count-mode]');
+          if (modeEl) {
+            const m = modeEl.getAttribute('data-count-mode');
+            if (m === 'quick' || m === 'classic') countNew(m);
+            return;
+          }
           const tileEl = e.target.closest('[data-count-tile]');
           if (tileEl) {
-            if (c.won) return;
+            if (c.won || c.ended) return;
             const id = Number(tileEl.getAttribute('data-count-tile'));
             const tile = c.numbers.find(n => n.id === id);
             if (!tile) return;
@@ -20889,7 +20874,7 @@
           }
           const opEl = e.target.closest('[data-count-op]');
           if (opEl) {
-            if (c.won) return;
+            if (c.won || c.ended) return;
             if (c.selected == null) { c.message = t('mathCountPickA'); renderCount(); return; }
             c.op = opEl.getAttribute('data-count-op');
             c.message = '';
@@ -20900,8 +20885,8 @@
           if (!act) return;
           const a = act.getAttribute('data-count-act');
           if (a === 'undo') countUndo();
-          else if (a === 'hint') { c.showHint = !c.showHint; renderCount(); }
-          else if (a === 'solution') { c.showSolution = !c.showSolution; renderCount(); }
+          else if (a === 'hint') countHint();
+          else if (a === 'solution') countReveal();
           else if (a === 'new') countNew();
         });
 
@@ -20936,12 +20921,22 @@
         if (ready) return;
         load();
         if (!Array.isArray(MATH.favs)) MATH.favs = [];
-        if (!Number.isInteger(MATH.feedIdx) || MATH.feedIdx < 0 || MATH.feedIdx >= FORMULAS.length) MATH.feedIdx = 0;
+        if (!Array.isArray(MATH.aiCards)) MATH.aiCards = [];
+        trimAiCards();
+        if (MATH.feedCurrentId && !MATH.aiCards.some(c => c.id === MATH.feedCurrentId)) MATH.feedCurrentId = '';
+        rt.feed.currentId = MATH.feedCurrentId || '';
         rt.lastView = state.activeView || 'feed';
         rt.page = String(rt.lastView).indexOf('math-') === 0 ? 'maths' : 'sciences';
         if (rt.page === 'maths') rt.lastMath = rt.lastView; else rt.lastScience = rt.lastView;
         ready = true;
         bindEvents();
+        if (!window.__mathVisBound) {
+          window.__mathVisBound = true;
+          document.addEventListener('visibilitychange', () => {
+            if (state.activeView !== 'math-count' || !rt.count.inited || rt.count.ended) return;
+            if (document.hidden) countPause(); else countResume();
+          });
+        }
         setPageLabels();
         syncNav();
         renderSearchTags();
