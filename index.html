@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="e0c94b24b54b81af3df6dd0b18d6b188924838b27cd1998ff452cb782f427971">
+  <meta name="app-build" content="73d50cbb2d7d328f64f2dcb487ca01fd6ea67afd410b4496a19ee9a2d53707b9">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2183,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.45.0';
+    const APP_VERSION = '2.46.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.46.0', d: '2026-12-23', k: 'clLot12' },
       { v: '2.45.0', d: '2026-12-23', k: 'clLot11' },
       { v: '2.44.0', d: '2026-12-23', k: 'clLot10' },
       { v: '2.43.0', d: '2026-12-23', k: 'clLot9' },
@@ -3127,6 +3128,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot12: 'Lot 6 des idées : progression et équilibrage. Gel de série (un jour manqué couvert par semaine), objectifs hebdomadaires (50 questions ou 15 minutes), bilan hebdomadaire enrichi (temps, réussite, points forts et points faibles), précision et vitesse séparées, records personnels par mode, difficulté adaptative du calcul mental sur les 5 dernières réponses, rejouer le même tirage en survie, sprint, marathon et duel, duel plus juste (même chrono et bonus de rapidité), médailles recalibrées par mode et par difficulté, rejouer les questions manquées, analyse par thème avec les 3 points faibles et temps moyen par question.',
         clLot11: 'Lot 5 des idées : fiches, contenus et outils. Nouvel onglet Fiches dans Outils : expérience à la maison par IA, expérience du jour, formulaire sciences (formule, unités, exemple chiffré), écran Aujourd’hui avec la dernière fiche, quiz « trouve l’élément » et comparaison de deux éléments du tableau périodique, quiz molécules nom ↔ formule, molécule du jour, parcours guidés (système solaire, cellule, cycle de l’eau), glossaire personnel, et quatre outils maths (calculs sur les dates, nombres premiers et facteurs, intérêts et pourcentages composés, vérificateur de calcul avec étapes).',
         clLot10: 'Lot 4 des idées : IA plus utile. Nouvel onglet IA+ dans Outils avec 8 outils (Quiz depuis un texte collé, Flashcard inversée, Explique-moi autrement, Plus simple / plus détaillé, Prof virtuel, Plan de révision sur 7 jours, Mode piège, Débat), un exemple hors-ligne dans chaque outil sans clé, et le choix du modèle IA par usage (modèle rapide pour les quiz, modèle plus réfléchi pour les fiches).',
         clLot9: 'Lot 3 des idées : 12 nouveaux mini-jeux locaux sans IA (Circuit à allumer, Molécule à construire, Combien de fois ?, Tri express, Balance à équilibrer, Code secret, Mot mystère, Réflexe, Chaîne alimentaire, Défi construction, Memory des formules, Planète en orbite), accessibles depuis le hub des mini-jeux.',
@@ -3326,6 +3328,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot12: 'Batch 6 of the ideas: progression and balance. Streak freeze (one missed day covered per week), weekly goals (50 questions or 15 minutes), richer weekly report (time, success rate, strengths and weak points), separate accuracy and speed, personal records per mode, adaptive mental maths difficulty over the last 5 answers, replay the same draw in survival, sprint, marathon and duel, fairer duel (same timer and speed bonus), recalibrated medals per mode and difficulty, replay missed questions, theme analysis with the 3 weak points and average time per question.',
         clLot11: 'Batch 5 of the ideas: cards, content and tools. New Cards tab in Tools: AI home experiment, experiment of the day, science formula sheet (formula, units, worked example), Today screen with the last card, periodic table “find the element” quiz and side-by-side comparison of two elements, molecule name ↔ formula quiz, molecule of the day, guided paths (solar system, cell, water cycle), personal glossary, and four maths tools (date calculations, primes and factors, compound interest and percentages, calculation checker with steps).',
         clLot10: 'Batch 4 of the ideas: more useful AI. New AI+ tab in Tools with 8 tools (Quiz from a pasted text, Reverse flashcard, Explain another way, Simpler / more detail, Virtual teacher, 7-day revision plan, Trap mode, Debate), an offline example in every tool without a key, and the choice of AI model per use (fast model for quizzes, deeper model for cards).',
         clLot9: 'Batch 3 of the ideas: 12 new offline mini-games with no AI (Light the circuit, Build a molecule, How many?, Speed sort, Balance the scale, Secret code, Mystery word, Reflex, Food chain, Build challenge, Formula memory, Orbiting planet), open from the mini-games hub.',
@@ -12487,7 +12490,10 @@
       answered: false, picked: -1, loading: false, error: '', needKey: false, token: 0,
       timerId: null, deadline: 0, startAt: 0, elapsed: 0, players: [0, 0], turn: 0, picks: [-1, -1],
       best: 0, newBest: false, ended: false, medal: '', nextId: null,
-      setup: false, choice: '', errList: []
+      setup: false, choice: '', errList: [],
+      sequence: [], replay: false, replayList: null, wrong: [], times: [], qStartAt: 0,
+      duelTimes: [0, 0], duelBonuses: [false, false], duelPts: [0, 0], duelCorrect: [0, 0],
+      duelStart: 0, duelTurnStart: 0, duelDeadline: 0, avgMs: 0
     };
     const SCI_GAME_LABELS = { training: 'sciGameTraining', marathon: 'sciGameMarathon', survival: 'sciGameSurvival', sprint: 'sciGameSprint', duel: 'sciGameDuel', level: 'sciGameLevel', theme: 'sciGameTheme', errors: 'sciGameErrors' };
     const SCI_LEVELS = [
@@ -12535,12 +12541,18 @@
         localStorage.setItem(SCI_GAME_BEST_KEY, JSON.stringify(b));
       } catch (e) {}
     }
-    function sciGameMedal(score, total) {
+    // Médailles recalibrées : seuils revus pour chaque mode.
+    function sciGameMedal(score, total, mode) {
+      const m = mode || 'level';
+      const s = Number(score) || 0;
+      if (m === 'survival') return s >= 12 ? 'gold' : s >= 7 ? 'silver' : s >= 4 ? 'bronze' : '';
+      if (m === 'sprint') return s >= 15 ? 'gold' : s >= 10 ? 'silver' : s >= 6 ? 'bronze' : '';
       if (!total) return '';
-      const p = score / total;
-      if (p >= 0.9) return 'gold';
-      if (p >= 0.7) return 'silver';
-      if (p >= 0.5) return 'bronze';
+      const p = s / total;
+      const th = m === 'marathon' ? { g: 0.85, s: 0.7, b: 0.55 } : m === 'errors' ? { g: 0.85, s: 0.7, b: 0.5 } : { g: 0.8, s: 0.6, b: 0.4 };
+      if (p >= th.g) return 'gold';
+      if (p >= th.s) return 'silver';
+      if (p >= th.b) return 'bronze';
       return '';
     }
     function sciGameShow(active) {
@@ -12570,6 +12582,8 @@
       SCI_GAME.active = false; SCI_GAME.mode = 'training'; SCI_GAME.token += 1;
       SCI_GAME.ended = false; SCI_GAME.loading = false; SCI_GAME.q = null;
       SCI_GAME.setup = false; SCI_GAME.choice = ''; SCI_GAME.errList = [];
+      SCI_GAME.sequence = []; SCI_GAME.replay = false; SCI_GAME.replayList = null; SCI_GAME.wrong = []; SCI_GAME.times = [];
+      SCI_GAME.duelDeadline = 0; SCI_GAME.avgMs = 0;
       sciGameShow(false);
       sciGamePaintBar();
     }
@@ -12580,14 +12594,25 @@
     function sciGameStart() {
       const g = SCI_GAME;
       const mode = g.mode;
+      const rep = Array.isArray(g.replayList) && g.replayList.length ? g.replayList.slice() : null;
+      g.replayList = null;
       sciGameStopTimer();
       g.active = true; g.index = 0; g.score = 0; g.errors = 0; g.q = null; g.answered = false; g.picked = -1;
       g.error = ''; g.needKey = false; g.players = [0, 0]; g.turn = 0; g.picks = [-1, -1];
       g.total = sciGameGoal(); g.elapsed = 0; g.startAt = performance.now(); g.deadline = 0;
       g.best = Number(sciGameBestAll()[mode]) || 0; g.newBest = false; g.ended = false; g.medal = '';
-      g.setup = false; g.loading = false; g.errList = [];
+      g.setup = false; g.loading = false; g.errList = []; g.sequence = []; g.wrong = []; g.times = []; g.avgMs = 0;
+      g.replay = false; g.qStartAt = 0; g.duelTimes = [0, 0]; g.duelBonuses = [false, false]; g.duelPts = [0, 0]; g.duelCorrect = [0, 0]; g.duelDeadline = 0;
       if (mode !== 'level' && mode !== 'theme') g.choice = '';
       sciGameShow(true);
+      // Rejouer le même tirage ou les questions manquées : série locale, sans IA.
+      if (rep) {
+        g.replay = true; g.errList = rep; g.total = rep.length;
+        if (mode === 'sprint') g.deadline = performance.now() + 60000;
+        g.timerId = setInterval(sciGameTick, 200);
+        sciGameLoad();
+        return;
+      }
       // Niveau ou thème : on choisit d’abord, puis le quiz se lance.
       if ((mode === 'level' || mode === 'theme') && !g.choice) {
         g.setup = true;
@@ -12615,17 +12640,28 @@
       g.timerId = setInterval(sciGameTick, 200);
       sciGameLoad();
     }
+    function sciGameOnQuestion() {
+      const g = SCI_GAME;
+      const now = performance.now();
+      g.qStartAt = now;
+      if (g.q) g.sequence.push(g.q);
+      if (g.mode === 'duel') {
+        g.duelStart = now; g.duelTurnStart = now; g.duelDeadline = now + 15000;
+        g.duelTimes = [0, 0]; g.duelBonuses = [false, false]; g.duelPts = [0, 0];
+      }
+      sciGameRender();
+    }
     async function sciGameLoad() {
       const g = SCI_GAME;
       if (!g.active) return;
       const tk = ++g.token;
       g.loading = true; g.q = null; g.answered = false; g.picked = -1; g.error = ''; g.needKey = false;
-      g.turn = 0; g.picks = [-1, -1];
-      if (g.mode === 'errors') {
+      g.turn = 0; g.picks = [-1, -1]; g.duelDeadline = 0;
+      if (g.mode === 'errors' || g.replay) {
         const stored = g.errList[g.index];
         if (!stored) { g.loading = false; sciGameEnd(); return; }
         g.q = stored; g.loading = false;
-        sciGameRender();
+        sciGameOnQuestion();
         return;
       }
       sciGameRender();
@@ -12640,7 +12676,7 @@
         if (tk !== g.token || !g.active) return;
         g.q = q; g.loading = false;
         if (g.mode === 'sprint' && !g.deadline) g.deadline = performance.now() + 60000;
-        sciGameRender();
+        sciGameOnQuestion();
       } catch (err) {
         if (tk !== g.token || !g.active) return;
         g.loading = false;
@@ -12662,7 +12698,61 @@
       } else if (g.mode === 'marathon') {
         const timeEl = document.getElementById('sg-time');
         if (timeEl) timeEl.textContent = sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000));
+      } else if (g.mode === 'duel' && g.q && !g.answered && g.duelDeadline) {
+        const left = g.duelDeadline - performance.now();
+        if (left <= 0) { sciGameDuelTimeout(); return; }
+        const timeEl = document.getElementById('sg-time');
+        if (timeEl) timeEl.textContent = Math.ceil(left / 1000) + ' s';
+        const bar = document.getElementById('sg-bar');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, left / 150)) + '%';
       }
+    }
+    function sciGameDuelResolve() {
+      const g = SCI_GAME;
+      const q = g.q;
+      if (!q) return;
+      g.answered = true;
+      const safe = fn => { try { fn(); } catch (e) {} };
+      const ok1 = g.picks[0] === q.correctIndex;
+      const ok2 = g.picks[1] === q.correctIndex;
+      const fast = ms => ms > 0 && ms <= 5000;
+      const b1 = ok1 && fast(g.duelTimes[0]);
+      const b2 = ok2 && fast(g.duelTimes[1]);
+      const pts1 = ok1 ? 1 + (b1 ? 1 : 0) : 0;
+      const pts2 = ok2 ? 1 + (b2 ? 1 : 0) : 0;
+      if (ok1) { g.players[0] += pts1; g.duelCorrect[0] += 1; }
+      if (ok2) { g.players[1] += pts2; g.duelCorrect[1] += 1; }
+      g.duelBonuses = [b1, b2]; g.duelPts = [pts1, pts2];
+      g.times.push(Math.max(g.duelTimes[0] || 0, g.duelTimes[1] || 0) || 15000);
+      if (!ok1 || !ok2) g.wrong.push(q);
+      safe(() => v3NoteQuizAnswer(q, ok1));
+      safe(() => v3NoteQuizAnswer(q, ok2));
+      state.quizStats.total += 2;
+      state.quizStats.correct += (ok1 ? 1 : 0) + (ok2 ? 1 : 0);
+      if (ok2) state.quizStats.streak += 1; else state.quizStats.streak = 0;
+      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); if (typeof l4SciStat === 'function') { l4SciStat('quiz', ok1); l4SciStat('quiz', ok2); } });
+      if (typeof l12RecordTime === 'function') {
+        try {
+          if (g.duelTimes[0] > 0) l12RecordTime('duel', q.category || 'Tout', g.duelTimes[0]);
+          if (g.duelTimes[1] > 0) l12RecordTime('duel', q.category || 'Tout', g.duelTimes[1]);
+        } catch (e) {}
+      }
+      sciGameRender();
+    }
+    function sciGameDuelTimeout() {
+      const g = SCI_GAME;
+      if (!g.q || g.answered) return;
+      if (g.turn === 0) {
+        g.picks[0] = -1; g.duelTimes[0] = 15000;
+        g.turn = 1; g.duelTurnStart = performance.now(); g.duelDeadline = g.duelTurnStart + 15000;
+        g.duelBonuses = [false, false];
+        showToast(S('Temps écoulé pour le joueur 1.', 'Time is up for player 1.'));
+        sciGameRender();
+        return;
+      }
+      g.picks[1] = -1; g.duelTimes[1] = 15000;
+      showToast(S('Temps écoulé pour le joueur 2.', 'Time is up for player 2.'));
+      sciGameDuelResolve();
     }
     function sciGameAnswer(idx) {
       const g = SCI_GAME;
@@ -12672,28 +12762,24 @@
       if (g.mode === 'duel') {
         if (g.turn === 0) {
           g.picks[0] = idx;
+          g.duelTimes[0] = Math.max(1, Math.round(performance.now() - (g.duelStart || performance.now())));
           g.turn = 1;
+          g.duelTurnStart = performance.now();
+          g.duelDeadline = g.duelTurnStart + 15000;
           sciGameRender();
           return;
         }
         g.picks[1] = idx;
-        g.answered = true;
-        const ok1 = g.picks[0] === q.correctIndex;
-        const ok2 = idx === q.correctIndex;
-        if (ok1) g.players[0] += 1;
-        if (ok2) g.players[1] += 1;
-        safe(() => v3NoteQuizAnswer(q, ok1));
-        safe(() => v3NoteQuizAnswer(q, ok2));
-        state.quizStats.total += 2;
-        state.quizStats.correct += (ok1 ? 1 : 0) + (ok2 ? 1 : 0);
-        if (ok2) state.quizStats.streak += 1; else state.quizStats.streak = 0;
-        safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); if (typeof l4SciStat === 'function') { l4SciStat('quiz', ok1); l4SciStat('quiz', ok2); } });
-        sciGameRender();
+        g.duelTimes[1] = Math.max(1, Math.round(performance.now() - (g.duelTurnStart || performance.now())));
+        sciGameDuelResolve();
         return;
       }
       g.answered = true; g.picked = idx;
+      const msAns = Math.max(1, Math.round(performance.now() - (g.qStartAt || performance.now())));
+      g.times.push(msAns);
+      if (typeof l12RecordTime === 'function') { try { l12RecordTime(g.mode, q.category || 'Tout', msAns); } catch (e) {} }
       const ok = idx === q.correctIndex;
-      if (ok) g.score += 1; else g.errors += 1;
+      if (ok) g.score += 1; else { g.errors += 1; g.wrong.push(q); }
       safe(() => v3NoteQuizAnswer(q, ok));
       state.quizStats.total += 1;
       if (ok) {
@@ -12715,6 +12801,7 @@
       if (g.mode === 'survival' && g.errors >= 3) { sciGameEnd(); return; }
       g.index += 1;
       if ((g.mode === 'marathon' || g.mode === 'duel' || g.mode === 'level' || g.mode === 'theme' || g.mode === 'errors') && g.index >= g.total) { sciGameEnd(); return; }
+      if (g.replay && (g.mode === 'survival' || g.mode === 'sprint') && g.index >= g.total) { sciGameEnd(); return; }
       sciGameLoad();
     }
     function sciGameEnd() {
@@ -12727,8 +12814,16 @@
         if (g.score > prev) { g.newBest = true; sciGameSetBest(g.mode, g.score); g.best = g.score; }
         else g.best = prev;
       }
-      if (g.mode === 'marathon' || g.mode === 'level' || g.mode === 'theme') g.medal = sciGameMedal(g.score, g.total);
+      if (g.mode === 'marathon' || g.mode === 'level' || g.mode === 'theme' || g.mode === 'errors' || g.mode === 'survival' || g.mode === 'sprint') g.medal = sciGameMedal(g.score, g.total, g.mode);
       g.elapsed = g.mode === 'sprint' ? 60 : Math.max(0, Math.round((performance.now() - g.startAt) / 1000));
+      g.avgMs = g.times.length ? Math.round(g.times.reduce((s, x) => s + x, 0) / g.times.length) : 0;
+      if (typeof l12SetRecord === 'function') {
+        try {
+          if (g.mode === 'duel') l12SetRecord('sci:duel', Math.max(g.players[0], g.players[1]));
+          else if (g.mode === 'level' || g.mode === 'theme') l12SetRecord('sci:' + g.mode + ':' + (g.choice || ''), g.score);
+          else l12SetRecord('sci:' + g.mode, g.score);
+        } catch (e) {}
+      }
       sciGameRender();
       if (g.mode !== 'sprint') logAdd('INFO', 'Jeu sciences', g.mode + ' · ' + g.score + (g.total ? '/' + g.total : ''));
     }
@@ -12745,12 +12840,20 @@
         if (mode === 'duel') {
           const p = g.players;
           const win = p[0] === p[1] ? t('sciGameDuelDraw') : t('sciGameDuelWin', { p: t(p[0] > p[1] ? 'sciGamePlayer1' : 'sciGamePlayer2') });
+          const qCount = Math.max(1, g.index + 1);
+          const avgQ = g.times.length ? Math.round(g.times.reduce((s, x) => s + x, 0) / g.times.length / 100) / 10 : 0;
+          const prec1 = Math.min(100, Math.round((g.duelCorrect ? g.duelCorrect[0] : 0) / qCount * 100));
+          const prec2 = Math.min(100, Math.round((g.duelCorrect ? g.duelCorrect[1] : 0) / qCount * 100));
           main = `<p class="text-lg font-extrabold ${p[0] === p[1] ? 'text-amber-300' : 'text-emerald-300'}">${sciEsc(win)}</p>
-            <p class="text-[13px] text-slate-200">${sciEsc(t('sciGamePlayer1'))} : <b>${p[0]}</b> · ${sciEsc(t('sciGamePlayer2'))} : <b>${p[1]}</b></p>`;
+            <p class="text-[13px] text-slate-200">${sciEsc(t('sciGamePlayer1'))} : <b>${p[0]}</b> · ${sciEsc(t('sciGamePlayer2'))} : <b>${p[1]}</b></p>
+            <p class="text-[11px] text-slate-300">🎯 ${sciEsc(S('Précision', 'Accuracy'))} : J1 <b>${prec1} %</b> · J2 <b>${prec2} %</b></p>
+            <p class="text-[11px] text-slate-300">⚡ ${sciEsc(S('Vitesse', 'Speed'))} : <b>${avgQ} s/${sciEsc(S('question', 'question'))}</b></p>`;
         } else {
           const medalKey = g.medal === 'gold' ? 'sciGameMedalGold' : g.medal === 'silver' ? 'sciGameMedalSilver' : g.medal === 'bronze' ? 'sciGameMedalBronze' : '';
+          const answeredCount = g.score + g.errors;
           main = `<p class="text-4xl font-black text-cyan-200 py-1">${g.score}${g.total ? `<span class="text-base text-slate-400"> / ${g.total}</span>` : ''}</p>
             ${medalKey ? `<p class="text-[13px] font-extrabold text-amber-300">${sciEsc(t(medalKey))}</p>` : ''}
+            <p class="text-[11.5px] text-slate-300">🎯 ${sciEsc(S('Précision', 'Accuracy'))} : <b>${answeredCount ? Math.round(g.score / answeredCount * 100) : 0} %</b> · ⚡ ${sciEsc(S('Vitesse', 'Speed'))} : <b>${g.avgMs ? Math.round(g.avgMs / 100) / 10 : 0} s/${sciEsc(S('question', 'question'))}</b></p>
             ${mode === 'marathon' ? `<p class="text-[11px] text-slate-400">${sciEsc(t('sciGameElapsed', { t: sciGameFmt(g.elapsed) }))}</p>` : ''}
             ${(mode === 'marathon' || mode === 'survival' || mode === 'sprint') ? (g.newBest ? `<p class="text-[12px] font-bold text-amber-300">${sciEsc(t('sciGameNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${sciEsc(t('sciGameBest', { n: g.best }))}</p>`) : ''}`;
         }
@@ -12759,6 +12862,8 @@
             <p class="text-xl font-extrabold text-white">${sciEsc(t(titleKey))}</p>
             ${main}
           </div>
+          ${((mode === 'marathon' || mode === 'survival' || mode === 'sprint' || mode === 'duel') && g.sequence.length >= 2) ? `<button type="button" data-sg="replay-draw" class="w-full py-3 rounded-2xl bg-indigo-500 text-white text-xs font-extrabold transition active:scale-95">${sciEsc(S('Rejouer le même tirage', 'Replay the same draw'))}</button>` : ''}
+          ${g.wrong.length ? `<button type="button" data-sg="replay-wrong" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(S('Rejouer les questions manquées (' + g.wrong.length + ')', 'Replay missed questions (' + g.wrong.length + ')'))}</button>` : ''}
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-sg="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(t('sciGameReplay'))}</button>
             ${quitBtn}
@@ -12821,6 +12926,8 @@
         ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-2.5 text-center">
             <p class="text-[11px] font-bold text-amber-200">${sciEsc(t('sciGamePlayer1'))} : ${g.players[0]} · ${sciEsc(t('sciGamePlayer2'))} : ${g.players[1]}</p>
             <p class="text-[11px] font-semibold text-slate-200 mt-0.5">${sciEsc(g.turn === 1 ? t('sciGameP1Hidden') : t('sciGameTurn', { p: t('sciGamePlayer1') }))}</p>
+            <p class="text-[11px] font-bold text-cyan-200 mt-0.5">⏱ <b id="sg-time">${g.duelDeadline ? Math.max(0, Math.ceil((g.duelDeadline - performance.now()) / 1000)) : 15} s</b> · ⚡ ${sciEsc(S('bonus si réponse en 5 s ou moins', 'bonus if answered in 5 s or less'))}</p>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden mt-1"><div id="sg-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:${g.duelDeadline ? Math.max(0, Math.min(100, (g.duelDeadline - performance.now()) / 150)) : 100}%"></div></div>
           </div>`
         : '';
       const opts = q.options.slice(0, 4).map((opt, idx) => {
@@ -12844,7 +12951,10 @@
         let verdict = '';
         if (mode === 'duel') {
           const ok1 = g.picks[0] === q.correctIndex;
-          verdict = `${sciEsc(t('sciGamePlayer1'))} : ${ok1 ? '✓' : '✕'} · ${sciEsc(t('sciGamePlayer2'))} : ${okMain ? '✓' : '✕'} — ${sciEsc(t('sciGameWrong', { letter: goodLetter }))}`;
+          const fmtT = ms => ms > 0 ? Math.round(ms / 100) / 10 + ' s' : '—';
+          const pts = g.duelPts || [0, 0];
+          const bon = g.duelBonuses || [false, false];
+          verdict = `${sciEsc(t('sciGamePlayer1'))} : ${ok1 ? '✓' : '✕'} ${ok1 ? '+' + pts[0] : ''}${bon[0] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[0])}) · ${sciEsc(t('sciGamePlayer2'))} : ${okMain ? '✓' : '✕'} ${okMain ? '+' + pts[1] : ''}${bon[1] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[1])}) — ${sciEsc(t('sciGameWrong', { letter: goodLetter }))}`;
         } else if (okMain) verdict = sciEsc(t('sciGameCorrect'));
         else verdict = sciEsc(t('sciGameWrong', { letter: goodLetter }));
         fb = `<div id="sg-feedback" class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12.5px] leading-relaxed ${okMain ? 'text-emerald-200' : 'text-rose-200'}">
@@ -12854,7 +12964,7 @@
       }
       let nextBtn = '';
       if (g.answered) {
-        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || ((mode === 'level' || mode === 'theme' || mode === 'errors') && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3);
+        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || ((mode === 'level' || mode === 'theme' || mode === 'errors') && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3) || (g.replay && (mode === 'survival' || mode === 'sprint') && g.index + 1 >= g.total);
         nextBtn = `<button type="button" data-sg="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">${sciEsc(t(isLast ? 'sciGameSeeResult' : 'sciGameNextQ'))}</button>`;
       }
       const barHtml = mode === 'sprint'
@@ -12920,6 +13030,8 @@
         const a = act.getAttribute('data-sg');
         if (a === 'next') sciGameNext();
         else if (a === 'replay') sciGameStart();
+        else if (a === 'replay-draw') { SCI_GAME.replayList = SCI_GAME.sequence.slice(); sciGameStart(); }
+        else if (a === 'replay-wrong') { SCI_GAME.replayList = SCI_GAME.wrong.slice(); sciGameStart(); }
         else if (a === 'retry') {
           SCI_GAME.error = ''; SCI_GAME.needKey = false;
           if (SCI_GAME.mode === 'errors' || SCI_GAME.mode === 'level' || SCI_GAME.mode === 'theme') sciGameStart();
@@ -13619,19 +13731,49 @@
       return {
         goal: goal,
         days: (raw.days && typeof raw.days === 'object') ? raw.days : {},
-        seen: (raw.seen && typeof raw.seen === 'object') ? raw.seen : {}
+        seen: (raw.seen && typeof raw.seen === 'object') ? raw.seen : {},
+        freezes: Array.isArray(raw.freezes) ? raw.freezes.filter(x => typeof x === 'string') : []
       };
     }
     function dailyTotal(day) { return day ? (Number(day.cards) || 0) + (Number(day.quiz) || 0) : 0; }
+    function dailyWeekKey(date) {
+      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      return d.getUTCFullYear() + '-W' + String(week).padStart(2, '0');
+    }
     function dailyStreak(data) {
       const d = data || dailyData();
-      const cursor = new Date();
-      if (!dailyTotal(d.days[dayStamp(cursor)])) cursor.setDate(cursor.getDate() - 1);
+      if (!Array.isArray(d.freezes)) d.freezes = [];
+      let cursor = new Date();
+      let forwardActive = true;
+      if (!dailyTotal(d.days[dayStamp(cursor)])) { cursor.setDate(cursor.getDate() - 1); forwardActive = false; }
       let streak = 0;
+      let changed = false;
       for (let i = 0; i < 400; i++) {
-        if (!dailyTotal(d.days[dayStamp(cursor)])) break;
+        const key = dayStamp(cursor);
+        if (dailyTotal(d.days[key])) { streak++; forwardActive = true; cursor.setDate(cursor.getDate() - 1); continue; }
+        // Gel de série : couvre un seul jour manqué, entouré de deux jours actifs, une fois par semaine.
+        // forwardActive : le jour plus récent (déjà parcouru) est actif ; on vérifie aussi le jour plus ancien.
+        if (!forwardActive) break;
+        const prev = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+        const prevKey = dayStamp(prev);
+        if (!dailyTotal(d.days[prevKey])) break;
+        if (d.freezes.indexOf(key) >= 0) { streak++; forwardActive = true; cursor = prev; continue; }
+        const wk = dailyWeekKey(cursor);
+        const usedThisWeek = d.freezes.some(k => { const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k); return p ? dailyWeekKey(new Date(Number(p[1]), Number(p[2]) - 1, Number(p[3]))) === wk : false; });
+        if (usedThisWeek) break;
+        d.freezes.push(key);
+        changed = true;
         streak++;
-        cursor.setDate(cursor.getDate() - 1);
+        forwardActive = true;
+        cursor = prev;
+      }
+      if (changed) {
+        d.freezes = d.freezes.slice(-40);
+        try { if (typeof extraWrite === 'function' && typeof EXTRA_KEYS !== 'undefined') extraWrite(EXTRA_KEYS.DAILY, d); } catch (e) {}
       }
       return streak;
     }
@@ -13670,6 +13812,7 @@
       if (correct) row.correct = (Number(row.correct) || 0) + 1;
       data[cat] = row;
       extraWrite(EXTRA_KEYS.DOMSTATS, data);
+      if (typeof l12RecordAnswer === 'function') { try { l12RecordAnswer(cat, correct); } catch (e) {} }
     }
     function renderWeakSpots() {
       const data = domStatsData();
@@ -14148,7 +14291,7 @@
           ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
           : 'text-slate-400 border border-transparent hover:text-slate-200');
       });
-      if (lab.tool === 'progress') renderProgress();
+      if (lab.tool === 'progress') { renderProgress(); if (typeof l12RenderProgress === 'function') { try { l12RenderProgress(); } catch (e) {} } }
       if (lab.tool === 'balance') renderBalanceResult();
       if (lab.tool === 'lab') { drawTitration(); drawProjectile(0.2); }
       if (lab.anim) { cancelAnimationFrame(lab.anim); lab.anim = 0; }
@@ -19232,16 +19375,28 @@
         .map(id => (getAllKnownCards().filter(c => c.id === id)[0] || {}).title || id);
       const exams = (v4Read(V5_EXAMS, []) || []).filter(e => Date.now() - Number(e.t) < 7 * 86400000);
       const avg = exams.length ? exams.reduce((s, e) => s + e.score / Math.max(1, e.total), 0) / exams.length : 0;
-      return { cards: cards, quiz: quiz, minutes: minutes, worst: worst, exams: exams.length, avg: avg };
+      const obj = (typeof l12WeekObjectives === 'function') ? l12WeekObjectives() : { quiz: quiz, minutes: minutes, quizTarget: 50, minTarget: 15, quizOk: quiz >= 50, minOk: minutes >= 15 };
+      const timeMin = Math.round(obj.minutes || minutes);
+      const succ = (typeof l12WeekSuccess === 'function') ? l12WeekSuccess() : { n: 0, ok: 0, rate: 0 };
+      const th = (typeof l12ThemeRates === 'function') ? l12ThemeRates() : { strong: [], weak: [] };
+      const tp = (typeof l12TimeStats === 'function') ? l12TimeStats() : { avgSec: 0, n: 0 };
+      return { cards: cards, quiz: quiz, minutes: minutes, timeMin: timeMin, worst: worst, exams: exams.length, avg: avg, objectives: obj, success: succ, strong: th.strong, weak: th.weak, avgSec: tp.avgSec };
     }
     function v5SheetWeekly() {
       v4Sheet(S('Bilan de la semaine', 'Weekly report'), body => {
         const m = v5WeekMetrics();
         const list = v4Read(V5_WEEK, []);
-        const local = S('7 jours : ' + m.cards + ' cartes, ' + m.quiz + ' questions, ' + m.minutes + ' min d’écoute. ' +
+        const o = m.objectives;
+        const objTxt = S('Objectifs de la semaine : ' + o.quiz + ' / 50 questions (' + (o.quizOk ? 'atteint ✓' : 'en cours') + '), ' + o.minutes + ' / 15 min (' + (o.minOk ? 'atteint ✓' : 'en cours') + '). ',
+          'Weekly goals: ' + o.quiz + ' / 50 questions (' + (o.quizOk ? 'reached ✓' : 'in progress') + '), ' + o.minutes + ' / 15 min (' + (o.minOk ? 'reached ✓' : 'in progress') + '). ');
+        const succTxt = m.success.n ? S('Réussite : ' + m.success.rate + ' % sur ' + m.success.n + ' réponses. ', 'Success rate: ' + m.success.rate + '% over ' + m.success.n + ' answers. ') : '';
+        const strongTxt = m.strong.length ? S('Points forts : ' + m.strong.map(x => x.id).join(', ') + '. ', 'Strengths: ' + m.strong.map(x => x.id).join(', ') + '. ') : '';
+        const weakTxt = m.weak.length ? S('Points faibles : ' + m.weak.map(x => x.id).join(', ') + '. ', 'Weak points: ' + m.weak.map(x => x.id).join(', ') + '. ') : '';
+        const timeTxt = m.avgSec ? S('Temps moyen : ' + m.avgSec + ' s par question. ', 'Average time: ' + m.avgSec + ' s per question. ') : '';
+        const local = S('7 jours : ' + m.cards + ' cartes, ' + m.quiz + ' questions, ' + m.timeMin + ' min d’étude. ' + objTxt + succTxt + strongTxt + weakTxt + timeTxt +
           (m.exams ? 'Moyenne des examens : ' + (Math.round(m.avg * 200) / 10) + '/20. ' : '') +
           (m.worst.length ? 'À revoir : ' + m.worst.join(', ') + '.' : 'Aucune carte ratée.'),
-          '7 days: ' + m.cards + ' cards, ' + m.quiz + ' questions, ' + m.minutes + ' min listening. ' +
+          '7 days: ' + m.cards + ' cards, ' + m.quiz + ' questions, ' + m.timeMin + ' min of study. ' + objTxt + succTxt + strongTxt + weakTxt + timeTxt +
           (m.exams ? 'Exam average: ' + (Math.round(m.avg * 200) / 10) + '/20. ' : '') +
           (m.worst.length ? 'To review: ' + m.worst.join(', ') + '.' : 'No missed card.'));
         body.innerHTML = '<div id="v5-wk-out" class="p-2.5 rounded-xl bg-[#0b0f19] border border-slate-800 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line">' + sfxEscape(local) + '</div>' +
@@ -24769,6 +24924,234 @@
       });
     }
 
+    /* ===================== v2.46.0 : PROGRESSION ET ÉQUILIBRAGE (lot 6) =====================
+       Records, analyses par thème, temps par question, objectifs et bilan hebdomadaires. */
+    const L12_STATS_KEY = 'sciscroll_l12_stats_v1';
+    const L12_TIME_KEY = 'sciscroll_l12_time_v1';
+    const L12_REC_KEY = 'sciscroll_l12_records_v1';
+    function l12Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l12Read(key, fb) { try { const raw = JSON.parse(localStorage.getItem(key) || 'null'); return raw && typeof raw === 'object' ? raw : fb; } catch (e) { return fb; } }
+    function l12Write(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    function l12Stats() {
+      const s = l12Read(L12_STATS_KEY, {});
+      return {
+        days: (s.days && typeof s.days === 'object') ? s.days : {},
+        byCat: (s.byCat && typeof s.byCat === 'object') ? s.byCat : {}
+      };
+    }
+    function l12RecordAnswer(cat, ok) {
+      const s = l12Stats();
+      const key = cat || 'Tout';
+      const today = dayStamp();
+      const day = s.days[today] || { n: 0, ok: 0 };
+      day.n = (Number(day.n) || 0) + 1;
+      if (ok) day.ok = (Number(day.ok) || 0) + 1;
+      s.days[today] = day;
+      const c = s.byCat[key] || { n: 0, ok: 0 };
+      c.n = (Number(c.n) || 0) + 1;
+      if (ok) c.ok = (Number(c.ok) || 0) + 1;
+      s.byCat[key] = c;
+      const keys = Object.keys(s.days).sort();
+      if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(k => { delete s.days[k]; });
+      l12Write(L12_STATS_KEY, s);
+    }
+    function l12WeekSuccess() {
+      const s = l12Stats();
+      let n = 0, ok = 0;
+      for (let i = 0; i < 7; i++) {
+        const key = dayStamp(new Date(Date.now() - i * 86400000));
+        const d = s.days[key] || {};
+        n += Number(d.n) || 0; ok += Number(d.ok) || 0;
+      }
+      return { n: n, ok: ok, rate: n ? Math.round(ok / n * 100) : 0 };
+    }
+    function l12ThemeRates() {
+      const s = l12Stats();
+      const rows = Object.keys(s.byCat).filter(k => k && k !== 'Tout' && s.byCat[k] && (Number(s.byCat[k].n) || 0) >= 1).map(k => {
+        const n = Number(s.byCat[k].n) || 0, ok = Number(s.byCat[k].ok) || 0;
+        return { id: k, n: n, ok: ok, rate: Math.round(ok / n * 100) };
+      }).sort((a, b) => a.rate - b.rate || b.n - a.n);
+      const solid = rows.filter(r => r.n >= 2);
+      return { rows: rows, weak: solid.slice(0, 3), strong: solid.slice().reverse().filter(r => r.rate >= 60).slice(0, 3) };
+    }
+    function l12TimeData() {
+      const t = l12Read(L12_TIME_KEY, {});
+      return {
+        byMode: (t.byMode && typeof t.byMode === 'object') ? t.byMode : {},
+        byCat: (t.byCat && typeof t.byCat === 'object') ? t.byCat : {},
+        days: (t.days && typeof t.days === 'object') ? t.days : {}
+      };
+    }
+    function l12RecordTime(mode, cat, ms) {
+      const m = Math.max(0, Math.round(Number(ms) || 0));
+      if (!m) return;
+      const t = l12TimeData();
+      const add = function (bucket, key) {
+        const r = bucket[key] || { n: 0, ms: 0 };
+        r.n = (Number(r.n) || 0) + 1; r.ms = (Number(r.ms) || 0) + m;
+        bucket[key] = r;
+      };
+      add(t.byMode, mode || 'autre');
+      add(t.byCat, cat || 'Tout');
+      add(t.days, dayStamp());
+      const keys = Object.keys(t.days).sort();
+      if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(k => { delete t.days[k]; });
+      l12Write(L12_TIME_KEY, t);
+    }
+    function l12AvgSec(r) { return (r && r.n) ? Math.round((Number(r.ms) || 0) / r.n / 100) / 10 : 0; }
+    function l12TimeStats() {
+      const t = l12TimeData();
+      let n = 0, ms = 0;
+      const modes = Object.keys(t.byMode).map(k => ({ id: k, n: Number(t.byMode[k].n) || 0, avgSec: l12AvgSec(t.byMode[k]) })).filter(x => x.n > 0).sort((a, b) => b.avgSec - a.avgSec);
+      Object.keys(t.byMode).forEach(k => { n += Number(t.byMode[k].n) || 0; ms += Number(t.byMode[k].ms) || 0; });
+      const cats = Object.keys(t.byCat).map(k => ({ id: k, n: Number(t.byCat[k].n) || 0, avgSec: l12AvgSec(t.byCat[k]) })).filter(x => x.n > 0).sort((a, b) => b.avgSec - a.avgSec);
+      return { n: n, ms: ms, avgSec: n ? Math.round(ms / n / 100) / 10 : 0, modes: modes, cats: cats };
+    }
+    function l12WeekTimeSec() {
+      const t = l12TimeData();
+      let ms = 0;
+      for (let i = 0; i < 7; i++) {
+        const key = dayStamp(new Date(Date.now() - i * 86400000));
+        ms += Number((t.days[key] || {}).ms) || 0;
+      }
+      return Math.round(ms / 1000);
+    }
+    function l12WeekObjectives() {
+      const data = dailyData();
+      let quiz = 0;
+      for (let i = 0; i < 7; i++) {
+        const key = dayStamp(new Date(Date.now() - i * 86400000));
+        quiz += Number((data.days[key] || {}).quiz) || 0;
+      }
+      const listen = (typeof v4ListenData === 'function') ? v4ListenData() : {};
+      let listenSec = 0;
+      for (let i = 0; i < 7; i++) {
+        const key = dayStamp(new Date(Date.now() - i * 86400000));
+        listenSec += Number(listen[key]) || 0;
+      }
+      const minutes = Math.round((listenSec + l12WeekTimeSec()) / 60);
+      const quizTarget = 50, minTarget = 15;
+      return { quiz: quiz, minutes: minutes, quizTarget: quizTarget, minTarget: minTarget, quizPct: Math.min(100, Math.round(quiz / quizTarget * 100)), minPct: Math.min(100, Math.round(minutes / minTarget * 100)), quizOk: quiz >= quizTarget, minOk: minutes >= minTarget };
+    }
+    function l12Records() { return l12Read(L12_REC_KEY, {}); }
+    function l12SetRecord(key, score) {
+      const s = Math.max(0, Math.round(Number(score) || 0));
+      const r = l12Records();
+      if (!r[key] || s > Number(r[key])) { r[key] = s; l12Write(L12_REC_KEY, r); return true; }
+      return false;
+    }
+    function l12RecordLabel(key) {
+      const p = String(key).split(':');
+      if (p[0] === 'sci') {
+        const m = p[1];
+        if (m === 'level' || m === 'theme') {
+          let extra = p[2] || '';
+          try {
+            if (extra && m === 'level' && typeof sciLevelFor === 'function') { const lv = sciLevelFor(extra); extra = S(lv.fr, lv.en); }
+            else if (extra && m === 'theme' && typeof sciThemeFor === 'function') { const th = sciThemeFor(extra); extra = S(th.fr, th.en); }
+          } catch (e) {}
+          return (m === 'level' ? S('Quiz niveau', 'Level quiz') : S('Quiz thème', 'Theme quiz')) + (extra ? ' · ' + extra : '');
+        }
+        const map = { training: S('Entraînement', 'Practice'), marathon: 'Marathon', survival: S('Survie', 'Survival'), sprint: 'Sprint 60 s', duel: S('Duel 2 joueurs', '2-player duel'), errors: S('Mes erreurs', 'My mistakes') };
+        return map[m] || m;
+      }
+      if (p[0] === 'math') {
+        const map = { classique: S('Classique', 'Classic'), sprint: 'Sprint', survie: S('Survie', 'Survival'), marathon: 'Marathon', tables: S('Tables', 'Tables'), divisions: S('Divisions', 'Divisions') };
+        return S('Calcul mental · ', 'Mental maths · ') + (map[p[1]] || p[1]) + (p[2] !== undefined ? ' · ' + S('niveau', 'level') + ' ' + (Number(p[2]) + 1) : '');
+      }
+      return key;
+    }
+    function l12ModeLabel(id) {
+      const s = String(id || '');
+      if (s.indexOf('calc-') === 0) return l12RecordLabel('math:' + s.slice(5));
+      return l12RecordLabel('sci:' + s);
+    }
+    function l12RenderProgress() {
+      const host = document.getElementById('l12-progress');
+      if (!host) return;
+      const obj = l12WeekObjectives();
+      const data = dailyData();
+      const streak = dailyStreak(data);
+      const freezes = Array.isArray(data.freezes) ? data.freezes.length : 0;
+      const tp = l12TimeStats();
+      const bar = function (label, val, target, pct, ok) {
+        return '<div><div class="flex justify-between text-[10.5px] font-bold"><span class="text-slate-300">' + l12Esc(label) + '</span><span class="' + (ok ? 'text-emerald-300' : 'text-slate-400') + '">' + l12Esc(val + ' / ' + target + (ok ? ' ✓' : '')) + '</span></div><div class="mt-1 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ' + (ok ? 'bg-emerald-400' : 'bg-gradient-to-r from-cyan-400 to-fuchsia-500') + '" style="width:' + pct + '%"></div></div></div>';
+      };
+      const modeRows = tp.modes.slice(0, 4).map(m => '<div class="flex justify-between text-[10.5px]"><span class="text-slate-400">' + l12Esc(l12ModeLabel(m.id)) + '</span><span class="font-bold text-cyan-200">' + m.avgSec + ' s</span></div>').join('');
+      host.innerHTML = '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2.5 card-glow">' +
+        '<div class="flex items-center justify-between gap-2"><p class="text-sm font-bold text-white">⚖️ ' + l12Esc(S('Progression et équilibrage', 'Progression and balance')) + '</p><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + l12Esc(S('Semaine', 'Week')) + '</span></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug">🧊 ' + l12Esc(S('Gel de série : ' + freezes + ' jour(s) manqué(s) protégé(s) · série actuelle : ' + streak + ' jour(s). Un jour manqué entre deux jours actifs est couvert, une fois par semaine.', 'Streak freeze: ' + freezes + ' missed day(s) covered · current streak: ' + streak + ' day(s). One missed day between two active days is covered, once per week.')) + '</p>' +
+        bar(S('Objectif : 50 questions', 'Goal: 50 questions'), obj.quiz, obj.quizTarget, obj.quizPct, obj.quizOk) +
+        bar(S('Objectif : 15 minutes', 'Goal: 15 minutes'), obj.minutes, obj.minTarget, obj.minPct, obj.minOk) +
+        '<p class="text-[10.5px] text-slate-400 leading-snug">⏱ ' + l12Esc(tp.n ? S('Temps moyen par question : ' + tp.avgSec + ' s (sur ' + tp.n + ' réponses).', 'Average time per question: ' + tp.avgSec + ' s (over ' + tp.n + ' answers).') : S('Temps moyen par question : réponds à quelques questions pour voir où tu perds du temps.', 'Average time per question: answer a few questions to see where you lose time.')) + '</p>' +
+        (modeRows ? '<div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5 flex flex-col gap-1"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l12Esc(S('Par mode (le plus lent en premier)', 'Per mode (slowest first)')) + '</p>' + modeRows + '</div>' : '') +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        '<button type="button" data-l12="themes" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">' + l12Esc(S('Analyse par thème', 'Theme analysis')) + '</button>' +
+        '<button type="button" data-l12="records" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">' + l12Esc(S('Records personnels', 'Personal records')) + '</button>' +
+        '<button type="button" data-l12="times" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-emerald-200 transition active:scale-95">' + l12Esc(S('Temps par question', 'Time per question')) + '</button>' +
+        '<button type="button" data-l12="weekly" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200 transition active:scale-95">' + l12Esc(S('Bilan de la semaine', 'Weekly report')) + '</button>' +
+        '</div></div>';
+    }
+    function l12SheetThemes() {
+      v4Sheet(S('Analyse par thème', 'Theme analysis'), function (body) {
+        const th = l12ThemeRates();
+        const weak = th.weak.length ? '<div class="rounded-2xl bg-rose-950/30 border border-rose-800/40 p-3"><p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">' + l12Esc(S('Tes 3 points faibles', 'Your 3 weak points')) + '</p><p class="text-[12px] font-bold text-white mt-1">' + l12Esc(th.weak.map(r => r.id + ' (' + r.rate + ' %)').join(' · ')) + '</p></div>' : '';
+        const rows = th.rows.length ? th.rows.map(r => {
+          const tone = r.rate < 50 ? 'bg-rose-500' : r.rate < 75 ? 'bg-amber-400' : 'bg-emerald-400';
+          return '<div class="flex flex-col gap-1"><div class="flex justify-between text-[11px]"><span class="font-bold text-slate-200">' + l12Esc(r.id) + '</span><span class="text-slate-400">' + r.rate + ' % · ' + r.ok + '/' + r.n + '</span></div><div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ' + tone + '" style="width:' + r.rate + '%"></div></div></div>';
+        }).join('') : '<p class="text-[11px] text-slate-500">' + l12Esc(S('Réponds à quelques quiz pour voir ton taux de réussite par thème.', 'Answer a few quizzes to see your success rate per theme.')) + '</p>';
+        body.innerHTML = weak + rows;
+      });
+    }
+    function l12SheetRecords() {
+      v4Sheet(S('Records personnels', 'Personal records'), function (body) {
+        const rec = l12Records();
+        const sciBest = (typeof sciGameBestAll === 'function') ? sciGameBestAll() : {};
+        const keys = Object.keys(rec).sort();
+        const items = keys.map(k => '<div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800 last:border-0"><span class="text-[11px] text-slate-300">' + l12Esc(l12RecordLabel(k)) + '</span><span class="text-[13px] font-black text-amber-200">' + l12Esc(String(rec[k])) + '</span></div>').join('');
+        const legacy = ['marathon', 'survival', 'sprint'].filter(m => Number(sciBest[m]) > 0 && !rec['sci:' + m]).map(m => '<div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-800 last:border-0"><span class="text-[11px] text-slate-300">' + l12Esc(l12RecordLabel('sci:' + m)) + '</span><span class="text-[13px] font-black text-amber-200">' + l12Esc(String(sciBest[m])) + '</span></div>').join('');
+        body.innerHTML = '<p class="text-[10.5px] text-slate-400 leading-snug">' + l12Esc(S('Meilleur score par mode. Rejoue pour battre ton record.', 'Best score per mode. Replay to beat your record.')) + '</p>' +
+          '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3">' + (items + legacy ? items + legacy : '<p class="text-[11px] text-slate-500">' + l12Esc(S('Aucun record pour l’instant. Lance un jeu ou un calcul mental !', 'No record yet. Start a game or mental maths!')) + '</p>') + '</div>';
+      });
+    }
+    function l12SheetTimes() {
+      v4Sheet(S('Temps moyen par question', 'Average time per question'), function (body) {
+        const tp = l12TimeStats();
+        if (!tp.n) { body.innerHTML = '<p class="text-[11px] text-slate-500">' + l12Esc(S('Réponds à quelques questions (jeux quiz, calcul mental) pour voir ton temps moyen.', 'Answer a few questions (quiz games, mental maths) to see your average time.')) + '</p>'; return; }
+        const list = function (arr, title) {
+          return '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">' + l12Esc(title) + '</p>' + arr.map(x => '<div class="flex justify-between text-[11px] py-1 border-b border-slate-800 last:border-0"><span class="text-slate-300">' + l12Esc(x.label) + ' <span class="text-slate-500">(' + x.n + ')</span></span><span class="font-bold text-cyan-200">' + x.avgSec + ' s</span></div>').join('') + '</div>';
+        };
+        const modes = tp.modes.map(m => ({ label: l12ModeLabel(m.id), n: m.n, avgSec: m.avgSec }));
+        const cats = tp.cats.map(c => ({ label: c.id, n: c.n, avgSec: c.avgSec }));
+        body.innerHTML = '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l12Esc(S('Moyenne générale', 'Overall average')) + '</p><p class="text-[22px] font-black text-cyan-200">' + tp.avgSec + ' s <span class="text-xs text-slate-400">/ ' + l12Esc(S('question', 'question')) + '</span></p><p class="text-[10px] text-slate-500">' + l12Esc(S('sur ' + tp.n + ' réponses', 'over ' + tp.n + ' answers')) + '</p></div>' +
+          list(modes, S('Par mode (le plus lent en premier)', 'Per mode (slowest first)')) +
+          list(cats, S('Par thème (où tu perds du temps)', 'Per theme (where you lose time)'));
+      });
+    }
+    function lot12Init() {
+      if (window.__l12Init) return;
+      window.__l12Init = true;
+      const pane = document.getElementById('tool-progress');
+      if (pane && !document.getElementById('l12-progress')) {
+        const host = document.createElement('div');
+        host.id = 'l12-progress';
+        host.className = 'flex flex-col gap-3';
+        pane.appendChild(host);
+        l12RenderProgress();
+      }
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-l12]') : null;
+        if (!el) return;
+        const a = el.getAttribute('data-l12');
+        try {
+          if (a === 'themes') l12SheetThemes();
+          else if (a === 'records') l12SheetRecords();
+          else if (a === 'times') l12SheetTimes();
+          else if (a === 'weekly') { if (typeof v5SheetWeekly === 'function') v5SheetWeekly(); }
+        } catch (err) {}
+      });
+    }
+
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
@@ -26071,7 +26454,7 @@
       ];
       const MATH = {
         favs: [], aiCards: [], feedCurrentId: '',
-        calc: { diff: 1, chrono: 1, mode: 'classique', table: 0, seen: [], review: [] },
+        calc: { diff: 1, chrono: 1, mode: 'classique', table: 0, seen: [], review: [], recent: [] },
         best: {},
         daily: { last: '', streak: 0, best: 0, score: 0, history: {} },
         problemsSolved: 0, countSolved: 0,
@@ -26163,6 +26546,7 @@
             if (!r || typeof r !== 'object' || typeof r.text !== 'string' || !r.text || !isFinite(Number(r.answer))) return null;
             return { text: r.text.slice(0, 160), answer: Number(r.answer), level: clampInt(r.level, 0, 3, 1) };
           }).filter(Boolean).slice(-40) : [];
+          MATH.calc.recent = Array.isArray(saved.calc.recent) ? saved.calc.recent.slice(-5).map(Boolean) : [];
         }
         if (saved.best && typeof saved.best === 'object') {
           Object.keys(saved.best).forEach(k => {
@@ -27165,13 +27549,51 @@
       function calcGoal() {
         return MATH.calc.mode === 'marathon' ? 30 : 10;
       }
-      function calcMedal(score, goal) {
+      // Médailles recalibrées selon le mode et la difficulté (0 à 3).
+      function calcMedal(score, goal, mode, diffIdx) {
+        const diff = clampInt(diffIdx == null ? MATH.calc.diff : diffIdx, 0, 3, 1);
+        const s = Number(score) || 0;
+        if (mode === 'survie') { const th = [4, 6, 8, 10][diff]; return s >= th + 6 ? 'gold' : s >= th + 3 ? 'silver' : s >= th ? 'bronze' : ''; }
+        if (mode === 'sprint') { const th = [8, 10, 12, 14][diff]; return s >= th + 6 ? 'gold' : s >= th + 3 ? 'silver' : s >= th ? 'bronze' : ''; }
         if (!goal) return '';
-        const p = score / goal;
-        if (p >= 0.9) return 'gold';
-        if (p >= 0.7) return 'silver';
-        if (p >= 0.5) return 'bronze';
+        const th = (mode === 'marathon'
+          ? [{ g: 22, s: 18, b: 14 }, { g: 24, s: 20, b: 15 }, { g: 25, s: 21, b: 16 }, { g: 26, s: 22, b: 18 }]
+          : [{ g: 8, s: 6, b: 4 }, { g: 9, s: 7, b: 5 }, { g: 9, s: 8, b: 5 }, { g: 9, s: 8, b: 6 }])[diff];
+        if (s >= th.g) return 'gold';
+        if (s >= th.s) return 'silver';
+        if (s >= th.b) return 'bronze';
         return '';
+      }
+      // Difficulté adaptative : monte après 5 bonnes réponses, baisse après 5 réponses dont 2 bonnes ou moins.
+      function calcAdaptiveNext(diff, recent) {
+        const d = clampInt(diff, 0, 3, 1);
+        if (!Array.isArray(recent) || recent.length < 5) return d;
+        const last = recent.slice(-5);
+        const good = last.filter(Boolean).length;
+        if (good === 5 && d < 3) return d + 1;
+        if (good <= 2 && d > 0) return d - 1;
+        return d;
+      }
+      function calcAdaptiveNote(good) {
+        if (!Array.isArray(MATH.calc.recent)) MATH.calc.recent = [];
+        MATH.calc.recent.push(!!good);
+        if (MATH.calc.recent.length > 5) MATH.calc.recent = MATH.calc.recent.slice(-5);
+        if (MATH.calc.recent.length === 5) {
+          const next = calcAdaptiveNext(MATH.calc.diff, MATH.calc.recent);
+          if (next !== MATH.calc.diff) {
+            MATH.calc.diff = next;
+            showToast(S('Difficulté adaptée : ' + t(CALC_DIFF_KEYS[next]) + '.', 'Difficulty adapted: ' + t(CALC_DIFF_KEYS[next]) + '.'));
+          }
+          MATH.calc.recent = [];
+        }
+        save();
+      }
+      function calcMetrics(score, errors, ms) {
+        const n = (Number(score) || 0) + (Number(errors) || 0);
+        return {
+          precision: n ? Math.round((Number(score) || 0) / n * 100) : 0,
+          avgSec: n ? Math.round((Number(ms) || 0) / n / 100) / 10 : 0
+        };
       }
       const CALC_POOLS = [
         [
@@ -28025,6 +28447,8 @@
         const bestLine = best > 0 ? `<p class="text-center text-[11px] text-slate-400">${esc(t('mathBest', { n: best }))}</p>` : '';
         const reviewCount = Array.isArray(MATH.calc.review) ? MATH.calc.review.length : 0;
         const reviewLine = reviewCount > 0 ? `<p class="text-center text-[11px] font-semibold text-amber-300">↻ ${esc(t('mathCalcReviewCount', { n: reviewCount }))}</p>` : '';
+        const recentCount = Array.isArray(MATH.calc.recent) ? MATH.calc.recent.length : 0;
+        const adaptiveLine = `<p class="text-center text-[10.5px] text-fuchsia-200 leading-snug">📈 ${esc(S('Difficulté adaptative : après 5 réponses, elle monte ou baisse selon tes résultats (' + recentCount + '/5).', 'Adaptive difficulty: after 5 answers it goes up or down based on your results (' + recentCount + '/5).'))}</p>`;
         return `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
             <div>
               <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathCalcDiffLabel'))}</p>
@@ -28043,6 +28467,7 @@
           </div>
           ${bestLine}
           ${reviewLine}
+          ${adaptiveLine}
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcReviewNote'))}</p>
           <button type="button" data-calc-act="start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-500/20 transition active:scale-[0.98]">${esc(t(mode === 'survie' ? 'mathStartSurvival' : 'mathStart'))}</button>
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcSub'))}</p>
@@ -28094,7 +28519,8 @@
             : (r.mode === 'tables' || r.mode === 'divisions') ? t('mathResultOf', { n: r.score, n2: 10 })
               : t('mathResultCount', { n: r.score });
         const goalR = r.mode === 'marathon' ? 30 : (r.mode === 'classique' || r.mode === 'tables' || r.mode === 'divisions') ? 10 : 0;
-        const medal = goalR ? calcMedal(r.score, goalR) : '';
+        const medal = (goalR || r.mode === 'survie' || r.mode === 'sprint') ? calcMedal(r.score, goalR, r.mode, r.diff) : '';
+        const met = calcMetrics(r.score, r.errors, r.ms || 0);
         const medalLine = medal ? `<p class="text-[13px] font-extrabold ${medal === 'gold' ? 'text-amber-300' : medal === 'silver' ? 'text-slate-200' : 'text-orange-300'}">${esc(t(medal === 'gold' ? 'mathMedalGold' : medal === 'silver' ? 'mathMedalSilver' : 'mathMedalBronze'))}</p>` : '';
         return `<div class="rounded-3xl bg-[#131a2a] border ${r.newBest ? 'border-amber-500/50' : 'border-slate-800'} p-6 text-center flex flex-col gap-2 card-glow">
             <p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">${esc(modeLabel(r.mode))}</p>
@@ -28102,6 +28528,7 @@
             <p class="text-4xl font-black text-cyan-200 py-1">${r.score}</p>
             <p class="text-[12px] text-slate-300">${esc(sub)}</p>
             ${medalLine}
+            <p class="text-[11.5px] text-slate-300">🎯 ${esc(S('Précision', 'Accuracy'))} : <b>${met.precision} %</b> · ⚡ ${esc(S('Vitesse', 'Speed'))} : <b>${met.avgSec} s/${esc(S('question', 'question'))}</b></p>
             ${r.newBest ? `<p class="text-[12px] font-bold text-amber-300">★ ${esc(t('mathNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${esc(t('mathBest', { n: r.best }))}</p>`}
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -28195,6 +28622,7 @@
         c.locked = false;
         c.qTime = CHRONOS[MATH.calc.chrono] * 1000;
         c.deadline = performance.now() + c.qTime;
+        c.qStartAt = performance.now();
       }
       function calcStart() {
         const c = rt.calc;
@@ -28203,6 +28631,7 @@
         c.running = true; c.ended = false; c.result = null;
         c.mode = MATH.calc.mode;
         c.score = 0; c.errors = 0; c.qNumber = 0; c.input = ''; c.feedback = null; c.locked = false; c.history = [];
+        c.startAt = performance.now();
         if (c.mode === 'sprint') c.sprintEnd = performance.now() + 60000;
         calcAsk();
         renderCalc();
@@ -28226,7 +28655,9 @@
         const newBest = c.score > prev;
         if (newBest) { MATH.best[key] = c.score; save(); }
         c.ended = true;
-        c.result = { mode: c.mode, score: c.score, errors: c.errors, best: Math.max(prev, c.score), newBest: newBest };
+        const msTotal = Math.max(0, Math.round(performance.now() - (c.startAt || performance.now())));
+        if (typeof l12SetRecord === 'function') { try { l12SetRecord('math:' + c.mode + ':' + MATH.calc.diff, c.score); } catch (e) {} }
+        c.result = { mode: c.mode, score: c.score, errors: c.errors, best: Math.max(prev, c.score), newBest: newBest, ms: msTotal, diff: MATH.calc.diff };
         c.q = null; c.feedback = null; c.input = '';
         renderCalc();
       }
@@ -28248,6 +28679,9 @@
         const good = matchesAnswer(c.q.answer, val);
         c.locked = true;
         statsTrack('calc', good);
+        const msAns = Math.max(1, Math.round(performance.now() - (c.qStartAt || performance.now())));
+        if (typeof l12RecordTime === 'function') { try { l12RecordTime('calc-' + c.mode, 'Calcul mental', msAns); } catch (e) {} }
+        calcAdaptiveNote(good);
         if (good) { c.score++; calcReviewResolve(c.q.text); c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
         else { c.errors++; calcReviewAdd(c.q); c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
         renderCalc();
@@ -28258,6 +28692,9 @@
         if (!c.running || c.locked || !c.q) return;
         c.locked = true; c.errors++;
         statsTrack('calc', false);
+        const msTo = Math.max(1, Math.round(performance.now() - (c.qStartAt || performance.now())));
+        if (typeof l12RecordTime === 'function') { try { l12RecordTime('calc-' + c.mode, 'Calcul mental', msTo); } catch (e) {} }
+        calcAdaptiveNote(false);
         calcReviewAdd(c.q);
         c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 3) }) };
         renderCalc();
@@ -30686,7 +31123,7 @@
         feedSetCurrent(id);
         switchView('math-feed');
       }
-      return { init: init, onView: onView, refreshLang: refreshLang, screenText: screenText, openTool: openMathTool, openCard: openMathCard };
+      return { init: init, onView: onView, refreshLang: refreshLang, screenText: screenText, openTool: openMathTool, openCard: openMathCard, medalFor: calcMedal, adaptiveNext: calcAdaptiveNext, metrics: calcMetrics };
     })();
 
 
@@ -30756,6 +31193,8 @@
       if (typeof lot10Init === 'function') { try { lot10Init(); } catch (e) {} }
       // v2.45 : fiches, contenus et outils (lot 5).
       if (typeof lot11Init === 'function') { try { lot11Init(); } catch (e) {} }
+      // v2.46 : progression et équilibrage (lot 6).
+      if (typeof lot12Init === 'function') { try { lot12Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
