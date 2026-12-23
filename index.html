@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="fd3a49a62c10fba4ba9c6bfd203c2a846981c94fcf4dc449376f7aa874472196">
+  <meta name="app-build" content="8cfcae14336986c8e7b9c5ef561d23d236443d43c8778d7d4eacbb78e8be004f">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -478,6 +478,10 @@
           <!-- Recherche universelle (v2.37) -->
           <button id="btn-universal-search" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-fuchsia-300 border border-slate-700/70 transition active:scale-95" title="Recherche universelle" data-i18n-title="uniSearchTitle" aria-label="Recherche universelle">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" /></svg>
+          </button>
+          <!-- Bouton Progrès (v2.38) -->
+          <button id="btn-open-progress" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-slate-700/70 transition active:scale-95" title="Progrès" data-i18n-title="progressTitle">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-8M20 16v-3" /></svg>
           </button>
           <!-- Bouton Clé API & Réglages -->
           <button id="btn-open-settings" title="API" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-slate-700/70 transition active:scale-95">
@@ -1138,6 +1142,18 @@
     </section>
 
     <!-- VUE 8 : OUTILS (progression, équilibreur d'équations, simulations) -->
+    <!-- Page Progrès unifiée (v2.38, lot 4) -->
+    <section id="progress-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
+      <div class="bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-3 card-glow flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <p class="text-sm font-extrabold text-white truncate" data-i18n="progressTitle">Progrès</p>
+          <p class="text-[11px] text-slate-400 leading-snug mt-0.5" data-i18n="progressSub">Tes niveaux, tes statistiques et ta file de révision, sciences et maths réunies.</p>
+        </div>
+        <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="progress" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
+      </div>
+      <div id="l4-progress-body" class="flex flex-col gap-3"></div>
+    </section>
+
     <section id="tools-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold text-white" data-i18n="toolsTitle">Outils & progression</h2>
@@ -1963,7 +1979,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.37.0';
+    const APP_VERSION = '2.38.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2575,6 +2591,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.38.0', d: '2026-12-23', k: 'clLot4' },
       { v: '2.37.0', d: '2026-12-23', k: 'clLot3' },
       { v: '2.36.0', d: '2026-12-23', k: 'clLot2' },
       { v: '2.35.0', d: '2026-12-23', k: 'clLot1' },
@@ -2814,7 +2831,7 @@
         sciGameTraining: 'Entraînement', sciGameMarathon: 'Marathon 20', sciGameSurvival: 'Survie', sciGameSprint: '60 s', sciGameDuel: 'Duel 2 joueurs',
         sciGameLevel: 'Niveau', sciGameTheme: 'Thème', sciGameErrors: 'Mes erreurs',
         sciGameDoneLevel: 'Quiz terminé', sciGameDoneTheme: 'Quiz terminé', sciGameDoneErrors: 'Révision terminée',
-        favQuizBtn: '✨ Quiz IA de mes favoris', uniSearchTitle: 'Recherche universelle',
+        favQuizBtn: '✨ Quiz IA de mes favoris',         uniSearchTitle: 'Recherche universelle', progressTitle: 'Progrès', progressSub: 'Tes niveaux, tes statistiques et ta file de révision, sciences et maths réunies.', progressLevelN: 'Niv. {n}',
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Génération de la question…', sciGameScore: 'Score',
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
@@ -2824,6 +2841,7 @@
         sciGameMedalGold: '🥇 Médaille d’or', sciGameMedalSilver: '🥈 Médaille d’argent', sciGameMedalBronze: '🥉 Médaille de bronze', sciGameRetry: 'Réessayer',
         clLot1: 'Lot 1 des idées : jeux sciences dans l’onglet Quiz (Marathon 20 questions avec chrono et médaille, Survie 3 vies, Contre-la-montre 60 s, Duel local à deux sur la même question). Côté maths : Marathon 30 questions avec médaille, modes Tables de multiplication et Tables de division, Le compte est bon en mode infini et bouton « Rejouer ce tirage », Défi du jour avec calendrier mensuel et rejeu des jours passés.',
         clLot2: 'Lot 2 des idées : quiz sciences par niveau scolaire (collège, lycée, prépa, adulte), par thème (astronomie, corps humain, électricité, climat…) et révision ciblée des questions ratées, qui disparaissent dès qu’on les réussit. Côté IA : générateur de 5 exercices corrigés, « Corrige mon raisonnement », « Deux questions de plus » sur la fiche lue, fiche « Notions clés » avec carte mentale, coach de fin de session et quiz IA à partir de mes favoris.',
+        clLot4: 'Lot 4 des idées : page Progrès unifiée (sciences + maths sur un même écran, avec niveau global), niveaux et XP par matière avec titres à débloquer, statistiques sciences (quiz, vrai/faux, idées reçues, molécules), badges et succès enrichis, révision espacée des erreurs (paliers J+1, J+3, J+7, J+14, J+30, priorités et dates) et export CSV des statistiques.',
         clLot3: 'Lot 3 des idées : outils maths complets dans l’onglet Outils (convertisseur étendu au débit, à l’énergie, à la pression, aux données et à la vitesse ; calculatrice scientifique avec historique et mémoire ; traceur de courbes f(x) avec zoom, déplacement et lecture de points ; solveur d’équations linéaires, quadratiques et système 2×2 avec étapes ; simulateur de probabilités à 10, 100 ou 1 000 lancers ; géométrie avec aires, volumes, Pythagore, Thalès et petit schéma). Une barre de recherche universelle dans l’en-tête retrouve fiches, questions, éléments, molécules et outils.',
         themeCorail: 'Corail', themeRoyal: 'Royal', themeMenthe: 'Menthe', themeAube: 'Aube', themeLagon: 'Lagon',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
@@ -2995,7 +3013,7 @@
         sciGameTraining: 'Practice', sciGameMarathon: '20 Marathon', sciGameSurvival: 'Survival', sciGameSprint: '60 s', sciGameDuel: '2-player duel',
         sciGameLevel: 'Level', sciGameTheme: 'Topic', sciGameErrors: 'My mistakes',
         sciGameDoneLevel: 'Quiz over', sciGameDoneTheme: 'Quiz over', sciGameDoneErrors: 'Review over',
-        favQuizBtn: '✨ AI quiz from my favorites', uniSearchTitle: 'Universal search',
+        favQuizBtn: '✨ AI quiz from my favorites',         uniSearchTitle: 'Universal search', progressTitle: 'Progress', progressSub: 'Your levels, statistics and review queue, science and maths together.', progressLevelN: 'Lv. {n}',
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Generating the question…', sciGameScore: 'Score',
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
@@ -3005,6 +3023,7 @@
         sciGameMedalGold: '🥇 Gold medal', sciGameMedalSilver: '🥈 Silver medal', sciGameMedalBronze: '🥉 Bronze medal', sciGameRetry: 'Try again',
         clLot1: 'Batch 1 of the ideas: science games in the Quiz tab (20-question Marathon with timer and medal, 3-life Survival, 60 s sprint, local two-player duel on the same question). Maths side: 30-question Marathon with medal, Times tables and Division tables modes, Endless Countdown numbers mode and a “Replay this draw” button, Daily challenge with a month calendar and replay of past days.',
         clLot2: 'Batch 2 of the ideas: science quiz by school level (college, high school, university, curious adult), by topic (astronomy, human body, electricity, climate…) and targeted review of missed questions, which disappear once answered right. AI side: a 5-exercise generator with explained solutions, “Check my reasoning”, “Two more questions” on the card you read, a “Key notions” sheet with mind map, a session coach and an AI quiz from my favorites.',
+        clLot4: 'Batch 4 of the ideas: unified Progress page (science + maths on one screen, with a global level), per-subject XP and levels with titles to unlock, science statistics (quiz, true/false, misconceptions, molecules), more badges and achievements, spaced review of mistakes (boxes D+1, D+3, D+7, D+14, D+30, priorities and dates) and CSV export of statistics.',
         clLot3: 'Batch 3 of the ideas: full maths tools in the Tools tab (converter extended to flow, energy, pressure, data and speed; scientific calculator with history and memory; f(x) curve plotter with zoom, pan and point reading; equation solver for linear, quadratic and 2×2 systems with steps; probability simulator with 10, 100 or 1000 throws; geometry with areas, volumes, Pythagoras, Thales and a small diagram). A universal search bar in the header finds cards, questions, elements, molecules and tools.',
         themeCorail: 'Coral', themeRoyal: 'Royal', themeMenthe: 'Mint', themeAube: 'Dawn', themeLagon: 'Lagoon',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
@@ -4119,6 +4138,7 @@
       if (!clean || !clean.name) return;
       V2.molRecent = [clean].concat(V2.molRecent.filter(x => x.key !== clean.key)).slice(0, 12);
       v2Write(V2_KEYS.MOL_RECENT, V2.molRecent);
+      try { if (typeof l4SciStat === 'function') l4SciStat('mol'); } catch (e) {}
       v2RenderMolQuick();
     }
     function v2MolFavKeys() {
@@ -6055,6 +6075,9 @@
         const tableTitle = document.querySelector('#elements-table-screen [data-i18n="ptTitle"]');
         const tableSub = document.querySelector('#elements-table-screen [data-i18n="ptSub"]');
         return join([tableTitle && tableTitle.textContent, tableSub && tableSub.textContent]);
+      }
+      if (name === 'progress') {
+        return join([t('progressTitle'), visibleSpeechText(document.getElementById('l4-progress-body'))]);
       }
       if (name === 'tools') {
         if (lab.tool === 'progress') return visibleSpeechText(document.getElementById('progress-body'));
@@ -11227,6 +11250,8 @@
       document.getElementById('elements-view').classList.toggle('hidden', viewName !== 'elements');
       document.getElementById('review-view').classList.toggle('hidden', viewName !== 'review');
       document.getElementById('tools-view').classList.toggle('hidden', viewName !== 'tools');
+      const l4Pv = document.getElementById('progress-view');
+      if (l4Pv) l4Pv.classList.toggle('hidden', viewName !== 'progress');
       // Page Maths : toutes ses vues sont masquées hors de leur écran.
       document.querySelectorAll('.math-view').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewName + '-view'));
 
@@ -11283,6 +11308,8 @@
         loadNextStatement();
       } else if (viewName === 'myths' && !state.currentMyth) {
         loadNextMyth();
+      } else if (viewName === 'progress') {
+        try { if (typeof l4RenderProgress === 'function') l4RenderProgress(); } catch (e) {}
       }
 
       autoReadNow(500);
@@ -11980,6 +12007,7 @@
       if (typeof v3NoteQuizAnswer === 'function') v3NoteQuizAnswer(state.currentQuiz, selectedIndex === state.currentQuiz.correctIndex);
 
       const isCorrect = selectedIndex === state.currentQuiz.correctIndex;
+      try { if (typeof l4SciStat === 'function') l4SciStat('quiz', isCorrect); } catch (e) {}
       state.quizStats.total += 1;
       if (isCorrect) {
         state.quizStats.correct += 1;
@@ -12296,7 +12324,7 @@
         state.quizStats.total += 2;
         state.quizStats.correct += (ok1 ? 1 : 0) + (ok2 ? 1 : 0);
         if (ok2) state.quizStats.streak += 1; else state.quizStats.streak = 0;
-        safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); });
+        safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); if (typeof l4SciStat === 'function') { l4SciStat('quiz', ok1); l4SciStat('quiz', ok2); } });
         sciGameRender();
         return;
       }
@@ -12310,7 +12338,7 @@
         state.quizStats.streak += 1;
         safe(() => v2Award('quiz-correct', 10));
       } else state.quizStats.streak = 0;
-      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok); });
+      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok); if (typeof l4SciStat === 'function') l4SciStat('quiz', ok); });
       sciGameRender();
       if (g.mode === 'sprint') {
         g.nextId = setTimeout(() => { if (g.active && g.answered && !g.ended) sciGameNext(); }, 1000);
@@ -12780,6 +12808,7 @@
       stopSpeech();
 
       const isCorrect = answer === state.currentStatement.isTrue;
+      try { if (typeof l4SciStat === 'function') l4SciStat('tf', isCorrect); } catch (e) {}
       state.tfStats.total += 1;
       if (isCorrect) {
         state.tfStats.correct += 1;
@@ -13053,6 +13082,7 @@
 
     function renderMyth(myth) {
       state.currentMyth = myth;
+      try { if (typeof l4SciStat === 'function') l4SciStat('myths'); } catch (e) {}
 
       const badge = document.getElementById('myth-badge');
       badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border ${getCategoryStyle(myth.category)}`;
@@ -14625,7 +14655,7 @@
         { id: 'level3', label: S('Savant local', 'Local expert'), hint: S('Niveau 3', 'Level 3'), ok: level >= 3 },
         { id: 'fav5', label: S('Collectionneur', 'Collector'), hint: S('5 favoris', '5 favorites'), ok: state.favIds.size >= 5 },
         { id: 'mem50', label: S('Mémoire', 'Memory'), hint: S('50 sujets mémorisés', '50 memorized topics'), ok: state.seenSignatures.size >= 50 }
-      ];
+      ].concat((typeof l4Badges === 'function') ? l4Badges() : []);
     }
     function sfxRenderBadges() {
       const box = sfxEl('sfx-badges');
@@ -15153,6 +15183,7 @@
     }
     function v3NoteQuizAnswer(quiz, correct) {
       if (!quiz || !quiz.question) return;
+      try { if (typeof l4ReviewNote === 'function') l4ReviewNote(quiz, correct); } catch (e) {}
       const list = v3Errors().filter(e => e.q !== quiz.question);
       if (!correct) {
         const opts = Array.isArray(quiz.options) ? quiz.options.slice(0, 4) : [];
@@ -18024,6 +18055,7 @@
       // 6. Outils et écrans
       const tool = (fr, en, subFr, subEn, extra, run) => add(S('Outil', 'Tool'), S(fr, en), S(subFr, subEn), extra, run);
       const openTool = (id) => { if (window.SciMath && window.SciMath.openTool) window.SciMath.openTool(id); else switchView('math-tools'); };
+      tool('Progrès', 'Progress', 'Niveaux, statistiques et révisions', 'Levels, statistics and reviews', 'progres progression stats niveau xp badges', () => switchView('progress'));
       tool('Calcul mental', 'Mental maths', 'Entraînement au calcul', 'Arithmetic practice', 'calc calcul', () => switchView('math-calc'));
       tool('Problèmes de maths', 'Maths problems', 'Problèmes guidés', 'Guided problems', 'problems problemes', () => switchView('math-problems'));
       tool('Défi du jour', 'Daily challenge', 'Un défi par jour', 'One challenge a day', 'daily defi', () => switchView('math-daily'));
@@ -19444,6 +19476,549 @@
       const uni = document.getElementById('btn-universal-search');
       if (uni && !uni.dataset.l3bound) { uni.dataset.l3bound = '1'; uni.addEventListener('click', () => { try { v5SheetSearch(); } catch (e) { showToast(S('Recherche indisponible.', 'Search unavailable.')); } }); }
     }
+    function lot4Init() {
+      if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
+    }
+
+    /* ===================== v2.38.0 : PROGRESSION (lot 4) =====================
+       Page Progrès unifiée (sciences + maths), XP et niveaux par matière,
+       statistiques sciences, badges enrichis, révision espacée des erreurs
+       et export CSV. Tout reste local sur l’appareil. */
+    const L4_KEY = 'sciscroll_progress_v1';
+    const L4_REVIEW_STEPS = [1, 3, 7, 14, 30];
+    const L4_LEVELS = [0, 60, 160, 320, 540, 820, 1180, 1650, 2250, 3000];
+    const L4_GLOBAL_LEVELS = [0, 100, 280, 600, 1050, 1650, 2400, 3300, 4400, 5800];
+    const L4_TITLES = {
+      sciences: [
+        ['Curieux', 'Curious'], ['Apprenti', 'Apprentice'], ['Explorateur', 'Explorer'], ['Analyste', 'Analyst'],
+        ['Chercheur', 'Researcher'], ['Expérimenté', 'Experienced'], ['Érudit', 'Scholar'], ['Encyclopédiste', 'Encyclopedist'],
+        ['Passeur de science', 'Science guide'], ['Légende', 'Legend']
+      ],
+      maths: [
+        ['Compteur', 'Counter'], ['Calculateur', 'Calculator'], ['Géomètre', 'Surveyor'], ['Algébriste', 'Algebraist'],
+        ['Analyste', 'Analyst'], ['Théoricien', 'Theorist'], ['Démonstrateur', 'Prover'], ['Maître des nombres', 'Master of numbers'],
+        ['Esprit mathématique', 'Mathematical mind'], ['Légende', 'Legend']
+      ]
+    };
+    const L4_GLOBAL_TITLES = [
+      ['Débutant', 'Beginner'], ['Explorateur', 'Explorer'], ['Passionné', 'Enthusiast'], ['Confirmé', 'Seasoned'],
+      ['Expert', 'Expert'], ['Mentor', 'Mentor'], ['Virtuose', 'Virtuoso'], ['Encyclopédie', 'Encyclopedia'],
+      ['Légende', 'Legend'], ['Esprit universel', 'Universal mind']
+    ];
+    function l4Num(v) { const n = Number(v); return isFinite(n) && n > 0 ? Math.round(n) : 0; }
+    function l4Empty() {
+      return { migrated: false, xp: { maths: 0 }, sci: { quiz: { n: 0, ok: 0 }, tf: { n: 0, ok: 0 }, myths: 0, mol: 0 }, goodRun: 0, bestRun: 0, errorsCleared: 0, review: [] };
+    }
+    function l4Read() {
+      const base = l4Empty();
+      const raw = extraRead(L4_KEY, null);
+      if (!raw || typeof raw !== 'object') return base;
+      base.migrated = raw.migrated === true;
+      if (raw.xp && typeof raw.xp === 'object') base.xp.maths = l4Num(raw.xp.maths);
+      if (raw.sci && typeof raw.sci === 'object') {
+        ['quiz', 'tf'].forEach(k => {
+          if (raw.sci[k] && typeof raw.sci[k] === 'object') { base.sci[k].n = l4Num(raw.sci[k].n); base.sci[k].ok = l4Num(raw.sci[k].ok); }
+        });
+        base.sci.myths = l4Num(raw.sci.myths);
+        base.sci.mol = l4Num(raw.sci.mol);
+      }
+      base.goodRun = l4Num(raw.goodRun);
+      base.bestRun = l4Num(raw.bestRun);
+      base.errorsCleared = l4Num(raw.errorsCleared);
+      if (Array.isArray(raw.review)) {
+        base.review = raw.review.filter(e => e && typeof e.q === 'string' && e.q).map(e => ({
+          q: e.q.slice(0, 300),
+          options: Array.isArray(e.options) ? e.options.slice(0, 6).map(x => String(x == null ? '' : x).slice(0, 200)) : [],
+          correctIndex: Number.isInteger(e.correctIndex) ? e.correctIndex : -1,
+          explanation: typeof e.explanation === 'string' ? e.explanation.slice(0, 500) : '',
+          category: typeof e.category === 'string' ? e.category : 'Tout',
+          card: (e.card && typeof e.card === 'object' && e.card.title) ? e.card : null,
+          box: Math.max(0, Math.min(5, l4Num(e.box))),
+          due: Number(e.due) || 0, ts: Number(e.ts) || 0,
+          miss: l4Num(e.miss), reps: l4Num(e.reps)
+        })).slice(-200);
+      }
+      return base;
+    }
+    function l4Write(data) { extraWrite(L4_KEY, data); }
+    function l4FmtDate(ts) {
+      if (!ts) return '—';
+      try {
+        const d = new Date(Number(ts));
+        return d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'short' });
+      } catch (e) { return '—'; }
+    }
+    function l4LevelInfo(subject, xp) {
+      const value = Math.max(0, Number(xp) || 0);
+      const levels = L4_LEVELS;
+      let idx = 0;
+      for (let i = 0; i < levels.length; i++) { if (value >= levels[i]) idx = i; }
+      const maxed = idx >= levels.length - 1;
+      const cur = levels[idx], next = maxed ? levels[idx] : levels[idx + 1];
+      const pct = maxed ? 100 : Math.max(0, Math.min(100, Math.round(((value - cur) / Math.max(1, next - cur)) * 100)));
+      const titles = L4_TITLES[subject] || L4_TITLES.sciences;
+      const tt = titles[idx] || titles[titles.length - 1];
+      const nt = titles[idx + 1] || null;
+      return { level: idx + 1, maxLevel: levels.length, cur: cur, next: next, pct: pct, maxed: maxed, title: S(tt[0], tt[1]), nextTitle: (maxed || !nt) ? '' : S(nt[0], nt[1]) };
+    }
+    function l4GlobalInfo(totalXp) {
+      const xp = Math.max(0, Number(totalXp) || 0);
+      const levels = L4_GLOBAL_LEVELS;
+      let idx = 0;
+      for (let i = 0; i < levels.length; i++) { if (xp >= levels[i]) idx = i; }
+      const maxed = idx >= levels.length - 1;
+      const cur = levels[idx], next = maxed ? levels[idx] : levels[idx + 1];
+      const tt = L4_GLOBAL_TITLES[idx] || L4_GLOBAL_TITLES[L4_GLOBAL_TITLES.length - 1];
+      const nt = L4_GLOBAL_TITLES[idx + 1] || null;
+      return { level: idx + 1, maxLevel: levels.length, xp: xp, cur: cur, next: next, maxed: maxed, pct: maxed ? 100 : Math.max(0, Math.min(100, Math.round(((xp - cur) / Math.max(1, next - cur)) * 100))), title: S(tt[0], tt[1]), nextTitle: (maxed || !nt) ? '' : S(nt[0], nt[1]), rest: maxed ? 0 : Math.max(0, next - xp) };
+    }
+    function l4Xp(data) {
+      const d = data || l4Read();
+      let v2xp = 0;
+      try { v2xp = Number(V2.xp) || 0; } catch (e) {}
+      return { sciences: v2xp, maths: d.xp.maths };
+    }
+    function l4AwardMaths(n) {
+      const amount = Math.max(1, Math.round(Number(n) || 1));
+      const d = l4Read();
+      const before = l4LevelInfo('maths', d.xp.maths).level;
+      d.xp.maths += amount;
+      l4Write(d);
+      const after = l4LevelInfo('maths', d.xp.maths);
+      if (after.level > before) {
+        try { showToast(S('Niveau ' + after.level + ' en maths : ' + after.title + ' !', 'Maths level ' + after.level + ': ' + after.title + '!')); } catch (e) {}
+      }
+      if (typeof state !== 'undefined' && state.activeView === 'progress') { try { l4RenderProgress(); } catch (e) {} }
+      try { if (typeof sfxRenderBadges === 'function') sfxRenderBadges(); } catch (e) {}
+    }
+    function l4SciStat(kind, ok) {
+      const d = l4Read();
+      if (kind === 'quiz' || kind === 'tf') {
+        d.sci[kind].n += 1;
+        if (ok) d.sci[kind].ok += 1;
+      } else if (kind === 'myths') d.sci.myths += 1;
+      else if (kind === 'mol') d.sci.mol += 1;
+      else return;
+      l4Write(d);
+      if (typeof state !== 'undefined' && state.activeView === 'progress') { try { l4RenderProgress(); } catch (e) {} }
+    }
+    /* ---------- révision espacée des erreurs (idée 155) ---------- */
+    function l4ReviewNote(quiz, correct) {
+      const q = String(quiz && quiz.question || '').trim();
+      if (!q) return;
+      const d = l4Read();
+      let idx = -1;
+      for (let i = 0; i < d.review.length; i++) { if (d.review[i].q === q) { idx = i; break; } }
+      const now = Date.now();
+      const was = idx >= 0;
+      if (!correct) {
+        const opts = Array.isArray(quiz.options) ? quiz.options.slice(0, 4) : [];
+        const ci = Number(quiz.correctIndex);
+        const card = {
+          id: 'rev-' + now.toString(36),
+          title: q,
+          body: ((opts[ci] || '') + ' — ' + (quiz.explanation || '')).trim(),
+          deep: '', tag: '#Révision', category: quiz.category || 'Tout', verification: '', sources: []
+        };
+        const entry = {
+          q: q.slice(0, 300), options: opts,
+          correctIndex: Number.isInteger(ci) ? ci : -1,
+          explanation: String(quiz.explanation || '').slice(0, 500),
+          category: quiz.category || 'Tout', card: card,
+          box: 0, due: now, ts: was ? d.review[idx].ts : now,
+          miss: was ? d.review[idx].miss + 1 : 1, reps: was ? d.review[idx].reps : 0
+        };
+        if (was) d.review[idx] = entry; else d.review.push(entry);
+        if (d.review.length > 200) d.review = d.review.slice(-200);
+        d.goodRun = 0;
+      } else {
+        d.goodRun = l4Num(d.goodRun) + 1;
+        if (d.goodRun > l4Num(d.bestRun)) d.bestRun = d.goodRun;
+        if (was) {
+          d.errorsCleared += 1;
+          const e = d.review[idx];
+          const box = Math.min(5, l4Num(e.box) + 1);
+          e.box = box;
+          e.reps = l4Num(e.reps) + 1;
+          e.due = now + L4_REVIEW_STEPS[Math.min(L4_REVIEW_STEPS.length - 1, box - 1)] * 86400000;
+          if (box >= 5) d.review.splice(idx, 1);
+        }
+      }
+      l4Write(d);
+      if (typeof state !== 'undefined' && state.activeView === 'progress') { try { l4RenderProgress(); } catch (e) {} }
+      try { if (typeof sfxRenderBadges === 'function') sfxRenderBadges(); } catch (e) {}
+    }
+    function l4ReviewAnswer(q, ok) {
+      const d = l4Read();
+      const idx = d.review.findIndex(e => e.q === q);
+      if (idx < 0) return;
+      const e = d.review[idx];
+      const now = Date.now();
+      if (ok) {
+        const box = Math.min(5, l4Num(e.box) + 1);
+        e.box = box; e.reps = l4Num(e.reps) + 1;
+        if (box >= 5) { d.review.splice(idx, 1); d.errorsCleared += 1; }
+        else e.due = now + L4_REVIEW_STEPS[box - 1] * 86400000;
+      } else {
+        e.box = 0; e.miss = l4Num(e.miss) + 1; e.due = now;
+      }
+      l4Write(d);
+      if (typeof state !== 'undefined' && state.activeView === 'progress') { try { l4RenderProgress(); } catch (x) {} }
+      try { if (typeof sfxRenderBadges === 'function') sfxRenderBadges(); } catch (x) {}
+    }
+    function l4ReviewList() {
+      const d = l4Read();
+      const now = Date.now();
+      const items = d.review.map(e => {
+        const due = Number(e.due) || 0;
+        const overdueDays = due ? Math.max(0, Math.floor((now - due) / 86400000)) : 0;
+        const dueToday = due > 0 && due <= now;
+        const box = l4Num(e.box);
+        const priority = (dueToday ? 100 : 0) + overdueDays * 10 + l4Num(e.miss) * 5 + (5 - box) * 2;
+        return { q: e.q, options: e.options, correctIndex: e.correctIndex, explanation: e.explanation, category: e.category, card: e.card, box: box, due: due, miss: l4Num(e.miss), reps: l4Num(e.reps), overdueDays: overdueDays, dueToday: dueToday, priority: priority };
+      });
+      items.sort((a, b) => (b.priority - a.priority) || ((a.due || 0) - (b.due || 0)));
+      return items;
+    }
+    function l4ReviewWhen(e) {
+      if (e.dueToday) return e.overdueDays > 0 ? S('En retard (' + e.overdueDays + ' j)', 'Overdue (' + e.overdueDays + ' d)') : S('Aujourd’hui', 'Today');
+      const days = Math.max(1, Math.ceil(((e.due || 0) - Date.now()) / 86400000));
+      return S('Dans ' + days + ' j', 'In ' + days + ' d');
+    }
+    /* ---------- badges enrichis (idée 149) ---------- */
+    function l4Badges() {
+      const d = l4Read();
+      const sci = d.sci;
+      let calcOk = 0;
+      try { const m = extraRead('sciscroll_math_v1', null); calcOk = (m && m.stats && m.stats.calc && Number(m.stats.calc.ok)) || 0; } catch (e) {}
+      const xp = l4Xp(d);
+      let streak = 0;
+      try { streak = dailyStreak(dailyData()); } catch (e) {}
+      return [
+        { id: 'streak10', label: S('Série de 10', '10-day streak'), hint: S('10 jours de suite', '10 days in a row'), ok: streak >= 10 },
+        { id: 'noFault', label: S('Sans faute', 'Flawless'), hint: S('5 bonnes réponses de suite', '5 right answers in a row'), ok: Math.max(l4Num(d.bestRun), l4Num(d.goodRun)) >= 5 },
+        { id: 'calc10', label: S('Premiers calculs', 'First calculations'), hint: S('10 calculs justes', '10 right calculations'), ok: calcOk >= 10 },
+        { id: 'calc100', label: S('As du calcul', 'Calculation ace'), hint: S('100 calculs justes', '100 right calculations'), ok: calcOk >= 100 },
+        { id: 'err5', label: S('Sauveur', 'Fixer'), hint: S('5 erreurs effacées', '5 mistakes cleared'), ok: l4Num(d.errorsCleared) >= 5 },
+        { id: 'mol5', label: S('Chimiste', 'Chemist'), hint: S('5 molécules ouvertes', '5 molecules opened'), ok: l4Num(sci.mol) >= 5 },
+        { id: 'maths3', label: S('Géomètre', 'Surveyor'), hint: S('Niveau 3 en maths', 'Level 3 in maths'), ok: l4LevelInfo('maths', xp.maths).level >= 3 },
+        { id: 'sci5', label: S('Chercheur', 'Researcher'), hint: S('Niveau 5 en sciences', 'Level 5 in sciences'), ok: l4LevelInfo('sciences', xp.sciences).level >= 5 },
+        { id: 'tf25', label: S('Esprit critique', 'Critical mind'), hint: S('25 Vrai ou Faux', '25 True/False'), ok: l4Num(sci.tf.n) >= 25 },
+        { id: 'myth10', label: S('Chasseur de mythes', 'Myth buster'), hint: S('10 idées reçues lues', '10 misconceptions read'), ok: l4Num(sci.myths) >= 10 }
+      ];
+    }
+    /* ---------- résumés de statistiques ---------- */
+    function l4SciSummary(d) {
+      const data = d || l4Read();
+      const q = state.quizStats || { correct: 0, total: 0 };
+      const tf = state.tfStats || { correct: 0, total: 0 };
+      const quiz = data.sci.quiz.n > 0 ? data.sci.quiz : { n: l4Num(q.total), ok: l4Num(q.correct) };
+      const vf = data.sci.tf.n > 0 ? data.sci.tf : { n: l4Num(tf.total), ok: l4Num(tf.correct) };
+      return {
+        quiz: { n: quiz.n, ok: quiz.ok },
+        tf: { n: vf.n, ok: vf.ok },
+        myths: { n: data.sci.myths, ok: data.sci.myths },
+        mol: { n: data.sci.mol, ok: data.sci.mol }
+      };
+    }
+    function l4MathStats() {
+      const m = extraRead('sciscroll_math_v1', null);
+      const s = (m && m.stats && typeof m.stats === 'object') ? m.stats : {};
+      const row = k => ({ n: l4Num(s[k] && s[k].n), ok: l4Num(s[k] && s[k].ok) });
+      return { calc: row('calc'), problems: row('problems'), count: row('count'), daily: row('daily'), quiz: row('quiz') };
+    }
+    function l4WeekBars() {
+      const data = dailyData();
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(); dt.setDate(dt.getDate() - i);
+        const key = dayStamp(dt);
+        days.push({ key: key, label: String(dt.getDate()), today: i === 0, n: dailyTotal(data.days[key]) });
+      }
+      const max = Math.max(1, days.reduce((m, x) => Math.max(m, x.n), 1));
+      return '<div class="flex items-end gap-1.5 h-24">' + days.map(x => {
+        const h = x.n ? Math.max(8, Math.round(x.n / max * 100)) : 2;
+        return '<div class="flex-1 flex flex-col items-center justify-end gap-1 h-full"><span class="text-[9px] font-bold ' + (x.today ? 'text-fuchsia-300' : 'text-slate-400') + '">' + (x.n || '') + '</span>' +
+          '<div class="w-full rounded-t-lg ' + (x.today ? 'bg-gradient-to-t from-fuchsia-500 to-cyan-400' : 'bg-gradient-to-t from-cyan-700/70 to-cyan-400/70') + '" style="height:' + h + '%"></div>' +
+          '<span class="text-[9px] ' + (x.today ? 'text-fuchsia-300 font-bold' : 'text-slate-500') + '">' + x.label + '</span></div>';
+      }).join('') + '</div>';
+    }
+    /* ---------- page Progrès unifiée (idées 145, 146, 149, 153, 155, 160) ---------- */
+    function l4RenderProgress() {
+      const body = document.getElementById('l4-progress-body');
+      if (!body) return;
+      const d = l4Read();
+      const xp = l4Xp(d);
+      const totalXp = xp.sciences + xp.maths;
+      const g = l4GlobalInfo(totalXp);
+      const sInfo = l4LevelInfo('sciences', xp.sciences);
+      const mInfo = l4LevelInfo('maths', xp.maths);
+      const sci = l4SciSummary(d);
+      const math = l4MathStats();
+      const esc = s => escapeHtml(String(s == null ? '' : s));
+      const subjectCard = (name, info, xpVal, color) => '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 flex flex-col gap-1.5">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold text-slate-100">' + esc(name) + '</span>' +
+        '<span class="text-[10px] font-bold ' + color + '">' + esc(t('progressLevelN', { n: info.level }) + ' · ' + info.title) + '</span></div>' +
+        '<div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400" style="width:' + info.pct + '%"></div></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug">' + esc(xpVal + ' XP') + ' · ' + esc(info.maxed ? S('Palier maximal atteint', 'Top level reached') : S('Prochain déblocage : Niv. ' + (info.level + 1) + ' — ' + info.nextTitle + ' (reste ' + Math.max(0, info.next - xpVal) + ' XP)', 'Next unlock: Lv. ' + (info.level + 1) + ' — ' + info.nextTitle + ' (' + Math.max(0, info.next - xpVal) + ' XP left)')) + '</p></div>';
+      let weekN = 0;
+      try {
+        const wd = dailyData();
+        for (let i = 0; i < 7; i++) { const dt = new Date(); dt.setDate(dt.getDate() - i); weekN += dailyTotal(wd.days[dayStamp(dt)]); }
+      } catch (e) {}
+      const statLine = (label, o) => {
+        const has = o.n > 0;
+        const p = has ? Math.round(o.ok / o.n * 100) : 0;
+        const tone = !has ? 'bg-slate-600' : p < 50 ? 'bg-rose-500' : p < 75 ? 'bg-amber-400' : 'bg-emerald-400';
+        return '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 flex flex-col gap-1">' +
+          '<p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + esc(label) + '</p>' +
+          '<p class="text-[11.5px] font-extrabold text-white leading-snug">' + esc(has ? (o.ok + '/' + o.n + ' · ' + p + ' %') : S('Aucune donnée', 'No data yet')) + '</p>' +
+          '<div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ' + tone + '" style="width:' + p + '%"></div></div></div>';
+      };
+      const countCard = (label, n) => '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 flex flex-col gap-1">' +
+        '<p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + esc(label) + '</p>' +
+        '<p class="text-[11.5px] font-extrabold text-white leading-snug">' + esc(n) + '</p>' +
+        '<div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-cyan-400" style="width:' + Math.min(100, n * 10) + '%"></div></div></div>';
+      const review = l4ReviewList();
+      const dueCount = review.filter(e => e.dueToday).length;
+      const top3 = review.slice(0, 3).map(e => '<div class="flex items-center justify-between gap-2 py-0.5">' +
+        '<span class="text-[10.5px] text-slate-200 truncate">' + esc(e.q) + '</span>' +
+        '<span class="text-[9.5px] font-bold shrink-0 ' + (e.dueToday ? 'text-amber-300' : 'text-slate-500') + '">' + esc(l4ReviewWhen(e)) + '</span></div>').join('');
+      const badges = sfxBadgeList();
+      const got = badges.filter(b => b.ok).length;
+      const badgePills = badges.map(b => '<span class="px-2 py-1 rounded-lg border text-[9.5px] font-bold ' + (b.ok ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-200' : 'bg-[#0d1320] border-slate-800 text-slate-600') + '">' + esc((b.ok ? '✓ ' : '') + b.label) + '</span>').join('');
+      const mathTotal = ['calc', 'problems', 'count', 'daily', 'quiz'].reduce((a, k) => { a.n += math[k].n; a.ok += math[k].ok; return a; }, { n: 0, ok: 0 });
+      const sciTotal = { n: sci.quiz.n + sci.tf.n, ok: sci.quiz.ok + sci.tf.ok };
+      body.innerHTML =
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+          '<div class="flex items-start justify-between gap-2"><div class="min-w-0">' +
+            '<p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + esc(S('Niveau global', 'Global level')) + '</p>' +
+            '<p class="text-[22px] font-black text-white leading-tight">' + esc(t('progressLevelN', { n: g.level })) + ' <span class="text-[14px] font-extrabold text-cyan-300">' + esc(g.title) + '</span></p>' +
+            '<p class="text-[11px] text-slate-400 mt-0.5">' + esc(totalXp + ' XP') + ' · ' + esc(S('sciences + maths', 'science + maths')) + '</p></div>' +
+            '<span class="px-2.5 py-1 rounded-full text-[10px] font-black border bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-500/40 shrink-0">' + esc(g.level + '/' + g.maxLevel) + '</span></div>' +
+          '<div class="h-2.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400" style="width:' + g.pct + '%"></div></div>' +
+          '<p class="text-[10.5px] text-slate-400 leading-snug">' + esc(g.maxed ? S('Niveau global maximal atteint.', 'Top global level reached.') : S('Prochain palier global : Niv. ' + (g.level + 1) + ' — ' + g.nextTitle + ' (reste ' + g.rest + ' XP)', 'Next global level: Lv. ' + (g.level + 1) + ' — ' + g.nextTitle + ' (' + g.rest + ' XP left)')) + '</p>' +
+          subjectCard(S('Sciences', 'Science'), sInfo, xp.sciences, 'text-cyan-300') +
+          subjectCard(S('Maths', 'Maths'), mInfo, xp.maths, 'text-fuchsia-300') +
+          '<button type="button" data-l4-act="levels" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-cyan-200 transition active:scale-95">' + esc(S('Voir les paliers et déblocages', 'See levels and unlocks')) + '</button>' +
+        '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2.5 card-glow">' +
+          '<div class="flex items-center justify-between gap-2"><p class="text-[11px] font-extrabold text-white">' + esc(S('Sciences', 'Science')) + '</p>' +
+          '<button type="button" data-l4-act="sci-detail" class="text-[10px] font-bold text-cyan-300">' + esc(S('Détail', 'Details')) + '</button></div>' +
+          l4WeekBars() +
+          '<p class="text-center text-[10px] text-slate-500">' + esc(S(weekN + ' activités sur 7 jours', weekN + ' activities over 7 days')) + '</p>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            statLine(S('Quiz', 'Quiz'), sci.quiz) +
+            statLine(S('Vrai ou Faux', 'True or False'), sci.tf) +
+            countCard(S('Idées reçues lues', 'Misconceptions read'), sci.myths.n) +
+            countCard(S('Molécules ouvertes', 'Molecules opened'), sci.mol.n) +
+          '</div>' +
+          '<p class="text-[10.5px] text-slate-400 leading-snug">' + esc(sciTotal.n ? S('Sciences : ' + sciTotal.ok + '/' + sciTotal.n + ' bonnes réponses · ' + Math.round(sciTotal.ok / sciTotal.n * 100) + ' % de réussite.', 'Science: ' + sciTotal.ok + '/' + sciTotal.n + ' right answers · ' + Math.round(sciTotal.ok / sciTotal.n * 100) + '% accuracy.') : S('Réponds à quelques questions pour lancer tes statistiques sciences.', 'Answer a few questions to start your science statistics.')) + '</p>' +
+        '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2 card-glow">' +
+          '<div class="flex items-center justify-between gap-2"><p class="text-[11px] font-extrabold text-white">' + esc(S('Maths', 'Maths')) + '</p>' +
+          '<button type="button" data-l4-act="math-stats" class="text-[10px] font-bold text-fuchsia-300">' + esc(S('Stats maths', 'Maths stats')) + '</button></div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            statLine(S('Calcul mental', 'Mental maths'), math.calc) +
+            statLine(S('Problèmes', 'Problems'), math.problems) +
+            statLine(S('Le compte est bon', 'Numbers game'), math.count) +
+            statLine(S('Défi du jour', 'Daily challenge'), math.daily) +
+            statLine(S('Quiz maths', 'Maths quiz'), math.quiz) +
+          '</div>' +
+          '<p class="text-[10.5px] text-slate-400 leading-snug">' + esc(mathTotal.n ? S('Maths : ' + mathTotal.ok + '/' + mathTotal.n + ' réussites · ' + Math.round(mathTotal.ok / mathTotal.n * 100) + ' % · ' + xp.maths + ' XP.', 'Maths: ' + mathTotal.ok + '/' + mathTotal.n + ' successes · ' + Math.round(mathTotal.ok / mathTotal.n * 100) + '% · ' + xp.maths + ' XP.') : S('Aucune activité maths pour l’instant : calcule, résous ou joue pour gagner de l’XP.', 'No maths activity yet: calculate, solve or play to earn XP.')) + '</p>' +
+        '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2 card-glow">' +
+          '<div class="flex items-center justify-between gap-2"><p class="text-[11px] font-extrabold text-white">' + esc(S('Révision espacée', 'Spaced review')) + '</p>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-black border ' + (dueCount ? 'bg-amber-500/15 text-amber-200 border-amber-500/40' : 'bg-slate-800 text-slate-400 border-slate-700') + '">' + esc(dueCount + ' / ' + review.length) + '</span></div>' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + esc(S(dueCount + ' question(s) à revoir aujourd’hui · ' + review.length + ' en file.', dueCount + ' question(s) due today · ' + review.length + ' in queue.')) + '</p>' +
+          (top3 ? '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-2.5 flex flex-col gap-1">' + top3 + '</div>' : '') +
+          '<button type="button" data-l4-act="review" class="py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-cyan-500 text-white text-[12px] font-black transition active:scale-95">' + esc(S('Ouvrir la file de révision', 'Open the review queue')) + '</button>' +
+        '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2 card-glow">' +
+          '<div class="flex items-center justify-between gap-2"><p class="text-[11px] font-extrabold text-white">' + esc(S('Badges et succès', 'Badges and achievements')) + '</p>' +
+          '<span class="px-2 py-0.5 rounded-full text-[10px] font-black border bg-cyan-500/15 text-cyan-200 border-cyan-500/40">' + esc(got + '/' + badges.length) + '</span></div>' +
+          '<div class="flex flex-wrap gap-1.5">' + badgePills + '</div>' +
+          '<button type="button" data-l4-act="badges" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-cyan-200 transition active:scale-95">' + esc(S('Voir tous les badges', 'See all badges')) + '</button>' +
+        '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] font-extrabold text-white">' + esc(S('Exporter mes statistiques', 'Export my statistics')) + '</p>' +
+          '<p class="text-[10.5px] text-slate-400 leading-snug">' + esc(S('Fichier CSV lisible dans Excel, LibreOffice ou Numbers : niveaux, scores, jours d’activité, badges et révisions.', 'CSV file readable in Excel, LibreOffice or Numbers: levels, scores, active days, badges and reviews.')) + '</p>' +
+          '<button type="button" data-l4-act="csv" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[12px] font-bold text-emerald-200 transition active:scale-95">' + esc(S('Télécharger le CSV', 'Download CSV')) + '</button>' +
+        '</div>';
+    }
+    /* ---------- feuille : file de révision espacée ---------- */
+    function l4ReviewItemHtml(e, open, i) {
+      const answer = (e.options && e.correctIndex >= 0 && e.options[e.correctIndex]) ? e.options[e.correctIndex] : '';
+      return '<div class="rounded-xl border ' + (e.dueToday ? 'border-amber-600/50 bg-amber-950/20' : 'border-slate-800 bg-[#0b0f19]') + ' p-2.5 flex flex-col gap-1.5">' +
+        '<div class="flex items-center justify-between gap-2 text-[9.5px] font-bold uppercase tracking-wider"><span class="text-cyan-300">' + sfxEscape(categoryLabel(e.category || 'Tout')) + '</span>' +
+        '<span class="' + (e.dueToday ? 'text-amber-300' : 'text-slate-500') + '">' + sfxEscape(l4ReviewWhen(e) + ' · ' + l4FmtDate(e.due)) + '</span></div>' +
+        '<p class="text-[12px] font-bold text-slate-100 leading-snug">' + sfxEscape(e.q) + '</p>' +
+        '<p class="text-[9.5px] text-slate-500">' + sfxEscape(S('Palier ', 'Box ') + e.box + '/5 · ' + S('priorité ', 'priority ') + e.priority + ' · ' + S('raté ', 'missed ') + e.miss + '× · ' + S('réussites ', 'successes ') + e.reps) + '</p>' +
+        (open ? '<div class="rounded-lg bg-[#131a2a] border border-slate-800 p-2 text-[11px] text-slate-300 leading-snug">' + (answer ? '<p class="text-emerald-300 font-bold">' + sfxEscape(answer) + '</p>' : '') + (e.explanation ? '<p class="mt-1">' + sfxEscape(e.explanation) + '</p>' : '') + '</div>' : '') +
+        '<div class="flex flex-wrap gap-1.5">' +
+          '<button type="button" data-rev-act="toggle" data-rev-i="' + i + '" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + sfxEscape(open ? S('Masquer', 'Hide') : S('Voir la réponse', 'Show answer')) + '</button>' +
+          '<button type="button" data-rev-act="ok" data-rev-i="' + i + '" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/80 text-[10.5px] font-bold text-white">' + sfxEscape(S('Je savais', 'I knew it')) + '</button>' +
+          '<button type="button" data-rev-act="again" data-rev-i="' + i + '" class="px-2.5 py-1.5 rounded-lg bg-amber-600/80 text-[10.5px] font-bold text-white">' + sfxEscape(S('À revoir', 'Review again')) + '</button>' +
+          (e.card ? '<button type="button" data-rev-act="card" data-rev-i="' + i + '" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300">' + sfxEscape(S('Ouvrir la fiche', 'Open card')) + '</button>' : '') +
+        '</div></div>';
+    }
+    function l4SheetReview() {
+      v4Sheet(S('Révision espacée des erreurs', 'Spaced review of mistakes'), (body, close) => {
+        const open = {};
+        let items = [];
+        const paint = () => {
+          items = l4ReviewList();
+          if (!items.length) {
+            body.innerHTML = '<p class="text-[12px] text-slate-400 leading-relaxed">' + sfxEscape(S('Aucune erreur en révision. Chaque question ratée au quiz arrive ici, puis revient à J+1, J+3, J+7, J+14 et J+30.', 'No mistake in review. Each question missed in the quiz lands here, then comes back at D+1, D+3, D+7, D+14 and D+30.')) + '</p>';
+            return;
+          }
+          const due = items.filter(e => e.dueToday).length;
+          const hasErrors = (typeof v3Errors === 'function') && v3Errors().length > 0;
+          body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S(due + ' à revoir aujourd’hui · ' + items.length + ' en file. Une bonne réponse fait avancer la question d’un palier (J+1, J+3, J+7, J+14, J+30).', due + ' due today · ' + items.length + ' in queue. A right answer moves the question one box forward (D+1, D+3, D+7, D+14, D+30).')) + '</p>' +
+            (hasErrors ? '<button type="button" id="l4-rev-quiz" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition active:scale-95">' + sfxEscape(S('Rejouer mes erreurs en quiz ciblé', 'Replay my mistakes in a targeted quiz')) + '</button>' : '') +
+            '<div class="flex flex-col gap-2">' + items.map((e, i) => l4ReviewItemHtml(e, !!open[i], i)).join('') + '</div>';
+          const quizBtn = document.getElementById('l4-rev-quiz');
+          if (quizBtn) quizBtn.addEventListener('click', () => {
+            close();
+            switchView('quiz');
+            setTimeout(() => { const b = document.querySelector('#quiz-mode-bar [data-qmode="errors"]'); if (b) b.click(); }, 120);
+          });
+        };
+        body.addEventListener('click', ev => {
+          const btn = (ev.target && ev.target.closest) ? ev.target.closest('[data-rev-act]') : null;
+          if (!btn) return;
+          const act = btn.getAttribute('data-rev-act');
+          const i = Number(btn.getAttribute('data-rev-i'));
+          const e = items[i];
+          if (!e) return;
+          if (act === 'toggle') { open[i] = !open[i]; paint(); }
+          else if (act === 'ok') { l4ReviewAnswer(e.q, true); open[i] = false; paint(); }
+          else if (act === 'again') { l4ReviewAnswer(e.q, false); paint(); }
+          else if (act === 'card') { close(); if (e.card) v4OpenCard(e.card); else showToast(S('Fiche indisponible.', 'Card not available.')); }
+        });
+        paint();
+      });
+    }
+    /* ---------- feuille : paliers et déblocages ---------- */
+    function l4SheetLevels() {
+      v4Sheet(S('Paliers et déblocages', 'Levels and unlocks'), body => {
+        const d = l4Read();
+        const xp = l4Xp(d);
+        const block = (name, subject, val) => {
+          const info = l4LevelInfo(subject, val);
+          const titles = L4_TITLES[subject] || [];
+          const rows = titles.map((tt, i) => {
+            const need = L4_LEVELS[i] || 0;
+            const unlocked = i < info.level;
+            const next = i === info.level;
+            const box = unlocked ? 'border-cyan-500/40 bg-cyan-500/10' : (next ? 'border-amber-500/50 bg-amber-500/10' : 'border-slate-800 bg-[#0b0f19]');
+            const tone = unlocked ? 'text-cyan-200' : (next ? 'text-amber-200' : 'text-slate-500');
+            const tag = unlocked ? S('Débloqué', 'Unlocked') : (next ? S('Prochain', 'Next') : S('Verrouillé', 'Locked'));
+            return '<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border ' + box + '">' +
+              '<div class="min-w-0"><p class="text-[11px] font-extrabold ' + tone + '">' + sfxEscape((i + 1) + '. ' + S(tt[0], tt[1])) + '</p>' +
+              '<p class="text-[9.5px] ' + (unlocked || next ? 'text-slate-400' : 'text-slate-600') + '">' + sfxEscape(need + ' XP') + '</p></div>' +
+              '<span class="text-[9.5px] font-bold shrink-0 ' + (unlocked ? 'text-cyan-300' : (next ? 'text-amber-300' : 'text-slate-600')) + '">' + sfxEscape(tag) + '</span></div>';
+          }).join('');
+          return v4Section(name + ' · ' + info.title + ' (' + val + ' XP)', '<div class="flex flex-col gap-1.5">' + rows + '</div>');
+        };
+        const g = l4GlobalInfo(xp.sciences + xp.maths);
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Paliers purement symboliques : chaque niveau débloque un titre. Niveau global actuel : ' + g.level + ' — ' + g.title + ' (' + (xp.sciences + xp.maths) + ' XP).', 'Levels are purely symbolic: each step unlocks a title. Current global level: ' + g.level + ' — ' + g.title + ' (' + (xp.sciences + xp.maths) + ' XP).')) + '</p>' +
+          block(S('Sciences', 'Science'), 'sciences', xp.sciences) +
+          block('Maths', 'maths', xp.maths);
+      });
+    }
+    /* ---------- export CSV des statistiques (idée 160) ---------- */
+    function l4BuildCsv() {
+      const d = l4Read();
+      const xp = l4Xp(d);
+      const sci = l4SciSummary(d);
+      const math = l4MathStats();
+      const g = l4GlobalInfo(xp.sciences + xp.maths);
+      const sInfo = l4LevelInfo('sciences', xp.sciences);
+      const mInfo = l4LevelInfo('maths', xp.maths);
+      const pct = o => o.n ? Math.round(o.ok / o.n * 100) + ' %' : '—';
+      const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+      const rows = [];
+      const add = (cat, key, val, detail) => rows.push([cell(cat), cell(key), cell(val), cell(detail || '')].join(','));
+      rows.push('categorie,indicateur,valeur,detail');
+      add('progres', 'niveau_global', g.level, g.title);
+      add('progres', 'xp_total', xp.sciences + xp.maths, '');
+      add('matiere', 'sciences', sInfo.level, xp.sciences + ' XP · ' + sInfo.title);
+      add('matiere', 'maths', mInfo.level, xp.maths + ' XP · ' + mInfo.title);
+      add('sciences', 'quiz', sci.quiz.n, sci.quiz.ok + ' bonnes reponses (' + pct(sci.quiz) + ')');
+      add('sciences', 'vrai_faux', sci.tf.n, sci.tf.ok + ' bonnes reponses (' + pct(sci.tf) + ')');
+      add('sciences', 'idees_recues', sci.myths.n, '');
+      add('sciences', 'molecules', sci.mol.n, '');
+      add('maths', 'calcul_mental', math.calc.n, math.calc.ok + ' justes (' + pct(math.calc) + ')');
+      add('maths', 'problemes', math.problems.n, math.problems.ok + ' resolus (' + pct(math.problems) + ')');
+      add('maths', 'compte_est_bon', math.count.n, math.count.ok + ' reussis (' + pct(math.count) + ')');
+      add('maths', 'defi_du_jour', math.daily.n, math.daily.ok + ' justes (' + pct(math.daily) + ')');
+      add('maths', 'quiz', math.quiz.n, math.quiz.ok + ' justes (' + pct(math.quiz) + ')');
+      try {
+        const days = dailyData().days || {};
+        Object.keys(days).sort().forEach(k => {
+          const day = days[k] || {};
+          const cards = l4Num(day.cards), quiz = l4Num(day.quiz);
+          add('jour', k, cards + quiz, cards + ' cartes · ' + quiz + ' questions');
+        });
+      } catch (e) {}
+      try {
+        sfxBadgeList().forEach(b => add('badge', b.label, b.ok ? 1 : 0, b.hint));
+      } catch (e) {}
+      l4ReviewList().forEach(e => add('revision', e.q, e.box, 'due ' + l4FmtDate(e.due) + ' · priorite ' + e.priority + ' · rate ' + e.miss + 'x'));
+      return rows.join('\n') + '\n';
+    }
+    function l4ExportCsv() {
+      try {
+        if (typeof document === 'undefined') throw new Error('no document');
+        const csv = l4BuildCsv();
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sciscroll-stats-' + dayStamp() + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+        showToast(S('Statistiques exportées en CSV.', 'Statistics exported as CSV.'));
+        try { logAdd('CLIC', 'Export CSV des statistiques', a.download); } catch (e) {}
+      } catch (e) {
+        showToast(S('Export CSV impossible ici.', 'CSV export not available here.'));
+      }
+    }
+    /* ---------- initialisation du lot 4 ---------- */
+    function l4Init() {
+      /* reprise de l’historique sciences déjà compté avant la v2.38 */
+      try {
+        const rawP = extraRead(L4_KEY, null);
+        if (!rawP || rawP.migrated !== true) {
+          const d0 = l4Read();
+          const q0 = state.quizStats || {}, t0 = state.tfStats || {};
+          if (!d0.sci.quiz.n && l4Num(q0.total)) { d0.sci.quiz.n = l4Num(q0.total); d0.sci.quiz.ok = Math.min(d0.sci.quiz.n, l4Num(q0.correct)); }
+          if (!d0.sci.tf.n && l4Num(t0.total)) { d0.sci.tf.n = l4Num(t0.total); d0.sci.tf.ok = Math.min(d0.sci.tf.n, l4Num(t0.correct)); }
+          d0.migrated = true;
+          l4Write(d0);
+        }
+      } catch (e) {}
+      const btn = document.getElementById('btn-open-progress');
+      if (btn && !btn.dataset.l4bound) { btn.dataset.l4bound = '1'; btn.addEventListener('click', () => { switchView('progress'); }); }
+      const view = document.getElementById('progress-view');
+      if (view && !view.dataset.l4bound) {
+        view.dataset.l4bound = '1';
+        view.addEventListener('click', e => {
+          const act = (e.target && e.target.closest) ? e.target.closest('[data-l4-act]') : null;
+          if (!act) return;
+          const a = act.getAttribute('data-l4-act');
+          if (a === 'review') l4SheetReview();
+          else if (a === 'badges') v4SheetBadges();
+          else if (a === 'levels') l4SheetLevels();
+          else if (a === 'sci-detail') v4SheetStats();
+          else if (a === 'math-stats') switchView('math-stats');
+          else if (a === 'csv') l4ExportCsv();
+        });
+      }
+    }
 
     /* ===================== v2.30.0 : PAGE MATHS =====================
        Page séparée « Maths » : formules, recherche maths, calcul mental
@@ -19634,6 +20209,7 @@
         const keys = Object.keys(s.days).sort();
         while (keys.length > 60) delete s.days[keys.shift()];
         save();
+        try { if (typeof l4AwardMaths === 'function') l4AwardMaths(ok ? 4 : 1); } catch (e) {}
       }
 
       /* ---------- FIL DES FORMULES : généré par l’IA ---------- */
@@ -23888,6 +24464,8 @@
       if (typeof lot2Init === 'function') { try { lot2Init(); } catch (e) {} }
       // v2.37 : recherche universelle (lot 3).
       if (typeof lot3Init === 'function') { try { lot3Init(); } catch (e) {} }
+      // v2.38 : progrès unifié (lot 4).
+      if (typeof lot4Init === 'function') { try { lot4Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
