@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="8cfcae14336986c8e7b9c5ef561d23d236443d43c8778d7d4eacbb78e8be004f">
+  <meta name="app-build" content="8db0bbe8bb6f9d9e55467d1136c6b5d0a9022f8d8fa39ecbf2c64f558b90068e">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -187,6 +187,143 @@
         repeating-linear-gradient(-60deg, rgba(110,231,183,.055) 0 1px, transparent 1px 19px),
         repeating-linear-gradient(0deg, rgba(110,231,183,.04) 0 1px, transparent 1px 33px);
     }
+
+    /* ===================== v2.39.0 : thèmes, motifs et confort (lot 5) ===================== */
+    html[data-theme="cahier"] { --bg:#f4f7fb; --card:#ffffff; --card2:#eaf0f8; --surface:#e2e9f4; --surface2:#edf2f9; --border:#c8d5e6; --text:#13294b; --muted:#4a5d7a; --accent:#1d4ed8; --accent2:#1e40af; --accentText:#1d4ed8; --accentSoft:rgba(29,78,216,.10); --accentBorder:rgba(29,78,216,.38); --glow:rgba(29,78,216,.16); }
+    html[data-theme="ardoise"] { --bg:#16211d; --card:#1e2c27; --card2:#19251f; --surface:#28392f; --surface2:#1b2822; --border:#33473c; --text:#eef2ec; --muted:#b5c4b8; --accent:#e7e5d8; --accent2:#facc15; --accentText:#fef9c3; --accentSoft:rgba(250,204,21,.14); --accentBorder:rgba(250,204,21,.40); --glow:rgba(254,249,195,.12); }
+    html[data-theme="etoilee"] { --bg:#05081a; --card:#0d1330; --card2:#080d22; --surface:#161f44; --surface2:#0a1028; --border:#242f5c; --text:#f1f5ff; --muted:#9aa8cf; --accent:#818cf8; --accent2:#fbbf24; --accentText:#c7d2fe; --accentSoft:rgba(129,140,248,.18); --accentBorder:rgba(129,140,248,.45); --glow:rgba(199,210,254,.16); }
+    html[data-theme="oceanprofond"] { --bg:#020a1c; --card:#06152e; --card2:#041026; --surface:#0a2144; --surface2:#051430; --border:#103262; --text:#e6f6ff; --muted:#8fb4d4; --accent:#22d3ee; --accent2:#38bdf8; --accentText:#67e8f9; --accentSoft:rgba(34,211,238,.16); --accentBorder:rgba(34,211,238,.42); --glow:rgba(56,189,248,.22); }
+    html[data-theme="labo"] { --bg:#f6f8f5; --card:#ffffff; --card2:#edf4ef; --surface:#e0ede5; --surface2:#eef3f0; --border:#c5d9cc; --text:#143024; --muted:#4c6b5c; --accent:#0d9488; --accent2:#10b981; --accentText:#0f766e; --accentSoft:rgba(13,148,136,.10); --accentBorder:rgba(13,148,136,.38); --glow:rgba(16,185,129,.16); }
+    html[data-theme="retro"] { --bg:#020a02; --card:#041204; --card2:#030d03; --surface:#07200a; --surface2:#041304; --border:#0f3a14; --text:#b9f6c0; --muted:#6fbf7d; --accent:#22c55e; --accent2:#4ade80; --accentText:#86efac; --accentSoft:rgba(34,197,94,.16); --accentBorder:rgba(34,197,94,.42); --glow:rgba(74,222,128,.16); }
+    html[data-theme="aurore"] { --bg:#0b0f20; --card:#131a33; --card2:#0d1329; --surface:#1b2447; --surface2:#10162e; --border:#2a3566; --text:#f4f7ff; --muted:#a7b2d8; --accent:#34d399; --accent2:#e879f9; --accentText:#86efac; --accentSoft:rgba(52,211,153,.16); --accentBorder:rgba(52,211,153,.42); --glow:rgba(232,121,249,.20); }
+    html[data-theme="desert"] { --bg:#f7efe2; --card:#fffaf0; --card2:#f1e4cf; --surface:#ead9bf; --surface2:#f4ead8; --border:#d8c2a3; --text:#3a2414; --muted:#7a5a3c; --accent:#c2410c; --accent2:#b45309; --accentText:#9a3412; --accentSoft:rgba(194,65,12,.10); --accentBorder:rgba(194,65,12,.38); --glow:rgba(180,83,9,.16); }
+    html[data-theme="automne"] { --bg:#140d07; --card:#22160d; --card2:#1a1009; --surface:#30200f; --surface2:#1e130a; --border:#46301a; --text:#fdf3e3; --muted:#c8a988; --accent:#c2703d; --accent2:#eab308; --accentText:#fdba74; --accentSoft:rgba(194,112,61,.18); --accentBorder:rgba(194,112,61,.45); --glow:rgba(234,179,8,.14); }
+    html[data-theme="hiver"] { --bg:#eef2f7; --card:#ffffff; --card2:#e5ecf5; --surface:#d9e4f0; --surface2:#eaf0f7; --border:#c2d1e3; --text:#1b2a3d; --muted:#526a85; --accent:#3b82f6; --accent2:#60a5fa; --accentText:#1d4ed8; --accentSoft:rgba(59,130,246,.10); --accentBorder:rgba(59,130,246,.38); --glow:rgba(147,197,253,.30); }
+    html[data-theme="bonbon"] { --bg:#fdf3f8; --card:#ffffff; --card2:#fbe8f2; --surface:#f6dcec; --surface2:#fceef5; --border:#ecc4dc; --text:#40243a; --muted:#7c5872; --accent:#ec4899; --accent2:#a78bfa; --accentText:#be185d; --accentSoft:rgba(236,72,153,.10); --accentBorder:rgba(236,72,153,.36); --glow:rgba(236,72,153,.16); }
+    html[data-theme="circuit"] { --bg:#03130b; --card:#062015; --card2:#041a10; --surface:#0a2f1f; --surface2:#051c12; --border:#124a30; --text:#e6fff1; --muted:#8bc4a8; --accent:#22c55e; --accent2:#a3e635; --accentText:#86efac; --accentSoft:rgba(34,197,94,.16); --accentBorder:rgba(34,197,94,.42); --glow:rgba(163,230,53,.14); }
+    html[data-theme="parchemin"] { --bg:#f4e8cf; --card:#fbf3e0; --card2:#ecdcbe; --surface:#e4d0aa; --surface2:#f0e4cb; --border:#cdb287; --text:#3b2a16; --muted:#7b5f3f; --accent:#8b5e1a; --accent2:#a16207; --accentText:#7c4a12; --accentSoft:rgba(139,94,26,.12); --accentBorder:rgba(139,94,26,.40); --glow:rgba(161,98,7,.18); }
+    html[data-theme="vif"] { --bg:#ffe94a; --card:#fffce0; --card2:#fff4a8; --surface:#ffe02e; --surface2:#fff7c2; --border:#3f3f00; --text:#111111; --muted:#3a3200; --accent:#1565c0; --accent2:#b91c1c; --accentText:#0d47a1; --accentSoft:rgba(21,101,192,.14); --accentBorder:rgba(21,101,192,.55); --glow:rgba(0,0,0,.20); }
+
+    /* Thèmes clairs : textes foncés lisibles (mêmes règles que le thème Clair) */
+    html[data-light="1"] .text-white,
+    html[data-light="1"] [class*="text-slate-1"],
+    html[data-light="1"] [class*="text-slate-2"],
+    html[data-light="1"] [class*="text-slate-3"] { color: var(--text) !important; }
+    html[data-light="1"] [class*="text-slate-4"],
+    html[data-light="1"] [class*="text-slate-5"],
+    html[data-light="1"] [class*="text-slate-6"] { color: var(--muted) !important; }
+    html[data-light="1"] [class*="text-cyan-2"],
+    html[data-light="1"] [class*="text-cyan-3"],
+    html[data-light="1"] [class*="text-cyan-4"] { color: var(--accentText) !important; }
+    html[data-light="1"] [class*="text-fuchsia-2"],
+    html[data-light="1"] [class*="text-fuchsia-3"],
+    html[data-light="1"] [class*="text-violet-2"],
+    html[data-light="1"] [class*="text-violet-3"] { color: #86198f !important; }
+    html[data-light="1"] [class*="text-amber-3"],
+    html[data-light="1"] [class*="text-emerald-3"],
+    html[data-light="1"] [class*="text-rose-3"] { filter: brightness(.72) saturate(1.15); }
+    html[data-light="1"] .card-glow { box-shadow: 0 10px 28px -14px rgba(15,23,42,.28), 0 0 0 1px var(--glow) !important; }
+    html[data-light="1"] ::selection { color: #ffffff; }
+
+    /* Motifs propres aux nouveaux thèmes */
+    html[data-theme="cahier"] body::after,
+    html[data-theme="etoilee"] body::after,
+    html[data-theme="circuit"] body::after,
+    html[data-theme="retro"] body::after { content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+    html[data-theme="cahier"] body::after {
+      background-image:
+        linear-gradient(rgba(29,78,216,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,78,216,.07) 1px, transparent 1px),
+        linear-gradient(rgba(29,78,216,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,78,216,.13) 1px, transparent 1px);
+      background-size: 22px 22px, 22px 22px, 110px 110px, 110px 110px;
+    }
+    html[data-theme="etoilee"] body::after {
+      background-image:
+        radial-gradient(rgba(255,255,255,.55) 1px, transparent 1.3px),
+        radial-gradient(rgba(199,210,254,.4) 1px, transparent 1.4px),
+        radial-gradient(rgba(255,255,255,.25) 1.5px, transparent 1.8px);
+      background-size: 70px 70px, 43px 43px, 110px 110px;
+      background-position: 0 0, 17px 23px, 41px 11px;
+    }
+    html[data-theme="circuit"] body::after {
+      background-image:
+        linear-gradient(90deg, rgba(34,197,94,.10) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(34,197,94,.10) 1px, transparent 1px),
+        radial-gradient(rgba(163,230,53,.22) 1.6px, transparent 2px);
+      background-size: 48px 48px, 48px 48px, 96px 96px;
+    }
+    html[data-theme="retro"] body::after {
+      background-image: repeating-linear-gradient(0deg, rgba(134,239,172,.05) 0 1px, transparent 1px 3px);
+    }
+
+    /* Motif de fond au choix (placé après les motifs des thèmes pour les remplacer) */
+    html[data-motif="none"] body::after { background-image: none !important; display: none !important; }
+    html[data-motif="grid"] body::after {
+      content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background-image: linear-gradient(rgba(148,163,184,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.10) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px;
+    }
+    html[data-light="1"][data-motif="grid"] body::after {
+      background-image: linear-gradient(rgba(15,23,42,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.08) 1px, transparent 1px);
+    }
+    html[data-motif="dots"] body::after {
+      content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background-image: radial-gradient(rgba(196,181,253,.18) 1.2px, transparent 1.4px);
+      background-size: 16px 16px;
+    }
+    html[data-light="1"][data-motif="dots"] body::after {
+      background-image: radial-gradient(rgba(15,23,42,.18) 1.2px, transparent 1.4px);
+    }
+    html[data-motif="stars"] body::after {
+      content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.5) 1px, transparent 1.3px), radial-gradient(rgba(255,255,255,.32) 1px, transparent 1.4px), radial-gradient(rgba(255,255,255,.22) 1.5px, transparent 1.8px);
+      background-size: 70px 70px, 43px 43px, 110px 110px;
+      background-position: 0 0, 17px 23px, 41px 11px;
+    }
+    html[data-light="1"][data-motif="stars"] body::after {
+      background-image: radial-gradient(rgba(15,23,42,.28) 1px, transparent 1.3px), radial-gradient(rgba(15,23,42,.18) 1px, transparent 1.4px), radial-gradient(rgba(15,23,42,.12) 1.5px, transparent 1.8px);
+    }
+    html[data-motif="circuit"] body::after {
+      content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+      background-image: linear-gradient(90deg, rgba(34,197,94,.10) 1px, transparent 1px), linear-gradient(0deg, rgba(34,197,94,.10) 1px, transparent 1px), radial-gradient(rgba(163,230,53,.22) 1.6px, transparent 2px);
+      background-size: 48px 48px, 48px 48px, 96px 96px;
+    }
+    html[data-light="1"][data-motif="circuit"] body::after {
+      background-image: linear-gradient(90deg, rgba(13,148,136,.14) 1px, transparent 1px), linear-gradient(0deg, rgba(13,148,136,.14) 1px, transparent 1px), radial-gradient(rgba(13,148,136,.35) 1.6px, transparent 2px);
+    }
+
+    /* Police dyslexie et interligne réglable */
+    html[data-dys="1"] body,
+    html[data-dys="1"] button,
+    html[data-dys="1"] input,
+    html[data-dys="1"] select,
+    html[data-dys="1"] textarea { font-family: "Atkinson Hyperlegible", "OpenDyslexic", "Comic Sans MS", Verdana, Tahoma, sans-serif !important; letter-spacing: .025em; word-spacing: .14em; }
+    html[data-dys="1"] p,
+    html[data-dys="1"] li,
+    html[data-dys="1"] .leading-snug,
+    html[data-dys="1"] .leading-relaxed { line-height: 1.8 !important; }
+    html[data-line="airy"] p,
+    html[data-line="airy"] li,
+    html[data-line="airy"] .leading-snug,
+    html[data-line="airy"] .leading-relaxed { line-height: 1.7 !important; }
+    html[data-line="large"] p,
+    html[data-line="large"] li,
+    html[data-line="large"] .leading-snug,
+    html[data-line="large"] .leading-relaxed { line-height: 2.0 !important; }
+
+    /* Couleurs sciences / maths distinctes */
+    html[data-split="1"][data-subject="maths"] { --accent:#d946ef; --accent2:#8b5cf6; --accentText:#f0abfc; --accentSoft:rgba(217,70,239,.16); --accentBorder:rgba(217,70,239,.42); --glow:rgba(217,70,239,.14); }
+    html[data-light="1"][data-split="1"][data-subject="maths"] { --accent:#c026d3; --accent2:#7c3aed; --accentText:#a21caf; --accentSoft:rgba(192,38,211,.10); --accentBorder:rgba(192,38,211,.38); --glow:rgba(192,38,211,.16); }
+    html[data-split="1"] header { box-shadow: inset 0 -2px 0 0 var(--accentBorder); }
+
+    /* Aperçu de thème, boutons micro et paillette */
+    .l5-mini { border-radius: 14px; border: 1px solid rgba(148,163,184,.25); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .l5-pin { position: absolute; top: 2px; right: 2px; z-index: 2; width: 20px; height: 20px; border-radius: 999px; font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); transition: active .15s; }
+    .l5-pin-on { color: #fbbf24 !important; border-color: #fbbf24 !important; }
+    .l5-mic { display: inline-flex; align-items: center; justify-content: center; }
+    .l5-mic-on { border-color: #fb7185 !important; color: #fecdd3 !important; animation: l5pulse 0.9s ease-in-out infinite; }
+    @keyframes l5pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
     /* ===================== v2.0 : confort de lecture ===================== */
     html[data-textsize="lg"] { font-size: 17.5px; }
@@ -810,6 +947,7 @@
           </span>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="quiz-difficulty" class="text-[11px] font-semibold text-slate-400">4 choix • 1 vraie</span>
+            <button type="button" id="quiz-listen" class="shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="Écouter la question" data-i18n-title="l5ListenQuestion" aria-label="Écouter la question"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7" /></svg></button>
             <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="quiz" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
           </div>
         </div>
@@ -1143,6 +1281,26 @@
 
     <!-- VUE 8 : OUTILS (progression, équilibreur d'équations, simulations) -->
     <!-- Page Progrès unifiée (v2.38, lot 4) -->
+    <!-- v2.39.0 : fiche « Mon thème » (deux couleurs, aperçu en direct) -->
+    <div id="l5-custom-sheet" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+      <div class="w-full max-w-sm rounded-3xl bg-[#131a2a] border border-slate-800 p-4 max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold text-white" data-i18n="l5CustomTitle">Mon thème</h3>
+          <button type="button" id="l5-custom-close" class="p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold" aria-label="Fermer">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#0d1320] border border-slate-700 text-[11px] font-bold text-slate-300" for="l5-c1"><span data-i18n="l5Color1">Couleur 1</span><input id="l5-c1" type="color" value="#8b5cf6" class="w-9 h-8 rounded-lg bg-transparent border-0 p-0" /></label>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#0d1320] border border-slate-700 text-[11px] font-bold text-slate-300" for="l5-c2"><span data-i18n="l5Color2">Couleur 2</span><input id="l5-c2" type="color" value="#ec4899" class="w-9 h-8 rounded-lg bg-transparent border-0 p-0" /></label>
+        </div>
+        <div id="l5-custom-preview" class="mb-3"></div>
+        <p class="text-[10.5px] text-slate-400 leading-snug mb-2" data-i18n="l5CustomHint">Le motif choisi plus haut s’applique aussi à ce thème.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="l5-custom-apply" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-xs font-extrabold transition active:scale-95" data-i18n="l5CustomApply">Appliquer</button>
+          <button type="button" id="l5-custom-close2" class="py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition active:scale-95" data-i18n="pageClose">Fermer</button>
+        </div>
+      </div>
+    </div>
+
     <section id="progress-view" class="hidden flex-1 flex flex-col gap-3 pb-4">
       <div class="bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-3 card-glow flex items-start justify-between gap-2">
         <div class="min-w-0">
@@ -1341,7 +1499,10 @@
         <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="math-search" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
       </div>
       <div class="flex flex-col gap-2">
-        <input id="math-search-input" type="search" autocomplete="off" spellcheck="false" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1320] border border-slate-700 text-sm text-white placeholder-slate-500 outline-none focus:border-fuchsia-500/60 transition" data-i18n-placeholder="mathSearchPh" placeholder="Cherche une formule, un théorème, un mot…" />
+        <div class="flex gap-2">
+          <input id="math-search-input" type="search" autocomplete="off" spellcheck="false" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#0d1320] border border-slate-700 text-sm text-white placeholder-slate-500 outline-none focus:border-fuchsia-500/60 transition" data-i18n-placeholder="mathSearchPh" placeholder="Cherche une formule, un théorème, un mot…" />
+          <button type="button" data-l5-mic="math-search-input" data-l5-mode="text" class="l5-mic shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="Dicter un mot" data-i18n-title="l5Dictate" aria-label="Dicter un mot"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 11a7 7 0 0014 0M12 18v3m-3 0h6"/></svg></button>
+        </div>
         <div id="math-search-tags" class="flex flex-wrap gap-1.5"></div>
         <p id="math-search-note" class="text-[10px] text-slate-500 leading-snug" data-i18n="mathSearchHint">Recherche uniquement dans les maths : formules, définitions et problèmes.</p>
       </div>
@@ -1721,7 +1882,23 @@
           <span id="theme-badge" class="text-xs font-extrabold text-cyan-400">Océan</span>
         </div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="theme">Thème</p>
-        <div id="theme-grid" class="grid grid-cols-4 gap-2 mb-3.5"></div>
+        <div id="theme-grid" class="grid grid-cols-4 gap-2 mb-3"></div>
+        <!-- v2.39.0 : aperçu en direct, motif de fond, thème perso, thème auto, couleurs par matière -->
+        <div id="l5-theme-preview" class="mb-3"></div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="l5MotifTitle">Motif de fond</p>
+        <div id="l5-motif-row" class="grid grid-cols-3 gap-1.5 mb-2">
+          <button type="button" data-motif="auto" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifAuto">Auto</button>
+          <button type="button" data-motif="none" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifNone">Aucun</button>
+          <button type="button" data-motif="grid" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifGrid">Grille</button>
+          <button type="button" data-motif="dots" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifDots">Points</button>
+          <button type="button" data-motif="stars" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifStars">Étoiles</button>
+          <button type="button" data-motif="circuit" class="py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5MotifCircuit">Circuit</button>
+        </div>
+        <button type="button" id="l5-custom-open" class="w-full mb-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5CustomOpen">Créer mon thème</button>
+        <div class="grid grid-cols-2 gap-1.5 mb-3.5">
+          <button type="button" id="l5-auto-theme" class="py-2 px-1 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5AutoTheme">Thème auto jour/nuit</button>
+          <button type="button" id="l5-split-colors" class="py-2 px-1 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5SplitColors">Couleurs sciences / maths</button>
+        </div>
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="language">Langue</p>
         <select id="language-select" class="w-full bg-[#0b0f19] text-sm text-white px-3.5 py-2.5 rounded-xl border border-slate-700 focus:outline-none focus:border-cyan-500"></select>
         <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed" data-i18n="languageHint">Langue de l’interface et des contenus générés</p>
@@ -1741,8 +1918,15 @@
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" id="pref-contrast" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="contrast">Contraste</button>
           <button type="button" id="pref-motion" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="motion">Animations</button>
-          <button type="button" id="pref-saver" class="col-span-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="dataSaver">Mes données</button>
+          <button type="button" id="pref-dys" class="col-span-2 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5Dys">Police dyslexie</button>
         </div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-2 mb-1.5" data-i18n="l5LineTitle">Interligne</p>
+        <div id="pref-line" class="grid grid-cols-3 gap-1.5">
+          <button type="button" data-line="normal" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5LineNormal">Normal</button>
+          <button type="button" data-line="airy" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5LineAiry">Aéré</button>
+          <button type="button" data-line="large" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="l5LineLarge">Large</button>
+        </div>
+        <button type="button" id="pref-saver" class="w-full mt-1.5 py-2 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" data-i18n="dataSaver">Mes données</button>
       </div>
 
       <!-- Lecture automatique (v2.6) -->
@@ -1979,7 +2163,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.38.0';
+    const APP_VERSION = '2.39.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2591,6 +2775,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.39.0', d: '2026-12-23', k: 'clLot5' },
       { v: '2.38.0', d: '2026-12-23', k: 'clLot4' },
       { v: '2.37.0', d: '2026-12-23', k: 'clLot3' },
       { v: '2.36.0', d: '2026-12-23', k: 'clLot2' },
@@ -2671,6 +2856,14 @@
       { v: '1.0.0', d: '2026-11-25', k: 'cl100' }
     ];
 
+    /* v2.39.0 : état du lot 5 (thèmes, motifs, confort). Déclaré tôt : le thème
+       initial est appliqué avant la fin du chargement du script. */
+    const L5_KEY = 'sciscroll_l5_ui_v1';
+    const L5_LIGHT = ['clair', 'cahier', 'labo', 'desert', 'hiver', 'bonbon', 'parchemin', 'vif'];
+    const L5_MIC_SVG = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 11a7 7 0 0014 0M12 18v3m-3 0h6"/></svg>';
+    const L5_SPK_SVG = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7"/></svg>';
+    let L5 = { motif: 'auto', auto: false, split: true, pinned: [], custom: { c1: '#8b5cf6', c2: '#ec4899' }, bound: false };
+
     const THEMES = [
       { id: 'ocean', key: 'themeOcean', c1: '#06b6d4', c2: '#2563eb' },
       { id: 'nebula', key: 'themeNebula', c1: '#8b5cf6', c2: '#ec4899' },
@@ -2693,7 +2886,22 @@
       { id: 'menthe', key: 'themeMenthe', c1: '#5eead4', c2: '#c4b5fd' },
       { id: 'aube', key: 'themeAube', c1: '#c084fc', c2: '#fb923c' },
       { id: 'lagon', key: 'themeLagon', c1: '#38bdf8', c2: '#fcd34d' },
-      { id: 'clair', key: 'themeClair', c1: '#0284c7', c2: '#2563eb' }
+      { id: 'clair', key: 'themeClair', c1: '#0284c7', c2: '#2563eb' },
+      /* v2.39.0 : 14 thèmes en plus (lot 5) */
+      { id: 'cahier', key: 'themeCahier', c1: '#1d4ed8', c2: '#60a5fa', pattern: true },
+      { id: 'ardoise', key: 'themeArdoise', c1: '#e7e5d8', c2: '#facc15' },
+      { id: 'etoilee', key: 'themeEtoilee', c1: '#818cf8', c2: '#fbbf24', pattern: true },
+      { id: 'oceanprofond', key: 'themeOceanProfond', c1: '#22d3ee', c2: '#38bdf8' },
+      { id: 'labo', key: 'themeLabo', c1: '#0d9488', c2: '#10b981' },
+      { id: 'retro', key: 'themeRetro', c1: '#22c55e', c2: '#4ade80', pattern: true },
+      { id: 'aurore', key: 'themeAurore', c1: '#34d399', c2: '#e879f9' },
+      { id: 'desert', key: 'themeDesert', c1: '#c2410c', c2: '#b45309' },
+      { id: 'automne', key: 'themeAutomne', c1: '#c2703d', c2: '#eab308' },
+      { id: 'hiver', key: 'themeHiver', c1: '#3b82f6', c2: '#60a5fa' },
+      { id: 'bonbon', key: 'themeBonbon', c1: '#ec4899', c2: '#a78bfa' },
+      { id: 'circuit', key: 'themeCircuit', c1: '#22c55e', c2: '#a3e635', pattern: true },
+      { id: 'parchemin', key: 'themeParchemin', c1: '#8b5e1a', c2: '#a16207' },
+      { id: 'vif', key: 'themeVif', c1: '#1565c0', c2: '#b91c1c' }
     ];
 
     const LANGUAGES = [
@@ -2844,6 +3052,13 @@
         clLot4: 'Lot 4 des idées : page Progrès unifiée (sciences + maths sur un même écran, avec niveau global), niveaux et XP par matière avec titres à débloquer, statistiques sciences (quiz, vrai/faux, idées reçues, molécules), badges et succès enrichis, révision espacée des erreurs (paliers J+1, J+3, J+7, J+14, J+30, priorités et dates) et export CSV des statistiques.',
         clLot3: 'Lot 3 des idées : outils maths complets dans l’onglet Outils (convertisseur étendu au débit, à l’énergie, à la pression, aux données et à la vitesse ; calculatrice scientifique avec historique et mémoire ; traceur de courbes f(x) avec zoom, déplacement et lecture de points ; solveur d’équations linéaires, quadratiques et système 2×2 avec étapes ; simulateur de probabilités à 10, 100 ou 1 000 lancers ; géométrie avec aires, volumes, Pythagore, Thalès et petit schéma). Une barre de recherche universelle dans l’en-tête retrouve fiches, questions, éléments, molécules et outils.',
         themeCorail: 'Corail', themeRoyal: 'Royal', themeMenthe: 'Menthe', themeAube: 'Aube', themeLagon: 'Lagon',
+        themeCahier: 'Cahier', themeArdoise: 'Ardoise', themeEtoilee: 'Nuit étoilée', themeLabo: 'Labo', themeRetro: 'Rétro', themeAurore: 'Aurore', themeDesert: 'Désert', themeAutomne: 'Automne', themeHiver: 'Hiver', themeBonbon: 'Bonbon', themeCircuit: 'Circuit imprimé', themeParchemin: 'Parchemin', themeVif: 'Vif', themeCustom: 'Mon thème',
+        l5MotifTitle: 'Motif de fond', l5MotifAuto: 'Auto', l5MotifNone: 'Aucun', l5MotifGrid: 'Grille', l5MotifDots: 'Points', l5MotifStars: 'Étoiles', l5MotifCircuit: 'Circuit',
+        l5CustomOpen: 'Créer mon thème', l5CustomTitle: 'Mon thème', l5Color1: 'Couleur 1', l5Color2: 'Couleur 2', l5CustomHint: 'Le motif choisi plus haut s’applique aussi à ce thème.', l5CustomApply: 'Appliquer',
+        l5AutoTheme: 'Thème auto jour/nuit', l5SplitColors: 'Couleurs sciences / maths',
+        l5Dys: 'Police dyslexie', l5LineTitle: 'Interligne', l5LineNormal: 'Normal', l5LineAiry: 'Aéré', l5LineLarge: 'Large',
+        l5ListenQuestion: 'Écouter la question', l5Dictate: 'Dicter un mot',
+        clLot5: 'Lot 5 des idées : 14 nouveaux thèmes (Cahier, Ardoise, Nuit étoilée, Océan profond, Labo, Rétro, Aurore, Désert, Automne, Hiver, Bonbon, Circuit imprimé, Parchemin, Vif), motif de fond au choix (grille, points, étoiles, circuit, aucun), création de son propre thème avec deux couleurs et aperçu en direct, thème automatique selon l’heure, thèmes favoris épinglés (3 maximum), couleurs sciences et maths distinctes, police dyslexie, interligne réglable, bouton Écouter sur les questions de quiz et dictée vocale des nombres et des mots.',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
         clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
         clStopFix: 'Le silence demandé reste : dire « tais-toi » ou toucher Arrêter coupe la voix et la lecture automatique, qui ne repart plus au geste suivant, au changement d’écran ni dans le quiz mains libres. Les réponses (quiz, vrai/faux, idées reçues, questions) n’affichent plus les petits numéros du glossaire : les définitions restent dans le bouton dédié.',
@@ -3026,6 +3241,13 @@
         clLot4: 'Batch 4 of the ideas: unified Progress page (science + maths on one screen, with a global level), per-subject XP and levels with titles to unlock, science statistics (quiz, true/false, misconceptions, molecules), more badges and achievements, spaced review of mistakes (boxes D+1, D+3, D+7, D+14, D+30, priorities and dates) and CSV export of statistics.',
         clLot3: 'Batch 3 of the ideas: full maths tools in the Tools tab (converter extended to flow, energy, pressure, data and speed; scientific calculator with history and memory; f(x) curve plotter with zoom, pan and point reading; equation solver for linear, quadratic and 2×2 systems with steps; probability simulator with 10, 100 or 1000 throws; geometry with areas, volumes, Pythagoras, Thales and a small diagram). A universal search bar in the header finds cards, questions, elements, molecules and tools.',
         themeCorail: 'Coral', themeRoyal: 'Royal', themeMenthe: 'Mint', themeAube: 'Dawn', themeLagon: 'Lagoon',
+        themeCahier: 'Notebook', themeArdoise: 'Slate', themeEtoilee: 'Starry night', themeLabo: 'Lab', themeRetro: 'Retro', themeAurore: 'Aurora', themeDesert: 'Desert', themeAutomne: 'Autumn', themeHiver: 'Winter', themeBonbon: 'Candy', themeCircuit: 'Circuit board', themeParchemin: 'Parchment', themeVif: 'Vivid', themeCustom: 'My theme',
+        l5MotifTitle: 'Background pattern', l5MotifAuto: 'Auto', l5MotifNone: 'None', l5MotifGrid: 'Grid', l5MotifDots: 'Dots', l5MotifStars: 'Stars', l5MotifCircuit: 'Circuit',
+        l5CustomOpen: 'Create my theme', l5CustomTitle: 'My theme', l5Color1: 'Colour 1', l5Color2: 'Colour 2', l5CustomHint: 'The pattern chosen above also applies to this theme.', l5CustomApply: 'Apply',
+        l5AutoTheme: 'Auto theme day/night', l5SplitColors: 'Science / maths colours',
+        l5Dys: 'Dyslexia font', l5LineTitle: 'Line spacing', l5LineNormal: 'Normal', l5LineAiry: 'Airy', l5LineLarge: 'Large',
+        l5ListenQuestion: 'Listen to the question', l5Dictate: 'Dictate a word',
+        clLot5: 'Batch 5 of the ideas: 14 new themes (Notebook, Slate, Starry night, Deep ocean, Lab, Retro, Aurora, Desert, Autumn, Winter, Candy, Circuit board, Parchment, Vivid), background pattern of your choice (grid, dots, stars, circuit, none), your own theme with two colours and a live preview, automatic theme by time of day, pinned favourite themes (up to 3), distinct science and maths colours, dyslexia font, adjustable line spacing, Listen button on quiz questions and voice dictation for numbers and words.',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
         clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
         clStopFix: 'Asked silence stays: saying “shut up” or tapping Stop cuts the voice and auto-read, which no longer restarts on the next tap, on screen change or in the hands-free quiz. Answers (quiz, true/false, misconceptions, questions) no longer show the small glossary numbers: definitions stay in the dedicated button.',
@@ -3135,6 +3357,8 @@
     function themeLabel(id) {
       // v2.11 : thème clair ajouté après la construction du dictionnaire.
       if (id === 'clair') return currentLang === 'en' ? 'Light' : 'Clair';
+      if (id === 'custom') return currentLang === 'en' ? 'My theme' : 'Mon thème';
+      if (id === 'oceanprofond') return currentLang === 'en' ? 'Deep ocean' : 'Océan profond';
       const theme = THEMES.find(x => x.id === id);
       return t(theme ? theme.key : 'themeOcean');
     }
@@ -3228,13 +3452,23 @@
       if (!grid) return;
       const activeTheme = state.theme || 'ocean';
       grid.innerHTML = '';
-      THEMES.forEach(theme => {
+      const pinned = (typeof l5PinnedList === 'function') ? l5PinnedList() : [];
+      const ordered = THEMES.slice().sort((a, b) => {
+        const ai = pinned.indexOf(a.id), bi = pinned.indexOf(b.id);
+        if (ai < 0 && bi < 0) return 0;
+        if (ai < 0) return 1;
+        if (bi < 0) return -1;
+        return ai - bi;
+      });
+      const addTile = (theme) => {
         const isActive = theme.id === activeTheme;
         const need = V2_THEME_UNLOCKS[theme.id] || 0;
         const locked = need > 0 && v2Level() < need;
+        const wrap = document.createElement('div');
+        wrap.className = 'relative';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'flex flex-col items-center gap-1 px-1 py-1.5 rounded-xl border transition active:scale-95' + (locked ? ' opacity-55' : '');
+        btn.className = 'w-full flex flex-col items-center gap-1 px-1 py-1.5 rounded-xl border transition active:scale-95' + (locked ? ' opacity-55' : '');
         btn.style.borderColor = isActive ? theme.c1 : 'var(--border)';
         btn.style.background = isActive ? 'rgba(255,255,255,0.05)' : 'transparent';
         if (locked) btn.setAttribute('aria-disabled', 'true');
@@ -3247,17 +3481,41 @@
           <span class="text-[10px] font-semibold leading-tight truncate w-full text-center" style="color:${isActive ? 'var(--accentText)' : 'var(--muted)'}">${escapeHtml(themeLabel(theme.id))}</span>
         `;
         btn.addEventListener('click', () => setTheme(theme.id));
-        grid.appendChild(btn);
-      });
+        if (typeof l5Preview === 'function') {
+          btn.addEventListener('mouseenter', () => l5Preview(theme.id));
+          btn.addEventListener('focus', () => l5Preview(theme.id));
+        }
+        if (typeof l5TogglePin === 'function' && !locked) {
+          const pin = document.createElement('button');
+          pin.type = 'button';
+          pin.setAttribute('data-l5-pin', theme.id);
+          const on = pinned.indexOf(theme.id) >= 0;
+          pin.className = 'l5-pin' + (on ? ' l5-pin-on' : '');
+          pin.textContent = on ? '★' : '☆';
+          pin.title = S('Épingler ce thème (3 favoris)', 'Pin this theme (3 favourites)');
+          pin.setAttribute('aria-label', pin.title);
+          pin.setAttribute('aria-pressed', on ? 'true' : 'false');
+          wrap.appendChild(pin);
+        }
+        wrap.appendChild(btn);
+        grid.appendChild(wrap);
+      };
+      ordered.forEach(addTile);
+      if (typeof l5Preview === 'function') {
+        const c = (typeof l5Custom === 'function') ? l5Custom() : { c1: '#8b5cf6', c2: '#ec4899' };
+        addTile({ id: 'custom', c1: c.c1, c2: c.c2, key: 'themeCustom' });
+      }
       const badge = document.getElementById('theme-badge');
       if (badge) badge.textContent = themeLabel(activeTheme);
     }
 
     function applyTheme(id, notify) {
-      const known = THEMES.some(x => x.id === id);
+      const isCustom = id === 'custom' && typeof l5HasCustom === 'function' && l5HasCustom();
+      const known = isCustom || THEMES.some(x => x.id === id);
       const theme = known && v2ThemeUnlocked(id) ? id : 'ocean';
       state.theme = theme;
       document.documentElement.setAttribute('data-theme', theme);
+      if (typeof l5OnTheme === 'function') { try { l5OnTheme(theme); } catch (e) {} }
       try { localStorage.setItem(STORAGE_KEYS.THEME, theme); } catch (e) {}
       renderThemeGrid();
       renderAboutPanel();
@@ -3269,6 +3527,7 @@
         showToast(t('themeLocked', { n: V2_THEME_UNLOCKS[id] || 1 }));
         return;
       }
+      if (typeof L5 !== 'undefined' && L5.auto) { L5.auto = false; if (typeof l5Save === 'function') l5Save(); if (typeof l5PaintToggles === 'function') l5PaintToggles(); }
       applyTheme(id, true);
       saveState();
     }
@@ -3839,7 +4098,7 @@
     const V2 = {
       xp: 0,
       earned: {},
-      prefs: { textSize: 'md', contrast: 'normal', motion: 'on', dataSaver: 'off' },
+      prefs: { textSize: 'md', contrast: 'normal', motion: 'on', dataSaver: 'off', dyslexic: false, lineHeight: 'normal' },
       srs: {},
       molFavs: [],
       molRecent: [],
@@ -3936,6 +4195,8 @@
       root.setAttribute('data-contrast', V2.prefs.contrast || 'normal');
       root.setAttribute('data-motion', V2.prefs.motion || 'on');
       root.setAttribute('data-saver', V2.prefs.dataSaver || 'off');
+      root.setAttribute('data-dys', V2.prefs.dyslexic ? '1' : '0');
+      root.setAttribute('data-line', V2.prefs.lineHeight || 'normal');
       v2RenderPrefs();
     }
     function v2PaintPref(el, on) {
@@ -3952,6 +4213,10 @@
       v2PaintPref(document.getElementById('pref-contrast'), V2.prefs.contrast === 'high');
       v2PaintPref(document.getElementById('pref-motion'), V2.prefs.motion === 'on');
       v2PaintPref(document.getElementById('pref-saver'), V2.prefs.dataSaver === 'on');
+      v2PaintPref(document.getElementById('pref-dys'), !!V2.prefs.dyslexic);
+      document.querySelectorAll('#pref-line button').forEach(btn => {
+        v2PaintPref(btn, (btn.dataset.line || 'normal') === (V2.prefs.lineHeight || 'normal'));
+      });
     }
     function v2SetPref(key, value) {
       V2.prefs[key] = value;
@@ -4536,6 +4801,11 @@
       if (motionBtn) motionBtn.addEventListener('click', () => v2SetPref('motion', V2.prefs.motion === 'on' ? 'off' : 'on'));
       const saverBtn = document.getElementById('pref-saver');
       if (saverBtn) saverBtn.addEventListener('click', () => v2SetPref('dataSaver', V2.prefs.dataSaver === 'on' ? 'off' : 'on'));
+      const dysBtn = document.getElementById('pref-dys');
+      if (dysBtn) dysBtn.addEventListener('click', () => v2SetPref('dyslexic', !V2.prefs.dyslexic));
+      document.querySelectorAll('#pref-line button').forEach(btn => {
+        btn.addEventListener('click', () => v2SetPref('lineHeight', btn.dataset.line || 'normal'));
+      });
 
       const reviewBtn = document.getElementById('btn-open-review');
       if (reviewBtn) reviewBtn.addEventListener('click', () => switchView(state.activeView === 'review' ? 'feed' : 'review'));
@@ -11232,6 +11502,7 @@
     function switchView(viewName) {
       const previousView = state.activeView;
       state.activeView = viewName;
+      if (typeof l5Subject === 'function') { try { l5Subject(viewName); } catch (e) {} }
       // Changement d'écran : la voix en cours s'arrête tout de suite.
       stopSpeech();
       // Écrans lus : la lecture automatique reprend sur le nouvel écran.
@@ -12507,7 +12778,10 @@
           ${barHtml}
           ${progress}
           ${duelHead}
-          <h3 class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">${sciEsc(q.question || '')}</h3>
+          <div class="flex items-start gap-2">
+            <h3 class="flex-1 min-w-0 text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">${sciEsc(q.question || '')}</h3>
+            <button type="button" data-sg-say="1" class="shrink-0 p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="${sciEsc(S('Écouter la question', 'Listen to the question'))}" aria-label="${sciEsc(S('Écouter la question', 'Listen to the question'))}">${L5_SPK_SVG}</button>
+          </div>
           <div class="flex flex-col gap-2">${opts}</div>
         </div>
         ${fb}
@@ -12536,6 +12810,16 @@
         if (choice) { SCI_GAME.choice = choice.getAttribute('data-sg-choice'); sciGameStart(); return; }
         const opt = e.target.closest('[data-sg-opt]');
         if (opt) { sciGameAnswer(Number(opt.getAttribute('data-sg-opt'))); return; }
+        const say = e.target.closest('[data-sg-say]');
+        if (say) {
+          const gq = SCI_GAME && SCI_GAME.q;
+          if (gq && typeof speakText === 'function') {
+            const parts = [gq.question || ''];
+            (gq.options || []).slice(0, 4).forEach((o, i) => { if (o) parts.push(String.fromCharCode(65 + i) + '. ' + o); });
+            speakText(parts.join('. '), { mode: 'manual' });
+          }
+          return;
+        }
         const act = e.target.closest('[data-sg]');
         if (!act) return;
         const a = act.getAttribute('data-sg');
@@ -19479,6 +19763,320 @@
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
+    function lot5Init() {
+      if (typeof l5Init === 'function') { try { l5Init(); } catch (e) {} }
+    }
+
+    /* ===================== v2.39.0 : THÈMES ET CONFORT (lot 5) =====================
+       14 nouveaux thèmes, motif de fond au choix, thème personnalisé (deux couleurs
+       et aperçu en direct), thème automatique jour/nuit, favoris épinglés,
+       couleurs sciences / maths distinctes, police dyslexie, interligne réglable,
+       bouton Écouter sur les questions, dictée vocale des réponses et des mots. */
+    function l5Hex(v, fb) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')) ? String(v).toLowerCase() : fb; }
+    function l5Rgb(hex) { const h = l5Hex(hex, '#8b5cf6'); return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+    function l5Alpha(hex, a) { const c = l5Rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+    function l5Tint(hex) { const c = l5Rgb(hex); return '#' + c.map(v => Math.round(v + (255 - v) * 0.6).toString(16).padStart(2, '0')).join(''); }
+    function l5IsLight(id) { return L5_LIGHT.indexOf(id) >= 0; }
+    function l5Custom() { return { c1: l5Hex(L5.custom && L5.custom.c1, '#8b5cf6'), c2: l5Hex(L5.custom && L5.custom.c2, '#ec4899') }; }
+    function l5HasCustom() { return true; }
+    function l5AutoThemeFor(hour) {
+      const h = Number.isFinite(Number(hour)) ? Number(hour) : new Date().getHours();
+      return (h >= 7 && h < 19) ? 'clair' : 'ocean';
+    }
+    function l5Save() {
+      try {
+        extraWrite(L5_KEY, { motif: L5.motif, auto: L5.auto, split: L5.split, pinned: l5PinnedList(), custom: l5Custom() });
+      } catch (e) {}
+    }
+    function l5Load() {
+      try {
+        const raw = extraRead(L5_KEY, null);
+        if (!raw || typeof raw !== 'object') return;
+        if (typeof raw.motif === 'string') L5.motif = raw.motif;
+        L5.auto = raw.auto === true;
+        L5.split = raw.split !== false;
+        if (Array.isArray(raw.pinned)) L5.pinned = raw.pinned.filter(x => typeof x === 'string').slice(0, 3);
+        if (raw.custom && typeof raw.custom === 'object') {
+          L5.custom = { c1: l5Hex(raw.custom.c1, '#8b5cf6'), c2: l5Hex(raw.custom.c2, '#ec4899') };
+        }
+      } catch (e) {}
+    }
+    function l5PinnedList() {
+      return (L5.pinned || []).filter(id => id === 'custom' || (typeof THEMES !== 'undefined' && THEMES.some(x => x.id === id))).slice(0, 3);
+    }
+    function l5ApplyCustomCss() {
+      const c = l5Custom();
+      let st = document.getElementById('l5-custom-css');
+      if (!st) { st = document.createElement('style'); st.id = 'l5-custom-css'; document.head.appendChild(st); }
+      st.textContent = 'html[data-theme="custom"] { --bg:#0b0f19; --card:#131a2a; --card2:#0d1320; --surface:#1e293b; --surface2:#0f172a; --border:#2a3550; --text:#f1f5f9; --muted:#94a3b8; --accent:' + c.c1 + '; --accent2:' + c.c2 + '; --accentText:' + l5Tint(c.c1) + '; --accentSoft:' + l5Alpha(c.c1, 0.16) + '; --accentBorder:' + l5Alpha(c.c1, 0.45) + '; --glow:' + l5Alpha(c.c2, 0.2) + '; }';
+    }
+    function l5OnTheme(id) {
+      const root = document.documentElement;
+      root.setAttribute('data-light', l5IsLight(id) ? '1' : '0');
+      if (L5.motif && L5.motif !== 'auto') root.setAttribute('data-motif', L5.motif); else root.removeAttribute('data-motif');
+      root.setAttribute('data-split', L5.split ? '1' : '0');
+      if (!root.getAttribute('data-subject')) root.setAttribute('data-subject', 'sciences');
+      l5ApplyCustomCss();
+      l5PaintToggles();
+      l5Preview(id);
+    }
+    function l5Subject(view) {
+      const root = document.documentElement;
+      const maths = typeof view === 'string' && view.indexOf('math-') === 0;
+      root.setAttribute('data-subject', maths ? 'maths' : 'sciences');
+    }
+    function l5MiniHtml(c1, c2, light, title) {
+      const bg = light ? '#f5f7fb' : '#0b0f19';
+      const card = light ? '#ffffff' : '#131a2a';
+      const txt = light ? '#0f172a' : '#f1f5f9';
+      const muted = light ? '#475569' : '#94a3b8';
+      const soft = light ? '#0f172a' : '#e2e8f0';
+      return '<div class="l5-mini" style="background:' + bg + ';border-color:' + l5Alpha(light ? '#0f172a' : '#94a3b8', 0.3) + '">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:11px;font-weight:800;color:' + txt + '">' + escapeHtml(title) + '</span><span style="width:22px;height:8px;border-radius:99px;background:linear-gradient(90deg,' + c1 + ',' + c2 + ')"></span></div>' +
+        '<div style="background:' + card + ';border:1px solid ' + l5Alpha(light ? '#0f172a' : '#94a3b8', 0.22) + ';border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px">' +
+        '<div style="height:6px;width:70%;border-radius:99px;background:' + l5Alpha(soft, 0.35) + '"></div>' +
+        '<div style="height:5px;width:92%;border-radius:99px;background:' + l5Alpha(soft, 0.2) + '"></div>' +
+        '<div style="height:5px;width:60%;border-radius:99px;background:' + l5Alpha(soft, 0.2) + '"></div>' +
+        '<div style="height:6px;width:48%;border-radius:99px;background:linear-gradient(90deg,' + c1 + ',' + c2 + ')"></div>' +
+        '</div><span style="font-size:10px;color:' + muted + '">' + escapeHtml(S('Aperçu en direct', 'Live preview')) + '</span></div>';
+    }
+    function l5Preview(id) {
+      const box = document.getElementById('l5-theme-preview');
+      if (!box) return;
+      const key = id || state.theme || 'ocean';
+      let c1 = '#8b5cf6', c2 = '#ec4899';
+      if (key === 'custom') { const c = l5Custom(); c1 = c.c1; c2 = c.c2; }
+      else {
+        const th = (typeof THEMES !== 'undefined') ? THEMES.find(x => x.id === key) : null;
+        if (th) { c1 = th.c1; c2 = th.c2; }
+      }
+      box.innerHTML = l5MiniHtml(c1, c2, l5IsLight(key), themeLabel(key));
+    }
+    function l5CustomPreview() {
+      const box = document.getElementById('l5-custom-preview');
+      if (!box) return;
+      const c1 = l5Hex((document.getElementById('l5-c1') || {}).value, '#8b5cf6');
+      const c2 = l5Hex((document.getElementById('l5-c2') || {}).value, '#ec4899');
+      box.innerHTML = l5MiniHtml(c1, c2, false, themeLabel('custom'));
+    }
+    function l5TogglePin(id) {
+      const arr = l5PinnedList();
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1);
+      else if (arr.length >= 3) { showToast(S('3 thèmes favoris au maximum.', 'Up to 3 favourite themes.')); return; }
+      else arr.push(id);
+      L5.pinned = arr;
+      l5Save();
+      renderThemeGrid();
+      l5Preview(state.theme || 'ocean');
+      showToast(i >= 0 ? S('Thème retiré des favoris.', 'Theme unpinned.') : S('Thème épinglé dans les favoris.', 'Theme pinned to favourites.'));
+    }
+    function l5PaintToggles() {
+      if (typeof v2PaintPref !== 'function') return;
+      v2PaintPref(document.getElementById('l5-auto-theme'), !!L5.auto);
+      v2PaintPref(document.getElementById('l5-split-colors'), !!L5.split);
+      document.querySelectorAll('#l5-motif-row [data-motif]').forEach(b => {
+        v2PaintPref(b, (b.getAttribute('data-motif') || 'auto') === (L5.motif || 'auto'));
+      });
+    }
+    function l5SetMotif(m) {
+      L5.motif = m || 'auto';
+      l5Save();
+      l5OnTheme(state.theme || 'ocean');
+    }
+    function l5ToggleAuto() {
+      L5.auto = !L5.auto;
+      l5Save();
+      if (L5.auto) { applyTheme(l5AutoThemeFor(new Date().getHours()), false); saveState(); }
+      l5PaintToggles();
+      showToast(L5.auto
+        ? S('Thème automatique : clair le jour, sombre le soir.', 'Automatic theme: light by day, dark in the evening.')
+        : S('Thème automatique coupé.', 'Automatic theme off.'));
+    }
+    function l5ToggleSplit() {
+      L5.split = !L5.split;
+      l5Save();
+      l5OnTheme(state.theme || 'ocean');
+      showToast(L5.split
+        ? S('Couleurs sciences et maths séparées.', 'Science and maths colours are now distinct.')
+        : S('Couleurs unifiées.', 'Colours are now the same.'));
+    }
+    function l5OpenCustom() {
+      const sheet = document.getElementById('l5-custom-sheet');
+      if (!sheet) return;
+      const c = l5Custom();
+      const c1 = document.getElementById('l5-c1'), c2 = document.getElementById('l5-c2');
+      if (c1) c1.value = c.c1;
+      if (c2) c2.value = c.c2;
+      l5CustomPreview();
+      sheet.classList.remove('hidden');
+    }
+    function l5CloseCustom() { const s = document.getElementById('l5-custom-sheet'); if (s) s.classList.add('hidden'); }
+    function l5ApplyCustomTheme() {
+      const c1 = l5Hex((document.getElementById('l5-c1') || {}).value, '#8b5cf6');
+      const c2 = l5Hex((document.getElementById('l5-c2') || {}).value, '#ec4899');
+      L5.custom = { c1: c1, c2: c2 };
+      l5Save();
+      l5ApplyCustomCss();
+      l5CloseCustom();
+      setTheme('custom');
+    }
+
+    /* ---------- dictée vocale ---------- */
+    function l5SpeechLocale() {
+      const l = (typeof LANGUAGES !== 'undefined') ? LANGUAGES.find(x => x.id === currentLang) : null;
+      return l && l.locale ? l.locale : 'fr-FR';
+    }
+    function l5WordsToNumber(input) {
+      let s = String(input || '').toLowerCase().trim().replace(/[’']/g, ' ').replace(/-/g, ' ');
+      if (!s) return null;
+      s = s.replace(/\b(virgule|point|comma|dot|decimal)\b/g, '.');
+      s = s.replace(/\b(moins|minus|negative)\b/g, '-');
+      s = s.replace(/\b(pour cent|percent|per cent)\b/g, ' %');
+      s = s.replace(/\b(zéro|zero)\b/g, '0').replace(/\b(un|une|one)\b/g, '1').replace(/\b(deux|two)\b/g, '2')
+        .replace(/\b(trois|three)\b/g, '3').replace(/\b(quatre|four)\b/g, '4').replace(/\b(cinq|five)\b/g, '5')
+        .replace(/\bsix\b/g, '6').replace(/\b(sept|seven)\b/g, '7').replace(/\b(huit|eight)\b/g, '8')
+        .replace(/\b(neuf|nine)\b/g, '9').replace(/\b(dix|ten)\b/g, '10').replace(/\b(onze|eleven)\b/g, '11')
+        .replace(/\b(douze|twelve)\b/g, '12').replace(/\b(treize|thirteen)\b/g, '13').replace(/\b(quatorze|fourteen)\b/g, '14')
+        .replace(/\b(quinze|fifteen)\b/g, '15').replace(/\b(seize|sixteen)\b/g, '16').replace(/\b(vingt|twenty)\b/g, '20')
+        .replace(/\b(trente|thirty)\b/g, '30').replace(/\b(quarante|forty)\b/g, '40').replace(/\b(cinquante|fifty)\b/g, '50')
+        .replace(/\b(soixante|sixty)\b/g, '60').replace(/\b(cent|hundred)\b/g, '100');
+      s = s.replace(/\b(et|and)\b/g, ' ');
+      s = s.replace(/\s*\.\s*/g, '.');
+      s = s.replace(/-\s+/g, '-');
+      let changed = true, guard = 0;
+      while (changed && guard < 12) {
+        guard++;
+        changed = false;
+        s = s.replace(/\b(\d+)\s+(\d+)\b/, (m, a, b) => {
+          const x = Number(a), y = Number(b);
+          if (x === 4 && y === 20) { changed = true; return '80'; }
+          if (y === 10 && x >= 60 && x % 10 === 0 && x < 100) { changed = true; return String(x + y); }
+          if (y === 100) { changed = true; return String(x * 100); }
+          if (y < 100 && x % 100 === 0 && x > 0) { changed = true; return String(x + y); }
+          if (x >= 10 && x % 10 === 0 && y < 10) { changed = true; return String(x + y); }
+          if (x < 100 && y % 10 === 0 && y >= 20 && y < 100) { changed = true; return String(x + y); }
+          return m;
+        });
+      }
+      const m = /(-?\d+(?:\.\d+)?)\s*(%?)/.exec(s);
+      if (!m) return null;
+      let num = m[1];
+      if (num.indexOf('.') >= 0) num = num.replace(/0+$/, '').replace(/\.$/, '');
+      return num + (m[2] ? '%' : '');
+    }
+    function l5FillInput(input, mode, text) {
+      let val;
+      if (mode === 'number') {
+        val = l5WordsToNumber(text);
+        if (val == null) { showToast(S('Je n’ai pas compris le nombre. Réessaie.', 'I did not catch a number. Try again.')); return; }
+      } else {
+        val = String(text || '').replace(/[.,;!?]+$/g, '').replace(/\s+/g, ' ').trim();
+        if (!val) return;
+      }
+      input.value = val;
+      try { input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); } catch (e) {}
+    }
+    function l5CalcFill(text) {
+      const val = l5WordsToNumber(text);
+      if (val == null || val === '') { showToast(S('Je n’ai pas compris le nombre. Réessaie.', 'I did not catch a number. Try again.')); return; }
+      const body = document.getElementById('math-calc-body');
+      const disp = document.getElementById('math-calc-input');
+      if (!body || !disp) return;
+      const cur = String(disp.textContent || '').trim();
+      if (cur && cur !== '—') {
+        const back = body.querySelector('[data-calc-k="back"]');
+        if (back) for (let i = 0; i < cur.length; i++) back.click();
+      }
+      const seq = val.replace('%', '').replace('.', ',');
+      if (seq.charAt(0) === '-') { const neg = body.querySelector('[data-calc-k="-"]'); if (neg) neg.click(); }
+      seq.replace(/^-/, '').split('').forEach(ch => {
+        const b = body.querySelector('[data-calc-k="' + (ch === '.' ? ',' : ch) + '"]');
+        if (b) b.click();
+      });
+    }
+    function l5VoiceStart(button) {
+      const target = button.getAttribute('data-l5-mic') || '';
+      const mode = button.getAttribute('data-l5-mode') || (target === 'math-search-input' ? 'text' : 'number');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast(S('Dictée vocale non disponible sur cet appareil.', 'Voice dictation is not available on this device.')); return; }
+      try {
+        const rec = new SR();
+        rec.lang = l5SpeechLocale();
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        rec.continuous = false;
+        rec.onresult = ev => {
+          let text = '';
+          for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+          if (target === 'calc') l5CalcFill(text);
+          else { const input = document.getElementById(target); if (input) l5FillInput(input, mode, text); }
+        };
+        rec.onerror = () => { showToast(S('Dictée non comprise. Réessaie.', 'Dictation not understood. Try again.')); };
+        rec.onend = () => { button.classList.remove('l5-mic-on'); };
+        button.classList.add('l5-mic-on');
+        rec.start();
+      } catch (e) {
+        button.classList.remove('l5-mic-on');
+        showToast(S('Dictée vocale non disponible sur cet appareil.', 'Voice dictation is not available on this device.'));
+      }
+    }
+
+    /* ---------- écouter une question de quiz ---------- */
+    function l5SpeakQuiz() {
+      const qEl = document.getElementById('quiz-question');
+      const parts = [];
+      if (qEl && String(qEl.textContent || '').trim()) parts.push(String(qEl.textContent).trim());
+      const opts = document.querySelectorAll('#quiz-options button');
+      Array.prototype.forEach.call(opts, (b, i) => {
+        const txt = String(b.textContent || '').replace(/^[A-D]\s*/, '').trim();
+        if (txt) parts.push(String.fromCharCode(65 + i) + '. ' + txt);
+      });
+      if (parts.length <= 1 && !opts.length) { showToast(S('Aucune question à lire pour le moment.', 'No question to read yet.')); return; }
+      const ok = (typeof speakText === 'function') ? speakText(parts.join('. '), { mode: 'manual' }) : false;
+      if (!ok) showToast(S('Lecture indisponible ici.', 'Playback is not available here.'));
+    }
+
+    function l5Init() {
+      l5Load();
+      if (L5.auto) {
+        const pick = l5AutoThemeFor(new Date().getHours());
+        if (state.theme !== pick) applyTheme(pick, false);
+      }
+      l5OnTheme(state.theme || 'ocean');
+      l5Subject(state.activeView || 'feed');
+      if (L5.bound) return;
+      L5.bound = true;
+      document.addEventListener('click', e => {
+        const closest = sel => (e.target && e.target.closest ? e.target.closest(sel) : null);
+        const mic = closest('[data-l5-mic]');
+        if (mic) { l5VoiceStart(mic); return; }
+        const pin = closest('[data-l5-pin]');
+        if (pin) { l5TogglePin(pin.getAttribute('data-l5-pin')); return; }
+        const motif = closest('#l5-motif-row [data-motif]');
+        if (motif) { l5SetMotif(motif.getAttribute('data-motif')); return; }
+        if (closest('#quiz-listen')) { l5SpeakQuiz(); return; }
+      });
+      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+      bind('l5-custom-open', l5OpenCustom);
+      bind('l5-custom-close', l5CloseCustom);
+      bind('l5-custom-close2', l5CloseCustom);
+      bind('l5-custom-apply', l5ApplyCustomTheme);
+      bind('l5-auto-theme', l5ToggleAuto);
+      bind('l5-split-colors', l5ToggleSplit);
+      ['l5-c1', 'l5-c2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', l5CustomPreview);
+      });
+      const sheet = document.getElementById('l5-custom-sheet');
+      if (sheet) sheet.addEventListener('click', e => { if (e.target === sheet) l5CloseCustom(); });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && L5.auto) {
+          const pick = l5AutoThemeFor(new Date().getHours());
+          if (state.theme !== pick) applyTheme(pick, false);
+        }
+      });
+    }
 
     /* ===================== v2.38.0 : PROGRESSION (lot 4) =====================
        Page Progrès unifiée (sciences + maths), XP et niveaux par matière,
@@ -22045,6 +22643,7 @@
             ${reviewLine}
             <p id="math-calc-question" class="text-center ${qCls} font-extrabold text-white leading-snug py-2 break-words select-text">${esc(qText)}</p>
             <div id="math-calc-input" class="min-h-[52px] flex items-center justify-center rounded-2xl bg-[#0d1320] border ${fb ? (fb.ok ? 'border-emerald-500/60' : 'border-rose-500/60') : 'border-slate-700'} text-2xl font-black text-cyan-200 tracking-wider">${esc(c.input || '—')}</div>
+            <div class="flex justify-center"><button type="button" data-l5-mic="calc" data-l5-mode="number" class="l5-mic shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="${esc(S('Répondre à la voix', 'Answer by voice'))}" aria-label="${esc(S('Répondre à la voix', 'Answer by voice'))}">${L5_MIC_SVG}</button></div>
             <p id="math-calc-feedback" class="text-center text-[12px] font-semibold min-h-[18px] leading-snug ${fb ? (fb.ok ? 'text-emerald-300' : 'text-rose-300') : 'text-transparent'}">${esc(fb ? fb.text : '·')}</p>
           </div>
           <div class="grid grid-cols-4 gap-2">${keysHtml}</div>
@@ -22437,6 +23036,7 @@
                 <label for="math-prob-input" class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathProblemAnswerLabel'))}</label>
                 <div class="flex gap-2">
                   <input id="math-prob-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(st.input)}" ${st.solved ? 'disabled' : ''} placeholder="${esc(t('mathProblemPh'))}" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#0d1320] border ${fb ? (st.feedbackOk ? 'border-emerald-500/60' : 'border-rose-500/50') : 'border-slate-700'} text-sm text-white placeholder-slate-600 outline-none focus:border-fuchsia-500/60 transition" />
+                  <button type="button" data-l5-mic="math-prob-input" data-l5-mode="number" class="l5-mic shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="${esc(S('Répondre à la voix', 'Answer by voice'))}" aria-label="${esc(S('Répondre à la voix', 'Answer by voice'))}">${L5_MIC_SVG}</button>
                   <button type="button" data-prob-act="check" ${st.solved ? 'disabled' : ''} class="shrink-0 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-slate-950 text-xs font-extrabold transition active:scale-95">${esc(t('mathValidate'))}</button>
                 </div>
                 ${fb ? `<p class="text-[12px] font-semibold leading-snug ${st.feedbackOk ? 'text-emerald-300' : 'text-rose-300'}">${esc(fb)}</p>` : ''}
@@ -22642,6 +23242,7 @@
             ${d.showHint && item.hint ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">${esc(t('mathProblemHint'))}</p><p class="mt-1 text-[12px] text-amber-100 leading-snug">${esc(item.hint)}</p></div>` : ''}
             <div class="flex gap-2">
               <input id="math-daily-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(d.input)}" ${d.next ? 'disabled' : ''} placeholder="${esc(t('mathProblemPh'))}" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#0d1320] border ${d.feedback ? (d.ok ? 'border-emerald-500/60' : 'border-rose-500/50') : 'border-slate-700'} text-sm text-white placeholder-slate-600 outline-none focus:border-fuchsia-500/60 transition" />
+              <button type="button" data-l5-mic="math-daily-input" data-l5-mode="number" class="l5-mic shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-cyan-300 transition active:scale-95" title="${esc(S('Répondre à la voix', 'Answer by voice'))}" aria-label="${esc(S('Répondre à la voix', 'Answer by voice'))}">${L5_MIC_SVG}</button>
               <button type="button" data-daily="check" ${d.next ? 'disabled' : ''} class="shrink-0 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-slate-950 text-xs font-extrabold transition active:scale-95">${esc(t('mathValidate'))}</button>
             </div>
             ${d.feedback ? `<p class="text-[12px] font-semibold leading-snug ${d.ok ? 'text-emerald-300' : 'text-rose-300'}">${esc(d.feedback)}</p>` : ''}
@@ -24466,6 +25067,8 @@
       if (typeof lot3Init === 'function') { try { lot3Init(); } catch (e) {} }
       // v2.38 : progrès unifié (lot 4).
       if (typeof lot4Init === 'function') { try { lot4Init(); } catch (e) {} }
+      // v2.39 : thèmes et confort (lot 5).
+      if (typeof lot5Init === 'function') { try { lot5Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
