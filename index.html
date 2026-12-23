@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="aca2a27b74520cf0db7d71f4cf980949c1ff14106a1de3cfcf3e6e2ad37672d5">
+  <meta name="app-build" content="e0c94b24b54b81af3df6dd0b18d6b188924838b27cd1998ff452cb782f427971">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2183,7 +2183,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.44.0';
+    const APP_VERSION = '2.45.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2834,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.45.0', d: '2026-12-23', k: 'clLot11' },
       { v: '2.44.0', d: '2026-12-23', k: 'clLot10' },
       { v: '2.43.0', d: '2026-12-23', k: 'clLot9' },
       { v: '2.42.0', d: '2026-12-23', k: 'clLot8' },
@@ -3126,6 +3127,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot11: 'Lot 5 des idées : fiches, contenus et outils. Nouvel onglet Fiches dans Outils : expérience à la maison par IA, expérience du jour, formulaire sciences (formule, unités, exemple chiffré), écran Aujourd’hui avec la dernière fiche, quiz « trouve l’élément » et comparaison de deux éléments du tableau périodique, quiz molécules nom ↔ formule, molécule du jour, parcours guidés (système solaire, cellule, cycle de l’eau), glossaire personnel, et quatre outils maths (calculs sur les dates, nombres premiers et facteurs, intérêts et pourcentages composés, vérificateur de calcul avec étapes).',
         clLot10: 'Lot 4 des idées : IA plus utile. Nouvel onglet IA+ dans Outils avec 8 outils (Quiz depuis un texte collé, Flashcard inversée, Explique-moi autrement, Plus simple / plus détaillé, Prof virtuel, Plan de révision sur 7 jours, Mode piège, Débat), un exemple hors-ligne dans chaque outil sans clé, et le choix du modèle IA par usage (modèle rapide pour les quiz, modèle plus réfléchi pour les fiches).',
         clLot9: 'Lot 3 des idées : 12 nouveaux mini-jeux locaux sans IA (Circuit à allumer, Molécule à construire, Combien de fois ?, Tri express, Balance à équilibrer, Code secret, Mot mystère, Réflexe, Chaîne alimentaire, Défi construction, Memory des formules, Planète en orbite), accessibles depuis le hub des mini-jeux.',
         clLot8: 'Lot 2 des idées (maths) : 12 mini-jeux locaux sans IA (Fractions, Pourcentages de tête, Puissances et racines, Nombres relatifs, Priorités opératoires, Suites logiques, Opération à trou, Équations éclair, Horloge et durées, Monnaie, Comparaison rapide, Grille des tables de 1 à 12) et 3 variantes du Compte est bon : cible au choix (libre ou par thème : premier, multiple de 7, carré), défi deux solutions, et duel à deux sur le même tirage.',
@@ -3324,6 +3326,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot11: 'Batch 5 of the ideas: cards, content and tools. New Cards tab in Tools: AI home experiment, experiment of the day, science formula sheet (formula, units, worked example), Today screen with the last card, periodic table “find the element” quiz and side-by-side comparison of two elements, molecule name ↔ formula quiz, molecule of the day, guided paths (solar system, cell, water cycle), personal glossary, and four maths tools (date calculations, primes and factors, compound interest and percentages, calculation checker with steps).',
         clLot10: 'Batch 4 of the ideas: more useful AI. New AI+ tab in Tools with 8 tools (Quiz from a pasted text, Reverse flashcard, Explain another way, Simpler / more detail, Virtual teacher, 7-day revision plan, Trap mode, Debate), an offline example in every tool without a key, and the choice of AI model per use (fast model for quizzes, deeper model for cards).',
         clLot9: 'Batch 3 of the ideas: 12 new offline mini-games with no AI (Light the circuit, Build a molecule, How many?, Speed sort, Balance the scale, Secret code, Mystery word, Reflex, Food chain, Build challenge, Formula memory, Orbiting planet), open from the mini-games hub.',
         clLot8: 'Batch 2 of the ideas (maths): 12 offline mini-games with no AI (Fractions, Mental percentages, Powers and roots, Negative numbers, Order of operations, Number sequences, Missing operator, Quick equations, Clock and durations, Money, Quick compare, Times table grid 1 to 12) and 3 variants of the Countdown game: chosen target (free or by theme: prime, multiple of 7, square), two-solutions challenge, and a two-player duel on the same draw.',
@@ -14128,9 +14131,10 @@
       lab.anim = requestAnimationFrame(step);
     }
     function showTool(name) {
-      lab.tool = ['balance', 'lab', 'extra', 'ia'].indexOf(name) >= 0 ? name : 'progress';
-      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab', extra: 'tool-extra', ia: 'tool-l10' };
+      lab.tool = ['balance', 'lab', 'extra', 'ia', 'hub'].indexOf(name) >= 0 ? name : 'progress';
+      const panes = { progress: 'tool-progress', balance: 'tool-balance', lab: 'tool-lab', extra: 'tool-extra', ia: 'tool-l10', hub: 'tool-l11' };
       if (lab.tool === 'ia' && typeof l10RenderTools === 'function') { try { l10RenderTools(); } catch (e) {} }
+      if (lab.tool === 'hub' && typeof l11RenderTools === 'function') { try { l11RenderTools(); } catch (e) {} }
       Object.keys(panes).forEach(key => {
         const pane = document.getElementById(panes[key]);
         if (!pane) return;
@@ -19120,11 +19124,14 @@
           const days = Math.max(0, Math.ceil((new Date(plan.date + 'T08:00:00').getTime() - Date.now()) / 86400000));
           planLine = '<p class="text-[11px] text-amber-200">' + sfxEscape(S('Examen dans ' + days + ' jour(s) · ' + plan.perDay + ' carte(s) par jour.', 'Exam in ' + days + ' day(s) · ' + plan.perDay + ' card(s) per day.')) + '</p>';
         }
+        const lastCard = state.currentCard || (state.sessionHistory.length ? state.sessionHistory[state.sessionHistory.length - 1] : null);
+        const lastLine = lastCard ? '<div class="rounded-2xl bg-[#0b0f19] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + sfxEscape(S('Dernière fiche', 'Last card')) + '</p><p class="text-[12px] font-bold text-white mt-0.5">' + sfxEscape(lastCard.title || '') + '</p></div>' : '';
         body.innerHTML = '<div class="grid grid-cols-3 gap-1.5 text-center">' +
           '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-amber-300">🔥 ' + streak + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('jours', 'days')) + '</p></div>' +
           '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-cyan-300">' + done + ' / ' + data.goal + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('objectif', 'goal')) + '</p></div>' +
           '<div class="p-2 rounded-xl bg-[#0b0f19] border border-slate-800"><p class="text-lg font-extrabold text-emerald-300">' + due + '</p><p class="text-[9.5px] text-slate-500">' + sfxEscape(S('à revoir', 'to review')) + '</p></div></div>' +
           planLine +
+          lastLine +
           '<button type="button" id="v5-td-listen" class="py-3 rounded-2xl bg-emerald-600 text-white text-[12px] font-bold">' + sfxEscape(S('▶ Écouter 4 cartes', '▶ Listen to 4 cards')) + '</button>' +
           '<button type="button" id="v5-td-review" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-bold">' + sfxEscape(S('Réviser ' + (due || 5) + ' cartes', 'Review ' + (due || 5) + ' cards')) + '</button>' +
           '<button type="button" id="v5-td-defi" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-amber-200 text-[12px] font-bold">' + sfxEscape(S('Défi de 10 questions', '10-question challenge')) + '</button>' +
@@ -23781,6 +23788,984 @@
         if (!t || !t.id) return;
         if (t.id === 'l10-model-quiz') l10SetUsageModel('quiz', t.value);
         else if (t.id === 'l10-model-cards') l10SetUsageModel('cards', t.value);
+      });
+    }
+
+    /* ===================== v2.45.0 : FICHES, CONTENUS ET OUTILS (lot 5) =====================
+       284 expérience à la maison (IA), 285 expérience du jour, 286 formulaire sciences,
+       287 écran Aujourd'hui, 288/289 tableau périodique, 290/291 molécules,
+       292 parcours guidés, 293 glossaire personnel, 294 dates, 295 nombres premiers,
+       296 intérêts composés, 297 vérificateur de calcul. */
+    const L11_PATHS_KEY = 'sciscroll_paths_v1';
+    const L11_GLOSS_KEY = 'sciscroll_glossary_personal_v1';
+    const L11 = {
+      tool: '', loading: false, error: '', expTheme: '', expResult: null, showDemo: false,
+      formulaQ: '', formulaCat: 'all', quiz: { list: [], idx: 0, score: 0, answered: false, picked: -1 },
+      cmp: { a: 6, b: 8 }, molDayIdx: -1, pathId: '', pathStep: 0, glossQ: ''
+    };
+    const L11_TITLES = {
+      exp: { fr: 'Expérience à la maison', en: 'Home experiment' },
+      expday: { fr: 'Expérience du jour', en: 'Experiment of the day' },
+      formulas: { fr: 'Formulaire sciences', en: 'Science formula sheet' },
+      elemquiz: { fr: 'Trouve l’élément', en: 'Find the element' },
+      elemcmp: { fr: 'Comparer deux éléments', en: 'Compare two elements' },
+      molquiz: { fr: 'Molécules : nom ↔ formule', en: 'Molecules: name ↔ formula' },
+      molday: { fr: 'Molécule du jour', en: 'Molecule of the day' },
+      paths: { fr: 'Parcours guidés', en: 'Guided paths' },
+      glossary: { fr: 'Glossaire personnel', en: 'Personal glossary' },
+      dates: { fr: 'Calculs sur les dates', en: 'Date calculations' },
+      primes: { fr: 'Nombres premiers et facteurs', en: 'Primes and factors' },
+      interest: { fr: 'Intérêts et pourcentages composés', en: 'Compound interest and percentages' },
+      calcsteps: { fr: 'Vérificateur de calcul', en: 'Calculation checker' }
+    };
+    function l11Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l11Lang() { return typeof langLine === 'function' ? langLine() : ('Écris dans cette langue : ' + langEnglishName() + '.'); }
+    function l11Shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    function l11KeyBox() {
+      return '<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3 flex flex-col gap-2">' +
+        '<p class="text-[11px] text-amber-100 leading-snug">' + l11Esc(S('Cet outil a besoin d’une clé API pour générer une expérience sur mesure.', 'This tool needs an API key to generate a custom experiment.')) + '</p>' +
+        '<button type="button" data-l11="settings" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + l11Esc(S('Réglages IA', 'AI settings')) + '</button></div>';
+    }
+    function l11Exps() {
+      return [
+        { fr: { t: 'Volcan de bicarbonate', mats: 'Bicarbonate de soude, vinaigre, verre, colorant alimentaire, plateau.', steps: ['Verse 2 cuillères de bicarbonate dans le verre.', 'Ajoute quelques gouttes de colorant.', 'Verse doucement le vinaigre et observe.'], why: 'Le vinaigre (acide) et le bicarbonate réagissent et libèrent du dioxyde de carbone : les bulles font déborder la mousse.', safe: 'À faire sur un plateau, pas de bouchon sur le verre.' },
+              en: { t: 'Baking soda volcano', mats: 'Baking soda, vinegar, glass, food colouring, tray.', steps: ['Put 2 spoons of baking soda in the glass.', 'Add a few drops of colouring.', 'Pour in vinegar slowly and watch.'], why: 'Vinegar (acid) and baking soda react and release carbon dioxide: the bubbles push the foam over.', safe: 'Work on a tray, never close the glass with a lid.' } },
+        { fr: { t: 'Œuf dans le vinaigre', mats: 'Œuf cru, grand verre, vinaigre blanc.', steps: ['Place l’œuf dans le verre.', 'Couvre-le de vinaigre.', 'Attends 24 heures puis rince-le.'], why: 'Le vinaigre dissout la coquille (carbonate de calcium). La membrane reste intacte et l’œuf devient souple.', safe: 'Jette l’œuf après l’expérience, ne le mange pas.' },
+              en: { t: 'Egg in vinegar', mats: 'Raw egg, tall glass, white vinegar.', steps: ['Place the egg in the glass.', 'Cover it with vinegar.', 'Wait 24 hours then rinse it.'], why: 'Vinegar dissolves the shell (calcium carbonate). The membrane stays whole and the egg becomes rubbery.', safe: 'Throw the egg away afterwards, do not eat it.' } },
+        { fr: { t: 'Eau qui monte : la bougie', mats: 'Bougie chauffe-plat, assiette creuse, eau, colorant, verre.', steps: ['Colle la bougie debout dans l’assiette avec un peu de cire.', 'Verse de l’eau colorée autour.', 'Allume la bougie et pose le verre retourné dessus.'], why: 'L’air chaud du verre se contracte en refroidissant. La pression baisse et l’eau est poussée à l’intérieur.', safe: 'Avec un adulte, loin des rideaux. Ne touche pas le verre chaud.' },
+              en: { t: 'Candle water rise', mats: 'Tea light candle, deep plate, water, colouring, glass.', steps: ['Fix the candle upright in the plate with a little wax.', 'Pour coloured water around it.', 'Light the candle and place the upside-down glass over it.'], why: 'Hot air inside the glass cools and contracts. Pressure drops and water is pushed inside.', safe: 'With an adult, away from curtains. Do not touch the hot glass.' } },
+        { fr: { t: 'Fleur multicolore', mats: 'Fleurs blanches (marguerites ou œillets), 3 verres, colorants.', steps: ['Remplis chaque verre d’eau et ajoute un colorant.', 'Coupe la tige des fleurs en biais.', 'Mets une fleur par verre et attends 4 heures.'], why: 'L’eau colorée monte par les vaisseaux de la tige jusqu’aux pétales : c’est la transpiration de la plante.', safe: 'Lave-toi les mains après avoir manipulé les colorants.' },
+              en: { t: 'Rainbow flowers', mats: 'White flowers (daisies or carnations), 3 glasses, food colouring.', steps: ['Fill each glass with water and add one colour.', 'Cut the stems at an angle.', 'Put one flower in each glass and wait 4 hours.'], why: 'Coloured water rises through the stem vessels to the petals: this is plant transpiration.', safe: 'Wash your hands after handling colouring.' } },
+        { fr: { t: 'Électricité statique', mats: 'Ballon, lainage, petits papiers déchirés.', steps: ['Frotte le ballon sur la laine pendant 20 secondes.', 'Approche-le des petits papiers sans les toucher.', 'Essaie aussi de le coller au mur.'], why: 'Le frottement arrache des électrons : le ballon se charge et attire les papiers légers.', safe: 'Aucun danger avec un ballon. Évite les prises électriques.' },
+              en: { t: 'Static electricity', mats: 'Balloon, woollen cloth, small torn paper bits.', steps: ['Rub the balloon on the wool for 20 seconds.', 'Bring it close to the paper bits without touching.', 'Try to stick it to a wall too.'], why: 'Rubbing removes electrons: the balloon gets charged and attracts light paper bits.', safe: 'A balloon is safe. Stay away from power sockets.' } },
+        { fr: { t: 'Densité des liquides', mats: 'Verre haut, miel, sirop, huile, eau colorée, petit objet.', steps: ['Verse lentement chaque liquide le long du verre, du plus dense au moins dense.', 'Observe les couches.', 'Dépose un petit objet et regarde où il s’arrête.'], why: 'Chaque liquide a sa densité : le plus dense reste en bas. L’objet flotte à la couche de même densité.', safe: 'Ne bois pas et jette les mélanges après l’expérience.' },
+              en: { t: 'Liquid density layers', mats: 'Tall glass, honey, syrup, oil, coloured water, small object.', steps: ['Slowly pour each liquid down the glass, from densest to lightest.', 'Watch the layers form.', 'Drop in a small object and see where it stops.'], why: 'Each liquid has its own density: the densest stays at the bottom. The object floats at the matching layer.', safe: 'Do not drink, and throw the mixes away afterwards.' } }
+      ];
+    }
+    function l11Mols() {
+      return [
+        { f: 'H2O', fr: 'Eau', en: 'Water', frd: 'Molecule indispensables à la vie, présente sur Terre.', end: 'Essential molecule for life, found on Earth.' },
+        { f: 'CO2', fr: 'Dioxyde de carbone', en: 'Carbon dioxide', frd: 'Gaz respiré par les plantes et rejeté par la respiration.', end: 'Gas used by plants and released by breathing.' },
+        { f: 'O2', fr: 'Dioxygène', en: 'Oxygen', frd: 'Gaz de l’air nécessaire à la respiration.', end: 'Gas in air needed for breathing.' },
+        { f: 'N2', fr: 'Diazote', en: 'Nitrogen', frd: 'Gaz le plus abondant de l’air (environ 78 %).', end: 'Most abundant gas in air (about 78%).' },
+        { f: 'CH4', fr: 'Méthane', en: 'Methane', frd: 'Gaz naturel, principal composant du biogaz.', end: 'Natural gas, main part of biogas.' },
+        { f: 'C6H12O6', fr: 'Glucose', en: 'Glucose', frd: 'Sucre simple, carburant préféré des cellules.', end: 'Simple sugar, favourite fuel of cells.' },
+        { f: 'C2H5OH', fr: 'Éthanol', en: 'Ethanol', frd: 'Alcool présent dans les boissons et les désinfectants.', end: 'Alcohol found in drinks and hand gels.' },
+        { f: 'NH3', fr: 'Ammoniaque', en: 'Ammonia', frd: 'Gaz à odeur forte, utilisé dans les engrais.', end: 'Pungent gas used in fertilisers.' },
+        { f: 'NaCl', fr: 'Chlorure de sodium', en: 'Sodium chloride', frd: 'C’est le sel de table.', end: 'This is table salt.' },
+        { f: 'HCl', fr: 'Acide chlorhydrique', en: 'Hydrochloric acid', frd: 'Acide de l’estomac et des détartrants.', end: 'Acid in the stomach and in descalers.' },
+        { f: 'H2SO4', fr: 'Acide sulfurique', en: 'Sulfuric acid', frd: 'Acide fort des batteries de voiture.', end: 'Strong acid used in car batteries.' },
+        { f: 'CaCO3', fr: 'Carbonate de calcium', en: 'Calcium carbonate', frd: 'Calcaire, craie et coquilles d’œuf.', end: 'Limestone, chalk and egg shells.' },
+        { f: 'NaHCO3', fr: 'Bicarbonate de sodium', en: 'Sodium bicarbonate', frd: 'Bicarbonate alimentaire, poudre levante.', end: 'Baking soda, used in cakes.' },
+        { f: 'C9H8O4', fr: 'Aspirine', en: 'Aspirin', frd: 'Médicament contre la douleur et la fièvre.', end: 'Medicine against pain and fever.' },
+        { f: 'C8H9NO2', fr: 'Paracétamol', en: 'Paracetamol', frd: 'Antidouleur très courant.', end: 'Very common painkiller.' },
+        { f: 'C3H8', fr: 'Propane', en: 'Propane', frd: 'Gaz de bouteille pour le chauffage et la cuisine.', end: 'Bottled gas for heating and cooking.' },
+        { f: 'C4H10', fr: 'Butane', en: 'Butane', frd: 'Gaz des briquets et des camping-gaz.', end: 'Gas in lighters and camping stoves.' },
+        { f: 'C6H6', fr: 'Benzène', en: 'Benzene', frd: 'Solvant industriel, anneau de six carbones.', end: 'Industrial solvent with a six-carbon ring.' },
+        { f: 'C2H4', fr: 'Éthylène', en: 'Ethene', frd: 'Gaz qui fait mûrir les fruits.', end: 'Gas that ripens fruit.' },
+        { f: 'C2H2', fr: 'Acétylène', en: 'Ethyne', frd: 'Gaz des chalumeaux, flamme très chaude.', end: 'Welding gas with a very hot flame.' },
+        { f: 'H2O2', fr: 'Eau oxygénée', en: 'Hydrogen peroxide', frd: 'Désinfectant qui mousse au contact du sang.', end: 'Antiseptic that fizzes on contact with blood.' },
+        { f: 'O3', fr: 'Ozone', en: 'Ozone', frd: 'Protège la Terre des UV en haute altitude.', end: 'Protects Earth from UV high in the atmosphere.' },
+        { f: 'SO2', fr: 'Dioxyde de soufre', en: 'Sulfur dioxide', frd: 'Gaz irritant produit par certains volcans.', end: 'Irritating gas produced by some volcanoes.' },
+        { f: 'CO', fr: 'Monoxyde de carbone', en: 'Carbon monoxide', frd: 'Gaz toxique invisible des chaudières mal réglées.', end: 'Invisible toxic gas from faulty heaters.' },
+        { f: 'CH3OH', fr: 'Méthanol', en: 'Methanol', frd: 'Alcool industriel très toxique.', end: 'Very toxic industrial alcohol.' },
+        { f: 'C6H8O6', fr: 'Vitamine C', en: 'Vitamin C', frd: 'Acide ascorbique des agrumes.', end: 'Ascorbic acid found in citrus fruit.' },
+        { f: 'C12H22O11', fr: 'Saccharose', en: 'Sucrose', frd: 'Le sucre blanc de cuisine.', end: 'White table sugar.' },
+        { f: 'C3H6O', fr: 'Acétone', en: 'Acetone', frd: 'Solvant du dissolvant à ongles.', end: 'Solvent found in nail polish remover.' },
+        { f: 'Fe2O3', fr: 'Oxyde de fer(III)', en: 'Iron(III) oxide', frd: 'C’est la rouille rouge-brun.', end: 'This is red-brown rust.' },
+        { f: 'SiO2', fr: 'Silice', en: 'Silica', frd: 'Sable et cristal de quartz.', end: 'Sand and quartz crystal.' }
+      ];
+    }
+    function l11Formulas() {
+      return [
+        { cat: 'mech', f: 'v = d / t', fr: { n: 'Vitesse', u: 'm/s (d en m, t en s)', ex: '150 m en 10 s : v = 150 / 10 = 15 m/s.' }, en: { n: 'Speed', u: 'm/s (d in m, t in s)', ex: '150 m in 10 s: v = 150 / 10 = 15 m/s.' } },
+        { cat: 'mech', f: 'P = m × g', fr: { n: 'Poids', u: 'N (m en kg, g = 9,81 N/kg)', ex: 'Masse 2 kg : P = 2 × 9,81 = 19,62 N.' }, en: { n: 'Weight', u: 'N (m in kg, g = 9.81 N/kg)', ex: 'Mass 2 kg: P = 2 × 9.81 = 19.62 N.' } },
+        { cat: 'mech', f: 'Ec = ½ × m × v²', fr: { n: 'Énergie cinétique', u: 'J (m en kg, v en m/s)', ex: '1 000 kg à 20 m/s : Ec = 0,5 × 1 000 × 400 = 200 000 J.' }, en: { n: 'Kinetic energy', u: 'J (m in kg, v in m/s)', ex: '1,000 kg at 20 m/s: Ec = 0.5 × 1,000 × 400 = 200,000 J.' } },
+        { cat: 'mech', f: 'F = m × a', fr: { n: 'Force', u: 'N (m en kg, a en m/s²)', ex: '500 kg × 2 m/s² : F = 1 000 N.' }, en: { n: 'Force', u: 'N (m in kg, a in m/s²)', ex: '500 kg × 2 m/s²: F = 1,000 N.' } },
+        { cat: 'mech', f: 'p = F / S', fr: { n: 'Pression', u: 'Pa (F en N, S en m²)', ex: '100 N sur 0,5 m² : p = 100 / 0,5 = 200 Pa.' }, en: { n: 'Pressure', u: 'Pa (F in N, S in m²)', ex: '100 N on 0.5 m²: p = 100 / 0.5 = 200 Pa.' } },
+        { cat: 'elec', f: 'U = R × I', fr: { n: 'Loi d’Ohm', u: 'V (R en Ω, I en A)', ex: '100 Ω × 0,5 A : U = 50 V.' }, en: { n: 'Ohm’s law', u: 'V (R in Ω, I in A)', ex: '100 Ω × 0.5 A: U = 50 V.' } },
+        { cat: 'elec', f: 'P = U × I', fr: { n: 'Puissance électrique', u: 'W (U en V, I en A)', ex: '230 V × 2 A : P = 460 W.' }, en: { n: 'Electric power', u: 'W (U in V, I in A)', ex: '230 V × 2 A: P = 460 W.' } },
+        { cat: 'elec', f: 'E = P × t', fr: { n: 'Énergie électrique', u: 'J ou kWh (P en W, t en s ou h)', ex: '1 000 W pendant 2 h : E = 2 kWh.' }, en: { n: 'Electric energy', u: 'J or kWh (P in W, t in s or h)', ex: '1,000 W for 2 h: E = 2 kWh.' } },
+        { cat: 'opt', f: 'v = c / n', fr: { n: 'Vitesse dans un milieu', u: 'm/s (c = 3,00×10⁸ m/s, n sans unité)', ex: 'Verre n = 1,5 : v = 3,00×10⁸ / 1,5 = 2,0×10⁸ m/s.' }, en: { n: 'Speed in a medium', u: 'm/s (c = 3.00×10⁸ m/s, n no unit)', ex: 'Glass n = 1.5: v = 3.00×10⁸ / 1.5 = 2.0×10⁸ m/s.' } },
+        { cat: 'opt', f: 'γ = A’B’ / AB = OA’ / OA', fr: { n: 'Grandissement', u: 'sans unité (longueurs en cm ou m)', ex: 'Image 6 cm, objet 2 cm : γ = 3.' }, en: { n: 'Magnification', u: 'no unit (lengths in cm or m)', ex: 'Image 6 cm, object 2 cm: γ = 3.' } },
+        { cat: 'chem', f: 'n = m / M', fr: { n: 'Quantité de matière', u: 'mol (m en g, M en g/mol)', ex: '36 g d’eau (M = 18 g/mol) : n = 36 / 18 = 2 mol.' }, en: { n: 'Amount of substance', u: 'mol (m in g, M in g/mol)', ex: '36 g of water (M = 18 g/mol): n = 36 / 18 = 2 mol.' } },
+        { cat: 'chem', f: 'C = n / V', fr: { n: 'Concentration', u: 'mol/L (n en mol, V en L)', ex: '0,5 mol dans 2 L : C = 0,25 mol/L.' }, en: { n: 'Concentration', u: 'mol/L (n in mol, V in L)', ex: '0.5 mol in 2 L: C = 0.25 mol/L.' } },
+        { cat: 'chem', f: 'ρ = m / V', fr: { n: 'Masse volumique', u: 'kg/m³ ou g/cm³ (m en kg ou g, V en m³ ou cm³)', ex: '540 g / 200 cm³ : ρ = 2,7 g/cm³ (aluminium).' }, en: { n: 'Density', u: 'kg/m³ or g/cm³ (m in kg or g, V in m³ or cm³)', ex: '540 g / 200 cm³: ρ = 2.7 g/cm³ (aluminium).' } },
+        { cat: 'chem', f: 'C1 × V1 = C2 × V2', fr: { n: 'Dilution', u: 'mêmes unités des deux côtés', ex: '10 mL à 1 mol/L dilué à 100 mL : C2 = 0,1 mol/L.' }, en: { n: 'Dilution', u: 'same units on both sides', ex: '10 mL at 1 mol/L diluted to 100 mL: C2 = 0.1 mol/L.' } },
+        { cat: 'chem', f: 'pH = −log[H₃O⁺]', fr: { n: 'pH', u: 'sans unité ([H₃O⁺] en mol/L)', ex: '[H₃O⁺] = 10⁻³ mol/L : pH = 3 (acide).' }, en: { n: 'pH', u: 'no unit ([H₃O⁺] in mol/L)', ex: '[H₃O⁺] = 10⁻³ mol/L: pH = 3 (acidic).' } },
+        { cat: 'therm', f: 'ΔE = m × c × ΔT', fr: { n: 'Énergie thermique', u: 'J (m en kg, c en J/kg/°C, ΔT en °C)', ex: '2 kg d’eau (c = 4 185) qui chauffe de 10 °C : ΔE = 83 700 J.' }, en: { n: 'Thermal energy', u: 'J (m in kg, c in J/kg/°C, ΔT in °C)', ex: '2 kg of water (c = 4,185) heated by 10 °C: ΔE = 83,700 J.' } },
+        { cat: 'astro', f: 'd = v × t', fr: { n: 'Distance parcourue par la lumière', u: 'm (v = 3,00×10⁸ m/s, t en s)', ex: '1 an ≈ 3,15×10⁷ s : d ≈ 9,46×10¹⁵ m (1 année-lumière).' }, en: { n: 'Distance travelled by light', u: 'm (v = 3.00×10⁸ m/s, t in s)', ex: '1 year ≈ 3.15×10⁷ s: d ≈ 9.46×10¹⁵ m (1 light-year).' } },
+        { cat: 'astro', f: 'F = G × m₁ × m₂ / d²', fr: { n: 'Gravitation', u: 'N (m en kg, d en m, G = 6,67×10⁻¹¹)', ex: 'Deux masses de 1 kg à 1 m : F = 6,67×10⁻¹¹ N.' }, en: { n: 'Gravity', u: 'N (m in kg, d in m, G = 6.67×10⁻¹¹)', ex: 'Two 1 kg masses 1 m apart: F = 6.67×10⁻¹¹ N.' } }
+      ];
+    }
+    function l11Paths() {
+      return [
+        { id: 'solar', fr: 'Le système solaire en 7 fiches', en: 'The solar system in 7 cards', steps: [
+          { tfr: 'Le Soleil', ten: 'The Sun', fr: 'Étoile au centre du système. Sa masse représente 99,8 % de tout le système solaire. Il transforme l’hydrogène en hélium et libère lumière et chaleur.', en: 'Star at the centre of the system. Its mass is 99.8% of the whole solar system. It turns hydrogen into helium and releases light and heat.' },
+          { tfr: 'Mercure', ten: 'Mercury', fr: 'Plus petite planète et la plus proche du Soleil. Elle n’a presque pas d’atmosphère : les écarts de température y dépassent 600 °C.', en: 'Smallest planet and closest to the Sun. It has almost no atmosphere: temperature swings exceed 600 °C.' },
+          { tfr: 'Vénus', ten: 'Venus', fr: 'Taille proche de la Terre, mais une atmosphère de CO₂ provoque un effet de serre extrême : environ 465 °C au sol.', en: 'Size close to Earth, but a CO₂ atmosphere causes an extreme greenhouse effect: about 465 °C on the ground.' },
+          { tfr: 'La Terre', ten: 'Earth', fr: 'Seule planète connue avec de l’eau liquide à sa surface et de la vie. Un tour autour du Soleil dure 365,25 jours.', en: 'Only known planet with liquid water on its surface and life. A trip around the Sun takes 365.25 days.' },
+          { tfr: 'Mars', ten: 'Mars', fr: 'Planète rouge à cause de l’oxyde de fer. Elle abrite Olympus Mons, plus haut volcan connu du système solaire.', en: 'Red planet because of iron oxide. It hosts Olympus Mons, the tallest known volcano in the solar system.' },
+          { tfr: 'Jupiter', ten: 'Jupiter', fr: 'Plus grande planète, gazeuse, plus massive que toutes les autres réunies. Sa Grande Tache rouge est une tempête géante.', en: 'Largest planet, made of gas, more massive than all the others combined. Its Great Red Spot is a giant storm.' },
+          { tfr: 'Les géantes de glace', ten: 'Ice giants', fr: 'Saturne, aux anneaux spectaculaires, puis Uranus et Neptune, bleues et très froides. Neptune met 165 ans pour faire le tour du Soleil.', en: 'Saturn with its spectacular rings, then Uranus and Neptune, blue and very cold. Neptune takes 165 years to orbit the Sun.' }
+        ] },
+        { id: 'cell', fr: 'La cellule en 5 fiches', en: 'The cell in 5 cards', steps: [
+          { tfr: 'La membrane', ten: 'The membrane', fr: 'Enveloppe de la cellule. Elle laisse entrer les nutriments et sortir les déchets : elle contrôle les échanges avec l’extérieur.', en: 'Envelope of the cell. It lets nutrients in and waste out: it controls exchanges with the outside.' },
+          { tfr: 'Le cytoplasme', ten: 'The cytoplasm', fr: 'Liquide gélatineux qui remplit la cellule. Les réactions chimiques de la vie s’y déroulent, notamment la respiration.', en: 'Gel-like liquid filling the cell. The chemical reactions of life happen there, especially respiration.' },
+          { tfr: 'Le noyau', ten: 'The nucleus', fr: 'Centre de commandement. Il contient l’ADN, la molécule qui porte les gènes et les instructions de la cellule.', en: 'Control centre. It holds the DNA, the molecule that carries genes and cell instructions.' },
+          { tfr: 'Les mitochondries', ten: 'Mitochondria', fr: 'Centrales énergétiques de la cellule. Elles utilisent l’oxygène et le glucose pour produire l’énergie utilisable par la cellule.', en: 'Power plants of the cell. They use oxygen and glucose to produce energy the cell can use.' },
+          { tfr: 'Les chloroplastes', ten: 'Chloroplasts', fr: 'Uniquement chez les plantes vertes. Ils captent la lumière et fabriquent du glucose grâce à la photosynthèse.', en: 'Only in green plants. They capture light and make glucose through photosynthesis.' }
+        ] },
+        { id: 'water', fr: 'Le cycle de l’eau en 5 fiches', en: 'The water cycle in 5 cards', steps: [
+          { tfr: 'Évaporation', ten: 'Evaporation', fr: 'Sous l’effet de la chaleur du Soleil, l’eau des océans et des sols se transforme en vapeur d’eau et monte dans l’air.', en: 'Under the Sun’s heat, water from oceans and soils turns into vapour and rises into the air.' },
+          { tfr: 'Condensation', ten: 'Condensation', fr: 'En altitude, la vapeur se refroidit et forme de minuscules gouttes : les nuages.', en: 'High up, vapour cools and forms tiny droplets: clouds.' },
+          { tfr: 'Précipitations', ten: 'Precipitation', fr: 'Les gouttes s’unissent et deviennent trop lourdes. Elles tombent sous forme de pluie ou de neige.', en: 'Droplets join and become too heavy. They fall as rain or snow.' },
+          { tfr: 'Ruissellement', ten: 'Runoff', fr: 'L’eau qui tombe sur les reliefs coule vers les rivières, les fleuves, puis la mer.', en: 'Water falling on slopes flows to rivers, then to the sea.' },
+          { tfr: 'Infiltration', ten: 'Infiltration', fr: 'Une partie de l’eau pénètre dans le sol et rejoint les nappes souterraines, qu’on peut boire.', en: 'Some water seeps into the ground and reaches underground reservoirs that we can drink.' }
+        ] }
+      ];
+    }
+    function l11RenderTools() {
+      const host = document.getElementById('tool-l11');
+      if (!host) return;
+      const groups = [
+        { fr: 'Découvrir et réviser', en: 'Discover and revise', items: [
+          ['today', '☀️', 'Aujourd’hui', 'Today', 'Défi, série, objectif et dernière fiche réunis.', 'Challenge, streak, goal and last card together.'],
+          ['exp', '🧪', 'Expérience à la maison', 'Home experiment', 'Un protocole simple et sûr, matériel courant (IA).', 'A simple safe protocol with common materials (AI).'],
+          ['expday', '🔬', 'Expérience du jour', 'Experiment of the day', 'Une petite expérience proposée chaque jour.', 'A small experiment suggested every day.'],
+          ['formulas', '📘', 'Formulaire sciences', 'Science formula sheet', 'Formule, unités et exemple chiffré.', 'Formula, units and worked example.'],
+          ['paths', '🧭', 'Parcours guidés', 'Guided paths', 'Le système solaire en 7 fiches, la cellule en 5 fiches…', 'The solar system in 7 cards, the cell in 5 cards…'],
+          ['glossary', '📝', 'Glossaire personnel', 'Personal glossary', 'Ajoute tes propres définitions.', 'Add your own definitions.']
+        ] },
+        { fr: 'Tableau périodique et molécules', en: 'Periodic table and molecules', items: [
+          ['elemquiz', '⚛️', 'Trouve l’élément', 'Find the element', 'Symbole, masse et famille.', 'Symbol, mass and family.'],
+          ['elemcmp', '⇄', 'Comparer deux éléments', 'Compare two elements', 'Fiche côte à côte.', 'Side by side card.'],
+          ['molquiz', '🧬', 'Molécules : nom ↔ formule', 'Molecules: name ↔ formula', 'Quiz nom et formule.', 'Name and formula quiz.'],
+          ['molday', '🌡️', 'Molécule du jour', 'Molecule of the day', 'Une molécule mise en avant chaque jour.', 'One molecule featured every day.']
+        ] },
+        { fr: 'Outils maths', en: 'Maths tools', items: [
+          ['dates', '📆', 'Calculs sur les dates', 'Date calculations', 'Jours entre deux dates, âge, jour de la semaine.', 'Days between dates, age, weekday.'],
+          ['primes', '🔢', 'Nombres premiers et facteurs', 'Primes and factors', 'Primalité, crible, décomposition.', 'Primality, sieve, factorisation.'],
+          ['interest', '📈', 'Intérêts et pourcentages composés', 'Compound interest and percentages', 'Placement, inflation, évolution annuelle.', 'Investment, inflation, yearly growth.'],
+          ['calcsteps', '🧮', 'Vérificateur de calcul', 'Calculation checker', 'Saisis une opération, vois les étapes.', 'Type a sum, see the steps.']
+        ] }
+      ];
+      const list = groups.map(function (g) {
+        return '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-1">' + l11Esc(S(g.fr, g.en)) + '</p>' +
+          '<div class="flex flex-col gap-2">' + g.items.map(function (it) {
+            return '<button type="button" data-l11-open="' + it[0] + '" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
+              '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + it[1] + ' ' + l11Esc(S(it[2], it[3])) + '</span><span class="text-[10px] font-bold text-slate-400">' + l11Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+              '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l11Esc(S(it[4], it[5])) + '</p></button>';
+          }).join('') + '</div>';
+      }).join('');
+      host.innerHTML =
+        '<div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">🗂️ ' + l11Esc(S('Fiches, contenus et outils', 'Cards, content and tools')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l11Esc(S('Expériences, formulaire, parcours, glossaire, tableau périodique, molécules et outils maths. Tout marche hors ligne, sauf l’expérience sur mesure (IA).', 'Experiments, formula sheet, paths, glossary, periodic table, molecules and maths tools. All work offline, except the custom experiment (AI).')) + '</p></div>' + list;
+    }
+    function l11Open(tool) {
+      if (tool === 'today') { if (typeof v5SheetToday === 'function') v5SheetToday(); return; }
+      const tt = L11_TITLES[tool];
+      if (!tt) return;
+      L11.tool = tool; L11.loading = false; L11.error = ''; L11.expResult = null; L11.expTheme = ''; L11.formulaQ = ''; L11.formulaCat = 'all';
+      L11.quiz = { list: [], idx: 0, score: 0, answered: false, picked: -1 };
+      L11.molDayIdx = -1; L11.pathId = ''; L11.pathStep = 0; L11.glossQ = '';
+      v4Sheet(S(tt.fr, tt.en), function () { l11Paint(); });
+    }
+    function l11Head() {
+      const tt = L11_TITLES[L11.tool] || { fr: 'Fiches', en: 'Cards' };
+      return '<div class="flex items-center justify-between gap-2">' +
+        '<p class="text-[11px] font-extrabold text-cyan-200">' + l11Esc(S(tt.fr, tt.en)) + '</p>' +
+        '<button type="button" data-l11="back" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">← ' + l11Esc(S('Outils', 'Tools')) + '</button></div>';
+    }
+    /* ---------- 284 : expérience à la maison (IA) ---------- */
+    function l11ExpGo() {
+      const ta = document.getElementById('l11-exp-theme');
+      const theme = (ta ? String(ta.value || '') : L11.expTheme).trim();
+      L11.expTheme = theme;
+      if (!isConfigured()) { L11.error = S('Ajoute une clé API dans un des réglages pour générer une expérience.', 'Add an API key in the settings to generate an experiment.'); l11Paint(); return; }
+      if (theme.length < 3) { L11.error = S('Écris un thème ou le matériel disponible.', 'Write a topic or the available materials.'); l11Paint(); return; }
+      L11.loading = true; L11.error = ''; L11.expResult = null; l11Paint();
+      const schema = { type: 'OBJECT', properties: { title: { type: 'STRING' }, materials: { type: 'ARRAY', items: { type: 'STRING' } }, steps: { type: 'ARRAY', items: { type: 'STRING' } }, safety: { type: 'STRING' }, explanation: { type: 'STRING' } }, required: ['title', 'materials', 'steps', 'safety', 'explanation'], propertyOrdering: ['title', 'materials', 'steps', 'safety', 'explanation'] };
+      const cur = state.currentCard;
+      const ctx = cur ? ('\n\nFiche en cours (contexte possible) : ' + cur.title + ' — ' + String(cur.body || '').slice(0, 600)) : '';
+      const prompt = 'Propose UNE expérience scientifique simple et sans danger, faisable à la maison avec du matériel courant (cuisine, salle de bain, papeterie), à partir du thème ou du matériel demandé : "' + theme.slice(0, 200) + '". Donne : "title" (titre court), "materials" (3 à 6 éléments), "steps" (3 à 5 étapes claires, sans utiliser de flamme ni de produit dangereux), "safety" (une phrase de sécurité), "explanation" (2 à 3 phrases sur ce qui se passe). ' + l11Lang() + ctx;
+      callGeminiAPI({ prompt: prompt, systemInstruction: 'Tu es un professeur de sciences qui prépare des expériences sûres pour la maison. ' + l11Lang(), responseSchema: schema, temperature: 0.6, usage: 'cards' })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.steps) || !data.steps.length) throw new Error(S('Réponse incomplète de l’IA. Réessaie.', 'Incomplete AI reply. Try again.'));
+          L11.expResult = { title: String(data.title || S('Expérience', 'Experiment')), materials: (Array.isArray(data.materials) ? data.materials : []).map(function (x) { return String(x || ''); }).filter(Boolean), steps: data.steps.map(function (x) { return String(x || ''); }).filter(Boolean), safety: String(data.safety || ''), explanation: String(data.explanation || '') };
+          L11.loading = false; l11Paint();
+        })
+        .catch(function (err) { L11.loading = false; L11.error = l11Err(err); l11Paint(); });
+    }
+    function l11PaintExp() {
+      let html = l11Head();
+      if (L11.expResult) {
+        const r = L11.expResult;
+        html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[14px] font-extrabold text-white">' + l11Esc(r.title) + '</p>' +
+          (r.materials.length ? '<div><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Matériel', 'Materials')) + '</p><p class="text-[11.5px] text-slate-300 leading-snug">' + l11Esc(r.materials.join(' · ')) + '</p></div>' : '') +
+          '<div><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Étapes', 'Steps')) + '</p><ol class="list-decimal pl-4 text-[11.5px] text-slate-200 leading-snug flex flex-col gap-1">' + r.steps.map(function (s) { return '<li>' + l11Esc(s) + '</li>'; }).join('') + '</ol></div>' +
+          (r.safety ? '<p class="rounded-xl bg-amber-950/40 border border-amber-700/50 p-2 text-[11px] text-amber-100 leading-snug">⚠ ' + l11Esc(r.safety) + '</p>' : '') +
+          (r.explanation ? '<p class="text-[11.5px] text-slate-300 leading-snug"><b>' + l11Esc(S('Pourquoi ?', 'Why?')) + '</b> ' + l11Esc(r.explanation) + '</p>' : '') +
+          '</div>' +
+          '<button type="button" data-l11="exp-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Autre expérience', 'Another experiment')) + '</button>';
+        return html;
+      }
+      html += '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l11Esc(S('Écris un thème (ex. densité, électricité statique) ou le matériel que tu as. L’IA propose une expérience sûre avec matériel courant.', 'Write a topic (e.g. density, static electricity) or the materials you have. The AI suggests a safe experiment with common materials.')) + '</p>' +
+        '<textarea id="l11-exp-theme" rows="2" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Thème ou matériel disponible…', 'Topic or available materials…')) + '">' + l11Esc(L11.expTheme || '') + '</textarea>' +
+        '<button type="button" data-l11="exp-go" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l11Esc(L11.loading ? S('Préparation…', 'Preparing…') : S('Proposer une expérience', 'Suggest an experiment')) + '</button>' +
+        (L11.error ? '<p class="text-[11px] text-rose-300 leading-snug">' + l11Esc(L11.error) + '</p>' + (!isConfigured() ? l11KeyBox() : '') : '') +
+        '</div>';
+      return html;
+    }
+    /* ---------- 285 : expérience du jour ---------- */
+    function l11PaintExpDay() {
+      const list = l11Exps();
+      const idx = L11.molDayIdx >= 0 ? (L11.molDayIdx % list.length) : (Math.floor(Date.now() / 86400000) % list.length);
+      const e = list[idx];
+      return l11Head() +
+        '<p class="text-[10px] text-slate-500">' + l11Esc(S('Expérience numéro ' + (idx + 1) + ' sur ' + list.length, 'Experiment ' + (idx + 1) + ' of ' + list.length)) + '</p>' +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[14px] font-extrabold text-white">' + l11Esc(S(e.fr.t, e.en.t)) + '</p>' +
+        '<p class="text-[11px] text-slate-400"><b>' + l11Esc(S('Matériel', 'Materials')) + ' :</b> ' + l11Esc(S(e.fr.mats, e.en.mats)) + '</p>' +
+        '<ol class="list-decimal pl-4 text-[11.5px] text-slate-200 leading-snug flex flex-col gap-1">' + S(e.fr.steps, e.en.steps).map(function (s) { return '<li>' + l11Esc(s) + '</li>'; }).join('') + '</ol>' +
+        '<p class="rounded-xl bg-amber-950/40 border border-amber-700/50 p-2 text-[11px] text-amber-100 leading-snug">⚠ ' + l11Esc(S(e.fr.safe, e.en.safe)) + '</p>' +
+        '<p class="text-[11.5px] text-slate-300 leading-snug"><b>' + l11Esc(S('Pourquoi ?', 'Why?')) + '</b> ' + l11Esc(S(e.fr.why, e.en.why)) + '</p></div>' +
+        '<button type="button" data-l11="expday-next" class="py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-cyan-200 text-[11.5px] font-bold transition active:scale-95">' + l11Esc(S('Voir une autre expérience', 'See another experiment')) + '</button>';
+    }
+    /* ---------- 286 : formulaire sciences ---------- */
+    function l11PaintFormulas() {
+      const cats = [['all', S('Tout', 'All')], ['mech', S('Mécanique', 'Mechanics')], ['elec', S('Électricité', 'Electricity')], ['opt', S('Optique', 'Optics')], ['chem', S('Chimie', 'Chemistry')], ['therm', S('Thermique', 'Thermal')], ['astro', S('Astronomie', 'Astronomy')]];
+      const chips = cats.map(function (c) {
+        const on = L11.formulaCat === c[0];
+        return '<button type="button" data-l11="fcat" data-l11-cat="' + c[0] + '" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold border ' + (on ? 'bg-cyan-500 text-slate-950 border-cyan-400' : 'bg-slate-800 text-slate-300 border-slate-700') + '">' + l11Esc(c[1]) + '</button>';
+      }).join('');
+      const cards = l11Formulas().filter(function (f) { return L11.formulaCat === 'all' || f.cat === L11.formulaCat; }).map(function (f) {
+        const fr = S(f.fr.n, f.en.n), u = S(f.fr.u, f.en.u), ex = S(f.fr.ex, f.en.ex);
+        const q = (L11.formulaQ || '').toLowerCase();
+        const hay = (fr + ' ' + f.f + ' ' + u + ' ' + ex).toLowerCase();
+        return '<div data-l11-fitem="1" data-l11-cat="' + f.cat + '" class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-1 card-glow' + (q && hay.indexOf(q) < 0 ? ' hidden' : '') + '">' +
+          '<p class="text-[11.5px] font-extrabold text-white">' + l11Esc(fr) + '</p>' +
+          '<p class="text-[14px] font-mono font-black text-cyan-200 select-text">' + l11Esc(f.f) + '</p>' +
+          '<p class="text-[10.5px] text-slate-400 leading-snug"><b>' + l11Esc(S('Unités', 'Units')) + ' :</b> ' + l11Esc(u) + '</p>' +
+          '<p class="text-[11px] text-slate-300 leading-snug"><b>' + l11Esc(S('Exemple', 'Example')) + ' :</b> ' + l11Esc(ex) + '</p></div>';
+      }).join('');
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<input id="l11-fq" type="search" autocomplete="off" value="' + l11Esc(L11.formulaQ || '') + '" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Cherche une formule, un mot…', 'Search a formula, a word…')) + '" />' +
+        '<div class="flex flex-wrap gap-1.5">' + chips + '</div></div>' +
+        '<div class="flex flex-col gap-2">' + cards + '</div>';
+    }
+    /* ---------- quiz local générique (éléments, molécules) ---------- */
+    function l11QuizHtml() {
+      const q = L11.quiz;
+      if (!q.list.length) return '';
+      if (q.idx >= q.list.length) {
+        return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">' +
+          '<p class="text-xl font-extrabold text-white">' + l11Esc(S('Quiz terminé !', 'Quiz done!')) + '</p>' +
+          '<p class="text-3xl font-black text-cyan-200">' + q.score + '<span class="text-base text-slate-400"> / ' + q.list.length + '</span></p>' +
+          '<div class="grid grid-cols-2 gap-2 mt-2">' +
+          '<button type="button" data-l11="restart" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">' + l11Esc(S('Recommencer', 'Restart')) + '</button>' +
+          '<button type="button" data-l11="back" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l11Esc(S('Retour', 'Back')) + '</button></div></div>';
+      }
+      const item = q.list[q.idx];
+      const opts = item.options.map(function (opt, idx) {
+        let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[12.5px] font-bold transition active:scale-[0.99] ';
+        if (q.answered) {
+          if (idx === item.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          else if (idx === q.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
+          else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
+        } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
+        return '<button type="button" data-l11="opt" data-l11-idx="' + idx + '" ' + (q.answered ? 'disabled' : '') + ' class="' + cls + '">' + l11Esc(opt) + '</button>';
+      }).join('');
+      let fb = '';
+      if (q.answered) {
+        const ok = q.picked === item.correctIndex;
+        const headTxt = ok ? S('Bravo !', 'Well done!') : (S('Presque ! Réponse : ', 'Not quite! Answer: ') + item.options[item.correctIndex]);
+        fb = '<div class="rounded-2xl ' + (ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
+          '<p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l11Esc(headTxt) + '</p>' +
+          (item.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l11Esc(item.explanation) + '</p>' : '') +
+          '<button type="button" data-l11="next" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l11Esc(q.idx + 1 >= q.list.length ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
+      }
+      return '<div class="flex items-center justify-between gap-2 text-[10.5px] font-bold text-slate-400"><span>' + l11Esc(S('Question', 'Question')) + ' ' + (q.idx + 1) + '/' + q.list.length + '</span><span>' + l11Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + q.score + '</b></span></div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[14px] font-extrabold text-white leading-snug select-text">' + l11Esc(item.q) + '</p>' +
+        '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + '</div>';
+    }
+    function l11QuizAnswer(idx) {
+      const q = L11.quiz;
+      if (q.answered || !q.list.length || q.idx >= q.list.length) return;
+      q.picked = idx; q.answered = true;
+      if (idx === q.list[q.idx].correctIndex) q.score++;
+      l11Paint();
+    }
+    function l11QuizNext() {
+      const q = L11.quiz;
+      if (!q.answered) return;
+      q.idx++; q.answered = false; q.picked = -1;
+      l11Paint();
+    }
+    function l11MakeChoices(correct, wrongs) {
+      const opts = l11Shuffle([correct].concat(wrongs.slice(0, 3)));
+      return { options: opts, correctIndex: opts.indexOf(correct) };
+    }
+    /* ---------- 288 : trouve l’élément ---------- */
+    function l11ElemQuizStart() {
+      const zs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 26, 29, 30, 35, 36, 47, 53, 79, 80, 82];
+      const pool = zs.map(function (z) { return ELEMENTS_BY_Z[z]; }).filter(Boolean);
+      const picked = l11Shuffle(pool).slice(0, 6);
+      const fams = ['alkali', 'alkaline', 'transition', 'post', 'metalloid', 'nonmetal', 'halogen', 'noble', 'lanthanide', 'actinide'];
+      const qs = picked.map(function (el, i) {
+        const name = elementName(el);
+        const others = pool.filter(function (x) { return x.z !== el.z; });
+        const type = i % 3;
+        if (type === 0) {
+          const ch = l11MakeChoices(name, l11Shuffle(others).map(function (x) { return elementName(x); }).filter(function (n) { return n !== name; }));
+          return { q: S('Quel élément a le symbole ' + el.symbol + ' ?', 'Which element has the symbol ' + el.symbol + '?'), options: ch.options, correctIndex: ch.correctIndex, explanation: name + ' (' + el.symbol + ') · Z = ' + el.z + ' · ' + familyLabel(el.family) };
+        }
+        if (type === 1) {
+          const correctFam = familyLabel(el.family);
+          const wrongFams = l11Shuffle(fams.filter(function (f) { return f !== el.family; })).map(function (f) { return familyLabel(f); }).filter(function (x) { return x !== correctFam; });
+          const ch = l11MakeChoices(correctFam, wrongFams);
+          return { q: S('À quelle famille appartient ' + name + ' (' + el.symbol + ') ?', 'Which family does ' + name + ' (' + el.symbol + ') belong to?'), options: ch.options, correctIndex: ch.correctIndex, explanation: name + ' (' + el.symbol + ') · ' + familyLabel(el.family) + ' · ' + S('période', 'period') + ' ' + el.period };
+        }
+        const correctMass = Math.round(el.mass) + ' u';
+        const wrongMasses = l11Shuffle(others).map(function (x) { return Math.round(x.mass) + ' u'; }).filter(function (m, idx2, arr) { return m !== correctMass && arr.indexOf(m) === idx2; });
+        const ch = l11MakeChoices(correctMass, wrongMasses);
+        return { q: S('Quelle est la masse atomique arrondie de ' + name + ' (' + el.symbol + ') ?', 'What is the rounded atomic mass of ' + name + ' (' + el.symbol + ')?'), options: ch.options, correctIndex: ch.correctIndex, explanation: name + ' (' + el.symbol + ') · ' + el.mass + ' u · Z = ' + el.z };
+      });
+      L11.quiz = { list: qs, idx: 0, score: 0, answered: false, picked: -1 };
+      l11Paint();
+    }
+    function l11PaintElemQuiz() {
+      let html = l11Head();
+      if (!L11.quiz.list.length) {
+        return html + '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l11Esc(S('6 questions : retrouve le nom d’après le symbole, la famille et la masse atomique arrondie.', '6 questions: find the name from the symbol, the family and the rounded atomic mass.')) + '</p>' +
+          '<button type="button" data-l11="eq-start" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Lancer le quiz', 'Start the quiz')) + '</button></div>';
+      }
+      return html + l11QuizHtml();
+    }
+    /* ---------- 289 : comparer deux éléments ---------- */
+    function l11PaintElemCmp() {
+      const list = (typeof ELEMENTS !== 'undefined' ? ELEMENTS : []);
+      if (!list.length) return l11Head();
+      const a = ELEMENTS_BY_Z[L11.cmp.a] || list[5];
+      const b = ELEMENTS_BY_Z[L11.cmp.b] || list[7];
+      const opts = function (sel) {
+        return list.map(function (el) { return '<option value="' + el.z + '"' + (el.z === sel ? ' selected' : '') + '>' + el.z + ' · ' + l11Esc(elementName(el)) + ' (' + el.symbol + ')</option>'; }).join('');
+      };
+      const rows = [
+        [S('Symbole', 'Symbol'), a.symbol, b.symbol],
+        [S('Numéro atomique', 'Atomic number'), a.z, b.z],
+        [S('Masse atomique', 'Atomic mass'), a.mass + ' u', b.mass + ' u'],
+        [S('Famille', 'Family'), familyLabel(a.family), familyLabel(b.family)],
+        [S('Période', 'Period'), a.period, b.period],
+        [S('Groupe', 'Group'), a.group, b.group],
+        [S('État', 'State'), phaseLabel(a.phase), phaseLabel(b.phase)],
+        [S('Configuration', 'Configuration'), String(a.config || '—').replace(/^\*/, ''), String(b.config || '—').replace(/^\*/, '')],
+        [S('Électrons par couche', 'Electrons per shell'), (a.shells || []).join(' · '), (b.shells || []).join(' · ')],
+        [S('Électronégativité', 'Electronegativity'), a.en != null ? a.en : '—', b.en != null ? b.en : '—']
+      ];
+      const table = rows.map(function (r) {
+        return '<div class="grid grid-cols-3 gap-1.5 py-1.5 border-b border-slate-800 last:border-0"><span class="text-[10px] font-bold text-slate-500">' + l11Esc(r[0]) + '</span><span class="text-[11px] font-bold text-cyan-100 select-text">' + l11Esc(r[1]) + '</span><span class="text-[11px] font-bold text-fuchsia-100 select-text">' + l11Esc(r[2]) + '</span></div>';
+      }).join('');
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<label class="flex items-center gap-2 text-[10.5px] font-bold text-cyan-200"><span class="w-16">' + l11Esc(S('Élément A', 'Element A')) + '</span><select id="l11-cmp-a" data-l11="cmp" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + opts(a.z) + '</select></label>' +
+        '<label class="flex items-center gap-2 text-[10.5px] font-bold text-fuchsia-200"><span class="w-16">' + l11Esc(S('Élément B', 'Element B')) + '</span><select id="l11-cmp-b" data-l11="cmp" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + opts(b.z) + '</select></label></div>' +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 card-glow">' +
+        '<div class="grid grid-cols-3 gap-1.5 pb-1.5 border-b border-slate-700"><span></span><span class="text-[11px] font-extrabold text-cyan-200">' + l11Esc(elementName(a)) + '</span><span class="text-[11px] font-extrabold text-fuchsia-200">' + l11Esc(elementName(b)) + '</span></div>' + table + '</div>';
+    }
+    /* ---------- 290 : quiz molécules nom ↔ formule ---------- */
+    function l11MolQuizStart() {
+      const mols = l11Mols();
+      const picked = l11Shuffle(mols).slice(0, 8);
+      const qs = picked.map(function (m, i) {
+        const others = mols.filter(function (x) { return x.f !== m.f; });
+        if (i % 2 === 0) {
+          const wrong = l11Shuffle(others).filter(function (x) { return x.f !== m.f; }).map(function (x) { return x.f; }).filter(function (v, k, arr) { return arr.indexOf(v) === k; });
+          const ch = l11MakeChoices(m.f, wrong);
+          return { q: S('Quelle est la formule de « ' + S(m.fr, m.en) + ' » ?', 'What is the formula of “' + S(m.fr, m.en) + '”?'), options: ch.options, correctIndex: ch.correctIndex, explanation: S(m.fr, m.en) + ' = ' + m.f };
+        }
+        const names = others.map(function (x) { return S(x.fr, x.en); });
+        const correctName = S(m.fr, m.en);
+        const wrongNames = l11Shuffle(names).filter(function (n) { return n !== correctName; });
+        const ch = l11MakeChoices(correctName, wrongNames);
+        return { q: S('Quel est le nom de la molécule ' + m.f + ' ?', 'What is the name of the molecule ' + m.f + '?'), options: ch.options, correctIndex: ch.correctIndex, explanation: m.f + ' = ' + correctName };
+      });
+      L11.quiz = { list: qs, idx: 0, score: 0, answered: false, picked: -1 };
+      l11Paint();
+    }
+    function l11PaintMolQuiz() {
+      let html = l11Head();
+      if (!L11.quiz.list.length) {
+        return html + '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l11Esc(S('8 questions : trouve la formule à partir du nom, puis le nom à partir de la formule.', '8 questions: find the formula from the name, then the name from the formula.')) + '</p>' +
+          '<button type="button" data-l11="mq-start" class="py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Lancer le quiz', 'Start the quiz')) + '</button></div>';
+      }
+      return html + l11QuizHtml();
+    }
+    /* ---------- 291 : molécule du jour ---------- */
+    function l11AtomCount(formula) {
+      const map = {};
+      const re = /([A-Z][a-z]?)(\d*)/g;
+      let m;
+      while ((m = re.exec(String(formula || '')))) {
+        const n = m[2] ? Number(m[2]) : 1;
+        map[m[1]] = (map[m[1]] || 0) + n;
+      }
+      return map;
+    }
+    function l11PaintMolDay() {
+      const mols = l11Mols();
+      const day = Math.floor(Date.now() / 86400000);
+      const idx = L11.molDayIdx >= 0 ? (L11.molDayIdx % mols.length) : (day % mols.length);
+      const m = mols[idx];
+      const atoms = l11AtomCount(m.f);
+      const atomTxt = Object.keys(atoms).map(function (k) { return atoms[k] + ' × ' + k; }).join(' · ');
+      const total = Object.keys(atoms).reduce(function (s, k) { return s + atoms[k]; }, 0);
+      return l11Head() +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Molécule du jour', 'Molecule of the day')) + '</p>' +
+        '<p class="text-[22px] font-black text-cyan-200 font-mono select-text">' + l11Esc(m.f) + '</p>' +
+        '<p class="text-[14px] font-extrabold text-white">' + l11Esc(S(m.fr, m.en)) + '</p>' +
+        '<p class="text-[11.5px] text-slate-300 leading-snug">' + l11Esc(S(m.frd, m.end)) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug"><b>' + l11Esc(S('Atomes', 'Atoms')) + ' :</b> ' + l11Esc(atomTxt) + ' (' + total + ')</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" data-l11="molquiz-open" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-[11px] font-extrabold transition active:scale-95">' + l11Esc(S('Quiz molécules', 'Molecules quiz')) + '</button>' +
+        '<button type="button" data-l11="molday-next" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200 transition active:scale-95">' + l11Esc(S('Autre molécule', 'Another molecule')) + '</button></div>';
+    }
+    /* ---------- 292 : parcours guidés ---------- */
+    function l11PathProgress() {
+      try { const raw = JSON.parse(localStorage.getItem(L11_PATHS_KEY) || '{}'); return raw && typeof raw === 'object' ? raw : {}; } catch (e) { return {}; }
+    }
+    function l11PathSave(prog) { try { localStorage.setItem(L11_PATHS_KEY, JSON.stringify(prog)); } catch (e) {} }
+    function l11PaintPaths() {
+      const paths = l11Paths();
+      const prog = l11PathProgress();
+      if (L11.pathId) {
+        const p = paths.filter(function (x) { return x.id === L11.pathId; })[0];
+        if (!p) { L11.pathId = ''; return l11PaintPaths(); }
+        const total = p.steps.length;
+        const si = Math.max(0, Math.min(total - 1, L11.pathStep));
+        L11.pathStep = si;
+        const step = p.steps[si];
+        const done = (prog[p.id] && Array.isArray(prog[p.id].done)) ? prog[p.id].done : [];
+        const isDone = done.indexOf(si) >= 0;
+        const pct = Math.round(done.length / total * 100);
+        return l11Head() +
+          '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<p class="text-[12px] font-extrabold text-white">' + l11Esc(S(p.fr, p.en)) + '</p>' +
+          '<div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + pct + '%"></div></div>' +
+          '<p class="text-[10px] text-slate-400">' + l11Esc(S('Étape', 'Step') + ' ' + (si + 1) + ' / ' + total + ' · ' + done.length + ' ' + S('lue(s)', 'read')) + '</p>' +
+          '<p class="text-[13.5px] font-extrabold text-cyan-200">' + l11Esc(S(step.tfr, step.ten)) + '</p>' +
+          '<p class="text-[12px] text-slate-200 leading-relaxed select-text">' + l11Esc(S(step.fr, step.en)) + '</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+          '<button type="button" data-l11="path-prev" ' + (si <= 0 ? 'disabled' : '') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">← ' + l11Esc(S('Précédent', 'Previous')) + '</button>' +
+          '<button type="button" data-l11="path-next" ' + (si >= total - 1 ? 'disabled' : '') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l11Esc(S('Suivant', 'Next')) + ' →</button></div>' +
+          '<button type="button" data-l11="path-done" class="py-2.5 rounded-xl ' + (isDone ? 'bg-emerald-950/50 border border-emerald-700/50 text-emerald-200' : 'bg-cyan-500 text-slate-950') + ' text-[11.5px] font-extrabold transition active:scale-95">' + l11Esc(isDone ? '✓ ' + S('Étape lue', 'Step read') : S('Marquer cette étape comme lue', 'Mark this step as read')) + '</button>' +
+          '<button type="button" data-l11="path-exit" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-cyan-200">' + l11Esc(S('Tous les parcours', 'All paths')) + '</button>';
+      }
+      const cards = paths.map(function (p) {
+        const done = (prog[p.id] && Array.isArray(prog[p.id].done)) ? prog[p.id].done.length : 0;
+        const pct = Math.round(done / p.steps.length * 100);
+        return '<button type="button" data-l11="path-open" data-l11-id="' + p.id + '" class="w-full text-left p-3 rounded-2xl bg-[#131a2a] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
+          '<p class="text-[12.5px] font-extrabold text-white">' + l11Esc(S(p.fr, p.en)) + '</p>' +
+          '<p class="text-[10.5px] text-slate-400 mt-0.5">' + l11Esc(S(p.steps.length + ' étapes', p.steps.length + ' steps') + ' · ' + done + ' ' + S('lues', 'read')) + '</p>' +
+          '<div class="mt-1.5 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-cyan-400" style="width:' + pct + '%"></div></div></button>';
+      }).join('');
+      return l11Head() +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l11Esc(S('Avance étape par étape. Ta progression est enregistrée sur cet appareil.', 'Go step by step. Your progress is saved on this device.')) + '</p>' +
+        '<div class="flex flex-col gap-2">' + cards + '</div>';
+    }
+    /* ---------- 293 : glossaire personnel ---------- */
+    function l11GlossList() {
+      try { const raw = JSON.parse(localStorage.getItem(L11_GLOSS_KEY) || '[]'); return Array.isArray(raw) ? raw.filter(function (x) { return x && x.term; }) : []; } catch (e) { return []; }
+    }
+    function l11GlossSave(list) { try { localStorage.setItem(L11_GLOSS_KEY, JSON.stringify(list)); } catch (e) {} }
+    function l11PaintGlossary() {
+      const all = l11GlossList();
+      const q = (L11.glossQ || '').toLowerCase();
+      const shown = all.map(function (g, i) { return { g: g, i: i }; }).filter(function (x) { return !q || String(x.g.term).toLowerCase().indexOf(q) >= 0 || String(x.g.def).toLowerCase().indexOf(q) >= 0; });
+      const items = shown.length ? shown.map(function (x) {
+        return '<div data-l11-gitem="1" data-l11-search="' + l11Esc((String(x.g.term) + ' ' + String(x.g.def)).toLowerCase()) + '" class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex items-start justify-between gap-2">' +
+          '<div class="min-w-0"><p class="text-[12px] font-extrabold text-cyan-200">' + l11Esc(x.g.term) + '</p><p class="text-[11.5px] text-slate-300 leading-snug mt-0.5 whitespace-pre-line">' + l11Esc(x.g.def) + '</p></div>' +
+          '<button type="button" data-l11="g-del" data-l11-idx="' + x.i + '" class="shrink-0 px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[10px] font-bold text-rose-200">' + l11Esc(S('Suppr.', 'Del.')) + '</button></div>';
+      }).join('') : '<p class="text-[11px] text-slate-500">' + l11Esc(S('Aucune définition pour l’instant.', 'No definition yet.')) + '</p>';
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<input id="l11-g-term" type="text" maxlength="80" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] font-bold text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Mot ou expression…', 'Word or phrase…')) + '" />' +
+        '<textarea id="l11-g-def" rows="2" maxlength="600" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Ta définition…', 'Your definition…')) + '"></textarea>' +
+        '<button type="button" data-l11="g-add" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Ajouter au glossaire', 'Add to the glossary')) + '</button>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l11Esc(S(all.length + ' définition(s) enregistrée(s) sur cet appareil.', all.length + ' definition(s) saved on this device.')) + '</p></div>' +
+        '<input id="l11-g-q" type="search" value="' + l11Esc(L11.glossQ || '') + '" class="w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[11.5px] text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Chercher dans mon glossaire…', 'Search my glossary…')) + '" />' +
+        '<div class="flex flex-col gap-2">' + items + '</div>';
+    }
+    /* ---------- 294 : calculs sur les dates ---------- */
+    function l11Ymd(s) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+      if (!m) return null;
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      const dt = new Date(Date.UTC(y, mo - 1, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+      return dt;
+    }
+    function l11FmtDate(dt) {
+      try { return new Intl.DateTimeFormat(currentLang === 'en' ? 'en-US' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dt); } catch (e) { return dt.toISOString().slice(0, 10); }
+    }
+    function l11DatesOut(a, b) {
+      const da = l11Ymd(a), db = l11Ymd(b);
+      if (!da || !db) return null;
+      let d1 = da, d2 = db;
+      if (d1.getTime() > d2.getTime()) { d1 = db; d2 = da; }
+      const days = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+      let years = d2.getUTCFullYear() - d1.getUTCFullYear();
+      let months = d2.getUTCMonth() - d1.getUTCMonth();
+      let dd = d2.getUTCDate() - d1.getUTCDate();
+      if (dd < 0) {
+        months--;
+        const prevMonthDays = new Date(Date.UTC(d2.getUTCFullYear(), d2.getUTCMonth(), 0)).getUTCDate();
+        dd += prevMonthDays;
+      }
+      if (months < 0) { months += 12; years--; }
+      return { days: days, weeks: Math.floor(days / 7), rem: days % 7, years: years, months: months, dd: dd, wd1: l11FmtDate(d1), wd2: l11FmtDate(d2), swapped: da.getTime() > db.getTime() };
+    }
+    function l11PaintDates() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!L11.dates) L11.dates = { a: '2000-01-01', b: today };
+      const out = l11DatesOut(L11.dates.a, L11.dates.b);
+      let res = '';
+      if (out) {
+        res = '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+          '<div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Jours entre', 'Days between')) + '</p><p class="text-[20px] font-black text-cyan-200">' + out.days + '</p></div>' +
+          '<div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Âge', 'Age')) + '</p><p class="text-[14px] font-black text-fuchsia-200 leading-tight">' + out.years + ' ' + l11Esc(S('an(s)', 'yr(s)')) + ' ' + out.months + ' ' + l11Esc(S('mois', 'mo')) + '</p><p class="text-[10px] text-slate-400">' + out.dd + ' ' + l11Esc(S('jour(s)', 'day(s)')) + '</p></div></div>' +
+          '<p class="text-[11px] text-slate-300 leading-snug">' + l11Esc(S('Soit', 'That is') + ' ' + out.weeks + ' ' + S('semaine(s) et', 'week(s) and') + ' ' + out.rem + ' ' + S('jour(s).', 'day(s).')) + '</p>' +
+          '<p class="text-[11px] text-slate-300 leading-snug"><b>' + l11Esc(S('Première date', 'First date')) + ' :</b> ' + l11Esc(out.wd1) + '</p>' +
+          '<p class="text-[11px] text-slate-300 leading-snug"><b>' + l11Esc(S('Seconde date', 'Second date')) + ' :</b> ' + l11Esc(out.wd2) + '</p>' +
+          (out.swapped ? '<p class="text-[10px] text-amber-300 leading-snug">' + l11Esc(S('La première date est après la seconde : les dates ont été inversées.', 'The first date is after the second one: dates were swapped.')) + '</p>' : '') +
+          '</div>';
+      } else if (L11.dates.a || L11.dates.b) {
+        res = '<p class="text-[11px] text-rose-300">' + l11Esc(S('Choisis deux dates valides.', 'Choose two valid dates.')) + '</p>';
+      }
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-300"><span class="w-28">' + l11Esc(S('Date 1', 'Date 1')) + '</span><input id="l11-d-a" type="date" value="' + l11Esc(L11.dates.a || '') + '" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11.5px] text-white" /></label>' +
+        '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-300"><span class="w-28">' + l11Esc(S('Date 2', 'Date 2')) + '</span><input id="l11-d-b" type="date" value="' + l11Esc(L11.dates.b || '') + '" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11.5px] text-white" /></label>' +
+        '<button type="button" data-l11="dates-go" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Calculer', 'Calculate')) + '</button></div>' + res;
+    }
+    /* ---------- 295 : nombres premiers et facteurs ---------- */
+    function l11IsPrime(n) {
+      if (n < 2) return false;
+      if (n % 2 === 0) return n === 2;
+      for (let d = 3; d * d <= n; d += 2) { if (n % d === 0) return false; }
+      return true;
+    }
+    function l11Factorize(n) {
+      const out = [];
+      let x = n;
+      for (let d = 2; d * d <= x; d += (d === 2 ? 1 : 2)) {
+        let e = 0;
+        while (x % d === 0) { x /= d; e++; }
+        if (e) out.push({ p: d, e: e });
+      }
+      if (x > 1) out.push({ p: x, e: 1 });
+      return out;
+    }
+    function l11Sieve(limit) {
+      const mark = new Uint8Array(limit + 1);
+      const out = [];
+      for (let i = 2; i <= limit; i++) {
+        if (!mark[i]) {
+          out.push(i);
+          if (i * i <= limit) for (let j = i * i; j <= limit; j += i) mark[j] = 1;
+        }
+      }
+      return out;
+    }
+    function l11Pow(p, e) { return e === 1 ? String(p) : p + '^' + e; }
+    function l11PaintPrimes() {
+      let res = '';
+      if (L11.prime && L11.prime.out) {
+        const o = L11.prime.out;
+        if (o.error) res = '<p class="text-[11px] text-rose-300">' + l11Esc(o.error) + '</p>';
+        else {
+          const dec = o.factors.length ? o.factors.map(function (f) { return l11Pow(f.p, f.e); }).join(' × ') : String(o.n);
+          res = '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+            '<div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(o.n) + '</p><p class="text-[14px] font-black ' + (o.prime ? 'text-emerald-300' : 'text-slate-200') + '">' + l11Esc(o.prime ? S('Premier ✓', 'Prime ✓') : S('Pas premier', 'Not prime')) + '</p></div>' +
+            '<div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Diviseurs', 'Divisors')) + '</p><p class="text-[14px] font-black text-slate-200">' + o.divCount + '</p></div></div>' +
+            (o.n > 1 ? '<p class="text-[12.5px] font-mono font-bold text-cyan-200 select-text break-words">' + l11Esc(o.n + ' = ' + dec) + '</p>' : '') +
+            (o.sieveList ? '<div><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Crible : ' + o.sieveCount + ' nombres premiers jusqu’à ' + o.n, 'Sieve: ' + o.sieveCount + ' primes up to ' + o.n)) + '</p><p class="text-[10.5px] text-slate-300 leading-snug break-words">' + l11Esc(o.sieveList.join(', ')) + '</p></div>' : '<p class="text-[10.5px] text-slate-400">' + l11Esc(S('Il y a ' + o.sieveCount + ' nombres premiers jusqu’à ' + Math.min(o.n, 5000) + '.', 'There are ' + o.sieveCount + ' primes up to ' + Math.min(o.n, 5000) + '.')) + '</p>') +
+            '</div>';
+        }
+      }
+      const val = (L11.prime && L11.prime.n != null) ? String(L11.prime.n) : '';
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-300"><span class="shrink-0">' + l11Esc(S('Nombre entier (2 à 1 000 000)', 'Whole number (2 to 1,000,000)')) + '</span><input id="l11-p-n" type="number" inputmode="numeric" min="2" max="1000000" value="' + l11Esc(val) + '" class="flex-1 w-24 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[12px] text-white" placeholder="360" /></label>' +
+        '<button type="button" data-l11="prime-go" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Analyser', 'Analyse')) + '</button>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l11Esc(S('Teste si le nombre est premier, le décompose en facteurs premiers et affiche le crible jusqu’à 1 000.', 'Tests if the number is prime, splits it into prime factors and shows the sieve up to 1,000.')) + '</p></div>' + res;
+    }
+    /* ---------- 296 : intérêts et pourcentages composés ---------- */
+    function l11PaintInterest() {
+      if (!L11.interest) L11.interest = { c: '1000', t: '5', y: '10', i: '2', out: null };
+      const s = L11.interest;
+      const inp = function (id, key, label, step) {
+        return '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-300"><span class="w-36 shrink-0">' + l11Esc(label) + '</span><input id="' + id + '" type="number" step="' + (step || 'any') + '" value="' + l11Esc(s[key]) + '" class="flex-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[12px] text-white" /></label>';
+      };
+      let res = '';
+      if (s.out) {
+        const o = s.out;
+        if (o.error) res = '<p class="text-[11px] text-rose-300">' + l11Esc(o.error) + '</p>';
+        else {
+          const rows = o.rows.map(function (r) { return '<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800 last:border-0 text-[11px]"><span class="text-slate-400">' + l11Esc(S('An', 'Year')) + ' ' + r.y + '</span><span class="font-bold text-cyan-200">' + r.val + '</span><span class="text-[10.5px] text-slate-400">+' + r.gain + '</span></div>'; }).join('');
+          res = '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+            '<div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Valeur finale', 'Final value')) + '</p><p class="text-[18px] font-black text-cyan-200">' + o.final + '</p></div>' +
+            '<div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Intérêts gagnés', 'Interest earned')) + '</p><p class="text-[18px] font-black text-emerald-300">+' + o.gain + '</p></div></div>' +
+            '<p class="text-[11px] text-slate-300 leading-snug"><b>' + l11Esc(S('Pouvoir d’achat avec inflation', 'Purchasing power with inflation')) + ' :</b> ' + o.real + ' ' + l11Esc(S('(équivalent au départ si l’inflation est de', '(equivalent at start if inflation is') + ' ' + o.infl + ' % ' + S('par an)', 'per year)')) + '</p>' +
+            (o.lost ? '<p class="text-[10.5px] text-amber-300 leading-snug">' + l11Esc(S('L’inflation dépasse le rendement : le placement perd du pouvoir d’achat.', 'Inflation beats the return: the investment loses purchasing power.')) + '</p>' : '') +
+            '<div class="rounded-xl bg-[#0d1320] border border-slate-800 p-2.5"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Évolution année par année', 'Year by year')) + '</p>' + rows + '</div></div>';
+        }
+      }
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        inp('l11-i-c', 'c', S('Capital de départ', 'Starting capital')) +
+        inp('l11-i-t', 't', S('Taux annuel (%)', 'Yearly rate (%)')) +
+        inp('l11-i-y', 'y', S('Durée (années)', 'Length (years)')) +
+        inp('l11-i-i', 'i', S('Inflation (% par an)', 'Inflation (% per year)')) +
+        '<button type="button" data-l11="interest-go" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Calculer', 'Calculate')) + '</button>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l11Esc(S('Formule des intérêts composés : capital × (1 + taux) ^ années. Les intérêts sont ajoutés chaque année.', 'Compound interest formula: capital × (1 + rate) ^ years. Interest is added every year.')) + '</p></div>' + res;
+    }
+    /* ---------- 297 : vérificateur de calcul (étapes) ---------- */
+    function l11CalcTokens(flat) {
+      const s = flat.replace(/\s+/g, '');
+      if (!s) throw new Error(S('Écris une opération.', 'Type a sum.'));
+      if (!/^[0-9+\-*/^().]+$/.test(s)) throw new Error(S('Caractères autorisés : chiffres, + − × ÷ ^ ( ).', 'Allowed characters: digits, + - × ÷ ^ ( ).'));
+      const toks = [];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        const prev = toks.length ? toks[toks.length - 1] : null;
+        const unaryCtx = !prev || /^[+\-*/^]$/.test(prev);
+        if (/[0-9.]/.test(ch) || ((ch === '-' || ch === '+') && unaryCtx && /[0-9.]/.test(s[i + 1] || ''))) {
+          let j = i + 1;
+          while (j < s.length && /[0-9.]/.test(s[j])) j++;
+          const raw = s.slice(i, j);
+          const num = Number(raw);
+          if (!isFinite(num) || raw === '.' || (raw.match(/\./g) || []).length > 1) throw new Error(S('Nombre invalide : ' + raw, 'Invalid number: ' + raw));
+          toks.push(String(num));
+          i = j;
+        } else if ('+-*/^'.indexOf(ch) >= 0) {
+          if (unaryCtx) throw new Error(S('Opérateur mal placé.', 'Misplaced operator.'));
+          toks.push(ch); i++;
+        } else if (ch === '(' || ch === ')') { throw new Error(S('Parenthèses mal placées.', 'Misplaced brackets.')); }
+        else throw new Error(S('Symbole non reconnu : ' + ch, 'Unknown symbol: ' + ch));
+      }
+      if (toks.length % 2 === 0) throw new Error(S('Opération incomplète.', 'Incomplete operation.'));
+      for (let k = 0; k < toks.length; k++) {
+        const isNum = k % 2 === 0;
+        if (isNum !== /^-?\d/.test(toks[k])) throw new Error(S('Opération invalide : vérifie les nombres et les signes.', 'Invalid operation: check numbers and signs.'));
+      }
+      return toks;
+    }
+    function l11CalcFmt(v) {
+      if (!isFinite(v)) throw new Error(S('Résultat impossible (division par zéro ?).', 'Impossible result (division by zero?).'));
+      const r = Math.round(v * 1e10) / 1e10;
+      return String(Object.is(r, -0) ? 0 : r);
+    }
+    function l11CalcFlat(flat, steps) {
+      let toks = l11CalcTokens(flat);
+      const groups = [['^'], ['*', '/'], ['+', '-']];
+      for (let g = 0; g < groups.length; g++) {
+        let guard = 0;
+        while (toks.length > 1 && guard++ < 200) {
+          let pos = -1;
+          for (let k = 1; k < toks.length; k += 2) { if (groups[g].indexOf(toks[k]) >= 0) { pos = k; break; } }
+          if (pos < 0) break;
+          const a = Number(toks[pos - 1]), b = Number(toks[pos + 1]), op = toks[pos];
+          if (op === '/' && b === 0) throw new Error(S('Division par zéro impossible.', 'Division by zero is impossible.'));
+          let res;
+          if (op === '+') res = a + b;
+          else if (op === '-') res = a - b;
+          else if (op === '*') res = a * b;
+          else if (op === '/') res = a / b;
+          else {
+            if (a === 0 && b < 0) throw new Error(S('Puissance négative de zéro impossible.', 'Negative power of zero is impossible.'));
+            res = Math.pow(a, b);
+          }
+          const rs = l11CalcFmt(res);
+          if (steps) steps.push(a + ' ' + op + ' ' + b + ' = ' + rs);
+          toks.splice(pos - 1, 3, rs);
+        }
+      }
+      if (toks.length !== 1) throw new Error(S('Opération invalide.', 'Invalid operation.'));
+      const val = Number(toks[0]);
+      if (!isFinite(val)) throw new Error(S('Résultat impossible.', 'Impossible result.'));
+      return val;
+    }
+    function l11CalcSteps(raw) {
+      let e = String(raw || '').replace(/×/g, '*').replace(/÷/g, '/').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(/\s+/g, '');
+      if (!e) return { error: S('Écris une opération.', 'Type a sum.') };
+      if (!/^[0-9+\-*/^().]+$/.test(e)) return { error: S('Caractères autorisés : chiffres, + − × ÷ ^ ( ).', 'Allowed characters: digits, + - × ÷ ^ ( ).') };
+      const steps = [];
+      try {
+        let guard = 0;
+        while (e.indexOf('(') >= 0 && guard++ < 80) {
+          const m = /\(([^()]*)\)/.exec(e);
+          if (!m) throw new Error(S('Parenthèses mal placées.', 'Misplaced brackets.'));
+          if (!m[1]) throw new Error(S('Parenthèses vides.', 'Empty brackets.'));
+          const val = l11CalcFlat(m[1], steps);
+          const rs = l11CalcFmt(val);
+          const ne = e.slice(0, m.index) + rs + e.slice(m.index + m[0].length);
+          steps.push('(' + m[1] + ') = ' + rs + '  →  ' + ne);
+          e = ne;
+        }
+        if (/[()]/.test(e)) throw new Error(S('Parenthèses mal placées.', 'Misplaced brackets.'));
+        const val = l11CalcFlat(e, steps);
+        const result = l11CalcFmt(val);
+        return { result: result, steps: steps };
+      } catch (err) {
+        return { error: String(err && err.message || err) };
+      }
+    }
+    function l11PaintCalcSteps() {
+      if (!L11.calc) L11.calc = { expr: '', out: null };
+      const c = L11.calc;
+      let res = '';
+      if (c.out) {
+        if (c.out.error) res = '<p class="rounded-2xl bg-rose-950/40 border border-rose-700/50 p-3 text-[11.5px] text-rose-200 leading-snug">' + l11Esc(c.out.error) + '</p>';
+        else {
+          res = '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+            '<p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l11Esc(S('Résultat', 'Result')) + '</p>' +
+            '<p class="text-[22px] font-black text-cyan-200 break-words select-text">' + l11Esc(c.out.result) + '</p>' +
+            (c.out.steps.length ? '<div><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">' + l11Esc(S('Étapes', 'Steps')) + '</p><ol class="list-decimal pl-4 flex flex-col gap-1">' + c.out.steps.map(function (s) { return '<li class="text-[11px] font-mono text-slate-300 leading-snug break-words select-text">' + l11Esc(s) + '</li>'; }).join('') + '</ol></div>' : '<p class="text-[10.5px] text-slate-500">' + l11Esc(S('Calcul direct, sans étape intermédiaire.', 'Direct calculation, no intermediate step.')) + '</p>') +
+            '</div>';
+        }
+      }
+      const examples = ['2+3*4', '(2+3)^2', '(10-4)/3', '12.5*4-7'];
+      const exBtns = examples.map(function (x) { return '<button type="button" data-l11="calc-ex" data-l11-expr="' + x + '" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-mono font-bold text-cyan-200">' + x + '</button>'; }).join('');
+      return l11Head() +
+        '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + l11Esc(S('Saisis une opération avec + − × ÷ ^ et des parenthèses. L’outil montre chaque étape dans l’ordre des priorités.', 'Type a sum with + - × ÷ ^ and brackets. The tool shows each step in priority order.')) + '</p>' +
+        '<input id="l11-c-expr" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="' + l11Esc(c.expr || '') + '" class="w-full px-3 py-2.5 rounded-xl bg-[#0d1320] border border-slate-700 text-[14px] font-mono text-white outline-none focus:border-cyan-500/60" placeholder="' + l11Esc(S('Exemple : (2+3)×4', 'Example: (2+3)×4')) + '" />' +
+        '<div class="flex flex-wrap gap-1.5">' + exBtns + '</div>' +
+        '<button type="button" data-l11="calc-go" class="py-2.5 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l11Esc(S('Vérifier le calcul', 'Check the calculation')) + '</button></div>' + res;
+    }
+    function l11Handle(a, el) {
+      if (!a || a === 'cmp') return;
+      if (a === 'settings') { if (typeof openApiSettings === 'function') openApiSettings(); return; }
+      if (a === 'back') {
+        if (L11.tool === 'paths' && L11.pathId) { L11.pathId = ''; L11.pathStep = 0; l11Paint(); return; }
+        if (L11.quiz.list.length) { L11.quiz = { list: [], idx: 0, score: 0, answered: false, picked: -1 }; l11Paint(); return; }
+        if (L11.tool === 'exp' && L11.expResult) { L11.expResult = null; L11.error = ''; l11Paint(); return; }
+        if (typeof v4CloseSheet === 'function') v4CloseSheet();
+        return;
+      }
+      if (a === 'opt') { l11QuizAnswer(Number(el.getAttribute('data-l11-idx'))); return; }
+      if (a === 'next') { l11QuizNext(); return; }
+      if (a === 'restart') { const q = L11.quiz; q.idx = 0; q.score = 0; q.answered = false; q.picked = -1; l11Paint(); return; }
+      if (a === 'eq-start') { l11ElemQuizStart(); return; }
+      if (a === 'mq-start') { l11MolQuizStart(); return; }
+      if (a === 'molquiz-open') { L11.tool = 'molquiz'; L11.quiz = { list: [], idx: 0, score: 0, answered: false, picked: -1 }; l11Paint(); return; }
+      if (a === 'molday-next' || a === 'expday-next') {
+        const list = (a === 'expday-next') ? l11Exps() : l11Mols();
+        const day = Math.floor(Date.now() / 86400000);
+        const cur = L11.molDayIdx >= 0 ? (L11.molDayIdx % list.length) : (day % list.length);
+        L11.molDayIdx = (cur + 1) % list.length;
+        l11Paint(); return;
+      }
+      if (a === 'exp-go') { l11ExpGo(); return; }
+      if (a === 'fcat') { L11.formulaCat = el.getAttribute('data-l11-cat') || 'all'; l11Paint(); return; }
+      if (a === 'path-open') {
+        const id = el.getAttribute('data-l11-id') || '';
+        const p = l11Paths().filter(function (x) { return x.id === id; })[0];
+        if (!p) return;
+        const prog = l11PathProgress();
+        const done = (prog[id] && Array.isArray(prog[id].done)) ? prog[id].done : [];
+        let first = 0;
+        for (let i = 0; i < p.steps.length; i++) { if (done.indexOf(i) < 0) { first = i; break; } if (i === p.steps.length - 1) first = 0; }
+        L11.pathId = id; L11.pathStep = first; l11Paint(); return;
+      }
+      if (a === 'path-prev') { L11.pathStep = Math.max(0, L11.pathStep - 1); l11Paint(); return; }
+      if (a === 'path-next') { L11.pathStep = L11.pathStep + 1; l11Paint(); return; }
+      if (a === 'path-done') {
+        const p = l11Paths().filter(function (x) { return x.id === L11.pathId; })[0];
+        if (!p) return;
+        const prog = l11PathProgress();
+        const done = (prog[p.id] && Array.isArray(prog[p.id].done)) ? prog[p.id].done.slice() : [];
+        const pos = done.indexOf(L11.pathStep);
+        if (pos >= 0) done.splice(pos, 1); else done.push(L11.pathStep);
+        prog[p.id] = { done: done };
+        l11PathSave(prog);
+        if (pos < 0) showToast(S('Étape enregistrée comme lue.', 'Step saved as read.'));
+        l11Paint(); return;
+      }
+      if (a === 'path-exit') { L11.pathId = ''; L11.pathStep = 0; l11Paint(); return; }
+      if (a === 'g-add') {
+        const termEl = document.getElementById('l11-g-term'), defEl = document.getElementById('l11-g-def');
+        const term = termEl ? String(termEl.value || '').trim() : '';
+        const def = defEl ? String(defEl.value || '').trim() : '';
+        if (term.length < 2 || def.length < 3) { showToast(S('Écris un mot et une définition.', 'Write a word and a definition.')); return; }
+        const list = l11GlossList();
+        const pos = list.findIndex(function (x) { return String(x.term).toLowerCase() === term.toLowerCase(); });
+        const item = { term: term, def: def, date: new Date().toISOString().slice(0, 10) };
+        if (pos >= 0) list[pos] = item; else list.push(item);
+        l11GlossSave(list); l11Paint(); showToast(S('Définition enregistrée.', 'Definition saved.')); return;
+      }
+      if (a === 'g-del') {
+        const list = l11GlossList();
+        const idx = Number(el.getAttribute('data-l11-idx'));
+        if (idx >= 0 && idx < list.length) { list.splice(idx, 1); l11GlossSave(list); l11Paint(); showToast(S('Définition supprimée.', 'Definition deleted.')); }
+        return;
+      }
+      if (a === 'dates-go') {
+        const aEl = document.getElementById('l11-d-a'), bEl = document.getElementById('l11-d-b');
+        L11.dates = { a: aEl ? String(aEl.value || '') : '', b: bEl ? String(bEl.value || '') : '' };
+        l11Paint(); return;
+      }
+      if (a === 'prime-go') {
+        const nEl = document.getElementById('l11-p-n');
+        const raw = nEl ? String(nEl.value || '').trim() : '';
+        const n = Number(raw);
+        if (!/^\d+$/.test(raw) || !Number.isInteger(n) || n < 2 || n > 1000000) {
+          L11.prime = { n: raw, out: { error: S('Entre un nombre entier entre 2 et 1 000 000.', 'Enter a whole number between 2 and 1,000,000.') } };
+          l11Paint(); return;
+        }
+        const factors = l11Factorize(n);
+        const divCount = factors.reduce(function (acc, f) { return acc * (f.e + 1); }, 1);
+        const sieveLimit = Math.min(n, 5000);
+        const primes = l11Sieve(sieveLimit);
+        L11.prime = { n: n, out: { n: n, prime: l11IsPrime(n), factors: factors, divCount: divCount, sieveCount: primes.length, sieveList: n <= 1000 ? primes : null } };
+        l11Paint(); return;
+      }
+      if (a === 'interest-go') {
+        const v = function (id, fb) { const e = document.getElementById(id); const s = e ? String(e.value || '').trim() : ''; return s === '' ? fb : s; };
+        const cS = v('l11-i-c', '1000'), tS = v('l11-i-t', '5'), yS = v('l11-i-y', '10'), iS = v('l11-i-i', '2');
+        L11.interest = { c: cS, t: tS, y: yS, i: iS, out: null };
+        const c = Number(cS), t = Number(tS), y = Number(yS), infl = Number(iS);
+        const err = (m) => { L11.interest.out = { error: m }; l11Paint(); };
+        if (!isFinite(c) || c <= 0) return err(S('Le capital doit être un nombre positif.', 'Capital must be a positive number.'));
+        if (!isFinite(t) || t < 0) return err(S('Le taux annuel doit être positif ou nul.', 'Yearly rate must be zero or positive.'));
+        if (!Number.isInteger(y) || y < 1 || y > 60) return err(S('La durée doit être un nombre entier entre 1 et 60 ans.', 'Length must be a whole number between 1 and 60 years.'));
+        if (!isFinite(infl) || infl < 0) return err(S('L’inflation doit être positive ou nulle.', 'Inflation must be zero or positive.'));
+        const loc = currentLang === 'en' ? 'en-US' : 'fr-FR';
+        const fm = function (x) { try { return new Intl.NumberFormat(loc, { maximumFractionDigits: 2 }).format(x); } catch (e) { return String(Math.round(x * 100) / 100); } };
+        const final = c * Math.pow(1 + t / 100, y);
+        const real = final / Math.pow(1 + infl / 100, y);
+        const rows = [];
+        for (let k = 1; k <= y; k++) { const val = c * Math.pow(1 + t / 100, k); rows.push({ y: k, val: fm(val), gain: fm(val - c) }); }
+        L11.interest.out = { final: fm(final), gain: fm(final - c), real: fm(real), infl: iS, lost: real < c, rows: rows };
+        l11Paint(); return;
+      }
+      if (a === 'calc-go') {
+        const inEl = document.getElementById('l11-c-expr');
+        const expr = inEl ? String(inEl.value || '') : '';
+        L11.calc = { expr: expr, out: l11CalcSteps(expr) };
+        l11Paint(); return;
+      }
+      if (a === 'calc-ex') {
+        const expr = el.getAttribute('data-l11-expr') || '';
+        L11.calc = { expr: expr, out: l11CalcSteps(expr) };
+        l11Paint(); return;
+      }
+    }
+    function l11Paint() {
+      const body = document.getElementById('v4-sheet-body');
+      if (!body) return;
+      const t = L11.tool;
+      let html = '';
+      if (t === 'exp') html = l11PaintExp();
+      else if (t === 'expday') html = l11PaintExpDay();
+      else if (t === 'formulas') html = l11PaintFormulas();
+      else if (t === 'elemquiz') html = l11PaintElemQuiz();
+      else if (t === 'elemcmp') html = l11PaintElemCmp();
+      else if (t === 'molquiz') html = l11PaintMolQuiz();
+      else if (t === 'molday') html = l11PaintMolDay();
+      else if (t === 'paths') html = l11PaintPaths();
+      else if (t === 'glossary') html = l11PaintGlossary();
+      else if (t === 'dates') html = l11PaintDates();
+      else if (t === 'primes') html = l11PaintPrimes();
+      else if (t === 'interest') html = l11PaintInterest();
+      else if (t === 'calcsteps') html = l11PaintCalcSteps();
+      body.innerHTML = '<div class="flex flex-col gap-3">' + html + '</div>';
+    }
+    function lot11Init() {
+      if (window.__l11Init) return;
+      window.__l11Init = true;
+      const view = document.getElementById('tools-view');
+      if (view) {
+        const tabs = view.querySelectorAll('.tool-tab');
+        const lastTab = tabs[tabs.length - 1];
+        const grid = lastTab ? lastTab.parentNode : null;
+        if (grid && !document.getElementById('l11-tool-tab')) {
+          if (grid.className.indexOf('grid-cols-') >= 0) grid.className = grid.className.replace(/grid-cols-\d+/, 'grid-cols-6');
+          lastTab.insertAdjacentHTML('afterend', '<button id="l11-tool-tab" type="button" data-tool="hub" class="tool-tab px-1 py-2 rounded-xl text-[10px] font-bold transition"><span>' + l11Esc(S('Fiches', 'Cards')) + '</span></button>');
+          const newTab = document.getElementById('l11-tool-tab');
+          if (newTab) newTab.addEventListener('click', function () { showTool('hub'); });
+        }
+        if (!document.getElementById('tool-l11')) {
+          const anchor = document.getElementById('tool-l10') || document.getElementById('tool-extra') || document.getElementById('tool-lab');
+          const host = document.createElement('div');
+          host.id = 'tool-l11';
+          host.className = 'hidden flex-col gap-3';
+          if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor.nextSibling); else view.appendChild(host);
+          l11RenderTools();
+        }
+      }
+      const addRow = function (hostSel, buttons, beforeSel) {
+        const host = document.querySelector(hostSel);
+        if (!host || host.querySelector('[data-l11-injected]')) return;
+        const row = document.createElement('div');
+        row.setAttribute('data-l11-injected', '1');
+        row.className = 'flex gap-1.5 flex-wrap';
+        row.innerHTML = buttons.map(function (b) {
+          return '<button type="button" data-l11-open="' + b[0] + '" class="flex-1 min-w-[130px] py-2 px-2.5 rounded-xl bg-[#131a2a] border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">' + l11Esc(S(b[1], b[2])) + '</button>';
+        }).join('');
+        if (beforeSel) {
+          const b = host.querySelector(beforeSel);
+          if (b && b.parentNode === host) { host.insertBefore(row, b); return; }
+        }
+        host.insertBefore(row, host.children[1] || null);
+      };
+      addRow('#elements-table-screen', [['elemquiz', '⚛️ Trouve l’élément', '⚛️ Find the element'], ['elemcmp', '⇄ Comparer deux éléments', '⇄ Compare two elements']]);
+      addRow('#molecules-view', [['molquiz', '🧬 Quiz nom ↔ formule', '🧬 Name ↔ formula quiz'], ['molday', '🌡️ Molécule du jour', '🌡️ Molecule of the day']]);
+      addRow('#math-tools-view', [['dates', '📆 Dates', '📆 Dates'], ['primes', '🔢 Premiers et facteurs', '🔢 Primes and factors'], ['interest', '📈 Intérêts composés', '📈 Compound interest'], ['calcsteps', '🧮 Vérificateur', '🧮 Checker']], '#math-tools-body');
+      document.addEventListener('click', function (e) {
+        const openEl = e.target && e.target.closest ? e.target.closest('[data-l11-open]') : null;
+        if (openEl) { try { l11Open(openEl.getAttribute('data-l11-open')); } catch (err) {} return; }
+        const el = e.target && e.target.closest ? e.target.closest('[data-l11]') : null;
+        if (!el) return;
+        try { l11Handle(el.getAttribute('data-l11'), el); } catch (err) {}
+      });
+      document.addEventListener('input', function (e) {
+        const t = e.target;
+        if (!t || !t.id) return;
+        if (t.id === 'l11-fq') {
+          L11.formulaQ = t.value;
+          const q = String(t.value || '').toLowerCase().trim();
+          document.querySelectorAll('[data-l11-fitem]').forEach(function (c) {
+            c.classList.toggle('hidden', !!q && String(c.textContent || '').toLowerCase().indexOf(q) < 0);
+          });
+        } else if (t.id === 'l11-g-q') {
+          L11.glossQ = t.value;
+          const q = String(t.value || '').toLowerCase().trim();
+          document.querySelectorAll('[data-l11-gitem]').forEach(function (c) {
+            c.classList.toggle('hidden', !!q && String(c.getAttribute('data-l11-search') || '').indexOf(q) < 0);
+          });
+        } else if (t.id === 'l11-exp-theme') { L11.expTheme = t.value; }
+      });
+      document.addEventListener('change', function (e) {
+        const t = e.target;
+        if (!t || !t.id) return;
+        if (t.id === 'l11-cmp-a') { L11.cmp.a = Number(t.value) || 6; l11Paint(); }
+        else if (t.id === 'l11-cmp-b') { L11.cmp.b = Number(t.value) || 8; l11Paint(); }
       });
     }
 
@@ -29769,6 +30754,8 @@
       if (typeof lot9Init === 'function') { try { lot9Init(); } catch (e) {} }
       // v2.44 : IA plus utile (lot 4).
       if (typeof lot10Init === 'function') { try { lot10Init(); } catch (e) {} }
+      // v2.45 : fiches, contenus et outils (lot 5).
+      if (typeof lot11Init === 'function') { try { lot11Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
