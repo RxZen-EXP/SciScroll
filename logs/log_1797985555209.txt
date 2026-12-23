@@ -1,0 +1,245 @@
+# SciFlash — journal des actions
+# version 2.30.0 · mise à jour 2026-12-22 · build 860273848754aa829fad2c200849e8be149249b086325162f009c7e07f889d45
+# session 2026-12-23 01:16:38.193 · 242 ligne(s)
+2026-12-23 01:16:38.194 | APP | Lancement SciFlash V 2.30.0 | build 860273848754aa82 · about:
+2026-12-23 01:16:38.194 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-23 01:16:38.194 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-23 01:16:38.194 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-23 01:16:38.333 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-23 01:16:38.373 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-23 01:16:38.389 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-23 01:16:38.389 | APP | Ajouts v2.11 prêts
+2026-12-23 01:16:38.393 | APP | v2.18 prêt | 50 ajouts
+2026-12-23 01:16:38.394 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-23 01:16:38.404 | INFO | Voix | voix en ligne
+2026-12-23 01:16:39.033 | AUTO | Recherche d’une mise à jour
+2026-12-23 01:16:39.277 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 242 ms
+2026-12-23 01:16:40.261 | CLIC | button #btn-page-switch · Changer de page
+2026-12-23 01:16:41.042 | CLIC | button #page-choice-maths · ∑ Maths Formules, calcul mental, problèmes, défis et outils.
+2026-12-23 01:16:41.053 | CLIC | Page Maths | math-feed
+2026-12-23 01:16:42.135 | CLIC | Page | zone sans bouton
+2026-12-23 01:16:43.390 | CLIC | button #mnav-daily · Défi
+2026-12-23 01:16:43.400 | CLIC | Page Maths | math-daily
+2026-12-23 01:16:47.043 | CLIC | input #math-daily-input
+2026-12-23 01:16:52.398 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-23 01:16:53.994 | SAISIE | input #math-daily-input | valeur 12
+2026-12-23 01:16:54.005 | CLIC | button Valider
+2026-12-23 01:16:56.094 | CLIC | button Étape suivante →
+2026-12-23 01:16:57.494 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-23 01:17:02.730 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 214 ms
+2026-12-23 01:17:03.683 | CLIC | input #math-daily-input
+2026-12-23 01:17:05.512 | SAISIE | input #math-daily-input | valeur 16
+2026-12-23 01:17:05.524 | CLIC | button Valider
+2026-12-23 01:17:06.920 | CLIC | button Étape suivante →
+2026-12-23 01:17:07.807 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-23 01:17:11.675 | CLIC | input #math-daily-input
+2026-12-23 01:17:12.895 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-23 01:17:17.995 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-23 01:17:18.910 | SAISIE | input #math-daily-input | valeur 42
+2026-12-23 01:17:18.921 | CLIC | button Valider
+2026-12-23 01:17:19.952 | CLIC | button Terminer →
+2026-12-23 01:17:23.156 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 132 ms
+2026-12-23 01:17:28.255 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-23 01:17:31.747 | CLIC | button #mnav-count · Compte est bon
+2026-12-23 01:17:31.756 | CLIC | Page Maths | math-count
+2026-12-23 01:17:33.362 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-23 01:17:37.544 | CLIC | button 11
+2026-12-23 01:17:38.460 | CLIC | button 11
+2026-12-23 01:17:38.481 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-23 01:17:39.010 | CLIC | button 11
+2026-12-23 01:17:39.494 | CLIC | button 11
+2026-12-23 01:17:39.910 | CLIC | button 11
+2026-12-23 01:17:40.318 | CLIC | button 10
+2026-12-23 01:17:41.010 | CLIC | button 11
+2026-12-23 01:17:42.335 | CLIC | button 10
+2026-12-23 01:17:43.564 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-23 01:17:48.660 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-23 01:17:50.412 | CLIC | button ×
+2026-12-23 01:17:50.803 | CLIC | button 6
+2026-12-23 01:17:54.946 | CLIC | button Annuler
+2026-12-23 01:18:17.882 | CLIC | button 6
+2026-12-23 01:18:18.155 | CLIC | button −
+2026-12-23 01:18:18.513 | CLIC | button 7
+2026-12-23 01:18:36.275 | CLIC | button 10
+2026-12-23 01:18:37.091 | CLIC | button +
+2026-12-23 01:18:37.616 | CLIC | button 11
+2026-12-23 01:18:48.945 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 258 ms
+2026-12-23 01:19:01.651 | CLIC | button 6
+2026-12-23 01:19:02.519 | CLIC | button −
+2026-12-23 01:19:02.718 | CLIC | button 7
+2026-12-23 01:19:12.320 | CLIC | button 7
+2026-12-23 01:19:13.086 | CLIC | button ÷
+2026-12-23 01:19:13.443 | CLIC | button 6
+2026-12-23 01:19:14.710 | CLIC | button 6
+2026-12-23 01:19:15.219 | CLIC | button ÷
+2026-12-23 01:19:15.528 | CLIC | button 7
+2026-12-23 01:19:25.955 | CLIC | Page | zone sans bouton
+2026-12-23 01:19:26.412 | CLIC | button Solution
+2026-12-23 01:19:36.655 | CLIC | button Annuler
+2026-12-23 01:19:40.663 | CLIC | button Solution
+2026-12-23 01:19:41.847 | CLIC | button 11
+2026-12-23 01:19:42.801 | CLIC | button +
+2026-12-23 01:19:43.014 | CLIC | button 6
+2026-12-23 01:19:47.756 | CLIC | button 17
+2026-12-23 01:19:47.965 | CLIC | button +
+2026-12-23 01:19:48.265 | CLIC | button 10
+2026-12-23 01:19:49.213 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 239 ms
+2026-12-23 01:19:49.958 | CLIC | button 27
+2026-12-23 01:19:50.623 | CLIC | button −
+2026-12-23 01:19:51.476 | CLIC | button 7
+2026-12-23 01:19:54.104 | CLIC | button Nouveau tirage →
+2026-12-23 01:20:02.958 | CLIC | button 5
+2026-12-23 01:20:03.249 | CLIC | button ÷
+2026-12-23 01:20:04.215 | CLIC | button ÷
+2026-12-23 01:20:04.975 | CLIC | button ÷
+2026-12-23 01:20:05.415 | CLIC | button 5
+2026-12-23 01:20:06.216 | CLIC | button ÷
+2026-12-23 01:20:06.858 | CLIC | button ÷
+2026-12-23 01:20:07.642 | CLIC | button 5
+2026-12-23 01:20:08.550 | CLIC | button +
+2026-12-23 01:20:08.942 | CLIC | button 5
+2026-12-23 01:20:13.176 | CLIC | button 10
+2026-12-23 01:20:14.358 | CLIC | button 10
+2026-12-23 01:20:14.899 | CLIC | button 11
+2026-12-23 01:20:15.226 | CLIC | button −
+2026-12-23 01:20:15.372 | CLIC | button 10
+2026-12-23 01:20:16.641 | CLIC | button 1
+2026-12-23 01:20:17.125 | CLIC | button +
+2026-12-23 01:20:17.357 | CLIC | button 8
+2026-12-23 01:20:18.276 | CLIC | button Nouveau tirage →
+2026-12-23 01:20:42.469 | CLIC | button 10
+2026-12-23 01:20:43.418 | CLIC | button −
+2026-12-23 01:20:43.661 | CLIC | button 7
+2026-12-23 01:20:44.978 | CLIC | button 3
+2026-12-23 01:20:46.203 | CLIC | button 3
+2026-12-23 01:20:49.483 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 254 ms
+2026-12-23 01:20:49.546 | CLIC | button Annuler
+2026-12-23 01:21:04.121 | CLIC | button 8
+2026-12-23 01:21:05.647 | CLIC | button 8
+2026-12-23 01:21:07.039 | CLIC | button 8
+2026-12-23 01:21:07.703 | CLIC | button 7
+2026-12-23 01:21:08.739 | CLIC | button 8
+2026-12-23 01:21:09.148 | CLIC | button −
+2026-12-23 01:21:09.506 | CLIC | button 7
+2026-12-23 01:21:18.088 | CLIC | button 11
+2026-12-23 01:21:18.533 | CLIC | button ×
+2026-12-23 01:21:18.873 | CLIC | button 10
+2026-12-23 01:21:23.132 | CLIC | button Annuler
+2026-12-23 01:21:24.574 | CLIC | button Annuler
+2026-12-23 01:21:49.746 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 249 ms
+2026-12-23 01:21:51.468 | CLIC | button Solution
+2026-12-23 01:21:56.459 | CLIC | button Solution
+2026-12-23 01:22:00.378 | CLIC | button 11
+2026-12-23 01:22:00.970 | CLIC | button −
+2026-12-23 01:22:01.226 | CLIC | button 8
+2026-12-23 01:22:02.086 | CLIC | button 3
+2026-12-23 01:22:02.586 | CLIC | button ×
+2026-12-23 01:22:02.935 | CLIC | button 7
+2026-12-23 01:22:03.611 | CLIC | button 21
+2026-12-23 01:22:04.236 | CLIC | button +
+2026-12-23 01:22:04.376 | CLIC | button 10
+2026-12-23 01:22:05.853 | CLIC | button Nouveau tirage →
+2026-12-23 01:22:20.821 | CLIC | button 12
+2026-12-23 01:22:21.096 | CLIC | button ×
+2026-12-23 01:22:21.395 | CLIC | button 12
+2026-12-23 01:22:26.889 | CLIC | button Solution
+2026-12-23 01:22:29.413 | CLIC | button 144
+2026-12-23 01:22:30.139 | CLIC | button 144
+2026-12-23 01:22:30.914 | CLIC | button Annuler
+2026-12-23 01:22:31.822 | CLIC | button Solution
+2026-12-23 01:22:36.639 | CLIC | button 2
+2026-12-23 01:22:37.173 | CLIC | button 12
+2026-12-23 01:22:37.847 | CLIC | button 2
+2026-12-23 01:22:38.323 | CLIC | button +
+2026-12-23 01:22:38.606 | CLIC | button 12
+2026-12-23 01:22:40.373 | CLIC | button 14
+2026-12-23 01:22:40.656 | CLIC | button ×
+2026-12-23 01:22:41.040 | CLIC | button 12
+2026-12-23 01:22:43.013 | CLIC | button 168
+2026-12-23 01:22:43.231 | CLIC | button +
+2026-12-23 01:22:43.396 | CLIC | button 10
+2026-12-23 01:22:44.023 | CLIC | button Nouveau tirage →
+2026-12-23 01:22:50.129 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 351 ms
+2026-12-23 01:23:13.842 | CLIC | button Solution
+2026-12-23 01:23:23.319 | CLIC | button Solution
+2026-12-23 01:23:25.844 | CLIC | button 7
+2026-12-23 01:23:26.068 | CLIC | button −
+2026-12-23 01:23:26.335 | CLIC | button 3
+2026-12-23 01:23:28.436 | CLIC | button 10
+2026-12-23 01:23:28.734 | CLIC | button −
+2026-12-23 01:23:28.952 | CLIC | button 4
+2026-12-23 01:23:30.027 | CLIC | button 6
+2026-12-23 01:23:30.618 | CLIC | button ×
+2026-12-23 01:23:30.845 | CLIC | button 11
+2026-12-23 01:23:31.953 | CLIC | button Nouveau tirage →
+2026-12-23 01:23:42.696 | CLIC | button 4
+2026-12-23 01:23:43.412 | CLIC | button ÷
+2026-12-23 01:23:43.896 | CLIC | button 2
+2026-12-23 01:23:48.913 | CLIC | button Annuler
+2026-12-23 01:23:50.187 | CLIC | button 4
+2026-12-23 01:23:50.639 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 482 ms
+2026-12-23 01:23:50.662 | CLIC | button +
+2026-12-23 01:23:51.096 | CLIC | button 2
+2026-12-23 01:23:52.472 | CLIC | button 6
+2026-12-23 01:23:52.771 | CLIC | button +
+2026-12-23 01:23:52.920 | CLIC | button 5
+2026-12-23 01:23:54.338 | CLIC | button Nouveau tirage →
+2026-12-23 01:23:58.114 | CLIC | button 10
+2026-12-23 01:23:58.389 | CLIC | button +
+2026-12-23 01:23:58.570 | CLIC | button 5
+2026-12-23 01:23:59.197 | CLIC | button Nouveau tirage →
+2026-12-23 01:24:02.230 | CLIC | button +
+2026-12-23 01:24:02.771 | CLIC | button 11
+2026-12-23 01:24:03.464 | CLIC | button +
+2026-12-23 01:24:03.656 | CLIC | button 5
+2026-12-23 01:24:04.489 | CLIC | button Nouveau tirage →
+2026-12-23 01:24:08.956 | CLIC | button 5
+2026-12-23 01:24:09.533 | CLIC | button +
+2026-12-23 01:24:10.499 | CLIC | button 2
+2026-12-23 01:24:11.173 | CLIC | button +
+2026-12-23 01:24:11.699 | CLIC | button 6
+2026-12-23 01:24:11.899 | CLIC | button +
+2026-12-23 01:24:12.081 | CLIC | button 4
+2026-12-23 01:24:12.783 | CLIC | button 10
+2026-12-23 01:24:12.973 | CLIC | button +
+2026-12-23 01:24:13.120 | CLIC | button 7
+2026-12-23 01:24:13.915 | CLIC | button Nouveau tirage →
+2026-12-23 01:24:22.392 | CLIC | button 2
+2026-12-23 01:24:22.774 | CLIC | button +
+2026-12-23 01:24:23.040 | CLIC | button 7
+2026-12-23 01:24:24.833 | CLIC | button 9
+2026-12-23 01:24:25.742 | CLIC | button ×
+2026-12-23 01:24:26.025 | CLIC | button 2
+2026-12-23 01:24:27.075 | CLIC | button 18
+2026-12-23 01:24:27.359 | CLIC | button ×
+2026-12-23 01:24:27.658 | CLIC | button 2
+2026-12-23 01:24:28.301 | CLIC | button Nouveau tirage →
+2026-12-23 01:24:48.978 | CLIC | button 9
+2026-12-23 01:24:49.326 | CLIC | button ×
+2026-12-23 01:24:49.619 | CLIC | button 3
+2026-12-23 01:24:50.916 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 265 ms
+2026-12-23 01:24:51.859 | CLIC | button 27
+2026-12-23 01:24:52.195 | CLIC | button ×
+2026-12-23 01:24:52.384 | CLIC | button 2
+2026-12-23 01:24:59.003 | CLIC | button Annuler
+2026-12-23 01:25:00.053 | CLIC | button Annuler
+2026-12-23 01:25:11.387 | CLIC | button Solution
+2026-12-23 01:25:24.814 | CLIC | button Solution
+2026-12-23 01:25:26.372 | CLIC | button #mnav-tools · Outils
+2026-12-23 01:25:26.383 | CLIC | Page Maths | math-tools
+2026-12-23 01:25:29.281 | CLIC | button Masse
+2026-12-23 01:25:30.549 | CLIC | button Longueur
+2026-12-23 01:25:35.032 | CLIC | button Inverser les unités
+2026-12-23 01:25:35.658 | CLIC | button Inverser les unités
+2026-12-23 01:25:36.015 | CLIC | button Inverser les unités
+2026-12-23 01:25:36.508 | CLIC | button Inverser les unités
+2026-12-23 01:25:37.530 | CLIC | select #math-tools-from · mm cm dm m dam hm km
+2026-12-23 01:25:43.991 | CLIC | select #math-tools-to · mm cm dm m dam hm km
+2026-12-23 01:25:46.350 | CLIC | button Inverser les unités
+2026-12-23 01:25:47.183 | CLIC | button Inverser les unités
+2026-12-23 01:25:49.842 | CLIC | button Aire
+2026-12-23 01:25:50.419 | CLIC | select #math-tools-from · mm² cm² dm² m² a ha km²
+2026-12-23 01:25:51.012 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-23 01:25:53.177 | CLIC | button Longueur
+2026-12-23 01:25:53.692 | CLIC | button Longueur
+2026-12-23 01:25:55.184 | AUTO | Application en arrière-plan
