@@ -1,0 +1,135 @@
+# SciFlash — journal des actions
+# version 2.31.0 · mise à jour 2026-12-23 · build 639f481de484b90cc4b93a10c9f7c58b2c228ac9b45ccb8fdee16b35bd5634ed
+# session 2026-12-23 01:32:58.339 · 132 ligne(s)
+2026-12-23 01:32:58.340 | APP | Lancement SciFlash V 2.31.0 | build 639f481de484b90c · about:
+2026-12-23 01:32:58.340 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-23 01:32:58.340 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-23 01:32:58.340 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-23 01:32:58.468 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-23 01:32:58.506 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-23 01:32:58.535 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-23 01:32:58.535 | APP | Ajouts v2.11 prêts
+2026-12-23 01:32:58.539 | APP | v2.18 prêt | 50 ajouts
+2026-12-23 01:32:58.540 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-23 01:32:58.550 | INFO | Voix | voix en ligne
+2026-12-23 01:32:59.168 | AUTO | Recherche d’une mise à jour
+2026-12-23 01:32:59.237 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-23 01:33:00.372 | CLIC | button #btn-page-switch · Changer de page
+2026-12-23 01:33:01.079 | CLIC | button #page-choice-maths · ∑ Maths Formules, calcul mental, problèmes, défis et outils.
+2026-12-23 01:33:01.091 | CLIC | Page Maths | math-feed
+2026-12-23 01:33:01.737 | AUTO | Fenêtre des nouveautés affichée | 2.31.0
+2026-12-23 01:33:02.653 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-23 01:33:05.262 | CLIC | button #mnav-calc · Calcul mental
+2026-12-23 01:33:05.271 | CLIC | Page Maths | math-calc
+2026-12-23 01:33:07.748 | CLIC | button Lancer la survie
+2026-12-23 01:33:08.739 | CLIC | button Continuer
+2026-12-23 01:33:11.443 | CLIC | Maths | calcul mental
+2026-12-23 01:33:12.549 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-23 01:33:17.647 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 88 ms
+2026-12-23 01:33:22.742 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-23 01:33:27.824 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-23 01:33:32.919 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-23 01:33:35.917 | CLIC | button 2
+2026-12-23 01:33:36.024 | CLIC | button 9
+2026-12-23 01:33:36.874 | CLIC | button Valider
+2026-12-23 01:33:38.007 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-23 01:33:43.103 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2026-12-23 01:33:48.202 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-23 01:33:49.109 | CLIC | button 1
+2026-12-23 01:33:49.227 | CLIC | button 0
+2026-12-23 01:33:49.375 | CLIC | button 0
+2026-12-23 01:33:50.051 | CLIC | button Valider
+2026-12-23 01:33:53.301 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-23 01:33:58.396 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-23 01:34:03.502 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-23 01:34:08.593 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-23 01:34:17.461 | CLIC | button Valider
+2026-12-23 01:34:18.290 | CLIC | button 1
+2026-12-23 01:34:18.878 | CLIC | button Valider
+2026-12-23 01:34:34.997 | CLIC | button 1
+2026-12-23 01:34:35.896 | CLIC | button 8
+2026-12-23 01:34:36.074 | CLIC | button 0
+2026-12-23 01:34:36.480 | CLIC | button Valider
+2026-12-23 01:35:03.865 | CLIC | button 3
+2026-12-23 01:35:04.741 | CLIC | button 4
+2026-12-23 01:35:05.142 | CLIC | button 2
+2026-12-23 01:35:05.499 | CLIC | button ,
+2026-12-23 01:35:05.734 | CLIC | button 1
+2026-12-23 01:35:05.832 | CLIC | button 6
+2026-12-23 01:35:05.965 | CLIC | button 0
+2026-12-23 01:35:06.819 | CLIC | button ⌫
+2026-12-23 01:35:06.982 | CLIC | button Valider
+2026-12-23 01:35:08.924 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 317 ms
+2026-12-23 01:35:09.915 | CLIC | button Rejouer
+2026-12-23 01:35:10.776 | CLIC | button Continuer
+2026-12-23 01:35:13.472 | CLIC | Maths | calcul mental
+2026-12-23 01:35:30.184 | CLIC | button 0
+2026-12-23 01:35:30.463 | CLIC | button ,
+2026-12-23 01:35:30.747 | CLIC | button 2
+2026-12-23 01:35:30.951 | CLIC | button 5
+2026-12-23 01:35:32.096 | CLIC | button Valider
+2026-12-23 01:35:49.779 | CLIC | button 1
+2026-12-23 01:35:50.110 | CLIC | button 0
+2026-12-23 01:35:50.303 | CLIC | button 8
+2026-12-23 01:35:51.088 | CLIC | button Valider
+2026-12-23 01:36:09.206 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 265 ms
+2026-12-23 01:36:18.772 | CLIC | button 4
+2026-12-23 01:36:19.316 | CLIC | button ,
+2026-12-23 01:36:19.500 | CLIC | button 1
+2026-12-23 01:36:19.698 | CLIC | button 2
+2026-12-23 01:36:19.858 | CLIC | button 5
+2026-12-23 01:36:21.782 | CLIC | button Valider
+2026-12-23 01:36:47.166 | CLIC | button 7
+2026-12-23 01:36:48.321 | CLIC | button 8
+2026-12-23 01:36:49.218 | CLIC | button 7
+2026-12-23 01:36:49.451 | CLIC | Page | zone sans bouton
+2026-12-23 01:36:49.809 | CLIC | button Valider
+2026-12-23 01:37:09.494 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 271 ms
+2026-12-23 01:37:11.055 | CLIC | button 1
+2026-12-23 01:37:11.169 | CLIC | button 0
+2026-12-23 01:37:11.412 | CLIC | button 5
+2026-12-23 01:37:12.072 | CLIC | button ,
+2026-12-23 01:37:12.387 | CLIC | button 6
+2026-12-23 01:37:12.727 | CLIC | button Valider
+2026-12-23 01:37:17.439 | CLIC | button Valider
+2026-12-23 01:37:18.347 | CLIC | button 1
+2026-12-23 01:37:18.695 | CLIC | button Valider
+2026-12-23 01:37:21.055 | CLIC | button Retour
+2026-12-23 01:37:22.246 | CLIC | button Difficile
+2026-12-23 01:37:23.322 | CLIC | button Lancer la survie
+2026-12-23 01:37:24.379 | CLIC | button Continuer
+2026-12-23 01:37:27.075 | CLIC | Maths | calcul mental
+2026-12-23 01:37:41.809 | CLIC | button 0
+2026-12-23 01:37:42.057 | CLIC | button ,
+2026-12-23 01:37:42.189 | CLIC | button 7
+2026-12-23 01:37:43.207 | CLIC | button Valider
+2026-12-23 01:38:05.678 | CLIC | button 5
+2026-12-23 01:38:05.892 | CLIC | button 8
+2026-12-23 01:38:06.324 | CLIC | button Valider
+2026-12-23 01:38:09.891 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 383 ms
+2026-12-23 01:38:51.872 | CLIC | button 1
+2026-12-23 01:38:52.839 | CLIC | button 4
+2026-12-23 01:38:53.449 | CLIC | button ,
+2026-12-23 01:38:54.106 | CLIC | button 5
+2026-12-23 01:38:54.315 | CLIC | button Valider
+2026-12-23 01:38:57.954 | CLIC | button 1
+2026-12-23 01:38:58.056 | CLIC | button 2
+2026-12-23 01:39:01.056 | CLIC | button 0
+2026-12-23 01:39:01.557 | CLIC | button Valider
+2026-12-23 01:39:05.537 | CLIC | button Retour
+2026-12-23 01:39:09.340 | CLIC | button Classique
+2026-12-23 01:39:09.927 | CLIC | button Sprint 60 s
+2026-12-23 01:39:10.191 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 288 ms
+2026-12-23 01:39:13.323 | CLIC | button #mnav-problems · Problèmes
+2026-12-23 01:39:13.336 | CLIC | Page Maths | math-problems
+2026-12-23 01:39:19.299 | CLIC | button #mnav-daily · Défi
+2026-12-23 01:39:19.310 | CLIC | Page Maths | math-daily
+2026-12-23 01:39:21.392 | CLIC | button #mnav-count · Compte est bon
+2026-12-23 01:39:21.401 | CLIC | Page Maths | math-count
+2026-12-23 01:39:25.991 | CLIC | button #mnav-tools · Outils
+2026-12-23 01:39:26.002 | CLIC | Page Maths | math-tools
+2026-12-23 01:39:27.333 | CLIC | button #mnav-count · Compte est bon
+2026-12-23 01:39:27.343 | CLIC | Page Maths | math-count
+2026-12-23 01:39:31.633 | CLIC | button #mnav-tools · Outils
+2026-12-23 01:39:31.643 | CLIC | Page Maths | math-tools
+2026-12-23 01:39:33.423 | AUTO | Application en arrière-plan
