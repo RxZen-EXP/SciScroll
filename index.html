@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="fc75334cbc497c46788f4a34348416ff7e7bd5082591fda4ffdd199e5092b8e0">
+  <meta name="app-build" content="2c280dd4c7c79e6be54142297922b4254a9f9795a87f10ebb7da2f195a0573e0">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -764,8 +764,17 @@
 
     <!-- VUE 3 : QUIZ 4 CHOIX (1 VRAI, 3 FAUX) -->
     <section id="quiz-view" class="hidden flex-1 flex flex-col justify-between gap-3 pb-2">
+      <!-- Modes de jeu (v2.35) -->
+      <div id="quiz-mode-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-qmode="training" data-i18n="sciGameTraining" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Entraînement</button>
+        <button type="button" data-qmode="marathon" data-i18n="sciGameMarathon" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Marathon 20</button>
+        <button type="button" data-qmode="survival" data-i18n="sciGameSurvival" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Survie</button>
+        <button type="button" data-qmode="sprint" data-i18n="sciGameSprint" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">60 s</button>
+        <button type="button" data-qmode="duel" data-i18n="sciGameDuel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Duel 2 joueurs</button>
+      </div>
+      <div id="quiz-game" class="hidden flex-1 flex flex-col gap-3"></div>
       <!-- Bandeau Score & Série -->
-      <div class="bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+      <div id="quiz-std-bar" class="bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div>
             <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold" data-i18n="score">Score</p>
@@ -1946,7 +1955,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.34.0';
+    const APP_VERSION = '2.35.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2558,6 +2567,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.35.0', d: '2026-12-23', k: 'clLot1' },
       { v: '2.34.0', d: '2026-12-23', k: 'clCalcVariety' },
       { v: '2.33.0', d: '2026-12-23', k: 'clMathStats' },
       { v: '2.32.0', d: '2026-12-23', k: 'clMathAI' },
@@ -2779,6 +2789,27 @@
         mathToolsFrom: 'De', mathToolsTo: 'Vers', mathToolsValue: 'Valeur', mathToolsResult: 'Résultat', mathToolsSwap: 'Inverser les unités',
         mathToolsHint: 'Tape une valeur pour voir le résultat.', mathToolsInvalid: 'Conversion impossible : vérifie les unités.',
         mathToolsFormula: '{a} {u1} = {b} {u2}',
+        mathModeMarathon: 'Marathon', mathModeTables: 'Tables ×', mathModeDivisions: 'Tables ÷',
+        mathMarathonNote: '30 questions. Score final, chrono et médaille.',
+        mathTablesNote: '10 questions sur la table choisie. Idéal pour mémoriser.',
+        mathDivisionsNote: '10 divisions exactes sur la table choisie.',
+        mathCalcQuestionNOf: 'Question {i} / {n}', mathTableLabel: 'Table', mathTableAll: 'Toutes', mathTableN: 'Table de {n}',
+        mathMedalGold: '🥇 Médaille d’or', mathMedalSilver: '🥈 Médaille d’argent', mathMedalBronze: '🥉 Médaille de bronze',
+        mathResultOf: '{n} / {n2} bonnes réponses',
+        mathDailyCalendar: 'Calendrier du mois', mathDailyMonthPrev: 'Mois précédent', mathDailyMonthNext: 'Mois suivant',
+        mathDailyLegend: 'Vert : 3/3 · Ambre : partiel · Rouge : 0/3 · Contour rose : aujourd’hui', mathDailyPlayThisDay: 'Jour passé',
+        mathDailyBackToday: 'Retour à aujourd’hui', mathDailyPractice: 'Entraînement sur un jour passé : la série ne change pas.',
+        mathDailyPracticeDone: 'Jour passé terminé', mathDailyPracticeSub: 'Entraînement libre : aucun effet sur la série.',
+        mathCountModeInfini: 'Infini · 6 nombres · 120 s', mathCountReplayDraw: 'Rejouer ce tirage', mathCountTraining: 'Entraînement : pas de point ni de série.', mathCountAutoNext: 'Cible suivante dans un instant…',
+        sciGameTraining: 'Entraînement', sciGameMarathon: 'Marathon 20', sciGameSurvival: 'Survie', sciGameSprint: '60 s', sciGameDuel: 'Duel 2 joueurs',
+        sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Génération de la question…', sciGameScore: 'Score',
+        sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
+        sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
+        sciGameDuelWin: '{p} gagne !', sciGameDuelDraw: 'Égalité !', sciGameCorrect: '✓ Bonne réponse !', sciGameWrong: '✕ La bonne réponse était {letter}.',
+        sciGameNextQ: 'Question suivante →', sciGameSeeResult: 'Voir le résultat →', sciGameReplay: 'Rejouer', sciGameQuit: 'Quitter',
+        sciGameDoneMarathon: 'Marathon terminé', sciGameDoneSurvival: 'Partie terminée', sciGameDoneSprint: 'Temps écoulé !', sciGameDoneDuel: 'Duel terminé',
+        sciGameMedalGold: '🥇 Médaille d’or', sciGameMedalSilver: '🥈 Médaille d’argent', sciGameMedalBronze: '🥉 Médaille de bronze', sciGameRetry: 'Réessayer',
+        clLot1: 'Lot 1 des idées : jeux sciences dans l’onglet Quiz (Marathon 20 questions avec chrono et médaille, Survie 3 vies, Contre-la-montre 60 s, Duel local à deux sur la même question). Côté maths : Marathon 30 questions avec médaille, modes Tables de multiplication et Tables de division, Le compte est bon en mode infini et bouton « Rejouer ce tirage », Défi du jour avec calendrier mensuel et rejeu des jours passés.',
         themeCorail: 'Corail', themeRoyal: 'Royal', themeMenthe: 'Menthe', themeAube: 'Aube', themeLagon: 'Lagon',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
         clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
@@ -2934,6 +2965,27 @@
         mathToolsFrom: 'From', mathToolsTo: 'To', mathToolsValue: 'Value', mathToolsResult: 'Result', mathToolsSwap: 'Swap units',
         mathToolsHint: 'Type a value to see the result.', mathToolsInvalid: 'Conversion impossible: check the units.',
         mathToolsFormula: '{a} {u1} = {b} {u2}',
+        mathModeMarathon: 'Marathon', mathModeTables: 'Times tables', mathModeDivisions: 'Division tables',
+        mathMarathonNote: '30 questions. Final score, timer and medal.',
+        mathTablesNote: '10 questions on the chosen table. Great for memorising.',
+        mathDivisionsNote: '10 exact divisions on the chosen table.',
+        mathCalcQuestionNOf: 'Question {i} / {n}', mathTableLabel: 'Table', mathTableAll: 'All', mathTableN: 'Table of {n}',
+        mathMedalGold: '🥇 Gold medal', mathMedalSilver: '🥈 Silver medal', mathMedalBronze: '🥉 Bronze medal',
+        mathResultOf: '{n} / {n2} right answers',
+        mathDailyCalendar: 'Month calendar', mathDailyMonthPrev: 'Previous month', mathDailyMonthNext: 'Next month',
+        mathDailyLegend: 'Green: 3/3 · Amber: partial · Red: 0/3 · Pink outline: today', mathDailyPlayThisDay: 'Past day',
+        mathDailyBackToday: 'Back to today', mathDailyPractice: 'Practice on a past day: the streak does not change.',
+        mathDailyPracticeDone: 'Past day done', mathDailyPracticeSub: 'Free practice: no effect on the streak.',
+        mathCountModeInfini: 'Endless · 6 numbers · 120 s', mathCountReplayDraw: 'Replay this draw', mathCountTraining: 'Practice: no points and no streak.', mathCountAutoNext: 'Next target coming up…',
+        sciGameTraining: 'Practice', sciGameMarathon: '20 Marathon', sciGameSurvival: 'Survival', sciGameSprint: '60 s', sciGameDuel: '2-player duel',
+        sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Generating the question…', sciGameScore: 'Score',
+        sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
+        sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
+        sciGameDuelWin: '{p} wins!', sciGameDuelDraw: 'Draw!', sciGameCorrect: '✓ Right answer!', sciGameWrong: '✕ The right answer was {letter}.',
+        sciGameNextQ: 'Next question →', sciGameSeeResult: 'See result →', sciGameReplay: 'Play again', sciGameQuit: 'Quit',
+        sciGameDoneMarathon: 'Marathon over', sciGameDoneSurvival: 'Game over', sciGameDoneSprint: 'Time’s up!', sciGameDoneDuel: 'Duel over',
+        sciGameMedalGold: '🥇 Gold medal', sciGameMedalSilver: '🥈 Silver medal', sciGameMedalBronze: '🥉 Bronze medal', sciGameRetry: 'Try again',
+        clLot1: 'Batch 1 of the ideas: science games in the Quiz tab (20-question Marathon with timer and medal, 3-life Survival, 60 s sprint, local two-player duel on the same question). Maths side: 30-question Marathon with medal, Times tables and Division tables modes, Endless Countdown numbers mode and a “Replay this draw” button, Daily challenge with a month calendar and replay of past days.',
         themeCorail: 'Coral', themeRoyal: 'Royal', themeMenthe: 'Mint', themeAube: 'Dawn', themeLagon: 'Lagoon',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
         clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
@@ -11143,6 +11195,7 @@
       if (AUTOREAD_VIEWS.indexOf(viewName) >= 0) autoReadNow(600);
       // Un nouvel onglet s'ouvre en haut de son contenu, jamais au milieu de l'ancien.
       if (previousView !== viewName) window.scrollTo(0, 0);
+      if (previousView === 'quiz' && viewName !== 'quiz') sciGameAbort();
       if (viewName !== 'molecules') molCloseAtom();
       document.getElementById('feed-view').classList.toggle('hidden', viewName !== 'feed');
       document.getElementById('search-view').classList.toggle('hidden', viewName !== 'search');
@@ -11204,7 +11257,7 @@
         updateReviewFilterCount();
       } else if (viewName === 'favorites') {
         renderFavorites();
-      } else if (viewName === 'quiz' && !state.currentQuiz && !state.quizNotice) {
+      } else if (viewName === 'quiz' && !state.currentQuiz && !state.quizNotice && !SCI_GAME.active) {
         loadNextQuizQuestion();
       } else if (viewName === 'tf' && !state.currentStatement) {
         loadNextStatement();
@@ -12012,6 +12065,362 @@
       try { updateHeaderStatus(); } catch (e) {}
       logAdd('CLIC', 'Carte créée depuis le quiz', title.slice(0, 60));
       return true;
+    }
+
+    /* ---------- v2.35 : jeux quiz sciences (marathon, survie, 60 s, duel) ---------- */
+    const SCI_GAME_BEST_KEY = 'sciscroll_scigame_best_v1';
+    const SCI_GAME = {
+      mode: 'training', active: false, index: 0, total: 0, score: 0, errors: 0, q: null,
+      answered: false, picked: -1, loading: false, error: '', needKey: false, token: 0,
+      timerId: null, deadline: 0, startAt: 0, elapsed: 0, players: [0, 0], turn: 0, picks: [-1, -1],
+      best: 0, newBest: false, ended: false, medal: '', nextId: null
+    };
+    const SCI_GAME_LABELS = { training: 'sciGameTraining', marathon: 'sciGameMarathon', survival: 'sciGameSurvival', sprint: 'sciGameSprint', duel: 'sciGameDuel' };
+    function sciEsc(s) { return escapeHtml(String(s == null ? '' : s)); }
+    function sciGameLabel(mode) { return t(SCI_GAME_LABELS[mode] || 'sciGameTraining'); }
+    function sciGameFmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+    function sciGameBestAll() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(SCI_GAME_BEST_KEY) || '{}');
+        return raw && typeof raw === 'object' ? raw : {};
+      } catch (e) { return {}; }
+    }
+    function sciGameSetBest(mode, n) {
+      try {
+        const b = sciGameBestAll();
+        b[mode] = Math.max(Number(b[mode]) || 0, n);
+        localStorage.setItem(SCI_GAME_BEST_KEY, JSON.stringify(b));
+      } catch (e) {}
+    }
+    function sciGameMedal(score, total) {
+      if (!total) return '';
+      const p = score / total;
+      if (p >= 0.9) return 'gold';
+      if (p >= 0.7) return 'silver';
+      if (p >= 0.5) return 'bronze';
+      return '';
+    }
+    function sciGameShow(active) {
+      const bar = document.getElementById('quiz-std-bar');
+      const card = document.getElementById('quiz-card');
+      const next = document.getElementById('btn-quiz-next');
+      const game = document.getElementById('quiz-game');
+      if (bar) bar.classList.toggle('hidden', active);
+      if (card) card.classList.toggle('hidden', active);
+      if (next) next.classList.toggle('hidden', active);
+      if (game) game.classList.toggle('hidden', !active);
+    }
+    function sciGamePaintBar() {
+      document.querySelectorAll('#quiz-mode-bar [data-qmode]').forEach(b => {
+        const on = b.getAttribute('data-qmode') === SCI_GAME.mode;
+        b.className = 'shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 ' +
+          (on ? 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500');
+      });
+    }
+    function sciGameStopTimer() {
+      const g = SCI_GAME;
+      if (g.timerId) { clearInterval(g.timerId); g.timerId = null; }
+      if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
+    }
+    function sciGameAbort() {
+      sciGameStopTimer();
+      SCI_GAME.active = false; SCI_GAME.mode = 'training'; SCI_GAME.token += 1;
+      SCI_GAME.ended = false; SCI_GAME.loading = false; SCI_GAME.q = null;
+      sciGameShow(false);
+      sciGamePaintBar();
+    }
+    function sciGameGoal() {
+      const m = SCI_GAME.mode;
+      return m === 'marathon' ? 20 : m === 'duel' ? 10 : 0;
+    }
+    function sciGameStart() {
+      const g = SCI_GAME;
+      const mode = g.mode;
+      sciGameStopTimer();
+      g.active = true; g.index = 0; g.score = 0; g.errors = 0; g.q = null; g.answered = false; g.picked = -1;
+      g.error = ''; g.needKey = false; g.players = [0, 0]; g.turn = 0; g.picks = [-1, -1];
+      g.total = sciGameGoal(); g.elapsed = 0; g.startAt = performance.now(); g.deadline = 0;
+      g.best = Number(sciGameBestAll()[mode]) || 0; g.newBest = false; g.ended = false; g.medal = '';
+      sciGameShow(true);
+      if (!isConfigured()) {
+        g.loading = false; g.needKey = true; g.error = t('noKeyTitle');
+        sciGameRender();
+        return;
+      }
+      g.timerId = setInterval(sciGameTick, 200);
+      sciGameLoad();
+    }
+    async function sciGameLoad() {
+      const g = SCI_GAME;
+      if (!g.active) return;
+      const tk = ++g.token;
+      g.loading = true; g.q = null; g.answered = false; g.picked = -1; g.error = ''; g.needKey = false;
+      g.turn = 0; g.picks = [-1, -1];
+      sciGameRender();
+      const dom = g.mode === 'marathon' ? 'Tout' : (state.activeCategory || 'Tout');
+      try {
+        const q = await generateUniqueQuizViaGemini(dom, undefined);
+        if (tk !== g.token || !g.active) return;
+        g.q = q; g.loading = false;
+        if (g.mode === 'sprint' && !g.deadline) g.deadline = performance.now() + 60000;
+        sciGameRender();
+      } catch (err) {
+        if (tk !== g.token || !g.active) return;
+        g.loading = false;
+        g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+        g.error = formatGeminiError(err);
+        sciGameRender();
+      }
+    }
+    function sciGameTick() {
+      const g = SCI_GAME;
+      if (!g.active || g.ended) return;
+      if (g.mode === 'sprint' && g.deadline) {
+        const left = g.deadline - performance.now();
+        if (left <= 0) { sciGameEnd(); return; }
+        const timeEl = document.getElementById('sg-time');
+        if (timeEl) timeEl.textContent = Math.ceil(left / 1000) + ' s';
+        const bar = document.getElementById('sg-bar');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
+      } else if (g.mode === 'marathon') {
+        const timeEl = document.getElementById('sg-time');
+        if (timeEl) timeEl.textContent = sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000));
+      }
+    }
+    function sciGameAnswer(idx) {
+      const g = SCI_GAME;
+      if (!g.active || g.loading || g.answered || g.ended || !g.q) return;
+      const q = g.q;
+      const safe = fn => { try { fn(); } catch (e) {} };
+      if (g.mode === 'duel') {
+        if (g.turn === 0) {
+          g.picks[0] = idx;
+          g.turn = 1;
+          sciGameRender();
+          return;
+        }
+        g.picks[1] = idx;
+        g.answered = true;
+        const ok1 = g.picks[0] === q.correctIndex;
+        const ok2 = idx === q.correctIndex;
+        if (ok1) g.players[0] += 1;
+        if (ok2) g.players[1] += 1;
+        safe(() => v3NoteQuizAnswer(q, ok1));
+        safe(() => v3NoteQuizAnswer(q, ok2));
+        state.quizStats.total += 2;
+        state.quizStats.correct += (ok1 ? 1 : 0) + (ok2 ? 1 : 0);
+        if (ok2) state.quizStats.streak += 1; else state.quizStats.streak = 0;
+        safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); });
+        sciGameRender();
+        return;
+      }
+      g.answered = true; g.picked = idx;
+      const ok = idx === q.correctIndex;
+      if (ok) g.score += 1; else g.errors += 1;
+      safe(() => v3NoteQuizAnswer(q, ok));
+      state.quizStats.total += 1;
+      if (ok) {
+        state.quizStats.correct += 1;
+        state.quizStats.streak += 1;
+        safe(() => v2Award('quiz-correct', 10));
+      } else state.quizStats.streak = 0;
+      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok); });
+      sciGameRender();
+      if (g.mode === 'sprint') {
+        g.nextId = setTimeout(() => { if (g.active && g.answered && !g.ended) sciGameNext(); }, 1000);
+      }
+    }
+    function sciGameNext() {
+      const g = SCI_GAME;
+      if (!g.active || g.loading || g.ended) return;
+      if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
+      if (g.mode === 'sprint' && g.deadline && performance.now() >= g.deadline) { sciGameEnd(); return; }
+      if (g.mode === 'survival' && g.errors >= 3) { sciGameEnd(); return; }
+      g.index += 1;
+      if ((g.mode === 'marathon' || g.mode === 'duel') && g.index >= g.total) { sciGameEnd(); return; }
+      sciGameLoad();
+    }
+    function sciGameEnd() {
+      const g = SCI_GAME;
+      if (!g.active || g.ended) return;
+      sciGameStopTimer();
+      g.ended = true; g.loading = false; g.q = null;
+      if (g.mode === 'marathon' || g.mode === 'survival' || g.mode === 'sprint') {
+        const prev = Number(sciGameBestAll()[g.mode]) || 0;
+        if (g.score > prev) { g.newBest = true; sciGameSetBest(g.mode, g.score); g.best = g.score; }
+        else g.best = prev;
+      }
+      if (g.mode === 'marathon') g.medal = sciGameMedal(g.score, g.total);
+      g.elapsed = g.mode === 'sprint' ? 60 : Math.max(0, Math.round((performance.now() - g.startAt) / 1000));
+      sciGameRender();
+      if (g.mode !== 'sprint') logAdd('INFO', 'Jeu sciences', g.mode + ' · ' + g.score + (g.total ? '/' + g.total : ''));
+    }
+    function sciGameRender() {
+      const box = document.getElementById('quiz-game');
+      if (!box) return;
+      const g = SCI_GAME;
+      const mode = g.mode;
+      const letters = ['A', 'B', 'C', 'D'];
+      const quitBtn = `<button type="button" data-sg="quit" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">${sciEsc(t('sciGameQuit'))}</button>`;
+      if (g.ended) {
+        const titleKey = mode === 'marathon' ? 'sciGameDoneMarathon' : mode === 'survival' ? 'sciGameDoneSurvival' : mode === 'sprint' ? 'sciGameDoneSprint' : 'sciGameDoneDuel';
+        let main = '';
+        if (mode === 'duel') {
+          const p = g.players;
+          const win = p[0] === p[1] ? t('sciGameDuelDraw') : t('sciGameDuelWin', { p: t(p[0] > p[1] ? 'sciGamePlayer1' : 'sciGamePlayer2') });
+          main = `<p class="text-lg font-extrabold ${p[0] === p[1] ? 'text-amber-300' : 'text-emerald-300'}">${sciEsc(win)}</p>
+            <p class="text-[13px] text-slate-200">${sciEsc(t('sciGamePlayer1'))} : <b>${p[0]}</b> · ${sciEsc(t('sciGamePlayer2'))} : <b>${p[1]}</b></p>`;
+        } else {
+          const medalKey = g.medal === 'gold' ? 'sciGameMedalGold' : g.medal === 'silver' ? 'sciGameMedalSilver' : g.medal === 'bronze' ? 'sciGameMedalBronze' : '';
+          main = `<p class="text-4xl font-black text-cyan-200 py-1">${g.score}${g.total ? `<span class="text-base text-slate-400"> / ${g.total}</span>` : ''}</p>
+            ${medalKey ? `<p class="text-[13px] font-extrabold text-amber-300">${sciEsc(t(medalKey))}</p>` : ''}
+            ${mode === 'marathon' ? `<p class="text-[11px] text-slate-400">${sciEsc(t('sciGameElapsed', { t: sciGameFmt(g.elapsed) }))}</p>` : ''}
+            ${g.newBest ? `<p class="text-[12px] font-bold text-amber-300">${sciEsc(t('sciGameNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${sciEsc(t('sciGameBest', { n: g.best }))}</p>`}`;
+        }
+        box.innerHTML = `<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">${sciEsc(sciGameLabel(mode))}</p>
+            <p class="text-xl font-extrabold text-white">${sciEsc(t(titleKey))}</p>
+            ${main}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-sg="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(t('sciGameReplay'))}</button>
+            ${quitBtn}
+          </div>`;
+        return;
+      }
+      if (g.error && !g.q && !g.loading) {
+        box.innerHTML = `<div class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">
+            <p class="text-[13px] font-extrabold text-white">${sciEsc(g.error)}</p>
+            ${g.needKey ? `<p class="text-[11.5px] text-slate-400 leading-snug">${sciEsc(t('noKeyBody'))}</p>` : ''}
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-sg="retry" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">${sciEsc(t('sciGameRetry'))}</button>
+              ${g.needKey ? `<button type="button" data-sg="settings" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">${sciEsc(t('noKeyCta'))}</button>` : ''}
+              ${quitBtn}
+            </div>
+          </div>`;
+        return;
+      }
+      if (g.loading || !g.q) {
+        const stats = mode === 'sprint' && g.deadline
+          ? `<p class="text-[11px] font-semibold text-slate-300">⏱ <b id="sg-time">${Math.ceil(Math.max(0, g.deadline - performance.now()) / 1000)} s</b> · ${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`
+          : `<p class="text-[11px] font-semibold text-slate-300">${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`;
+        box.innerHTML = `<div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel(mode))}</span>
+            ${quitBtn}
+          </div>
+          <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow animate-pulse">
+            ${stats}
+            <p class="text-[13px] text-slate-300">${sciEsc(t('sciGameLoading'))}</p>
+          </div>`;
+        return;
+      }
+      const q = g.q;
+      const statusBits = [`<span class="text-cyan-300">${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></span>`];
+      if (mode === 'survival') {
+        const left = Math.max(0, 3 - g.errors);
+        statusBits.push(`<span class="text-rose-300 tracking-widest">${'❤'.repeat(left)}${'♡'.repeat(3 - left)}</span>`);
+      }
+      if (mode === 'sprint') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${Math.ceil(Math.max(0, (g.deadline || (performance.now() + 60000)) - performance.now()) / 1000)} s</b></span>`);
+      if (mode === 'marathon') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000))}</b></span>`);
+      const progress = (mode === 'marathon' || mode === 'duel')
+        ? `<p class="text-center text-[10px] text-slate-500">${sciEsc(t('sciGameQuestionOf', { i: Math.min(g.index + 1, g.total), n: g.total }))}</p>`
+        : '';
+      const duelHead = mode === 'duel'
+        ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-2.5 text-center">
+            <p class="text-[11px] font-bold text-amber-200">${sciEsc(t('sciGamePlayer1'))} : ${g.players[0]} · ${sciEsc(t('sciGamePlayer2'))} : ${g.players[1]}</p>
+            <p class="text-[11px] font-semibold text-slate-200 mt-0.5">${sciEsc(g.turn === 1 ? t('sciGameP1Hidden') : t('sciGameTurn', { p: t('sciGamePlayer1') }))}</p>
+          </div>`
+        : '';
+      const opts = q.options.slice(0, 4).map((opt, idx) => {
+        let cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 text-[13px] text-slate-200 font-medium flex items-start gap-3 transition active:scale-[0.99]';
+        if (g.answered) {
+          const isGood = idx === q.correctIndex;
+          const picked = mode === 'duel' ? (g.picks[0] === idx || g.picks[1] === idx) : g.picked === idx;
+          if (isGood) cls = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold flex items-start gap-3';
+          else if (picked) cls = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 font-medium flex items-start gap-3';
+          else cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] border border-slate-800 text-[13px] text-slate-500 font-medium flex items-start gap-3 opacity-60';
+        }
+        const tags = (g.answered && mode === 'duel')
+          ? `<span class="text-[9.5px] font-bold text-slate-400 self-center shrink-0">${g.picks[0] === idx ? 'J1' : ''}${g.picks[1] === idx ? ' J2' : ''}</span>`
+          : '';
+        return `<button type="button" data-sg-opt="${idx}" ${g.answered ? 'disabled' : ''} class="${cls}"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">${letters[idx]}</span><span class="leading-snug flex-1">${sciEsc(opt || '')}</span>${tags}</button>`;
+      }).join('');
+      let fb = '';
+      if (g.answered) {
+        const goodLetter = letters[q.correctIndex] || 'A';
+        const okMain = mode === 'duel' ? g.picks[1] === q.correctIndex : g.picked === q.correctIndex;
+        let verdict = '';
+        if (mode === 'duel') {
+          const ok1 = g.picks[0] === q.correctIndex;
+          verdict = `${sciEsc(t('sciGamePlayer1'))} : ${ok1 ? '✓' : '✕'} · ${sciEsc(t('sciGamePlayer2'))} : ${okMain ? '✓' : '✕'} — ${sciEsc(t('sciGameWrong', { letter: goodLetter }))}`;
+        } else if (okMain) verdict = sciEsc(t('sciGameCorrect'));
+        else verdict = sciEsc(t('sciGameWrong', { letter: goodLetter }));
+        fb = `<div id="sg-feedback" class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12.5px] leading-relaxed ${okMain ? 'text-emerald-200' : 'text-rose-200'}">
+            <p class="font-bold mb-1">${verdict}</p>
+            <p class="text-slate-300">${sciEsc(q.explanation || '')}</p>
+          </div>`;
+      }
+      let nextBtn = '';
+      if (g.answered) {
+        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3);
+        nextBtn = `<button type="button" data-sg="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">${sciEsc(t(isLast ? 'sciGameSeeResult' : 'sciGameNextQ'))}</button>`;
+      }
+      const barHtml = mode === 'sprint'
+        ? `<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="sg-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:${g.deadline ? Math.max(0, Math.min(100, (g.deadline - performance.now()) / 600)) : 100}%"></div></div>`
+        : '';
+      box.innerHTML = `<div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel(mode))}</span>
+          <span class="text-[11px] font-semibold text-slate-400">${sciEsc(q.category || '')}</span>
+          ${quitBtn}
+        </div>
+        <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-semibold">${statusBits.join('')}</div>
+          ${barHtml}
+          ${progress}
+          ${duelHead}
+          <h3 class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">${sciEsc(q.question || '')}</h3>
+          <div class="flex flex-col gap-2">${opts}</div>
+        </div>
+        ${fb}
+        ${nextBtn}`;
+    }
+    function initQuizGameEvents() {
+      const bar = document.getElementById('quiz-mode-bar');
+      if (bar) bar.addEventListener('click', e => {
+        const b = e.target.closest('[data-qmode]');
+        if (!b) return;
+        const m = b.getAttribute('data-qmode');
+        if (m === 'training') {
+          sciGameAbort();
+          if (!state.currentQuiz && !state.quizNotice) loadNextQuizQuestion();
+          return;
+        }
+        if (['marathon', 'survival', 'sprint', 'duel'].indexOf(m) < 0) return;
+        SCI_GAME.mode = m;
+        sciGamePaintBar();
+        sciGameStart();
+      });
+      const game = document.getElementById('quiz-game');
+      if (game) game.addEventListener('click', e => {
+        const opt = e.target.closest('[data-sg-opt]');
+        if (opt) { sciGameAnswer(Number(opt.getAttribute('data-sg-opt'))); return; }
+        const act = e.target.closest('[data-sg]');
+        if (!act) return;
+        const a = act.getAttribute('data-sg');
+        if (a === 'next') sciGameNext();
+        else if (a === 'replay') sciGameStart();
+        else if (a === 'retry') {
+          SCI_GAME.error = ''; SCI_GAME.needKey = false;
+          if (!isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
+          else sciGameLoad();
+        }
+        else if (a === 'settings') openApiSettings();
+        else if (a === 'quit') sciGameAbort();
+      });
+      sciGamePaintBar();
     }
 
     /**
@@ -13535,6 +13944,7 @@
 
       // Quiz
       document.getElementById('btn-quiz-next').addEventListener('click', () => loadNextQuizQuestion());
+      initQuizGameEvents();
       document.getElementById('difficulty-select').addEventListener('change', (e) => setDifficulty(e.target.value));
       document.getElementById('btn-reset-quiz-score').addEventListener('click', () => {
         state.quizStats = { correct: 0, total: 0, streak: 0 };
@@ -18271,9 +18681,9 @@
       ];
       const MATH = {
         favs: [], aiCards: [], feedCurrentId: '',
-        calc: { diff: 1, chrono: 1, mode: 'classique', seen: [], review: [] },
+        calc: { diff: 1, chrono: 1, mode: 'classique', table: 0, seen: [], review: [] },
         best: {},
-        daily: { last: '', streak: 0, best: 0, score: 0 },
+        daily: { last: '', streak: 0, best: 0, score: 0, history: {} },
         problemsSolved: 0, countSolved: 0,
         stats: { calc: { n: 0, ok: 0 }, problems: { n: 0, ok: 0 }, count: { n: 0, ok: 0 }, daily: { n: 0, ok: 0 }, quiz: { n: 0, ok: 0 }, days: {} },
         count: { lastMode: 'classic', best: {}, streak: 0, bestStreak: 0, totalWins: 0 }
@@ -18354,7 +18764,8 @@
         }
         if (typeof saved.feedCurrentId === 'string') MATH.feedCurrentId = saved.feedCurrentId;
         if (saved.calc && typeof saved.calc === 'object') {
-          MATH.calc.mode = ['classique', 'sprint', 'survie'].indexOf(saved.calc.mode) >= 0 ? saved.calc.mode : 'classique';
+          MATH.calc.mode = ['classique', 'sprint', 'survie', 'marathon', 'tables', 'divisions'].indexOf(saved.calc.mode) >= 0 ? saved.calc.mode : 'classique';
+          MATH.calc.table = clampInt(saved.calc.table, 0, 12, 0);
           MATH.calc.diff = clampInt(saved.calc.diff, 0, 3, 1);
           MATH.calc.chrono = clampInt(saved.calc.chrono, 0, 3, 1);
           MATH.calc.seen = Array.isArray(saved.calc.seen) ? saved.calc.seen.filter(x => typeof x === 'string').slice(-160) : [];
@@ -18374,14 +18785,21 @@
           MATH.daily.streak = Number(saved.daily.streak) || 0;
           MATH.daily.best = Number(saved.daily.best) || 0;
           MATH.daily.score = Number(saved.daily.score) || 0;
+          if (saved.daily.history && typeof saved.daily.history === 'object') {
+            const hist = {};
+            Object.keys(saved.daily.history).forEach(k => {
+              if (/^\d{4}-\d{2}-\d{2}$/.test(k)) hist[k] = clampInt(saved.daily.history[k], 0, 10, 0);
+            });
+            MATH.daily.history = hist;
+          }
         }
         if (saved.count && typeof saved.count === 'object') {
-          MATH.count.lastMode = saved.count.lastMode === 'quick' ? 'quick' : 'classic';
+          MATH.count.lastMode = ['quick', 'classic', 'infini'].indexOf(saved.count.lastMode) >= 0 ? saved.count.lastMode : 'classic';
           MATH.count.streak = Number(saved.count.streak) || 0;
           MATH.count.bestStreak = Number(saved.count.bestStreak) || 0;
           MATH.count.totalWins = Number(saved.count.totalWins) || 0;
           if (saved.count.best && typeof saved.count.best === 'object') {
-            ['quick', 'classic'].forEach(m => {
+            ['quick', 'classic', 'infini'].forEach(m => {
               const n = Number(saved.count.best[m]);
               if (isFinite(n) && n > 0) MATH.count.best[m] = Math.round(n);
             });
@@ -19347,6 +19765,23 @@
         const v = pick([60, 72, 80, 90, 100, 120]), h = ri(1, 3), m = pick([15, 30, 45]);
         return { text: `Un train roule à ${v} km/h. Combien de km en ${h} h ${m} min ?`, answer: r2d(v * (h * 60 + m) / 60) };
       }
+      function calcTableQ(isDiv) {
+        const tbl = clampInt(MATH.calc.table, 0, 12, 0);
+        const a = tbl || ri(2, 12);
+        const b = ri(2, 10);
+        return isDiv ? { text: `${a * b} ÷ ${a}`, answer: b } : { text: `${a} × ${b}`, answer: a * b };
+      }
+      function calcGoal() {
+        return MATH.calc.mode === 'marathon' ? 30 : 10;
+      }
+      function calcMedal(score, goal) {
+        if (!goal) return '';
+        const p = score / goal;
+        if (p >= 0.9) return 'gold';
+        if (p >= 0.7) return 'silver';
+        if (p >= 0.5) return 'bronze';
+        return '';
+      }
       const CALC_POOLS = [
         [
           { fn: gAdd, w: 3 }, { fn: gSub, w: 3 }, { fn: gMul, w: 3 }, { fn: gDiv, w: 2 },
@@ -19588,7 +20023,7 @@
         feed: { cat: 'all', favOnly: false, currentId: '', loading: false, error: '', needKey: false, promise: null, topicPending: '', token: 0 },
         calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
         problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, tried: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
-        daily: { date: '', items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
+        daily: { date: '', playDate: '', month: '', practice: false, items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
         count: { inited: false },
         quiz: { cardId: '', loading: false, error: '', needKey: false, items: null, picked: [], token: 0 },
         quizCache: {},
@@ -20135,10 +20570,12 @@
 
       /* ===================== CALCUL MENTAL ===================== */
       function modeLabel(mode) {
-        return t(mode === 'sprint' ? 'mathModeSprint' : mode === 'survie' ? 'mathModeSurvival' : 'mathModeClassic');
+        return t(mode === 'sprint' ? 'mathModeSprint' : mode === 'survie' ? 'mathModeSurvival' : mode === 'marathon' ? 'mathModeMarathon' : mode === 'tables' ? 'mathModeTables' : mode === 'divisions' ? 'mathModeDivisions' : 'mathModeClassic');
       }
       function calcBestKey(mode, diffIdx, chronoIdx) {
-        return mode === 'sprint' ? `sprint:c${diffIdx}` : `${mode}:c${diffIdx}:t${chronoIdx}`;
+        if (mode === 'sprint' || mode === 'marathon') return `${mode}:c${diffIdx}`;
+        if (mode === 'tables' || mode === 'divisions') return `${mode}:tab${clampInt(MATH.calc.table, 0, 12, 0)}`;
+        return `${mode}:c${diffIdx}:t${chronoIdx}`;
       }
       function calcBestFor(mode, diffIdx, chronoIdx) {
         const n = Number(MATH.best[calcBestKey(mode, diffIdx, chronoIdx)]);
@@ -20146,7 +20583,7 @@
       }
       function calcNote() {
         const mode = MATH.calc.mode;
-        return t(mode === 'sprint' ? 'mathSprintNote' : mode === 'survie' ? 'mathSurvivalNote' : 'mathClassicNote');
+        return t(mode === 'sprint' ? 'mathSprintNote' : mode === 'survie' ? 'mathSurvivalNote' : mode === 'marathon' ? 'mathMarathonNote' : mode === 'tables' ? 'mathTablesNote' : mode === 'divisions' ? 'mathDivisionsNote' : 'mathClassicNote');
       }
       function renderCalcIdle() {
         const mode = MATH.calc.mode;
@@ -20154,7 +20591,16 @@
         const chrono = MATH.calc.chrono;
         const diffChips = CALC_DIFF_KEYS.map((key, i) => `<button type="button" data-calc-act="diff" data-calc-val="${i}" class="${chipCls(diff === i)} text-center">${esc(t(key))}</button>`).join('');
         const chronoChips = CHRONOS.map((sec, i) => `<button type="button" data-calc-act="chrono" data-calc-val="${i}" class="${chipCls(chrono === i)} text-center leading-tight"><span class="block text-[9px] font-semibold opacity-80">${esc(t(CALC_DIFF_KEYS[i]))}</span>${sec} s</button>`).join('');
-        const modeChips = ['classique', 'sprint', 'survie'].map(m => `<button type="button" data-calc-act="mode" data-calc-val="${m}" class="${chipCls(mode === m)} text-center">${esc(modeLabel(m))}</button>`).join('');
+        const modeChips = ['classique', 'sprint', 'survie', 'marathon', 'tables', 'divisions'].map(m => `<button type="button" data-calc-act="mode" data-calc-val="${m}" class="${chipCls(mode === m)} text-center">${esc(modeLabel(m))}</button>`).join('');
+        const tableSel = (mode === 'tables' || mode === 'divisions')
+          ? `<div class="mt-2">
+              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathTableLabel'))}</p>
+              <div class="grid grid-cols-6 gap-1.5 mt-1.5">
+                <button type="button" data-calc-act="table" data-calc-val="0" class="${chipCls(MATH.calc.table === 0)} text-center">${esc(t('mathTableAll'))}</button>
+                ${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `<button type="button" data-calc-act="table" data-calc-val="${n}" class="${chipCls(MATH.calc.table === n)} text-center">${n}</button>`).join('')}
+              </div>
+            </div>`
+          : '';
         const best = calcBestFor(mode, diff, chrono);
         const bestLine = best > 0 ? `<p class="text-center text-[11px] text-slate-400">${esc(t('mathBest', { n: best }))}</p>` : '';
         const reviewCount = Array.isArray(MATH.calc.review) ? MATH.calc.review.length : 0;
@@ -20172,6 +20618,7 @@
             <div>
               <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathCalcModeLabel'))}</p>
               <div class="grid grid-cols-3 gap-1.5 mt-1.5">${modeChips}</div>
+              ${tableSel}
             </div>
           </div>
           ${bestLine}
@@ -20191,11 +20638,13 @@
         const fb = c.feedback;
         const lives = mode === 'survie' ? `<span class="text-rose-300 tracking-widest" id="math-calc-lives">${'❤'.repeat(Math.max(0, 3 - c.errors))}${'♡'.repeat(Math.max(0, Math.min(3, c.errors)))}</span>`
           : `<span class="text-slate-400">${esc(t('mathCalcErrors'))} : <span id="math-calc-errors">${c.errors}</span></span>`;
-        const progressLine = mode === 'classique' ? `<p class="text-center text-[10px] text-slate-500">${esc(t('mathCalcQuestionN', { i: Math.min(c.qNumber, 10) }))}</p>`
+        const goal = calcGoal();
+        const goalMode = mode === 'classique' || mode === 'marathon' || mode === 'tables' || mode === 'divisions';
+        const progressLine = goalMode ? `<p class="text-center text-[10px] text-slate-500">${esc(t('mathCalcQuestionNOf', { i: Math.min(c.qNumber, goal), n: goal }))}</p>`
           : mode === 'sprint' ? `<p class="text-center text-[10px] text-slate-500">${esc(t('mathModeSprint'))} · 60 s</p>` : '';
         const reviewLine = c.q && c.q.review ? `<p class="text-center text-[10px] font-bold text-amber-300">↻ ${esc(t('mathCalcReviewBadge'))}</p>` : '';
         return `<div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(modeLabel(mode))} · ${CHRONOS[MATH.calc.chrono]} s</span>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(modeLabel(mode))}${(mode === 'tables' || mode === 'divisions') ? ' · ' + esc(MATH.calc.table ? t('mathTableN', { n: MATH.calc.table }) : t('mathTableAll')) : ''} · ${CHRONOS[MATH.calc.chrono]} s</span>
             <button type="button" data-calc-act="quit" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">${esc(t('mathQuit'))}</button>
           </div>
           <div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2.5 card-glow">
@@ -20218,12 +20667,19 @@
         const r = rt.calc.result;
         if (!r) return '';
         const title = r.mode === 'survie' ? t('mathSurvivalOver') : t('mathCalcEnd');
-        const sub = r.mode === 'classique' ? t('mathResultClassic', { n: r.score }) : t('mathResultCount', { n: r.score });
+        const sub = r.mode === 'classique' ? t('mathResultClassic', { n: r.score })
+          : r.mode === 'marathon' ? t('mathResultOf', { n: r.score, n2: 30 })
+            : (r.mode === 'tables' || r.mode === 'divisions') ? t('mathResultOf', { n: r.score, n2: 10 })
+              : t('mathResultCount', { n: r.score });
+        const goalR = r.mode === 'marathon' ? 30 : (r.mode === 'classique' || r.mode === 'tables' || r.mode === 'divisions') ? 10 : 0;
+        const medal = goalR ? calcMedal(r.score, goalR) : '';
+        const medalLine = medal ? `<p class="text-[13px] font-extrabold ${medal === 'gold' ? 'text-amber-300' : medal === 'silver' ? 'text-slate-200' : 'text-orange-300'}">${esc(t(medal === 'gold' ? 'mathMedalGold' : medal === 'silver' ? 'mathMedalSilver' : 'mathMedalBronze'))}</p>` : '';
         return `<div class="rounded-3xl bg-[#131a2a] border ${r.newBest ? 'border-amber-500/50' : 'border-slate-800'} p-6 text-center flex flex-col gap-2 card-glow">
             <p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">${esc(modeLabel(r.mode))}</p>
             <p class="text-xl font-extrabold text-white">${esc(title)}</p>
             <p class="text-4xl font-black text-cyan-200 py-1">${r.score}</p>
             <p class="text-[12px] text-slate-300">${esc(sub)}</p>
+            ${medalLine}
             ${r.newBest ? `<p class="text-[12px] font-bold text-amber-300">★ ${esc(t('mathNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${esc(t('mathBest', { n: r.best }))}</p>`}
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -20285,15 +20741,25 @@
         const review = Array.isArray(MATH.calc.review) ? MATH.calc.review.filter(r => r && typeof r.text === 'string' && r.text !== last) : [];
         const samePick = review.filter(r => r.level === diff);
         const lowerPick = review.filter(r => r.level < diff);
+        const tableMode = MATH.calc.mode === 'tables' || MATH.calc.mode === 'divisions';
         let q = null;
-        if (samePick.length && (c.qNumber % 3 === 0 || Math.random() < 0.35)) q = pick(samePick);
-        else if (lowerPick.length && c.qNumber % 4 === 0) q = pick(lowerPick);
-        if (q) q = { text: q.text, answer: q.answer, review: true };
-        else {
-          q = calcQuestion(diff);
-          for (let t = 0; t < 60; t++) {
+        if (tableMode) {
+          const isDiv = MATH.calc.mode === 'divisions';
+          q = calcTableQ(isDiv);
+          for (let tb = 0; tb < 60; tb++) {
             if (c.history.indexOf(q.text) < 0 && MATH.calc.seen.indexOf(q.text) < 0) break;
+            q = calcTableQ(isDiv);
+          }
+        } else {
+          if (samePick.length && (c.qNumber % 3 === 0 || Math.random() < 0.35)) q = pick(samePick);
+          else if (lowerPick.length && c.qNumber % 4 === 0) q = pick(lowerPick);
+          if (q) q = { text: q.text, answer: q.answer, review: true };
+          else {
             q = calcQuestion(diff);
+            for (let t = 0; t < 60; t++) {
+              if (c.history.indexOf(q.text) < 0 && MATH.calc.seen.indexOf(q.text) < 0) break;
+              q = calcQuestion(diff);
+            }
           }
         }
         c.history.push(q.text);
@@ -20346,7 +20812,7 @@
         const c = rt.calc;
         if (!c.running) return;
         if (c.mode === 'survie' && c.errors >= 3) { calcEnd(); return; }
-        if (c.mode === 'classique' && c.qNumber >= 10) { calcEnd(); return; }
+        if ((c.mode === 'classique' || c.mode === 'marathon' || c.mode === 'tables' || c.mode === 'divisions') && c.qNumber >= calcGoal()) { calcEnd(); return; }
         if (c.mode === 'sprint' && performance.now() >= c.sprintEnd) { calcEnd(); return; }
         calcAsk();
         renderCalc();
@@ -20678,36 +21144,97 @@
         const n = MATH.daily.streak || 0;
         return `${t('mathDailyStreak')} : ${n} ${n > 1 ? t('mathDailyDays') : t('mathDailyDay')}`;
       }
+      function dailyHistory() {
+        if (!MATH.daily.history || typeof MATH.daily.history !== 'object') MATH.daily.history = {};
+        return MATH.daily.history;
+      }
+      // Calendrier du mois : jours réussis, partiels et manqués (v2.35).
+      function dailyCalendarHtml(today, activeDate) {
+        const ym = /^\d{4}-\d{2}$/.test(rt.daily.month || '') ? rt.daily.month : today.slice(0, 7);
+        const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+        const first = new Date(y, m - 1, 1);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const startWd = (first.getDay() + 6) % 7;
+        const hist = dailyHistory();
+        const locale = (LANGUAGES.find(l => l.id === currentLang) || {}).locale || 'fr-FR';
+        const wd = [];
+        for (let i = 0; i < 7; i++) {
+          try { wd.push(new Date(2024, 0, 1 + i).toLocaleDateString(locale, { weekday: 'narrow' })); } catch (e) { wd.push(''); }
+        }
+        let monthLabel = ym;
+        try { monthLabel = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' }); } catch (e) {}
+        const cells = [];
+        for (let i = 0; i < startWd; i++) cells.push('<span></span>');
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = ym + '-' + String(day).padStart(2, '0');
+          const future = key > today;
+          const score = Object.prototype.hasOwnProperty.call(hist, key) ? Number(hist[key]) : null;
+          const isToday = key === today;
+          const isActive = key === activeDate;
+          let cls = 'bg-[#0d1320] border-slate-800 text-slate-500';
+          if (score != null) cls = score >= 3 ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200' : score >= 1 ? 'bg-amber-500/15 border-amber-500/40 text-amber-200' : 'bg-rose-500/15 border-rose-500/40 text-rose-200';
+          else if (future) cls = 'bg-transparent border-slate-900 text-slate-700';
+          if (isToday) cls += ' ring-1 ring-fuchsia-400/70';
+          if (isActive) cls += ' outline outline-2 outline-cyan-300';
+          const mark = score != null ? (score >= 3 ? '✓' : String(score)) : '';
+          cells.push(future
+            ? `<span class="h-9 rounded-xl border flex flex-col items-center justify-center text-[10px] ${cls}"><span class="font-bold leading-none">${day}</span></span>`
+            : `<button type="button" data-daily="day" data-date="${key}" class="h-9 rounded-xl border flex flex-col items-center justify-center text-[10px] transition active:scale-95 ${cls}"><span class="font-bold leading-none">${day}</span>${mark ? `<span class="text-[8.5px] leading-none mt-0.5">${mark}</span>` : ''}</button>`);
+        }
+        const nowMonth = today.slice(0, 7);
+        return `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex flex-col gap-2 card-glow">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathDailyCalendar'))}</p>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-daily="month-prev" class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition active:scale-95" aria-label="${esc(t('mathDailyMonthPrev'))}">‹</button>
+                <span class="text-[11px] font-bold text-slate-200 capitalize min-w-[110px] text-center">${esc(monthLabel)}</span>
+                <button type="button" data-daily="month-next" ${ym >= nowMonth ? 'disabled' : ''} class="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 disabled:opacity-40 transition active:scale-95" aria-label="${esc(t('mathDailyMonthNext'))}">›</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center">${wd.map(w => `<span class="text-[9px] font-bold uppercase text-slate-600">${esc(w)}</span>`).join('')}${cells.join('')}</div>
+            <p class="text-[9.5px] text-slate-500 leading-snug">${esc(t('mathDailyLegend'))}</p>
+          </div>`;
+      }
       function renderDaily() {
         const body = document.getElementById('math-daily-body');
         if (!body) return;
         const today = dayStamp();
         const d = rt.daily;
-        if (d.date !== today) {
-          d.date = today;
-          d.items = dailyItems(today);
+        const date = d.playDate || today;
+        const practice = date !== today;
+        if (!/^\d{4}-\d{2}$/.test(d.month || '')) d.month = today.slice(0, 7);
+        if (d.date !== date) {
+          d.date = date;
+          d.items = dailyItems(date);
           d.step = 0; d.input = ''; d.feedback = ''; d.ok = false; d.next = false; d.done = false; d.replay = false; d.correct = 0; d.showHint = false;
         }
+        d.practice = practice;
         const top = `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex items-center justify-between gap-2 card-glow">
             <div class="min-w-0">
-              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathDailyToday'))}</p>
-              <p class="text-[12px] font-bold text-white truncate">${esc(formatDate(today))}</p>
+              <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(practice ? t('mathDailyPlayThisDay') : t('mathDailyToday'))}</p>
+              <p class="text-[12px] font-bold text-white truncate">${esc(formatDate(date))}</p>
             </div>
             <div class="shrink-0 text-right">
               <p class="text-[11px] font-extrabold text-amber-300">🔥 ${esc(dailyStreakLabel())}</p>
               ${MATH.daily.best > 0 ? `<p class="text-[9.5px] text-slate-500">${esc(t('mathDailyBest', { n: MATH.daily.best }))}</p>` : ''}
             </div>
           </div>`;
-        const doneToday = MATH.daily.last === today && !d.replay && !d.done;
-        if (doneToday || d.done) {
-          const score = d.done ? d.correct : (MATH.daily.score || 0);
-          body.innerHTML = top + `<div class="rounded-3xl bg-[#131a2a] border border-emerald-800/50 p-6 text-center flex flex-col gap-2 card-glow">
-              <p class="text-2xl">🏆</p>
-              <p class="text-lg font-extrabold text-white">${esc(t('mathDailyDone'))}</p>
+        const pastBtn = practice ? `<button type="button" data-daily="today" class="w-full py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">${esc(t('mathDailyBackToday'))}</button>` : '';
+        const cal = dailyCalendarHtml(today, date);
+        const hist = dailyHistory();
+        const pastScore = practice ? (Object.prototype.hasOwnProperty.call(hist, date) ? Number(hist[date]) : null) : null;
+        const doneToday = !practice && MATH.daily.last === today && !d.replay && !d.done;
+        const donePast = practice && pastScore != null && !d.replay && !d.done;
+        if (doneToday || donePast || d.done) {
+          const score = d.done ? d.correct : (practice ? pastScore : (MATH.daily.score || 0));
+          body.innerHTML = top + cal + `<div class="rounded-3xl bg-[#131a2a] border border-emerald-800/50 p-6 text-center flex flex-col gap-2 card-glow">
+              <p class="text-2xl">${practice ? '🗓' : '🏆'}</p>
+              <p class="text-lg font-extrabold text-white">${esc(t(practice ? 'mathDailyPracticeDone' : 'mathDailyDone'))}</p>
               <p class="text-[12px] text-emerald-300 font-bold">${esc(t('mathDailyScore', { n: score }))}</p>
-              <p class="text-[11.5px] text-slate-400 leading-snug">${esc(t(doneToday ? 'mathDailyAlready' : 'mathDailyDoneSub'))}</p>
+              <p class="text-[11.5px] text-slate-400 leading-snug">${esc(t(doneToday ? 'mathDailyAlready' : practice ? 'mathDailyPracticeSub' : 'mathDailyDoneSub'))}</p>
             </div>
-            <button type="button" data-daily="replay" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">${esc(t('mathDailyReplay'))}</button>`;
+            <button type="button" data-daily="replay" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">${esc(t('mathDailyReplay'))}</button>
+            ${pastBtn}`;
           return;
         }
         const item = d.items[d.step];
@@ -20717,7 +21244,7 @@
           : item.kind === 'suite'
             ? `<p class="text-[11px] text-slate-400 text-center">${esc(t('mathDailySuiteQ'))}</p><p class="text-center text-2xl font-extrabold text-cyan-200 leading-snug py-1 select-text">${esc(item.text)}</p>`
             : `<p class="text-[15px] text-slate-100 leading-relaxed select-text">${esc(item.text)}</p>`;
-        body.innerHTML = top +
+        body.innerHTML = top + (practice ? `<p class="text-center text-[10px] text-cyan-300/90 leading-snug">${esc(t('mathDailyPractice'))}</p>` : '') + cal +
           `<div class="flex items-center gap-1.5">${dots}</div>
           <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">
             <div class="flex items-center justify-between gap-2">
@@ -20760,6 +21287,11 @@
           renderDaily();
           return;
         }
+        if (d.practice) {
+          d.done = true;
+          renderDaily();
+          return;
+        }
         const today = dayStamp();
         const wasToday = MATH.daily.last === today;
         if (!wasToday) {
@@ -20768,8 +21300,12 @@
           MATH.daily.best = Math.max(MATH.daily.best || 0, MATH.daily.streak);
           MATH.daily.last = today;
           MATH.daily.score = d.correct;
-          save();
         }
+        const hist = dailyHistory();
+        hist[today] = d.correct;
+        const keys = Object.keys(hist).sort();
+        while (keys.length > 400) delete hist[keys.shift()];
+        save();
         d.done = true;
         renderDaily();
       }
@@ -20778,13 +21314,21 @@
         d.replay = true; d.done = false; d.step = 0; d.input = ''; d.feedback = ''; d.ok = false; d.next = false; d.correct = 0; d.showHint = false;
         renderDaily();
       }
+      function dailyOpenDay(date) {
+        const today = dayStamp();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today) return;
+        rt.daily.playDate = date === today ? '' : date;
+        rt.daily.date = '';
+        renderDaily();
+      }
 
       /* ===================== LE COMPTE EST BON ===================== */
       const COUNT_MODES = {
         quick: { numbers: 4, seconds: 60, base: 20, perSec: 2 },
-        classic: { numbers: 6, seconds: 150, base: 50, perSec: 1.5 }
+        classic: { numbers: 6, seconds: 150, base: 50, perSec: 1.5 },
+        infini: { numbers: 6, seconds: 120, base: 50, perSec: 1.5 }
       };
-      function countModeSpec(mode) { return COUNT_MODES[mode === 'quick' ? 'quick' : 'classic']; }
+      function countModeSpec(mode) { return COUNT_MODES[mode === 'quick' ? 'quick' : mode === 'infini' ? 'infini' : 'classic']; }
       function countFmtTime(ms) {
         const total = Math.max(0, Math.ceil(ms / 1000));
         const m = Math.floor(total / 60), s = total % 60;
@@ -20853,15 +21397,21 @@
         countStopTimer();
         if (!c.credited) {
           c.credited = true;
-          statsTrack('count', true);
-          MATH.countSolved = (MATH.countSolved || 0) + 1;
-          if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
-          if (!MATH.count.best || typeof MATH.count.best !== 'object') MATH.count.best = {};
-          MATH.count.totalWins = (MATH.count.totalWins || 0) + 1;
-          MATH.count.streak = (MATH.count.streak || 0) + 1;
-          MATH.count.bestStreak = Math.max(MATH.count.bestStreak || 0, MATH.count.streak);
-          MATH.count.best[c.mode] = Math.max(Number(MATH.count.best[c.mode]) || 0, c.earned);
-          save();
+          if (!c.training) {
+            statsTrack('count', true);
+            MATH.countSolved = (MATH.countSolved || 0) + 1;
+            if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
+            if (!MATH.count.best || typeof MATH.count.best !== 'object') MATH.count.best = {};
+            MATH.count.totalWins = (MATH.count.totalWins || 0) + 1;
+            MATH.count.streak = (MATH.count.streak || 0) + 1;
+            MATH.count.bestStreak = Math.max(MATH.count.bestStreak || 0, MATH.count.streak);
+            MATH.count.best[c.mode] = Math.max(Number(MATH.count.best[c.mode]) || 0, c.earned);
+            save();
+          }
+        }
+        if (c.mode === 'infini' && !c.training && !c.autoNextId) {
+          const ref = c;
+          c.autoNextId = setTimeout(() => { if (rt.count === ref && state.activeView === 'math-count') countNew('infini'); }, 1400);
         }
         showToast(t('mathCountWin'));
       }
@@ -20872,12 +21422,14 @@
         c.ended = true; c.lost = true; c.won = false;
         countStopTimer();
         if (!c.credited) { c.credited = true; statsTrack('count', false); }
-        if (MATH.count) { MATH.count.streak = 0; save(); }
+        if (!c.training && MATH.count) { MATH.count.streak = 0; save(); }
         renderCount();
         showToast(t('mathCountTimeUp'));
       }
       function countNew(mode) {
-        const chosen = (mode === 'quick' || mode === 'classic') ? mode : ((MATH.count && MATH.count.lastMode) || 'classic');
+        const old = rt.count;
+        if (old && old.autoNextId) { clearTimeout(old.autoNextId); old.autoNextId = null; }
+        const chosen = (mode === 'quick' || mode === 'classic' || mode === 'infini') ? mode : ((MATH.count && MATH.count.lastMode) || 'classic');
         if (!MATH.count || typeof MATH.count !== 'object') MATH.count = { lastMode: chosen, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
         MATH.count.lastMode = chosen;
         save();
@@ -20890,10 +21442,34 @@
           inited: true, mode: chosen,
           target: g.target, solution: g.solution, steps: g.steps || [],
           numbers: g.numbers.map((v, i) => ({ id: countId++, val: v, expr: String(v) })),
+          initial: { mode: chosen, target: g.target, solution: g.solution, steps: (g.steps || []).slice(), numbers: g.numbers.slice() },
+          replayed: false, training: false, autoNextId: null,
           selected: null, op: null, history: [], undoStack: [],
           message: '', won: false, ended: false, revealed: false, lost: false, showSolution: false,
           showHint: false, hintLevel: 0, hintsUsed: 0, credited: false, earned: 0,
           durationMs, remainingMs: durationMs, deadline: now + durationMs, paused: false, timerId: null
+        };
+        renderCount();
+        countStartTimer();
+      }
+      // Rejoue exactement le même tirage (mêmes nombres, même cible), en entraînement.
+      function countReplay() {
+        const c = rt.count;
+        if (!c || !c.inited || !c.initial) return;
+        const init = c.initial;
+        if (c.autoNextId) { clearTimeout(c.autoNextId); c.autoNextId = null; }
+        countStopTimer();
+        const spec = countModeSpec(init.mode);
+        const durationMs = spec.seconds * 1000;
+        rt.count = {
+          inited: true, mode: init.mode,
+          target: init.target, solution: init.solution, steps: init.steps.slice(),
+          numbers: init.numbers.map((v, i) => ({ id: countId++, val: v, expr: String(v) })),
+          initial: init, replayed: true, training: true, autoNextId: null,
+          selected: null, op: null, history: [], undoStack: [],
+          message: '', won: false, ended: false, revealed: false, lost: false, showSolution: false,
+          showHint: false, hintLevel: 0, hintsUsed: 0, credited: true, earned: 0,
+          durationMs, remainingMs: durationMs, deadline: Date.now() + durationMs, paused: false, timerId: null
         };
         renderCount();
         countStartTimer();
@@ -20905,7 +21481,7 @@
         if (!c || !c.inited) { countNew(); return; }
         if (!MATH.count) MATH.count = { lastMode: c.mode, best: {}, streak: 0, bestStreak: 0, totalWins: 0 };
         const modeChips = `<div class="flex gap-1.5">` +
-          ['quick', 'classic'].map(m => `<button type="button" data-count-mode="${m}" class="${chipCls(c.mode === m)} flex-1 text-center">${esc(t(m === 'quick' ? 'mathCountModeQuick' : 'mathCountModeClassic'))}</button>`).join('') + `</div>`;
+          ['quick', 'classic', 'infini'].map(m => `<button type="button" data-count-mode="${m}" class="${chipCls(c.mode === m)} flex-1 text-center">${esc(t(m === 'quick' ? 'mathCountModeQuick' : m === 'infini' ? 'mathCountModeInfini' : 'mathCountModeClassic'))}</button>`).join('') + `</div>`;
         const locked = c.ended || c.won;
         const gridCls = c.mode === 'quick' ? 'grid-cols-4' : 'grid-cols-3';
         const tiles = c.numbers.map(n => {
@@ -20922,8 +21498,10 @@
         if (c.won) {
           message = `<div class="rounded-2xl bg-emerald-950/40 border border-emerald-700/50 p-3 text-center">
               <p class="text-sm font-extrabold text-emerald-200">${esc(t('mathCountWin'))} · +${c.earned} ${esc(t('mathCountPointsUnit'))}</p>
-              <p class="mt-1 text-[11px] text-emerald-100/90">${esc(t('mathCountWinSub', { t: c.target }))}</p>
-              <p class="mt-1 text-[10.5px] text-emerald-200/80">${esc(t('mathCountStreakLine', { n: MATH.count.streak || 0 }))} · ${esc(t('mathCountTimeLeftShort', { t: countFmtTime(c.remainingMs || 0) }))}</p>
+              ${c.training ? `<p class="mt-1 text-[10.5px] text-emerald-100/90">${esc(t('mathCountTraining'))}</p>`
+                : `<p class="mt-1 text-[11px] text-emerald-100/90">${esc(t('mathCountWinSub', { t: c.target }))}</p>
+              <p class="mt-1 text-[10.5px] text-emerald-200/80">${esc(t('mathCountStreakLine', { n: MATH.count.streak || 0 }))} · ${esc(t('mathCountTimeLeftShort', { t: countFmtTime(c.remainingMs || 0) }))}</p>`}
+              ${c.mode === 'infini' && !c.training ? `<p class="mt-1 text-[10.5px] text-cyan-200">${esc(t('mathCountAutoNext'))}</p>` : ''}
             </div>`;
         } else if (c.ended) {
           const msg = c.revealed ? t('mathCountRevealed') : t('mathCountTimeUpMsg');
@@ -20974,6 +21552,7 @@
             <button type="button" data-count-act="undo" ${(!c.undoStack.length || locked) ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-slate-300 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountUndo'))}</button>
             <button type="button" data-count-act="hint" ${hintBtnDisabled ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-amber-200 disabled:opacity-40 transition active:scale-95">${esc(t('mathCountHint'))}${c.hintLevel ? ` (${c.hintLevel}/${steps.length})` : ''}</button>
             <button type="button" data-count-act="solution" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-cyan-200 transition active:scale-95">${esc(t(c.showSolution ? 'mathCountHideSolution' : 'mathCountSolution'))}</button>
+            <button type="button" data-count-act="replay" class="px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-[10.5px] font-bold text-fuchsia-200 transition active:scale-95">↻ ${esc(t('mathCountReplayDraw'))}</button>
             <button type="button" data-count-act="new" class="ml-auto px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[10.5px] font-extrabold transition active:scale-95">${esc(t('mathCountNew'))} →</button>
           </div>
           <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-center text-[10px] text-slate-500">
@@ -21003,7 +21582,7 @@
           c.ended = true; c.revealed = true; c.won = false;
           countStopTimer();
           if (!c.credited) { c.credited = true; statsTrack('count', false); }
-          if (MATH.count) { MATH.count.streak = 0; save(); }
+          if (!c.training && MATH.count) { MATH.count.streak = 0; save(); }
           c.showSolution = true;
         } else {
           c.showSolution = !c.showSolution;
@@ -21433,7 +22012,8 @@
           const a = act.getAttribute('data-calc-act');
           if (a === 'diff') { MATH.calc.diff = clampInt(act.getAttribute('data-calc-val'), 0, 3, 1); save(); renderCalc(); }
           else if (a === 'chrono') { MATH.calc.chrono = clampInt(act.getAttribute('data-calc-val'), 0, 3, 1); save(); renderCalc(); }
-          else if (a === 'mode') { const m = act.getAttribute('data-calc-val'); if (['classique', 'sprint', 'survie'].indexOf(m) >= 0) { MATH.calc.mode = m; save(); renderCalc(); } }
+          else if (a === 'mode') { const m = act.getAttribute('data-calc-val'); if (['classique', 'sprint', 'survie', 'marathon', 'tables', 'divisions'].indexOf(m) >= 0) { MATH.calc.mode = m; save(); renderCalc(); } }
+          else if (a === 'table') { MATH.calc.table = clampInt(act.getAttribute('data-calc-val'), 0, 12, 0); save(); renderCalc(); }
           else if (a === 'start') {
             if (MATH.calc.mode === 'survie') openSurvivalRules();
             else calcStart();
@@ -21488,6 +22068,18 @@
             else if (a === 'next') dailyNext();
             else if (a === 'replay') dailyReplay();
             else if (a === 'hint') { rt.daily.showHint = !rt.daily.showHint; renderDaily(); }
+            else if (a === 'day') dailyOpenDay(b.getAttribute('data-date') || '');
+            else if (a === 'today') { rt.daily.playDate = ''; rt.daily.date = ''; renderDaily(); }
+            else if (a === 'month-prev' || a === 'month-next') {
+              const today = dayStamp();
+              const cur = /^\d{4}-\d{2}$/.test(rt.daily.month || '') ? rt.daily.month : today.slice(0, 7);
+              const y = Number(cur.slice(0, 4)), m = Number(cur.slice(5, 7));
+              const dt = new Date(y, m - 1 + (a === 'month-next' ? 1 : -1), 1);
+              const ym = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+              if (ym > today.slice(0, 7)) return;
+              rt.daily.month = ym;
+              renderDaily();
+            }
           });
           dailyBody.addEventListener('input', e => { if (e.target && e.target.id === 'math-daily-input') rt.daily.input = e.target.value; });
           dailyBody.addEventListener('keydown', e => {
@@ -21502,7 +22094,7 @@
           const modeEl = e.target.closest('[data-count-mode]');
           if (modeEl) {
             const m = modeEl.getAttribute('data-count-mode');
-            if (m === 'quick' || m === 'classic') countNew(m);
+            if (m === 'quick' || m === 'classic' || m === 'infini') countNew(m);
             return;
           }
           const tileEl = e.target.closest('[data-count-tile]');
@@ -21532,6 +22124,7 @@
           if (a === 'undo') countUndo();
           else if (a === 'hint') countHint();
           else if (a === 'solution') countReveal();
+          else if (a === 'replay') countReplay();
           else if (a === 'new') countNew();
         });
 
