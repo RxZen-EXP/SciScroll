@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="e14220564b01dd9a5a3bfb0b5d774d66a75ffa828e9cecc80d5fa145b8410c97">
+  <meta name="app-build" content="fc75334cbc497c46788f4a34348416ff7e7bd5082591fda4ffdd199e5092b8e0">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1946,7 +1946,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.33.0';
+    const APP_VERSION = '2.34.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2558,6 +2558,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.34.0', d: '2026-12-23', k: 'clCalcVariety' },
       { v: '2.33.0', d: '2026-12-23', k: 'clMathStats' },
       { v: '2.32.0', d: '2026-12-23', k: 'clMathAI' },
       { v: '2.31.0', d: '2026-12-23', k: 'clMathGen' },
@@ -2702,6 +2703,7 @@
         clPerf: 'Questions rééquilibrées : le niveau Intermédiaire (et Débutant) vise des questions claires réussies par la plupart des curieux, sans piège savant ni chiffre à mémoriser. IA plus rapide : réponse directe sans réflexion cachée, bascule immédiate vers un autre modèle Gemini en cas de surcharge, vérification plus courte. Nouveautés : 5 thèmes de couleur (Corail, Royal, Menthe, Aube, Lagon), 2 paquets (Corps humain, Climat & énergie), 4 calculs (vitesse, énergie cinétique, poids, loi d’Ohm), boutons Écouter la correction et Garder en carte dans le quiz, vibration sur la réponse.',
         quizVerifying: 'Vérification des sources…',
         clMathGen: 'Calcul mental : générateur entièrement aléatoire. Le type de calcul est tiré au hasard selon la difficulté (additions, soustractions, multiplications, divisions, calculs décimaux, fractions, pourcentages, puissances, racines, priorités, nombres négatifs, équations avec x, moyennes…), puis les nombres sont tirés au hasard. Les réponses à virgule et négatives sont acceptées, avec une touche virgule sur le pavé. Les questions récentes ne se répètent plus. Problèmes : plusieurs formes et contextes tirés au hasard par thème et par niveau, sans répétition immédiate.',
+        clCalcVariety: 'Calcul mental : beaucoup plus de variété. Nouveaux types de calculs : compléments à 10, 100 ou 1000, arrondis, conversions d’unités, durées et heures, astuces de multiplication (×5, ×9, ×11, ×15, ×25, ×49, ×99, ×101, ×125…), suites logiques, PGCD et PPCM, multiples, racines cubiques, opérations à trou et petits problèmes concrets. Chaque type est tiré au hasard selon la difficulté, avec des nombres toujours différents.',
         clMathStats: 'Statistiques maths : précision, nombre de réponses et graphique des 7 derniers jours (calcul mental, problèmes, compte est bon, défi, quiz des fiches). Calcul mental : les questions ratées reviennent plus souvent jusqu’à ce qu’elles soient réussies. Chaque fiche IA propose un quiz de 3 questions à choix multiples généré par l’IA, avec correction immédiate.',
         clMathAI: 'Fil de formules et problèmes désormais générés par l’IA (Gemini ou autre fournisseur configuré) : chaque nouvelle fiche et chaque nouveau problème est créé à la demande, mis en cache et varié pour éviter les répétitions. Convertisseur d’unités étendu des préfixes atto, femto, pico, nano et micro jusqu’à méga, giga, téra, péta et exa (longueur, masse, volume, aire, durée), avec affichage scientifique des très petites et très grandes valeurs. Compte est bon enrichi : mode rapide (4 nombres, 60 s) et classique (6 nombres, 150 s), chronomètre, points, série, record, indices progressifs et solution qui termine la manche. Calcul mental fiabilisé et diversifié.',
         clMath: 'Page Maths : un sélecteur en haut change de page (Sciences ou Maths), et chaque page garde ses propres onglets en bas. Côté maths : fil de formules (Pythagore, Thalès, Fibonacci, nombres premiers, factorielle, puissances…), recherche limitée aux maths, calcul mental local avec calculs et chrono réglables (Facile 45 s, Moyen 30 s, Difficile 20 s, Extrême 10 s) et trois modes (Classique, Sprint 60 s, Survie avec 3 erreurs et décompte 3-2-1), problèmes corrigés étape par étape, défi du jour, Compte est bon et convertisseur d’unités.',
@@ -2856,6 +2858,7 @@
         clPerf: 'Rebalanced questions: the Intermediate (and Beginner) level now aims at clear questions most curious people get right, with no expert trap and no number to memorise. Faster AI: direct answer without hidden thinking, instant switch to another Gemini model on overload, shorter check. New: 5 colour themes (Coral, Royal, Mint, Dawn, Lagoon), 2 packs (Human body, Climate & energy), 4 calculators (speed, kinetic energy, weight, Ohm law), Listen to the correction and Save as card buttons in the quiz, vibration on the answer.',
         quizVerifying: 'Checking the sources…',
         clMathGen: 'Mental maths: a fully random generator. The calculation type is drawn at random for the current level (additions, subtractions, multiplications, divisions, decimal sums, fractions, percentages, powers, roots, order of operations, negative numbers, equations with x, averages…), then the numbers are drawn at random. Decimal and negative answers are accepted, with a comma key on the keypad. Recent questions no longer repeat. Problems: several forms and contexts drawn at random for each theme and level, without immediate repeats.',
+        clCalcVariety: 'Mental maths: much more variety. New calculation types: complements to 10, 100 or 1000, rounding, unit conversions, times and durations, multiplication tricks (×5, ×9, ×11, ×15, ×25, ×49, ×99, ×101, ×125…), number sequences, GCD and LCM, multiples, cube roots, missing-number operations and short word problems. Each type is drawn at random for the current level, with always new numbers.',
         clMathStats: 'Maths statistics: accuracy, number of answers and a 7-day chart (mental maths, problems, Countdown numbers, daily challenge, card quizzes). Mental maths: missed questions come back more often until you get them right. Each AI card offers a 3-question multiple-choice quiz generated by AI, with instant feedback.',
         clMathAI: 'Formula feed and problems are now generated by AI (Gemini or another configured provider): each new card and problem is created on demand, cached and varied to avoid repeats. Unit converter extended from atto, femto, pico, nano and micro up to mega, giga, tera, peta and exa (length, mass, volume, area, time), with scientific display for very small and very large values. Enriched Countdown numbers game: quick mode (4 numbers, 60 s) and classic mode (6 numbers, 150 s), timer, points, streak, record, progressive hints and a solution that ends the round. Mental arithmetic made more reliable and varied.',
         clMath: 'Maths page: a selector at the top switches page (Science or Maths), and each page keeps its own bottom tabs. In Maths: formula feed (Pythagoras, Thales, Fibonacci, primes, factorial, powers…), maths-only search, local mental arithmetic with adjustable calculations and timer (Easy 45 s, Medium 30 s, Hard 20 s, Extreme 10 s) and three modes (Classic, 60 s Sprint, Survival with 3 mistakes and a 3-2-1 countdown), problems with step-by-step solutions, daily challenge, Countdown numbers and unit converter.',
@@ -19092,12 +19095,267 @@
         }
         return { text: 'Moyenne de 10, 12, 14, 16', answer: 13 };
       }
+      /* ---------- générateurs additionnels : plus de variété de calculs ---------- */
+      function gcd2(a, b) {
+        a = Math.abs(a); b = Math.abs(b);
+        while (b) { const r = a % b; a = b; b = r; }
+        return a;
+      }
+      function gComplement(L) {
+        if (L <= 0) { const a = ri(1, 9); return { text: `Combien manque-t-il à ${a} pour atteindre 10 ?`, answer: 10 - a }; }
+        if (L === 1) { const a = ri(11, 98); return { text: `Combien manque-t-il à ${a} pour atteindre 100 ?`, answer: 100 - a }; }
+        if (L === 2) {
+          if (Math.random() < 0.5) { const a = ri(12, 98); return { text: `Combien manque-t-il à ${a} pour atteindre 100 ?`, answer: 100 - a }; }
+          const a = ri(105, 985);
+          return { text: `Combien manque-t-il à ${a} pour atteindre 1000 ?`, answer: 1000 - a };
+        }
+        let aT = ri(15, 95);
+        if (aT % 10 === 0) aT += 1;
+        return { text: `Combien manque-t-il à ${fmt(aT / 10, 1)} pour atteindre 10 ?`, answer: r2d((100 - aT) / 10) };
+      }
+      function gRound(L) {
+        if (L <= 0) {
+          let n = ri(11, 89);
+          if (n % 10 === 5) n += 1;
+          return { text: `Arrondis ${n} à la dizaine la plus proche`, answer: Math.round(n / 10) * 10 };
+        }
+        if (L === 1) {
+          let n = ri(105, 989);
+          if (n % 100 === 50) n += 1;
+          return { text: `Arrondis ${n} à la centaine la plus proche`, answer: Math.round(n / 100) * 100 };
+        }
+        if (L === 2) {
+          let nH = ri(105, 989);
+          if (nH % 10 === 5) nH += 1;
+          if (nH % 10 === 0) nH += 1;
+          return { text: `Arrondis ${fmt(nH / 100, 2)} au dixième le plus proche`, answer: r2d(Math.round(nH / 10) / 10) };
+        }
+        if (Math.random() < 0.5) {
+          let n = ri(1050, 9899);
+          if (n % 100 === 50) n += 1;
+          return { text: `Arrondis ${n} à la centaine la plus proche`, answer: Math.round(n / 100) * 100 };
+        }
+        let nT = ri(105, 989);
+        if (nT % 10 === 5) nT += 1;
+        if (nT % 10 === 0) nT += 1;
+        return { text: `Arrondis ${fmt(nT / 10, 1)} à l’unité`, answer: Math.round(nT / 10) };
+      }
+      function gUnits(L) {
+        const easy = [['km', 'm', 1000], ['m', 'cm', 100], ['kg', 'g', 1000], ['h', 'min', 60], ['L', 'mL', 1000], ['cm', 'mm', 10], ['min', 's', 60]];
+        const all = easy.concat([['m', 'mm', 1000], ['g', 'mg', 1000], ['t', 'kg', 1000], ['dm', 'cm', 10], ['m', 'dm', 10], ['€', 'centimes', 100], ['km', 'dam', 100]]);
+        if (L <= 0) {
+          const c = pick(easy.slice(0, 5)); const v = ri(2, 9);
+          return { text: `${v} ${c[0]} = ? ${c[1]}`, answer: v * c[2] };
+        }
+        if (L === 1) {
+          const c = pick(all); const v = ri(2, 25);
+          return { text: `${v} ${c[0]} = ? ${c[1]}`, answer: v * c[2] };
+        }
+        if (L === 2) {
+          const c = pick(all); const vT = ri(15, 95) / 10;
+          return { text: `${fmt(vT, 1)} ${c[0]} = ? ${c[1]}`, answer: r2d(vT * c[2]) };
+        }
+        const hours = pick([0.25, 0.5, 0.75, 1.25, 1.5, 2.25, 2.5, 3.5]);
+        const unit = Math.random() < 0.5 ? ['h', 'min', 60] : ['h', 's', 3600];
+        return { text: `${fmt(hours, 2)} ${unit[0]} = ? ${unit[1]}`, answer: r2d(hours * unit[2]) };
+      }
+      function gTime(L) {
+        const pad = x => (x < 10 ? '0' + x : String(x));
+        if (L <= 0) {
+          const h = ri(1, 4), m = pick([5, 10, 15, 20, 30, 40, 45, 50]);
+          return { text: `${h} h ${m} min = ? min`, answer: h * 60 + m };
+        }
+        if (L === 1) {
+          const h1 = ri(7, 15), m1 = pick([0, 10, 15, 20, 30, 40, 45]);
+          const d = pick([25, 35, 45, 50, 70, 85, 95, 110, 130]);
+          const t2 = h1 * 60 + m1 + d;
+          const h2 = Math.floor(t2 / 60), m2 = t2 % 60;
+          return { text: `De ${h1} h ${pad(m1)} à ${h2} h ${pad(m2)}, combien de minutes ?`, answer: d };
+        }
+        if (L === 2) {
+          const h = ri(1, 5), m = pick([5, 12, 15, 20, 25, 30, 35, 40, 45, 50]);
+          return { text: `${h} h ${m} min = ? secondes`, answer: h * 3600 + m * 60 };
+        }
+        const n = ri(2, 5), h = ri(1, 2), m = pick([10, 15, 20, 25, 30, 35, 40, 45, 50]);
+        return { text: `Un trajet dure ${h} h ${m} min. Combien de minutes pour ${n} trajets ?`, answer: n * (h * 60 + m) };
+      }
+      function gMulTrick(L) {
+        if (L <= 0) {
+          const k = ri(0, 2);
+          if (k === 0) { const n = ri(2, 19); return { text: `${n} × 10`, answer: n * 10 }; }
+          if (k === 1) { const n = ri(2, 40); return { text: `${n} × 5`, answer: n * 5 }; }
+          const n = ri(2, 12); return { text: `${n} × 20`, answer: n * 20 };
+        }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const n = ri(3, 12); return { text: `${n} × 9`, answer: n * 9 }; }
+          if (k === 1) { const n = ri(11, 25); return { text: `${n} × 5`, answer: n * 5 }; }
+          if (k === 2) { const n = ri(2, 12); return { text: `${n} × 50`, answer: n * 50 }; }
+          const n = ri(2, 9); return { text: `${n} × 90`, answer: n * 90 };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const n = ri(4, 20); return { text: `${n} × 15`, answer: n * 15 }; }
+          if (k === 1) { const n = ri(4, 15); return { text: `${n} × 12`, answer: n * 12 }; }
+          if (k === 2) { const n = ri(4, 20); return { text: `${n} × 25`, answer: n * 25 }; }
+          if (k === 3) { const n = ri(2, 12); return { text: `${n} × 99`, answer: n * 99 }; }
+          const n = ri(4, 24); return { text: `${n} × 30`, answer: n * 30 };
+        }
+        const k = ri(0, 4);
+        if (k === 0) { const n = ri(2, 8) * 8; return { text: `${n} × 125`, answer: n * 125 }; }
+        if (k === 1) { const n = ri(11, 89); return { text: `${n} × 101`, answer: n * 101 }; }
+        if (k === 2) { const n = ri(3, 15); return { text: `${n} × 49`, answer: n * 49 }; }
+        if (k === 3) { const n = ri(4, 40); return { text: `${n} × 1,25`, answer: r2d(n * 1.25) }; }
+        const n = ri(3, 15); return { text: `${n} × 51`, answer: n * 51 };
+      }
+      function gSeq(L) {
+        if (L <= 0) {
+          const k = ri(0, 2);
+          if (k === 0) { const s = ri(1, 9), d = ri(2, 6); return { text: `${s}, ${s + d}, ${s + 2 * d}, ${s + 3 * d}, …`, answer: s + 4 * d }; }
+          if (k === 1) {
+            const s = ri(15, 60), d = ri(2, Math.max(2, Math.floor((s - 2) / 4)));
+            return { text: `${s}, ${s - d}, ${s - 2 * d}, ${s - 3 * d}, …`, answer: s - 4 * d };
+          }
+          const s = ri(1, 5), r = pick([2, 3]);
+          return { text: `${s}, ${s * r}, ${s * r * r}, ${s * r * r * r}, …`, answer: s * Math.pow(r, 4) };
+        }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const s = ri(3, 15), d = ri(3, 12); return { text: `${s}, ${s + d}, ${s + 2 * d}, ${s + 3 * d}, …`, answer: s + 4 * d }; }
+          if (k === 1) { const s = ri(1, 4), r = pick([2, 3, 4]); return { text: `${s}, ${s * r}, ${s * r * r}, ${s * r * r * r}, …`, answer: s * Math.pow(r, 4) }; }
+          if (k === 2) { const n = ri(2, 7); return { text: `${n * n}, ${(n + 1) * (n + 1)}, ${(n + 2) * (n + 2)}, ${(n + 3) * (n + 3)}, …`, answer: (n + 4) * (n + 4) }; }
+          const a = ri(1, 4), b = ri(1, 6);
+          return { text: `${a}, ${b}, ${a + b}, ${a + 2 * b}, …`, answer: 2 * a + 3 * b };
+        }
+        if (L === 2) {
+          const k = ri(0, 3);
+          if (k === 0) { const s = ri(50, 150), d = ri(8, 25); return { text: `${s}, ${s + d}, ${s + 2 * d}, ${s + 3 * d}, …`, answer: s + 4 * d }; }
+          if (k === 1) { const s = ri(1, 4), r = pick([2, 3, 4]); return { text: `${s}, ${s * r}, ${s * r * r}, ${s * r * r * r}, …`, answer: s * Math.pow(r, 4) }; }
+          if (k === 2) { const n = ri(5, 12); return { text: `${n * n}, ${(n + 1) * (n + 1)}, ${(n + 2) * (n + 2)}, ${(n + 3) * (n + 3)}, …`, answer: (n + 4) * (n + 4) }; }
+          const a = ri(2, 6), b = ri(2, 7);
+          return { text: `${a}, ${b}, ${a + b}, ${a + 2 * b}, …`, answer: 2 * a + 3 * b };
+        }
+        const k = ri(0, 3);
+        if (k === 0) { const n = ri(1, 6); return { text: `${n * n * n}, ${(n + 1) * (n + 1) * (n + 1)}, ${(n + 2) * (n + 2) * (n + 2)}, ${(n + 3) * (n + 3) * (n + 3)}, …`, answer: (n + 4) * (n + 4) * (n + 4) }; }
+        if (k === 1) {
+          const s = ri(10, 40), d1 = ri(5, 12), d2 = ri(2, 7);
+          const t = [s, s + d1, s + d1 - d2, s + 2 * d1 - d2];
+          return { text: `${t[0]}, ${t[1]}, ${t[2]}, ${t[3]}, …`, answer: s + 2 * d1 - 2 * d2 };
+        }
+        if (k === 2) { const n = ri(6, 12); return { text: `${n}, ${2 * n}, ${3 * n}, ${4 * n}, …`, answer: 5 * n }; }
+        const n = ri(1, 8);
+        return { text: `${n * n}, ${(n + 2) * (n + 2)}, ${(n + 4) * (n + 4)}, ${(n + 6) * (n + 6)}, …`, answer: (n + 8) * (n + 8) };
+      }
+      function gGcdLcm(L) {
+        const pairs = L <= 1 ? [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]] : [[2, 3], [3, 4], [4, 5], [5, 6], [2, 7], [5, 7], [3, 8], [4, 9]];
+        const p = L <= 1 ? ri(2, 9) : L === 2 ? ri(3, 12) : ri(6, 18);
+        const pr = pick(pairs);
+        const a = p * pr[0], b = p * pr[1];
+        const g = gcd2(a, b);
+        if (L <= 1 || (L === 2 && Math.random() < 0.5)) return { text: `PGCD de ${a} et ${b}`, answer: g };
+        return { text: `PPCM de ${a} et ${b}`, answer: a * b / g };
+      }
+      function gMultiple(L) {
+        if (L <= 0) {
+          const k = ri(2, 9), q = ri(2, 9), N = k * q + ri(1, k - 1);
+          return { text: `Quel est le plus grand multiple de ${k} inférieur à ${N} ?`, answer: k * q };
+        }
+        if (L === 1) {
+          const k = ri(3, 12), q = ri(3, 12), N = k * (q - 1) + ri(1, k - 1);
+          return { text: `Quel est le plus petit multiple de ${k} supérieur à ${N} ?`, answer: k * q };
+        }
+        if (L === 2) {
+          const k = ri(4, 15), q = ri(8, 30), N = k * q + ri(1, k - 1);
+          return { text: `Quel est le plus grand multiple de ${k} inférieur à ${N} ?`, answer: k * q };
+        }
+        const k = ri(3, 12), N = ri(40, 200);
+        return { text: `Combien de multiples de ${k} y a-t-il entre 1 et ${N} ?`, answer: Math.floor(N / k) };
+      }
+      function gCubeRoot(L) {
+        if (L <= 0) { const n = ri(2, 5); return { text: `∛${n * n * n}`, answer: n }; }
+        if (L === 1) { const n = ri(2, 9); return { text: `∛${n * n * n}`, answer: n }; }
+        if (L === 2) {
+          if (Math.random() < 0.5) { const n = ri(3, 12); return { text: `∛${n * n * n}`, answer: n }; }
+          const n = ri(2, 6); return { text: `Quel nombre au cube donne ${n * n * n} ?`, answer: n };
+        }
+        if (Math.random() < 0.5) { const n = ri(5, 15); return { text: `∛${n * n * n}`, answer: n }; }
+        const nT = ri(12, 25);
+        const cube = parseFloat(Math.pow(nT / 10, 3).toFixed(3));
+        return { text: `∛${fmt(cube, 3)}`, answer: r2d(nT / 10) };
+      }
+      function gMissingOp(L) {
+        if (L <= 1) {
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(2, 9), b = ri(2, 9), c = ri(1, 15); return { text: `${a} × ? + ${c} = ${a * b + c}`, answer: b }; }
+          if (k === 1) { const a = ri(2, 9), b = ri(2, 9); return { text: `? × ${a} = ${a * b}`, answer: b }; }
+          const a = ri(2, 9); return { text: `?² = ${a * a}`, answer: a };
+        }
+        if (L === 2) {
+          const k = ri(0, 3);
+          if (k === 0) { const a = ri(3, 12), b = ri(2, 9), c = ri(2, 25); return { text: `${a} × ? + ${c} = ${a * b + c}`, answer: b }; }
+          if (k === 1) { const a = ri(3, 12), b = ri(3, 9), c = ri(2, a * b - 2); return { text: `${a} × ? − ${c} = ${a * b - c}`, answer: b }; }
+          if (k === 2) { const a = ri(4, 12); return { text: `?² = ${a * a}`, answer: a }; }
+          const b = ri(2, 9), q = ri(3, 15); return { text: `${b * q} ÷ ? = ${q}`, answer: b };
+        }
+        const k = ri(0, 3);
+        if (k === 0) { const a = ri(2, 8), b = ri(2, 9), c = ri(2, 30); return { text: `(${a} + ?) × ${b} = ${(a + c) * b}`, answer: c }; }
+        if (k === 1) { const a = ri(4, 12), b = ri(3, 9), c = ri(2, a * b - 2); return { text: `${a} × ? − ${c} = ${a * b - c}`, answer: b }; }
+        if (k === 2) { const m = ri(3, 12), x = ri(2, 15), b = ri(2, 20); return { text: `${m}x + ${b} = ${m * x + b} → x = ?`, answer: x }; }
+        const a = ri(6, 20), b = ri(3, 9), q = ri(3, 12);
+        return { text: `${a} + ? × ${b} = ${a + q * b}`, answer: q };
+      }
+      function gWord(L) {
+        if (L <= 0) {
+          const k = ri(0, 3);
+          if (k === 0) { const a = ri(20, 90), b = ri(2, a - 1); return { text: `J’ai ${a} € et je dépense ${b} €. Combien me reste-t-il ?`, answer: a - b }; }
+          if (k === 1) { const n = ri(2, 6), q = ri(2, 9); return { text: `Je partage ${n * q} bonbons entre ${n} enfants. Combien chacun ?`, answer: q }; }
+          if (k === 2) { const b = ri(2, 6), m = ri(3, 10); return { text: `Dans ${b} boîtes de ${m} œufs, combien d’œufs ?`, answer: b * m }; }
+          const a = ri(20, 100), b = ri(2, a - 1);
+          return { text: `Il y a ${a} places et ${b} sont prises. Combien de places libres ?`, answer: a - b };
+        }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const p = ri(12, 25), b = ri(4, 12); return { text: `Un paquet contient ${p} vis. Combien de vis dans ${b} paquets ?`, answer: p * b }; }
+          if (k === 1) { const p = ri(8, 20), d = ri(3, 10); return { text: `Un livre a ${p * d} pages. Je lis ${p} pages par jour. En combien de jours ?`, answer: d }; }
+          if (k === 2) { const p = ri(7, 15), q = ri(2, 9), rem = ri(1, p - 1); return { text: `Un billet coûte ${p} €. J’ai ${p * q + rem} €. Combien de billets puis-je acheter ?`, answer: q }; }
+          const h = ri(2, 4), v = ri(40, 110);
+          return { text: `Une voiture parcourt ${h * v} km en ${h} h. Combien de km par heure ?`, answer: v };
+        }
+        if (L === 2) {
+          const k = ri(0, 3);
+          if (k === 0) { const v = ri(3, 12), m = ri(8, 25); return { text: `Un robinet coule ${v} L par minute. Combien de litres en ${m} minutes ?`, answer: v * m }; }
+          if (k === 1) {
+            const v = pick([60, 72, 80, 84, 90, 96, 100, 120]), m = pick([15, 30, 45]);
+            return { text: `Une voiture roule à ${v} km/h pendant ${m} min. Combien de km parcourt-elle ?`, answer: r2d(v * m / 60) };
+          }
+          if (k === 2) { const n = ri(3, 8), q = ri(5, 25); return { text: `${n} amis se partagent ${n * q} € équitablement. Combien chacun ?`, answer: q }; }
+          const p = ri(8, 25), q = ri(3, 15), a = p + q + ri(5, 60);
+          return { text: `Un livre coûte ${p} € et un cahier ${q} €. J’ai ${a} €. Combien me reste-t-il ?`, answer: a - p - q };
+        }
+        const k = ri(0, 3);
+        if (k === 0) {
+          const P = ri(12, 45), n = ri(2, 5), cost = P * n;
+          let bill = Math.ceil(cost / 10) * 10;
+          if (bill === cost) bill += 10;
+          return { text: `Un article coûte ${P} €, j’en achète ${n} et je paie ${bill} €. Combien me rend-on ?`, answer: bill - cost };
+        }
+        if (k === 1) {
+          const n = ri(3, 12), v = pick([20, 25, 50]), L = r2d(n * v / 100);
+          return { text: `Une bouteille contient ${v} cL. Combien de bouteilles pour ${fmt(L, 2)} L ?`, answer: n };
+        }
+        if (k === 2) { const x = ri(11, 25), h = ri(4, 8), d = ri(3, 10); return { text: `Je gagne ${x} € par heure, ${h} h par jour pendant ${d} jours. Combien je gagne ?`, answer: x * h * d }; }
+        const v = pick([60, 72, 80, 90, 100, 120]), h = ri(1, 3), m = pick([15, 30, 45]);
+        return { text: `Un train roule à ${v} km/h. Combien de km en ${h} h ${m} min ?`, answer: r2d(v * (h * 60 + m) / 60) };
+      }
       const CALC_POOLS = [
         [
           { fn: gAdd, w: 3 }, { fn: gSub, w: 3 }, { fn: gMul, w: 3 }, { fn: gDiv, w: 2 },
           { fn: gMissing, w: 2 }, { fn: gDoubleHalf, w: 2 }, { fn: gFracNum, w: 1 },
           { fn: gPct, w: 2 }, { fn: gPower, w: 1 }, { fn: gPrio, w: 1 }, { fn: gEquation, w: 1 },
-          { fn: gDecMul, w: 1 }, { fn: gRemainder, w: 1 }, { fn: gAvg, w: 1 }
+          { fn: gDecMul, w: 1 }, { fn: gRemainder, w: 1 }, { fn: gAvg, w: 1 },
+          { fn: gComplement, w: 1 }, { fn: gRound, w: 1 }, { fn: gUnits, w: 1 }, { fn: gTime, w: 1 },
+          { fn: gMulTrick, w: 1 }, { fn: gSeq, w: 1 }, { fn: gMultiple, w: 1 }, { fn: gCubeRoot, w: 1 },
+          { fn: gWord, w: 1 }
         ],
         [
           { fn: gAdd, w: 2 }, { fn: gSub, w: 2 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 2 },
@@ -19105,7 +19363,10 @@
           { fn: gPctChange, w: 1 }, { fn: gPower, w: 1 }, { fn: gRoot, w: 1 }, { fn: gPrio, w: 2 },
           { fn: gFracNum, w: 2 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 1 }, { fn: gMissing, w: 2 },
           { fn: gNeg, w: 1 }, { fn: gEquation, w: 2 }, { fn: gDoubleHalf, w: 1 }, { fn: gAvg, w: 1 },
-          { fn: gRemainder, w: 1 }
+          { fn: gRemainder, w: 1 },
+          { fn: gComplement, w: 1 }, { fn: gRound, w: 1 }, { fn: gUnits, w: 1 }, { fn: gTime, w: 1 },
+          { fn: gMulTrick, w: 1 }, { fn: gSeq, w: 1 }, { fn: gGcdLcm, w: 1 }, { fn: gMultiple, w: 1 },
+          { fn: gCubeRoot, w: 1 }, { fn: gMissingOp, w: 1 }, { fn: gWord, w: 1 }
         ],
         [
           { fn: gAdd, w: 1 }, { fn: gSub, w: 1 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 1 },
@@ -19113,14 +19374,20 @@
           { fn: gPctChange, w: 2 }, { fn: gPower, w: 2 }, { fn: gRoot, w: 1 }, { fn: gPrio, w: 2 },
           { fn: gFracNum, w: 2 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 2 }, { fn: gMissing, w: 1 },
           { fn: gNeg, w: 2 }, { fn: gEquation, w: 2 }, { fn: gDoubleHalf, w: 1 }, { fn: gAvg, w: 1 },
-          { fn: gRemainder, w: 1 }
+          { fn: gRemainder, w: 1 },
+          { fn: gComplement, w: 1 }, { fn: gRound, w: 1 }, { fn: gUnits, w: 1 }, { fn: gTime, w: 1 },
+          { fn: gMulTrick, w: 1 }, { fn: gSeq, w: 1 }, { fn: gGcdLcm, w: 2 }, { fn: gMultiple, w: 1 },
+          { fn: gCubeRoot, w: 1 }, { fn: gMissingOp, w: 2 }, { fn: gWord, w: 1 }
         ],
         [
           { fn: gAdd, w: 1 }, { fn: gSub, w: 1 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 1 },
           { fn: gDivDec, w: 2 }, { fn: gDecAdd, w: 1 }, { fn: gDecMul, w: 2 }, { fn: gPct, w: 2 },
           { fn: gPctChange, w: 2 }, { fn: gPower, w: 2 }, { fn: gRoot, w: 2 }, { fn: gPrio, w: 2 },
           { fn: gFracNum, w: 1 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 2 }, { fn: gMissing, w: 1 },
-          { fn: gNeg, w: 2 }, { fn: gEquation, w: 2 }, { fn: gAvg, w: 1 }, { fn: gRemainder, w: 1 }
+          { fn: gNeg, w: 2 }, { fn: gEquation, w: 2 }, { fn: gAvg, w: 1 }, { fn: gRemainder, w: 1 },
+          { fn: gComplement, w: 1 }, { fn: gRound, w: 1 }, { fn: gUnits, w: 2 }, { fn: gTime, w: 2 },
+          { fn: gMulTrick, w: 2 }, { fn: gSeq, w: 1 }, { fn: gGcdLcm, w: 2 }, { fn: gMultiple, w: 1 },
+          { fn: gCubeRoot, w: 2 }, { fn: gMissingOp, w: 2 }, { fn: gWord, w: 2 }
         ]
       ];
       function calcQuestion(level) {
