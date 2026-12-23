@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="2c280dd4c7c79e6be54142297922b4254a9f9795a87f10ebb7da2f195a0573e0">
+  <meta name="app-build" content="1114f2e244ef62647383d4945cca69f55f44b78f9b9a8f829e5288e552da02ae">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -771,6 +771,9 @@
         <button type="button" data-qmode="survival" data-i18n="sciGameSurvival" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Survie</button>
         <button type="button" data-qmode="sprint" data-i18n="sciGameSprint" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">60 s</button>
         <button type="button" data-qmode="duel" data-i18n="sciGameDuel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Duel 2 joueurs</button>
+        <button type="button" data-qmode="level" data-i18n="sciGameLevel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Niveau</button>
+        <button type="button" data-qmode="theme" data-i18n="sciGameTheme" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Thème</button>
+        <button type="button" data-qmode="errors" data-i18n="sciGameErrors" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mes erreurs</button>
       </div>
       <div id="quiz-game" class="hidden flex-1 flex flex-col gap-3"></div>
       <!-- Bandeau Score & Série -->
@@ -1122,6 +1125,7 @@
       <div class="flex flex-col gap-2">
         <input id="fav-search" type="search" autocomplete="off" class="w-full px-3.5 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500 outline-none focus:border-cyan-500/60 transition" data-i18n-placeholder="favFilter" placeholder="Filtrer mes favoris…" />
         <div id="fav-cats" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        <button id="btn-fav-quiz" type="button" class="w-full py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-200 text-[11.5px] font-extrabold transition active:scale-95" data-i18n="favQuizBtn">✨ Quiz IA de mes favoris</button>
       </div>
 
       <div id="favorites-list" class="flex flex-col gap-3">
@@ -1955,7 +1959,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.35.0';
+    const APP_VERSION = '2.36.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2567,6 +2571,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.36.0', d: '2026-12-23', k: 'clLot2' },
       { v: '2.35.0', d: '2026-12-23', k: 'clLot1' },
       { v: '2.34.0', d: '2026-12-23', k: 'clCalcVariety' },
       { v: '2.33.0', d: '2026-12-23', k: 'clMathStats' },
@@ -2802,6 +2807,9 @@
         mathDailyPracticeDone: 'Jour passé terminé', mathDailyPracticeSub: 'Entraînement libre : aucun effet sur la série.',
         mathCountModeInfini: 'Infini · 6 nombres · 120 s', mathCountReplayDraw: 'Rejouer ce tirage', mathCountTraining: 'Entraînement : pas de point ni de série.', mathCountAutoNext: 'Cible suivante dans un instant…',
         sciGameTraining: 'Entraînement', sciGameMarathon: 'Marathon 20', sciGameSurvival: 'Survie', sciGameSprint: '60 s', sciGameDuel: 'Duel 2 joueurs',
+        sciGameLevel: 'Niveau', sciGameTheme: 'Thème', sciGameErrors: 'Mes erreurs',
+        sciGameDoneLevel: 'Quiz terminé', sciGameDoneTheme: 'Quiz terminé', sciGameDoneErrors: 'Révision terminée',
+        favQuizBtn: '✨ Quiz IA de mes favoris',
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Génération de la question…', sciGameScore: 'Score',
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
@@ -2810,6 +2818,7 @@
         sciGameDoneMarathon: 'Marathon terminé', sciGameDoneSurvival: 'Partie terminée', sciGameDoneSprint: 'Temps écoulé !', sciGameDoneDuel: 'Duel terminé',
         sciGameMedalGold: '🥇 Médaille d’or', sciGameMedalSilver: '🥈 Médaille d’argent', sciGameMedalBronze: '🥉 Médaille de bronze', sciGameRetry: 'Réessayer',
         clLot1: 'Lot 1 des idées : jeux sciences dans l’onglet Quiz (Marathon 20 questions avec chrono et médaille, Survie 3 vies, Contre-la-montre 60 s, Duel local à deux sur la même question). Côté maths : Marathon 30 questions avec médaille, modes Tables de multiplication et Tables de division, Le compte est bon en mode infini et bouton « Rejouer ce tirage », Défi du jour avec calendrier mensuel et rejeu des jours passés.',
+        clLot2: 'Lot 2 des idées : quiz sciences par niveau scolaire (collège, lycée, prépa, adulte), par thème (astronomie, corps humain, électricité, climat…) et révision ciblée des questions ratées, qui disparaissent dès qu’on les réussit. Côté IA : générateur de 5 exercices corrigés, « Corrige mon raisonnement », « Deux questions de plus » sur la fiche lue, fiche « Notions clés » avec carte mentale, coach de fin de session et quiz IA à partir de mes favoris.',
         themeCorail: 'Corail', themeRoyal: 'Royal', themeMenthe: 'Menthe', themeAube: 'Aube', themeLagon: 'Lagon',
         clDebug: 'Passe de test complète : « Réviser demain » remet vraiment la carte dans les révisions, la file d’écoute, la révision express et l’écoute continue enchaînent avec la voix native comme avec la voix du navigateur, « Mes cartes » liste toutes les cartes (paquets et cartes écrites à la main compris), le banc d’optique affiche « image à l’infini » quand l’objet est au foyer, le changement de langue traduit tous les panneaux, et la recherche de mise à jour demande moins souvent le réseau après la première minute.',
         clListenAll: 'Bouton Écouter sur tous les écrans : questions et réponses, quiz, vrai/faux, idées reçues, molécules, favoris, révisions, tableau périodique et outils. Le même bouton arrête la lecture.',
@@ -2978,6 +2987,9 @@
         mathDailyPracticeDone: 'Past day done', mathDailyPracticeSub: 'Free practice: no effect on the streak.',
         mathCountModeInfini: 'Endless · 6 numbers · 120 s', mathCountReplayDraw: 'Replay this draw', mathCountTraining: 'Practice: no points and no streak.', mathCountAutoNext: 'Next target coming up…',
         sciGameTraining: 'Practice', sciGameMarathon: '20 Marathon', sciGameSurvival: 'Survival', sciGameSprint: '60 s', sciGameDuel: '2-player duel',
+        sciGameLevel: 'Level', sciGameTheme: 'Topic', sciGameErrors: 'My mistakes',
+        sciGameDoneLevel: 'Quiz over', sciGameDoneTheme: 'Quiz over', sciGameDoneErrors: 'Review over',
+        favQuizBtn: '✨ AI quiz from my favorites',
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Generating the question…', sciGameScore: 'Score',
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
@@ -2986,6 +2998,7 @@
         sciGameDoneMarathon: 'Marathon over', sciGameDoneSurvival: 'Game over', sciGameDoneSprint: 'Time’s up!', sciGameDoneDuel: 'Duel over',
         sciGameMedalGold: '🥇 Gold medal', sciGameMedalSilver: '🥈 Silver medal', sciGameMedalBronze: '🥉 Bronze medal', sciGameRetry: 'Try again',
         clLot1: 'Batch 1 of the ideas: science games in the Quiz tab (20-question Marathon with timer and medal, 3-life Survival, 60 s sprint, local two-player duel on the same question). Maths side: 30-question Marathon with medal, Times tables and Division tables modes, Endless Countdown numbers mode and a “Replay this draw” button, Daily challenge with a month calendar and replay of past days.',
+        clLot2: 'Batch 2 of the ideas: science quiz by school level (college, high school, university, curious adult), by topic (astronomy, human body, electricity, climate…) and targeted review of missed questions, which disappear once answered right. AI side: a 5-exercise generator with explained solutions, “Check my reasoning”, “Two more questions” on the card you read, a “Key notions” sheet with mind map, a session coach and an AI quiz from my favorites.',
         themeCorail: 'Coral', themeRoyal: 'Royal', themeMenthe: 'Mint', themeAube: 'Dawn', themeLagon: 'Lagoon',
         clDebug: 'Full test pass: “Revise tomorrow” really puts the card back into reviews, the listening queue, quick review and continuous listening now chain with the native voice as with the browser voice, “My cards” lists every card (packs and hand-written cards included), the optics bench shows “image at infinity” when the object sits at the focal point, switching language translates every panel, and the update check asks the network less often after the first minute.',
         clListenAll: 'Listen button on every screen: questions and answers, quiz, true/false, misconceptions, molecules, favorites, reviews, periodic table and tools. The same button stops the reading.',
@@ -11678,7 +11691,7 @@
         `🔥 ${formatNumber(state.quizStats.streak)}`;
     }
 
-    async function generateUniqueQuizViaGemini(domain, onStage) {
+    async function generateUniqueQuizViaGemini(domain, onStage, opts) {
       let targetDomain = domain === 'Tout'
         ? ALL_SCIENTIFIC_DOMAINS[Math.floor(Math.random() * ALL_SCIENTIFIC_DOMAINS.length)]
         : domain;
@@ -11719,6 +11732,8 @@
         const prompt =
           `Crée une question de quiz scientifique inédite et stimulante sur le domaine "${targetDomain}".\n` +
           `Difficulté demandée : ${difficulty.label}. ${difficulty.prompt}\n` +
+          (opts && opts.levelBrief ? `Niveau scolaire imposé : ${opts.levelBrief}\n` : '') +
+          (opts && opts.topic ? `Thème imposé : toute la question porte sur ${opts.topic}.\n` : '') +
           `Tentative #${attempt + 1} : angle imposé = ${angle} ; porte la question sur ${focus}.\n` +
           `Interdiction absolue de reprendre un des sujets déjà posés ci-dessous, même reformulé, même avec une autre réponse : choisis un sujet totalement différent de ${avoidList || 'aucune'}.\n` +
           `Le sujet doit être précis et vérifiable, et ne doit figurer dans aucune des questions de la liste.\n` +
@@ -12073,9 +12088,36 @@
       mode: 'training', active: false, index: 0, total: 0, score: 0, errors: 0, q: null,
       answered: false, picked: -1, loading: false, error: '', needKey: false, token: 0,
       timerId: null, deadline: 0, startAt: 0, elapsed: 0, players: [0, 0], turn: 0, picks: [-1, -1],
-      best: 0, newBest: false, ended: false, medal: '', nextId: null
+      best: 0, newBest: false, ended: false, medal: '', nextId: null,
+      setup: false, choice: '', errList: []
     };
-    const SCI_GAME_LABELS = { training: 'sciGameTraining', marathon: 'sciGameMarathon', survival: 'sciGameSurvival', sprint: 'sciGameSprint', duel: 'sciGameDuel' };
+    const SCI_GAME_LABELS = { training: 'sciGameTraining', marathon: 'sciGameMarathon', survival: 'sciGameSurvival', sprint: 'sciGameSprint', duel: 'sciGameDuel', level: 'sciGameLevel', theme: 'sciGameTheme', errors: 'sciGameErrors' };
+    const SCI_LEVELS = [
+      { id: 'college', fr: 'Collège', en: 'College', brief: 'Niveau collège (11-15 ans) : notions de base, vocabulaire simple, une seule idée par question.' },
+      { id: 'lycee', fr: 'Lycée', en: 'High school', brief: 'Niveau lycée (15-18 ans) : programmes de seconde, première et terminale, raisonnement en deux étapes.' },
+      { id: 'prepa', fr: 'Prépa / licence', en: 'University', brief: 'Niveau prépa ou licence : notions avancées, rigueur, cas limites et ordres de grandeur.' },
+      { id: 'adulte', fr: 'Adulte curieux', en: 'Curious adult', brief: 'Niveau adulte curieux : culture scientifique générale, applications concrètes, sans jargon inutile.' }
+    ];
+    const SCI_THEMES = [
+      { id: 'astro', fr: 'Astronomie', en: 'Astronomy', dom: 'Astronomie', focus: 'l’astronomie : étoiles, planètes, galaxies, missions spatiales' },
+      { id: 'corps', fr: 'Corps humain', en: 'Human body', dom: 'Biologie', focus: 'le corps humain : organes, circulation, cerveau, immunité' },
+      { id: 'elec', fr: 'Électricité', en: 'Electricity', dom: 'Physique', focus: 'l’électricité : circuits, tension, courant, aimants, énergie' },
+      { id: 'climat', fr: 'Climat', en: 'Climate', dom: 'Physique', focus: 'le climat et l’énergie : effet de serre, océans, énergies' },
+      { id: 'chimie', fr: 'Chimie', en: 'Chemistry', dom: 'Chimie', focus: 'la chimie : atomes, molécules, réactions, acides et bases' },
+      { id: 'genetique', fr: 'Génétique', en: 'Genetics', dom: 'Biologie', focus: 'la génétique : ADN, gènes, hérédité, évolution' },
+      { id: 'info', fr: 'Informatique', en: 'Computing', dom: 'Informatique', focus: 'l’informatique : ordinateurs, algorithmes, réseaux, données' },
+      { id: 'espace', fr: 'Univers', en: 'Universe', dom: 'Cosmologie', focus: 'l’Univers : Big Bang, trous noirs, cosmologie' }
+    ];
+    function sciLevelFor(id) { return SCI_LEVELS.filter(l => l.id === id)[0] || SCI_LEVELS[0]; }
+    function sciThemeFor(id) { return SCI_THEMES.filter(th => th.id === id)[0] || SCI_THEMES[0]; }
+    // Questions ratées au quiz, remises dans l’ordre pour une révision ciblée.
+    function sciGameErrorsList() {
+      if (typeof v3Errors !== 'function') return [];
+      return v3Errors()
+        .filter(e => Array.isArray(e.options) && e.options.length >= 2 && Number.isInteger(e.correctIndex) && e.correctIndex >= 0 && e.correctIndex < e.options.length)
+        .slice().reverse().slice(0, 10)
+        .map(e => ({ question: e.q, options: e.options.slice(0, 4), correctIndex: e.correctIndex, explanation: e.explanation || '', category: e.category || 'Tout' }));
+    }
     function sciEsc(s) { return escapeHtml(String(s == null ? '' : s)); }
     function sciGameLabel(mode) { return t(SCI_GAME_LABELS[mode] || 'sciGameTraining'); }
     function sciGameFmt(sec) {
@@ -12129,12 +12171,13 @@
       sciGameStopTimer();
       SCI_GAME.active = false; SCI_GAME.mode = 'training'; SCI_GAME.token += 1;
       SCI_GAME.ended = false; SCI_GAME.loading = false; SCI_GAME.q = null;
+      SCI_GAME.setup = false; SCI_GAME.choice = ''; SCI_GAME.errList = [];
       sciGameShow(false);
       sciGamePaintBar();
     }
     function sciGameGoal() {
       const m = SCI_GAME.mode;
-      return m === 'marathon' ? 20 : m === 'duel' ? 10 : 0;
+      return m === 'marathon' ? 20 : (m === 'duel' || m === 'level' || m === 'theme') ? 10 : 0;
     }
     function sciGameStart() {
       const g = SCI_GAME;
@@ -12144,7 +12187,28 @@
       g.error = ''; g.needKey = false; g.players = [0, 0]; g.turn = 0; g.picks = [-1, -1];
       g.total = sciGameGoal(); g.elapsed = 0; g.startAt = performance.now(); g.deadline = 0;
       g.best = Number(sciGameBestAll()[mode]) || 0; g.newBest = false; g.ended = false; g.medal = '';
+      g.setup = false; g.loading = false; g.errList = [];
+      if (mode !== 'level' && mode !== 'theme') g.choice = '';
       sciGameShow(true);
+      // Niveau ou thème : on choisit d’abord, puis le quiz se lance.
+      if ((mode === 'level' || mode === 'theme') && !g.choice) {
+        g.setup = true;
+        sciGameRender();
+        return;
+      }
+      // Révision des erreurs : questions déjà posées, aucun appel à l’IA.
+      if (mode === 'errors') {
+        g.errList = sciGameErrorsList();
+        g.total = g.errList.length;
+        if (!g.total) {
+          g.loading = false; g.needKey = false;
+          g.error = S('Aucune erreur à réviser pour le moment.', 'No mistake to review yet.');
+          sciGameRender();
+          return;
+        }
+        sciGameLoad();
+        return;
+      }
       if (!isConfigured()) {
         g.loading = false; g.needKey = true; g.error = t('noKeyTitle');
         sciGameRender();
@@ -12159,10 +12223,22 @@
       const tk = ++g.token;
       g.loading = true; g.q = null; g.answered = false; g.picked = -1; g.error = ''; g.needKey = false;
       g.turn = 0; g.picks = [-1, -1];
+      if (g.mode === 'errors') {
+        const stored = g.errList[g.index];
+        if (!stored) { g.loading = false; sciGameEnd(); return; }
+        g.q = stored; g.loading = false;
+        sciGameRender();
+        return;
+      }
       sciGameRender();
-      const dom = g.mode === 'marathon' ? 'Tout' : (state.activeCategory || 'Tout');
+      const dom = g.mode === 'marathon' || g.mode === 'level'
+        ? 'Tout'
+        : g.mode === 'theme' ? sciThemeFor(g.choice).dom : (state.activeCategory || 'Tout');
+      let opts = null;
+      if (g.mode === 'level') opts = { levelBrief: sciLevelFor(g.choice).brief };
+      else if (g.mode === 'theme') opts = { topic: sciThemeFor(g.choice).focus };
       try {
-        const q = await generateUniqueQuizViaGemini(dom, undefined);
+        const q = await generateUniqueQuizViaGemini(dom, undefined, opts);
         if (tk !== g.token || !g.active) return;
         g.q = q; g.loading = false;
         if (g.mode === 'sprint' && !g.deadline) g.deadline = performance.now() + 60000;
@@ -12240,7 +12316,7 @@
       if (g.mode === 'sprint' && g.deadline && performance.now() >= g.deadline) { sciGameEnd(); return; }
       if (g.mode === 'survival' && g.errors >= 3) { sciGameEnd(); return; }
       g.index += 1;
-      if ((g.mode === 'marathon' || g.mode === 'duel') && g.index >= g.total) { sciGameEnd(); return; }
+      if ((g.mode === 'marathon' || g.mode === 'duel' || g.mode === 'level' || g.mode === 'theme' || g.mode === 'errors') && g.index >= g.total) { sciGameEnd(); return; }
       sciGameLoad();
     }
     function sciGameEnd() {
@@ -12253,7 +12329,7 @@
         if (g.score > prev) { g.newBest = true; sciGameSetBest(g.mode, g.score); g.best = g.score; }
         else g.best = prev;
       }
-      if (g.mode === 'marathon') g.medal = sciGameMedal(g.score, g.total);
+      if (g.mode === 'marathon' || g.mode === 'level' || g.mode === 'theme') g.medal = sciGameMedal(g.score, g.total);
       g.elapsed = g.mode === 'sprint' ? 60 : Math.max(0, Math.round((performance.now() - g.startAt) / 1000));
       sciGameRender();
       if (g.mode !== 'sprint') logAdd('INFO', 'Jeu sciences', g.mode + ' · ' + g.score + (g.total ? '/' + g.total : ''));
@@ -12266,7 +12342,7 @@
       const letters = ['A', 'B', 'C', 'D'];
       const quitBtn = `<button type="button" data-sg="quit" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">${sciEsc(t('sciGameQuit'))}</button>`;
       if (g.ended) {
-        const titleKey = mode === 'marathon' ? 'sciGameDoneMarathon' : mode === 'survival' ? 'sciGameDoneSurvival' : mode === 'sprint' ? 'sciGameDoneSprint' : 'sciGameDoneDuel';
+        const titleKey = mode === 'marathon' ? 'sciGameDoneMarathon' : mode === 'survival' ? 'sciGameDoneSurvival' : mode === 'sprint' ? 'sciGameDoneSprint' : mode === 'level' ? 'sciGameDoneLevel' : mode === 'theme' ? 'sciGameDoneTheme' : mode === 'errors' ? 'sciGameDoneErrors' : 'sciGameDoneDuel';
         let main = '';
         if (mode === 'duel') {
           const p = g.players;
@@ -12278,7 +12354,7 @@
           main = `<p class="text-4xl font-black text-cyan-200 py-1">${g.score}${g.total ? `<span class="text-base text-slate-400"> / ${g.total}</span>` : ''}</p>
             ${medalKey ? `<p class="text-[13px] font-extrabold text-amber-300">${sciEsc(t(medalKey))}</p>` : ''}
             ${mode === 'marathon' ? `<p class="text-[11px] text-slate-400">${sciEsc(t('sciGameElapsed', { t: sciGameFmt(g.elapsed) }))}</p>` : ''}
-            ${g.newBest ? `<p class="text-[12px] font-bold text-amber-300">${sciEsc(t('sciGameNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${sciEsc(t('sciGameBest', { n: g.best }))}</p>`}`;
+            ${(mode === 'marathon' || mode === 'survival' || mode === 'sprint') ? (g.newBest ? `<p class="text-[12px] font-bold text-amber-300">${sciEsc(t('sciGameNewBest'))}</p>` : `<p class="text-[11px] text-slate-500">${sciEsc(t('sciGameBest', { n: g.best }))}</p>`) : ''}`;
         }
         box.innerHTML = `<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">
             <p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">${sciEsc(sciGameLabel(mode))}</p>
@@ -12288,6 +12364,21 @@
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-sg="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(t('sciGameReplay'))}</button>
             ${quitBtn}
+          </div>`;
+        return;
+      }
+      if (g.setup) {
+        const choices = mode === 'level'
+          ? SCI_LEVELS.map(l => ({ id: l.id, label: S(l.fr, l.en), sub: l.brief }))
+          : SCI_THEMES.map(th => ({ id: th.id, label: S(th.fr, th.en), sub: '' }));
+        box.innerHTML = `<div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel(mode))}</span>
+            ${quitBtn}
+          </div>
+          <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">
+            <p class="text-[13px] font-extrabold text-white">${sciEsc(S(mode === 'level' ? 'Choisis ton niveau' : 'Choisis ton thème', mode === 'level' ? 'Pick your level' : 'Pick your theme'))}</p>
+            <p class="text-[11px] text-slate-400 leading-snug">${sciEsc(S('10 questions.', '10 questions.'))}</p>
+            <div class="flex flex-col gap-2">${choices.map(c => `<button type="button" data-sg-choice="${sciEsc(c.id)}" class="w-full text-left px-3.5 py-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 transition active:scale-[0.99]"><span class="text-[13px] font-bold text-cyan-200">${sciEsc(c.label)}</span>${c.sub ? `<span class="block text-[10.5px] text-slate-400 leading-snug mt-0.5">${sciEsc(c.sub)}</span>` : ''}</button>`).join('')}</div>
           </div>`;
         return;
       }
@@ -12325,7 +12416,7 @@
       }
       if (mode === 'sprint') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${Math.ceil(Math.max(0, (g.deadline || (performance.now() + 60000)) - performance.now()) / 1000)} s</b></span>`);
       if (mode === 'marathon') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000))}</b></span>`);
-      const progress = (mode === 'marathon' || mode === 'duel')
+      const progress = (mode === 'marathon' || mode === 'duel' || mode === 'level' || mode === 'theme' || mode === 'errors')
         ? `<p class="text-center text-[10px] text-slate-500">${sciEsc(t('sciGameQuestionOf', { i: Math.min(g.index + 1, g.total), n: g.total }))}</p>`
         : '';
       const duelHead = mode === 'duel'
@@ -12365,7 +12456,7 @@
       }
       let nextBtn = '';
       if (g.answered) {
-        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3);
+        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || ((mode === 'level' || mode === 'theme' || mode === 'errors') && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3);
         nextBtn = `<button type="button" data-sg="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">${sciEsc(t(isLast ? 'sciGameSeeResult' : 'sciGameNextQ'))}</button>`;
       }
       const barHtml = mode === 'sprint'
@@ -12398,13 +12489,16 @@
           if (!state.currentQuiz && !state.quizNotice) loadNextQuizQuestion();
           return;
         }
-        if (['marathon', 'survival', 'sprint', 'duel'].indexOf(m) < 0) return;
+        if (['marathon', 'survival', 'sprint', 'duel', 'level', 'theme', 'errors'].indexOf(m) < 0) return;
         SCI_GAME.mode = m;
+        SCI_GAME.choice = '';
         sciGamePaintBar();
         sciGameStart();
       });
       const game = document.getElementById('quiz-game');
       if (game) game.addEventListener('click', e => {
+        const choice = e.target.closest('[data-sg-choice]');
+        if (choice) { SCI_GAME.choice = choice.getAttribute('data-sg-choice'); sciGameStart(); return; }
         const opt = e.target.closest('[data-sg-opt]');
         if (opt) { sciGameAnswer(Number(opt.getAttribute('data-sg-opt'))); return; }
         const act = e.target.closest('[data-sg]');
@@ -12414,7 +12508,8 @@
         else if (a === 'replay') sciGameStart();
         else if (a === 'retry') {
           SCI_GAME.error = ''; SCI_GAME.needKey = false;
-          if (!isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
+          if (SCI_GAME.mode === 'errors' || SCI_GAME.mode === 'level' || SCI_GAME.mode === 'theme') sciGameStart();
+          else if (!isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
           else sciGameLoad();
         }
         else if (a === 'settings') openApiSettings();
@@ -15053,8 +15148,15 @@
       if (!quiz || !quiz.question) return;
       const list = v3Errors().filter(e => e.q !== quiz.question);
       if (!correct) {
+        const opts = Array.isArray(quiz.options) ? quiz.options.slice(0, 4) : [];
+        const ci = Number(quiz.correctIndex);
+        const canReplay = opts.length >= 2 && Number.isInteger(ci) && ci >= 0 && ci < opts.length;
         list.push({
           q: quiz.question,
+          options: canReplay ? opts : undefined,
+          correctIndex: canReplay ? ci : undefined,
+          explanation: quiz.explanation || '',
+          category: quiz.category || 'Tout',
           card: {
             id: 'err-' + Date.now(),
             title: quiz.question,
@@ -17633,7 +17735,8 @@
         try { v5InjectPanel2(); } catch (e) {}
         try { v5InjectPanel3(); } catch (e) {}
         try { v5InjectPanel4(); } catch (e) {}
-        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2') || !document.getElementById('v5-panel3') || !document.getElementById('v5-panel4')) && tries < 14) setTimeout(boot, 450);
+        try { v5InjectPanel5(); } catch (e) {}
+        if ((!document.getElementById('v5-panel') || !document.getElementById('v5-panel2') || !document.getElementById('v5-panel3') || !document.getElementById('v5-panel4') || !document.getElementById('v5-panel5')) && tries < 14) setTimeout(boot, 450);
       };
       boot();
       try { v5DefiBoot(); } catch (e) {}
@@ -18661,6 +18764,549 @@
         else if (act === 'defi') v5QuizRun('challenge');
       });
       return true;
+    }
+
+    /* ===================== v2.36 : IA utile (lot 2) =====================
+       Idées 14, 15 et 16 : modes Niveau, Thème et Mes erreurs dans l’onglet Quiz.
+       66 générateur d’exercices, 68 quiz IA des favoris, 73 corrige mon raisonnement,
+       74 deux questions de plus, 83 coach de fin de session, 89 fiches notions clés. */
+    const V5_MORE = 'sciscroll_v5_more_v1';
+    function lot2Obj(res) {
+      if (res && typeof res === 'object') return res;
+      try { return parseJsonLoose(res); } catch (e) { return null; }
+    }
+    function lot2Str(v, max) { return String(v == null ? '' : v).trim().slice(0, max || 600); }
+    function lot2NeedKeyHtml() {
+      return '<p class="text-[11px] text-rose-300 leading-snug">' + sfxEscape(t('errNoKey')) + '</p>' +
+        '<button type="button" data-l2-settings class="self-start px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200 transition active:scale-95">' + sfxEscape(S('Ouvrir les réglages', 'Open settings')) + '</button>';
+    }
+    function lot2BindSettings(host) {
+      if (!host) return;
+      const b = host.querySelector('[data-l2-settings]');
+      if (b) b.addEventListener('click', () => { v4CloseSheet(); openApiSettings(); });
+    }
+    function lot2ErrHtml(err) {
+      const nk = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+      return '<p class="text-[11px] text-rose-300 leading-snug">' + sfxEscape(formatGeminiError(err)) + '</p>' + (nk ? lot2NeedKeyHtml() : '');
+    }
+
+    /* ---------- 66. générateur d’exercices IA ---------- */
+    const V5_EXO_THEMES = [
+      { id: 'frac', fr: 'Fractions', en: 'Fractions', brief: 'fractions : simplifier, additionner, soustraire, multiplier, comparer' },
+      { id: 'pct', fr: 'Pourcentages et proportionnalité', en: 'Percentages and proportion', brief: 'pourcentages, remises, augmentations, proportionnalité, produit en croix' },
+      { id: 'eq', fr: 'Équations', en: 'Equations', brief: 'équations du premier degré à une inconnue, mise en équation' },
+      { id: 'geom', fr: 'Géométrie (Pythagore, Thalès, aires)', en: 'Geometry (Pythagoras, Thales, areas)', brief: 'théorèmes de Pythagore et de Thalès, périmètres, aires, volumes' },
+      { id: 'arith', fr: 'Arithmétique (PGCD, nombres premiers)', en: 'Arithmetic (GCD, primes)', brief: 'PGCD, PPCM, nombres premiers, divisibilité, décomposition en facteurs' },
+      { id: 'prob', fr: 'Probabilités et statistiques', en: 'Probability and statistics', brief: 'probabilités simples, moyenne, médiane, étendue, fréquences' },
+      { id: 'elec', fr: 'Électricité (loi d’Ohm, puissance)', en: 'Electricity (Ohm’s law, power)', brief: 'loi d’Ohm, montages en série et en parallèle, puissance et énergie électrique' },
+      { id: 'meca', fr: 'Vitesse, forces et énergie', en: 'Speed, forces and energy', brief: 'vitesse, distance et durée, poids et masse, énergie cinétique et potentielle' },
+      { id: 'chim', fr: 'Chimie (atomes, moles, réactions)', en: 'Chemistry (atoms, moles, reactions)', brief: 'atomes et molécules, mole et masse molaire, équation de réaction à équilibrer' },
+      { id: 'bio', fr: 'Biologie (cellule, génétique, corps humain)', en: 'Biology (cell, genetics, human body)', brief: 'cellule, ADN et génétique, organes et fonctions du corps humain' }
+    ];
+    const V5_EXO_LEVELS = [
+      { id: 'college', fr: 'Collège', en: 'College', brief: 'niveau collège (11-15 ans) : une ou deux étapes, nombres simples' },
+      { id: 'lycee', fr: 'Lycée', en: 'High school', brief: 'niveau lycée (15-18 ans) : deux ou trois étapes, raisonnement rédigé' },
+      { id: 'prepa', fr: 'Prépa / licence', en: 'University', brief: 'niveau prépa ou licence : raisonnement complet, cas limites' },
+      { id: 'adulte', fr: 'Adulte curieux', en: 'Curious adult', brief: 'niveau adulte curieux : applications concrètes, calculs accessibles' }
+    ];
+    function v5Exercises() {
+      v4Sheet(S('Générateur d’exercices IA', 'AI exercise generator'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Choisis un thème et un niveau : l’IA écrit 5 exercices avec le corrigé expliqué.', 'Pick a topic and a level: AI writes 5 exercises with explained solutions.')) + '</p>' +
+          '<div class="grid grid-cols-2 gap-1.5">' +
+          '<select id="v5-exo-theme" class="min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11px] text-slate-200">' +
+          V5_EXO_THEMES.map(th => '<option value="' + th.id + '">' + sfxEscape(S(th.fr, th.en)) + '</option>').join('') + '</select>' +
+          '<select id="v5-exo-level" class="min-w-0 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-2 text-[11px] text-slate-200">' +
+          V5_EXO_LEVELS.map(l => '<option value="' + l.id + '">' + sfxEscape(S(l.fr, l.en)) + '</option>').join('') + '</select></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Créer 5 exercices', 'Create 5 exercises'), 'v5-exo-go') + v4Button(S('Réglages', 'Settings'), 'v5-exo-set', 'ghost') + '</div>' +
+          '<div id="v5-exo-out" class="flex flex-col gap-2"></div>';
+        const out = document.getElementById('v5-exo-out');
+        const go = document.getElementById('v5-exo-go');
+        const setBtn = document.getElementById('v5-exo-set');
+        if (setBtn) setBtn.addEventListener('click', () => { v4CloseSheet(); openApiSettings(); });
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            exercises: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' }, statement: { type: 'STRING' },
+                  steps: { type: 'ARRAY', items: { type: 'STRING' } }, answer: { type: 'STRING' }
+                },
+                required: ['title', 'statement', 'steps', 'answer'],
+                propertyOrdering: ['title', 'statement', 'steps', 'answer']
+              }
+            }
+          },
+          required: ['exercises'],
+          propertyOrdering: ['exercises']
+        };
+        const run = () => {
+          const th = V5_EXO_THEMES.filter(x => x.id === ((document.getElementById('v5-exo-theme') || {}).value))[0] || V5_EXO_THEMES[0];
+          const lv = V5_EXO_LEVELS.filter(x => x.id === ((document.getElementById('v5-exo-level') || {}).value))[0] || V5_EXO_LEVELS[0];
+          if (!isConfigured()) { if (out) { out.innerHTML = lot2NeedKeyHtml(); lot2BindSettings(out); } return; }
+          v5SetBusy(go, true);
+          if (out) out.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA prépare 5 exercices…', 'AI is preparing 5 exercises…')) + '</p>';
+          const prompt = 'Crée exactement 5 exercices différents sur ce thème : ' + th.brief + '.\n' +
+            'Niveau : ' + lv.brief + '.\n' +
+            'Pour chaque exercice :\n' +
+            '- "title" : titre court et précis (sans numéro)\n' +
+            '- "statement" : énoncé clair et complet\n' +
+            '- "steps" : 2 à 5 étapes qui expliquent le corrigé (une étape par élément, phrases courtes)\n' +
+            '- "answer" : la réponse finale seule, courte\n' +
+            'Les 5 exercices sont différents et progressifs. Calcule et vérifie deux fois chaque réponse. ' +
+            'Écris dans cette langue : ' + langEnglishName() + '.';
+          v5Ai(prompt, 'Tu es un professeur qui fabrique des exercices exacts, corrigés et expliqués pas à pas. ' + langLine(), schema)
+            .then(res => {
+              const data = lot2Obj(res);
+              const list = (data && Array.isArray(data.exercises) ? data.exercises : [])
+                .filter(x => x && lot2Str(x.statement, 20).length > 5)
+                .slice(0, 5)
+                .map(x => ({ title: lot2Str(x.title, 120) || 'Exercice', statement: lot2Str(x.statement, 700), steps: (Array.isArray(x.steps) ? x.steps : []).map(s => lot2Str(s, 220)).filter(Boolean).slice(0, 6), answer: lot2Str(x.answer, 180) }));
+              if (!list.length) throw new Error(S('L’IA n’a pas renvoyé d’exercices valides. Réessaie.', 'AI sent no valid exercises. Try again.'));
+              if (out) out.innerHTML = list.map((ex, i) =>
+                '<div class="rounded-2xl bg-[#0b0f19] border border-slate-800 p-3 flex flex-col gap-1.5">' +
+                '<p class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">' + sfxEscape(S('Exercice ' + (i + 1), 'Exercise ' + (i + 1))) + ' · ' + sfxEscape(ex.title) + '</p>' +
+                '<p class="text-[12px] text-slate-200 leading-snug select-text">' + sfxEscape(ex.statement) + '</p>' +
+                '<button type="button" data-exo-sol="' + i + '" class="self-start px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">' + sfxEscape(S('Voir le corrigé', 'Show the solution')) + '</button>' +
+                '<div id="v5-exo-sol-' + i + '" class="hidden text-[11.5px] text-slate-300 leading-relaxed select-text">' +
+                '<ol class="list-decimal pl-4 flex flex-col gap-1">' + ex.steps.map(s => '<li>' + sfxEscape(s) + '</li>').join('') + '</ol>' +
+                '<p class="mt-1 font-bold text-emerald-300">' + sfxEscape(S('Réponse : ', 'Answer: ') + ex.answer) + '</p></div>' +
+                '</div>').join('');
+              out.querySelectorAll('[data-exo-sol]').forEach(b => b.addEventListener('click', () => {
+                const box = document.getElementById('v5-exo-sol-' + b.getAttribute('data-exo-sol'));
+                if (!box) return;
+                const hidden = box.classList.toggle('hidden');
+                b.textContent = hidden ? S('Voir le corrigé', 'Show the solution') : S('Masquer le corrigé', 'Hide the solution');
+              }));
+              logAdd('IA', 'Exercices', th.id + ' · ' + lv.id + ' · ' + list.length);
+            })
+            .catch(err => { if (out) { out.innerHTML = lot2ErrHtml(err); lot2BindSettings(out); } })
+            .then(() => { v5SetBusy(go, false); });
+        };
+        if (go) go.addEventListener('click', run);
+      });
+    }
+
+    /* ---------- 68. quiz IA à partir des favoris ---------- */
+    function favQuizStart() {
+      const favs = (typeof getAllKnownCards === 'function' ? getAllKnownCards() : [])
+        .filter(c => c && state.favIds && state.favIds.has(c.id) && c.title && c.body);
+      if (favs.length < 2) { showToast(S('Ajoute au moins deux fiches en favori pour lancer ce quiz.', 'Add at least two favorite cards to start this quiz.')); return; }
+      const picked = favs.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          questions: {
+            type: 'ARRAY',
+            items: {
+              type: 'OBJECT',
+              properties: {
+                q: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } },
+                answer: { type: 'INTEGER' }, why: { type: 'STRING' }
+              },
+              required: ['q', 'options', 'answer', 'why'],
+              propertyOrdering: ['q', 'options', 'answer', 'why']
+            }
+          }
+        },
+        required: ['questions'], propertyOrdering: ['questions']
+      };
+      const sys = 'Tu es un professeur qui prépare un quiz de révision à partir des fiches favorites d’un élève. ' + langLine() +
+        ' Tu réponds uniquement avec un objet JSON valide, sans texte autour et sans Markdown. Chaque question a une seule bonne réponse, exacte.';
+      v4Sheet(S('Quiz IA de mes favoris', 'AI quiz from my favorites'), body => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const run = () => {
+          if (!isConfigured()) { body.innerHTML = lot2NeedKeyHtml(); lot2BindSettings(body); return; }
+          body.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA prépare des questions à partir de tes favoris…', 'AI is preparing questions from your favorites…')) + '</p>';
+          const prompt = 'Prépare un quiz de 5 questions à choix multiples pour réviser ces fiches favorites :\n\n' +
+            picked.map((c, i) => 'Fiche ' + (i + 1) + ' : ' + lot2Str(c.title, 140) + '\n' + lot2Str(c.body, 700)).join('\n\n') +
+            '\n\nRègles :\n- "questions" : exactement 5 questions, chacune portant sur une fiche différente quand c’est possible, sans recopier la fiche mot pour mot.\n' +
+            '- "q" : question courte et claire, sans LaTeX ni Markdown.\n- "options" : exactement 4 réponses courtes, plausibles et différentes, dont une seule est juste.\n' +
+            '- "answer" : l’indice (0 à 3) de la bonne réponse dans "options".\n- "why" : une phrase courte qui explique pourquoi la bonne réponse est juste.\n' +
+            'N’invente aucun fait absent des fiches. Écris tout dans la langue imposée par la consigne système.';
+          v5Ai(prompt, sys, schema)
+            .then(res => {
+              const data = lot2Obj(res);
+              const items = [];
+              (data && Array.isArray(data.questions) ? data.questions : []).forEach(x => {
+                if (!x || typeof x !== 'object' || items.length >= 5) return;
+                const q = lot2Str(x.q, 320);
+                if (q.length < 6) return;
+                const seen = {}; const opts = [];
+                (Array.isArray(x.options) ? x.options : []).forEach(o => {
+                  const s = lot2Str(o, 160);
+                  const k = v5Norm(s);
+                  if (!s || seen[k]) return;
+                  seen[k] = 1;
+                  if (opts.length < 4) opts.push(s);
+                });
+                if (opts.length < 3) return;
+                const ans = Number(x.answer);
+                if (!Number.isInteger(ans) || ans < 0 || ans >= opts.length) return;
+                items.push({ q: q, options: opts, answer: ans, why: lot2Str(x.why, 360) });
+              });
+              if (items.length < 3) throw new Error(S('L’IA n’a pas renvoyé de quiz valide. Réessaie.', 'AI sent no valid quiz. Try again.'));
+              logAdd('IA', 'Quiz favoris', String(items.length));
+              play(items);
+            })
+            .catch(err => {
+              body.innerHTML = lot2ErrHtml(err) +
+                '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Réessayer', 'Try again'), 'v5-fq-retry') + v4Button(S('Fermer', 'Close'), 'v5-fq-close', 'ghost') + '</div>';
+              lot2BindSettings(body);
+              const r = document.getElementById('v5-fq-retry'); if (r) r.addEventListener('click', run);
+              const c = document.getElementById('v5-fq-close'); if (c) c.addEventListener('click', v4CloseSheet);
+            });
+        };
+        const play = items => {
+          let i = 0, score = 0;
+          const paint = () => {
+            if (i >= items.length) {
+              body.innerHTML = '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(S('Quiz terminé', 'Quiz over')) + '</p>' +
+                '<p class="text-[14px] font-extrabold text-cyan-200">' + sfxEscape(S('Score : ' + score + ' / ' + items.length, 'Score: ' + score + ' / ' + items.length)) + '</p>' +
+                '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Nouveau quiz', 'New quiz'), 'v5-fq-again') + v4Button(S('Fermer', 'Close'), 'v5-fq-close2', 'ghost') + '</div>';
+              const ag = document.getElementById('v5-fq-again'); if (ag) ag.addEventListener('click', run);
+              const cl = document.getElementById('v5-fq-close2'); if (cl) cl.addEventListener('click', v4CloseSheet);
+              return;
+            }
+            const it = items[i];
+            body.innerHTML = '<p class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">' + sfxEscape(S('Question ' + (i + 1) + ' / ' + items.length, 'Question ' + (i + 1) + ' / ' + items.length)) + '</p>' +
+              '<p class="text-[13px] font-extrabold text-white leading-snug select-text">' + sfxEscape(it.q) + '</p>' +
+              '<div class="flex flex-col gap-1.5">' + it.options.map((o, j) =>
+                '<button type="button" data-fq-opt="' + j + '" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 text-[12.5px] text-slate-200 font-medium flex items-start gap-2.5 transition active:scale-[0.99]"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-[11px] flex items-center justify-center">' + letters[j] + '</span><span class="leading-snug">' + sfxEscape(o) + '</span></button>').join('') + '</div>' +
+              '<div id="v5-fq-fb" class="hidden p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12px] leading-relaxed"></div>' +
+              '<div id="v5-fq-next-box"></div>';
+            const pick = j => {
+              const ok = j === it.answer;
+              if (ok) score += 1;
+              body.querySelectorAll('[data-fq-opt]').forEach(b => {
+                b.disabled = true;
+                const k = Number(b.getAttribute('data-fq-opt'));
+                if (k === it.answer) b.className = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[12.5px] text-emerald-100 font-semibold flex items-start gap-2.5';
+                else if (k === j) b.className = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[12.5px] text-rose-100 font-medium flex items-start gap-2.5';
+                else b.className = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] border border-slate-800 text-[12.5px] text-slate-500 font-medium flex items-start gap-2.5 opacity-60';
+              });
+              const fb = document.getElementById('v5-fq-fb');
+              if (fb) {
+                fb.classList.remove('hidden');
+                fb.innerHTML = '<p class="font-bold mb-1 ' + (ok ? 'text-emerald-300' : 'text-rose-300') + '">' + sfxEscape(S(ok ? '✓ Bonne réponse !' : '✕ La bonne réponse était ' + letters[it.answer] + '.', ok ? '✓ Right answer!' : '✕ The right answer was ' + letters[it.answer] + '.')) + '</p>' +
+                  (it.why ? '<p class="text-slate-300">' + sfxEscape(it.why) + '</p>' : '');
+              }
+              try { v3NoteQuizAnswer({ question: it.q, options: it.options, correctIndex: it.answer, explanation: it.why, category: 'Tout' }, ok); } catch (e) {}
+              try {
+                state.quizStats.total += 1;
+                if (ok) { state.quizStats.correct += 1; state.quizStats.streak += 1; v2Award('quiz-correct', 10); } else state.quizStats.streak = 0;
+                saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord('Tout', ok);
+              } catch (e) {}
+              const nb = document.getElementById('v5-fq-next-box');
+              if (nb) {
+                const last = i + 1 >= items.length;
+                nb.innerHTML = '<button type="button" id="v5-fq-next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">' + sfxEscape(S(last ? 'Voir le score →' : 'Question suivante →', last ? 'See score →' : 'Next question →')) + '</button>';
+                const nx = document.getElementById('v5-fq-next');
+                if (nx) nx.addEventListener('click', () => { i += 1; paint(); });
+              }
+            };
+            body.querySelectorAll('[data-fq-opt]').forEach(b => b.addEventListener('click', () => pick(Number(b.getAttribute('data-fq-opt')))));
+          };
+          paint();
+        };
+        run();
+      });
+    }
+
+    /* ---------- 73. corrige mon raisonnement ---------- */
+    function v5Reasoning() {
+      v4Sheet(S('Corrige mon raisonnement', 'Check my reasoning'), body => {
+        const card = state.currentCard;
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Écris le sujet puis tes étapes. L’IA montre l’erreur et la corrige.', 'Write the topic and your steps. AI shows the mistake and fixes it.')) + '</p>' +
+          '<input id="v5-rs-sub" type="text" maxlength="180" value="' + sfxEscape(card ? card.title : '') + '" placeholder="' + sfxEscape(S('Sujet ou énoncé', 'Topic or question')) + '" class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl px-2.5 py-2 text-[12px] text-white outline-none focus:border-cyan-500" />' +
+          '<textarea id="v5-rs-in" rows="6" maxlength="1500" placeholder="' + sfxEscape(S('Mes étapes de calcul ou de raisonnement…', 'My steps…')) + '" class="w-full bg-[#0b0f19] text-[12px] text-white p-2.5 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none resize-y"></textarea>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Corriger', 'Check'), 'v5-rs-go') + v4Button(S('Écouter', 'Listen'), 'v5-rs-say', 'ghost') + '</div>' +
+          '<div id="v5-rs-out" class="hidden p-3 rounded-2xl bg-[#0b0f19] border border-slate-700 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line select-text"></div>' +
+          '<button type="button" id="v5-rs-set" class="self-start px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">' + sfxEscape(S('Ouvrir les réglages', 'Open settings')) + '</button>';
+        const out = document.getElementById('v5-rs-out');
+        const go = document.getElementById('v5-rs-go');
+        const say = document.getElementById('v5-rs-say');
+        const setBtn = document.getElementById('v5-rs-set');
+        if (setBtn) setBtn.addEventListener('click', () => { v4CloseSheet(); openApiSettings(); });
+        if (say) say.addEventListener('click', () => {
+          if (out && out.textContent && !out.classList.contains('hidden')) speakText(out.textContent, { mode: 'manual', rate: autoRead.rate });
+          else showToast(S('Corrige d’abord ton raisonnement.', 'Check your reasoning first.'));
+        });
+        if (go) go.addEventListener('click', () => {
+          const subject = lot2Str((document.getElementById('v5-rs-sub') || {}).value, 180);
+          const steps = lot2Str((document.getElementById('v5-rs-in') || {}).value, 1500);
+          if (steps.length < 10) { showToast(S('Écris d’abord tes étapes.', 'Write your steps first.')); return; }
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          v5SetBusy(go, true);
+          if (out) { out.classList.remove('hidden'); out.textContent = S('Correction…', 'Checking…'); }
+          const prompt = 'Sujet : ' + (subject || S('non précisé', 'not given')) + '\nÉtapes écrites par l’élève :\n' + steps +
+            '\n\nCorrige ce raisonnement. Réponds avec ce format, sans titre :\n1) JUSTE, PARTIEL ou FAUX en première ligne\n2) ce qui est juste (une phrase)\n3) l’erreur précise et pourquoi (ou « aucune »)\n4) la correction expliquée\n5) la démarche corrigée en 3 étapes numérotées. Langue : ' + langEnglishName() + '.';
+          v5Ai(prompt, 'Tu es un professeur exigeant et bienveillant qui corrige un raisonnement étape par étape, sans inventer de faits.')
+            .then(res => {
+              const text = String(res || '').trim();
+              if (out) out.textContent = text || S('Réponse vide. Réessaie.', 'Empty reply. Try again.');
+              logAdd('IA', 'Raisonnement', (subject || '').slice(0, 40));
+            })
+            .catch(err => { if (out) out.textContent = formatGeminiError(err); })
+            .then(() => { v5SetBusy(go, false); });
+        });
+      });
+    }
+
+    /* ---------- 74. deux questions de plus ---------- */
+    function v5MoreMap() { const raw = v4Read(V5_MORE, {}); return raw && typeof raw === 'object' ? raw : {}; }
+    function v5MoreQuestions(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      v4Sheet(S('Deux questions de plus', 'Two more questions'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Prolonge cette fiche avec 2 questions d’approfondissement.', 'Extend this card with 2 deeper questions.')) + '</p>' +
+          '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(target.title || '') + '</p>' +
+          '<div id="v5-more-out" class="flex flex-col gap-2"></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Nouvelles questions', 'New questions'), 'v5-more-new') + v4Button(S('Écouter', 'Listen'), 'v5-more-say', 'ghost') + '</div>';
+        const out = document.getElementById('v5-more-out');
+        const again = document.getElementById('v5-more-new');
+        const say = document.getElementById('v5-more-say');
+        let list = (v5MoreMap()[target.id] || []).filter(x => x && x.q && x.a);
+        const schema = {
+          type: 'OBJECT',
+          properties: {
+            questions: {
+              type: 'ARRAY',
+              items: { type: 'OBJECT', properties: { q: { type: 'STRING' }, a: { type: 'STRING' } }, required: ['q', 'a'], propertyOrdering: ['q', 'a'] }
+            }
+          },
+          required: ['questions'], propertyOrdering: ['questions']
+        };
+        const plain = () => list.map((it, i) => (i + 1) + '. ' + it.q + ' — ' + it.a).join(' ');
+        const paint = () => {
+          if (!out) return;
+          out.innerHTML = list.map((it, i) =>
+            '<div class="rounded-2xl bg-[#0b0f19] border border-slate-800 p-3 flex flex-col gap-1.5">' +
+            '<p class="text-[12.5px] font-bold text-cyan-100 leading-snug select-text">' + sfxEscape((i + 1) + '. ' + it.q) + '</p>' +
+            '<button type="button" data-more-a="' + i + '" class="self-start px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">' + sfxEscape(S('Voir la réponse', 'Show the answer')) + '</button>' +
+            '<p id="v5-more-a-' + i + '" class="hidden text-[11.5px] text-slate-300 leading-relaxed select-text">' + sfxEscape(it.a) + '</p></div>').join('');
+          out.querySelectorAll('[data-more-a]').forEach(b => b.addEventListener('click', () => {
+            const a = document.getElementById('v5-more-a-' + b.getAttribute('data-more-a'));
+            if (!a) return;
+            const hidden = a.classList.toggle('hidden');
+            b.textContent = hidden ? S('Voir la réponse', 'Show the answer') : S('Masquer la réponse', 'Hide the answer');
+          }));
+        };
+        const run = () => {
+          if (!isConfigured()) { if (out) { out.innerHTML = lot2NeedKeyHtml(); lot2BindSettings(out); } return; }
+          if (out) out.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA prépare 2 questions…', 'AI is preparing 2 questions…')) + '</p>';
+          v5SetBusy(again, true);
+          const prompt = 'À partir de cette fiche, écris exactement 2 questions d’approfondissement ouvertes et courtes (25 mots maximum chacune) qui vont plus loin que le texte, et pour chacune la réponse attendue en 3 phrases maximum. N’invente aucun fait faux.\n\nFiche :\n' + v5CardText(target);
+          v5Ai(prompt, 'Tu es un professeur qui prolonge une fiche avec des questions d’approfondissement exactes. ' + langLine(), schema)
+            .then(res => {
+              const data = lot2Obj(res);
+              const got = (data && Array.isArray(data.questions) ? data.questions : [])
+                .map(x => ({ q: lot2Str(x && x.q, 300), a: lot2Str(x && x.a, 700) }))
+                .filter(x => x.q && x.a).slice(0, 2);
+              if (!got.length) throw new Error(S('L’IA n’a pas renvoyé de questions valides. Réessaie.', 'AI sent no valid questions. Try again.'));
+              list = got;
+              const map = v5MoreMap(); map[target.id] = list; v4Write(V5_MORE, map);
+              paint();
+              logAdd('IA', 'Deux questions de plus', lot2Str(target.title, 50));
+            })
+            .catch(err => { if (out) { out.innerHTML = lot2ErrHtml(err); lot2BindSettings(out); } })
+            .then(() => { v5SetBusy(again, false); });
+        };
+        if (again) again.addEventListener('click', run);
+        if (say) say.addEventListener('click', () => { if (list.length) speakText(plain(), { mode: 'manual', rate: autoRead.rate }); else showToast(S('Les questions arrivent…', 'Questions are coming…')); });
+        if (list.length) paint(); else run();
+      });
+    }
+
+    /* ---------- 83. coach de fin de session ---------- */
+    function v5Coach() {
+      const data = dailyData();
+      const today = dayStamp();
+      const day = data.days[today] || {};
+      const cardsToday = Number(day.cards) || 0;
+      const quizToday = Number(day.quiz) || 0;
+      const dom = domStatsData();
+      const rows = Object.keys(dom).map(k => ({ id: k, total: Number(dom[k] && dom[k].total) || 0, correct: Number(dom[k] && dom[k].correct) || 0 }))
+        .filter(r => r.total >= 3).sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
+      const weak = rows.slice(0, 3);
+      const misses = Object.keys(v4MissMap()).length;
+      const errs = (typeof v3Errors === 'function') ? v3Errors().length : 0;
+      const streak = (typeof dailyStreak === 'function') ? dailyStreak(data) : 0;
+      v4Sheet(S('Coach de fin de session', 'Session coach'), body => {
+        const stat = (label, value) => '<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-800"><span class="text-[11px] text-slate-400">' + sfxEscape(label) + '</span><span class="text-[11.5px] font-bold text-slate-100">' + sfxEscape(value) + '</span></div>';
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Ton bilan du jour et deux conseils concrets.', 'Your report for today and two practical tips.')) + '</p>' +
+          '<div class="flex flex-col gap-1.5">' +
+          stat(S('Cartes lues aujourd’hui', 'Cards read today'), String(cardsToday)) +
+          stat(S('Questions aujourd’hui', 'Questions today'), String(quizToday)) +
+          stat(S('Série en cours', 'Current streak'), String(streak) + ' ' + t(streak === 1 ? 'dailyDay' : 'dailyDays')) +
+          stat(S('Erreurs du quiz à revoir', 'Quiz mistakes to review'), String(errs)) +
+          stat(S('Cartes à revoir', 'Cards to review'), String(misses)) +
+          '</div>' +
+          (weak.length ? '<p class="text-[11px] text-slate-300 leading-snug">' + sfxEscape(S('Points fragiles : ', 'Weak spots: ') + weak.map(r => categoryLabel(r.id) + ' ' + Math.round((r.correct / r.total) * 100) + ' %').join(' · ')) + '</p>' : '') +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Demander un bilan', 'Ask for a report'), 'v5-coach-go') + v4Button(S('Écouter', 'Listen'), 'v5-coach-say', 'ghost') + '</div>' +
+          '<div id="v5-coach-out" class="hidden p-3 rounded-2xl bg-[#0b0f19] border border-slate-700 text-[12px] text-slate-200 leading-relaxed whitespace-pre-line select-text"></div>' +
+          '<button type="button" id="v5-coach-set" class="self-start px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">' + sfxEscape(S('Ouvrir les réglages', 'Open settings')) + '</button>';
+        const out = document.getElementById('v5-coach-out');
+        const go = document.getElementById('v5-coach-go');
+        const say = document.getElementById('v5-coach-say');
+        const setBtn = document.getElementById('v5-coach-set');
+        if (setBtn) setBtn.addEventListener('click', () => { v4CloseSheet(); openApiSettings(); });
+        if (say) say.addEventListener('click', () => {
+          if (out && out.textContent && !out.classList.contains('hidden')) speakText(out.textContent, { mode: 'manual', rate: autoRead.rate });
+          else showToast(S('Demande d’abord un bilan.', 'Ask for a report first.'));
+        });
+        if (go) go.addEventListener('click', () => {
+          if (!isConfigured()) { showToast(t('errNoKey')); return; }
+          v5SetBusy(go, true);
+          if (out) { out.classList.remove('hidden'); out.textContent = S('Bilan en cours…', 'Writing the report…'); }
+          const prompt = 'Bilan de fin de session d’un élève sur SciFlash. Cartes lues aujourd’hui : ' + cardsToday + '. Questions de quiz aujourd’hui : ' + quizToday + '. Série de jours : ' + streak + '. Erreurs de quiz à revoir : ' + errs + '. Cartes à revoir : ' + misses + '. Domaines les plus fragiles : ' + (weak.map(r => categoryLabel(r.id) + ' (' + Math.round((r.correct / r.total) * 100) + ' %)').join(', ') || 'aucun') +
+            '.\nÉcris un court bilan (2 phrases maximum), puis exactement 2 conseils concrets numérotés 1) et 2), en une phrase chacun. Pas de titre. Langue : ' + langEnglishName() + '.';
+          v5Ai(prompt, 'Tu es un coach d’étude calme et précis.')
+            .then(res => {
+              const text = String(res || '').trim();
+              if (out) out.textContent = text || S('Réponse vide. Réessaie.', 'Empty reply. Try again.');
+              logAdd('IA', 'Coach de session', cardsToday + ' cartes');
+            })
+            .catch(err => { if (out) out.textContent = formatGeminiError(err); })
+            .then(() => { v5SetBusy(go, false); });
+        });
+      });
+    }
+
+    /* ---------- 89. fiches notions clés + carte mentale ---------- */
+    function v5MindMapSvg(map) {
+      const branches = (map && Array.isArray(map.branches) ? map.branches : [])
+        .map(b => ({ label: lot2Str(b && b.label, 40), leaves: (b && Array.isArray(b.leaves) ? b.leaves : []).map(x => lot2Str(x, 40)).filter(Boolean).slice(0, 4) }))
+        .filter(b => b.label).slice(0, 6);
+      if (!branches.length) return '';
+      const W = 560, BW = 166, LX = 8, RX = W - BW - 8;
+      const colY = [10, 10];
+      const placed = branches.map((b, i) => {
+        const h = 26 + b.leaves.length * 15 + 8;
+        const side = i % 2;
+        const y = colY[side];
+        colY[side] += h + 10;
+        return { x: side === 0 ? LX : RX, y: y, w: BW, h: h, side: side, label: b.label, leaves: b.leaves };
+      });
+      const H = Math.max(140, colY[0], colY[1]) + 6;
+      const cx = W / 2, cy = H / 2;
+      let lines = '', boxes = '';
+      placed.forEach(p => {
+        const ax = p.side === 0 ? p.x + p.w : p.x;
+        const ay = p.y + 20;
+        lines += '<path d="M' + cx + ' ' + cy + ' C ' + ((cx + ax) / 2) + ' ' + cy + ', ' + ((cx + ax) / 2) + ' ' + ay + ', ' + ax + ' ' + ay + '" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.65"/>';
+        boxes += '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="10" fill="#0b0f19" stroke="#334155"/>' +
+          '<text x="' + (p.x + 10) + '" y="' + (p.y + 17) + '" fill="#e2e8f0" font-size="12" font-weight="700" font-family="system-ui,sans-serif">' + sfxEscape(p.label.slice(0, 23)) + '</text>';
+        p.leaves.forEach((lf, li) => {
+          boxes += '<text x="' + (p.x + 14) + '" y="' + (p.y + 34 + li * 15) + '" fill="#94a3b8" font-size="10.5" font-family="system-ui,sans-serif">• ' + sfxEscape(lf.slice(0, 25)) + '</text>';
+        });
+      });
+      const center = lot2Str(map && map.center, 30) || '•';
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto rounded-2xl bg-[#0b0f19] border border-slate-800" role="img" aria-label="' + sfxEscape(S('Carte mentale', 'Mind map')) + '">' +
+        lines + boxes +
+        '<rect x="' + (cx - 64) + '" y="' + (cy - 19) + '" width="128" height="38" rx="19" fill="#0e7490" stroke="#22d3ee"/>' +
+        '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="system-ui,sans-serif">' + sfxEscape(center.slice(0, 20)) + '</text></svg>';
+    }
+    function v5NotionSheet(card) {
+      const target = card || v5NeedCard();
+      if (!target) return;
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          notion: { type: 'STRING' }, summary: { type: 'STRING' },
+          keys: { type: 'ARRAY', items: { type: 'STRING' } },
+          map: {
+            type: 'OBJECT',
+            properties: {
+              center: { type: 'STRING' },
+              branches: {
+                type: 'ARRAY',
+                items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, leaves: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['label', 'leaves'], propertyOrdering: ['label', 'leaves'] }
+              }
+            },
+            required: ['center', 'branches'], propertyOrdering: ['center', 'branches']
+          }
+        },
+        required: ['notion', 'summary', 'keys', 'map'], propertyOrdering: ['notion', 'summary', 'keys', 'map']
+      };
+      v4Sheet(S('Notions clés', 'Key notions'), body => {
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + sfxEscape(S('Une page courte sur cette notion, avec une carte mentale.', 'A short page on this notion, with a mind map.')) + '</p>' +
+          '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(target.title || '') + '</p>' +
+          '<div id="v5-nt-out" class="flex flex-col gap-2"></div>' +
+          '<div class="grid grid-cols-2 gap-1.5">' + v4Button(S('Écouter', 'Listen'), 'v5-nt-say', 'ghost') + v4Button(S('Copier', 'Copy'), 'v5-nt-copy', 'ghost') + '</div>';
+        const out = document.getElementById('v5-nt-out');
+        const say = document.getElementById('v5-nt-say');
+        const copy = document.getElementById('v5-nt-copy');
+        let text = '';
+        const run = () => {
+          if (!isConfigured()) { if (out) { out.innerHTML = lot2NeedKeyHtml(); lot2BindSettings(out); } return; }
+          if (out) out.innerHTML = '<p class="text-[11px] text-cyan-300">' + sfxEscape(S('L’IA rédige la fiche…', 'AI is writing the sheet…')) + '</p>';
+          const prompt = 'À partir de cette fiche, fabrique une page courte de notions clés. N’invente aucun fait absent de la fiche, simplifie seulement les mots difficiles.\n\nFiche :\n' + v5CardText(target) +
+            '\n\nRéponds avec :\n- "notion" : le nom court de la notion (moins de 8 mots)\n- "summary" : 2 phrases qui résument l’essentiel\n- "keys" : 5 points clés courts (moins de 14 mots chacun)\n' +
+            '- "map" : une carte mentale avec "center" (moins de 4 mots) et "branches" (3 ou 4 branches ; chaque branche a un "label" de 1 à 3 mots et "leaves" : 2 ou 3 mots-clés très courts). Langue : ' + langEnglishName() + '.';
+          v5Ai(prompt, 'Tu es un professeur qui résume une fiche en notions clés exactes, avec une carte mentale simple. ' + langLine(), schema)
+            .then(res => {
+              const data = lot2Obj(res);
+              const notion = lot2Str(data && data.notion, 120) || target.title || '';
+              const summary = lot2Str(data && data.summary, 600);
+              const keys = (data && Array.isArray(data.keys) ? data.keys : []).map(k => lot2Str(k, 160)).filter(Boolean).slice(0, 6);
+              const map = (data && data.map && typeof data.map === 'object') ? data.map : null;
+              if (!summary && !keys.length && !map) throw new Error(S('L’IA n’a pas renvoyé de fiche valide. Réessaie.', 'AI sent no valid sheet. Try again.'));
+              const svg = v5MindMapSvg(map);
+              text = notion + '. ' + summary + ' ' + keys.map(k => '• ' + k).join(' ');
+              if (out) out.innerHTML = '<div class="p-3 rounded-2xl bg-[#0b0f19] border border-slate-800 flex flex-col gap-2">' +
+                '<p class="text-[13px] font-extrabold text-white">' + sfxEscape(notion) + '</p>' +
+                (summary ? '<p class="text-[12px] text-slate-300 leading-relaxed select-text">' + sfxEscape(summary) + '</p>' : '') +
+                (keys.length ? '<ul class="list-disc pl-4 flex flex-col gap-1 text-[12px] text-slate-200 select-text">' + keys.map(k => '<li>' + sfxEscape(k) + '</li>').join('') + '</ul>' : '') +
+                (svg ? '<div><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">' + sfxEscape(S('Carte mentale', 'Mind map')) + '</p>' + svg + '</div>' : '') +
+                '</div>' +
+                '<button type="button" id="v5-nt-new" class="self-start px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200 transition active:scale-95">' + sfxEscape(S('Refaire', 'Redo')) + '</button>';
+              const nb = document.getElementById('v5-nt-new');
+              if (nb) nb.addEventListener('click', () => { text = ''; run(); });
+              logAdd('IA', 'Notions clés', lot2Str(notion, 50));
+            })
+            .catch(err => { if (out) { out.innerHTML = lot2ErrHtml(err); lot2BindSettings(out); } });
+        };
+        if (say) say.addEventListener('click', () => { if (text) speakText(text, { mode: 'manual', rate: autoRead.rate }); else showToast(S('La fiche arrive…', 'The sheet is coming…')); });
+        if (copy) copy.addEventListener('click', () => { if (text) v4Copy(text); else showToast(S('La fiche arrive…', 'The sheet is coming…')); });
+        run();
+      });
+    }
+
+    /* ---------- panneau 5 : IA utile ---------- */
+    function v5InjectPanel5() {
+      const box = document.getElementById('tool-extra');
+      if (!box || document.getElementById('v5-panel5')) return false;
+      const btn = (act, label, tone) => '<button type="button" data-v5e="' + act + '" class="py-2 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold ' + tone + '">' + sfxEscape(label) + '</button>';
+      const html = '<div id="v5-panel5" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+        '<p class="text-sm font-bold text-white">' + sfxEscape(S('IA utile', 'Useful AI')) + '</p>' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + sfxEscape(S('Exercices, correction de raisonnement, questions de plus, notions clés et bilan.', 'Exercises, reasoning check, extra questions, key notions and report.')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-1.5">' +
+        btn('exo', S('Exercices IA', 'AI exercises'), 'text-amber-200') +
+        btn('reason', S('Corrige mon raisonnement', 'Check my reasoning'), 'text-cyan-200') +
+        btn('more', S('Deux questions de plus', 'Two more questions'), 'text-fuchsia-200') +
+        btn('notion', S('Notions clés', 'Key notions'), 'text-emerald-200') +
+        btn('coach', S('Coach de session', 'Session coach'), 'col-span-2 text-sky-200') +
+        '</div></div>';
+      box.insertAdjacentHTML('beforeend', html);
+      const panel = document.getElementById('v5-panel5');
+      if (panel) panel.addEventListener('click', ev => {
+        const b = ev.target && ev.target.closest ? ev.target.closest('[data-v5e]') : null;
+        if (!b) return;
+        const act = b.getAttribute('data-v5e');
+        if (act === 'exo') v5Exercises();
+        else if (act === 'reason') v5Reasoning();
+        else if (act === 'more') v5MoreQuestions();
+        else if (act === 'notion') v5NotionSheet();
+        else if (act === 'coach') v5Coach();
+      });
+      return true;
+    }
+    function lot2Init() {
+      const favQuiz = document.getElementById('btn-fav-quiz');
+      if (favQuiz && !favQuiz.dataset.l2bound) { favQuiz.dataset.l2bound = '1'; favQuiz.addEventListener('click', favQuizStart); }
     }
 
     /* ===================== v2.30.0 : PAGE MATHS =====================
@@ -22233,6 +22879,8 @@
       if (typeof v4Init === 'function') { try { v4Init(); } catch (e) {} }
       // v2.19 : apprendre (tuteur, réponse écrite, Feynman, trous, cours → cartes).
       if (typeof v5Init === 'function') { try { v5Init(); } catch (e) {} }
+      // v2.36 : IA utile (lot 2).
+      if (typeof lot2Init === 'function') { try { lot2Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
