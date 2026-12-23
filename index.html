@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="73d50cbb2d7d328f64f2dcb487ca01fd6ea67afd410b4496a19ee9a2d53707b9">
+  <meta name="app-build" content="5fd42b32402ceff72f29f0db9b357b261405c19d34f75d0a0117ded6e6d22369">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -569,6 +569,39 @@
     .legal-doc b { color: var(--text, #e2e8f0); }
     .legal-doc a { color: var(--accentText, #22d3ee); text-decoration: underline; word-break: break-word; }
     .legal-tab-on { background: var(--accentSoft, rgba(34, 211, 238, .15)) !important; border-color: var(--accentBorder, rgba(34, 211, 238, .4)) !important; color: var(--accentText, #22d3ee) !important; }
+
+    /* ===================== v2.47.0 : confort, impression, données (lot 7) ===================== */
+    html[data-l13-big="1"] #quiz-options button,
+    html[data-l13-big="1"] #tf-options button,
+    html[data-l13-big="1"] #quiz-game [data-sg-opt],
+    html[data-l13-big="1"] #quiz-game [data-sg="next"],
+    html[data-l13-big="1"] [data-calc-k],
+    html[data-l13-big="1"] [data-calc-act="start"] {
+      font-size: 16px !important; padding-top: 1rem !important; padding-bottom: 1rem !important; min-height: 52px;
+    }
+    html[data-l13-big="1"] #quiz-mode-bar button,
+    html[data-l13-big="1"] .screen-listen-btn,
+    html[data-l13-big="1"] #btn-quiz-next { font-size: 14px !important; }
+    html[data-l13-big="1"] #quiz-question { font-size: 1.35rem !important; }
+    html[data-l13-timer="off"] #math-calc-bar, html[data-l13-timer="off"] #sg-bar { visibility: hidden !important; }
+    html[data-l13-timer="off"] #math-calc-time, html[data-l13-timer="off"] #sg-time { opacity: .25; }
+    body.l13-focus header, body.l13-focus #sci-nav, body.l13-focus #math-nav { display: none !important; }
+    body.l13-focus { padding-bottom: 1rem !important; }
+    html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+      animation: none !important; transition: none !important; scroll-behavior: auto !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+    #l13-print-area { display: none; }
+    @media print {
+      body > *:not(#l13-print-area) { display: none !important; }
+      html, body { background: #fff !important; color: #111 !important; }
+      #l13-print-area { display: block !important; padding: 18px; color: #111; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+      #l13-print-area h1 { font-size: 22px; margin: 0 0 10px; color: #111; }
+      #l13-print-area h2 { font-size: 15px; margin: 14px 0 6px; color: #111; }
+      #l13-print-area p, #l13-print-area li { font-size: 12.5px; line-height: 1.6; color: #222; }
+    }
   </style>
   <script>
     // Applique le thème et la langue avant le premier rendu pour éviter tout clignotement.
@@ -2183,7 +2216,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.46.0';
+    const APP_VERSION = '2.47.0';
     const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2834,6 +2867,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.47.0', d: '2026-12-23', k: 'clLot13' },
       { v: '2.46.0', d: '2026-12-23', k: 'clLot12' },
       { v: '2.45.0', d: '2026-12-23', k: 'clLot11' },
       { v: '2.44.0', d: '2026-12-23', k: 'clLot10' },
@@ -3128,6 +3162,7 @@
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
         l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        clLot13: 'Lot 7 des idées : paramètres, confort et données. Raccourcis clavier (1–4, Entrée, Échap), lecture automatique des corrections, barre de temps visible, gros boutons, mode sans distraction, réduction des animations partout, confirmation avant de quitter, reprise automatique des sessions (jeux quiz et calcul mental), volume des sons séparé de la voix, heures calmes, voix par langue, vitesse de lecture par mode, playlist de fiches, export Markdown d’une fiche ou d’un quiz, partage et import des quiz perso par code ou fichier, impression propre des fiches et des quiz, santé du stockage, journal local des données avec retour arrière, rappel local de calcul mental et raccourcis PWA (Calcul mental, Défi du jour).',
         clLot12: 'Lot 6 des idées : progression et équilibrage. Gel de série (un jour manqué couvert par semaine), objectifs hebdomadaires (50 questions ou 15 minutes), bilan hebdomadaire enrichi (temps, réussite, points forts et points faibles), précision et vitesse séparées, records personnels par mode, difficulté adaptative du calcul mental sur les 5 dernières réponses, rejouer le même tirage en survie, sprint, marathon et duel, duel plus juste (même chrono et bonus de rapidité), médailles recalibrées par mode et par difficulté, rejouer les questions manquées, analyse par thème avec les 3 points faibles et temps moyen par question.',
         clLot11: 'Lot 5 des idées : fiches, contenus et outils. Nouvel onglet Fiches dans Outils : expérience à la maison par IA, expérience du jour, formulaire sciences (formule, unités, exemple chiffré), écran Aujourd’hui avec la dernière fiche, quiz « trouve l’élément » et comparaison de deux éléments du tableau périodique, quiz molécules nom ↔ formule, molécule du jour, parcours guidés (système solaire, cellule, cycle de l’eau), glossaire personnel, et quatre outils maths (calculs sur les dates, nombres premiers et facteurs, intérêts et pourcentages composés, vérificateur de calcul avec étapes).',
         clLot10: 'Lot 4 des idées : IA plus utile. Nouvel onglet IA+ dans Outils avec 8 outils (Quiz depuis un texte collé, Flashcard inversée, Explique-moi autrement, Plus simple / plus détaillé, Prof virtuel, Plan de révision sur 7 jours, Mode piège, Débat), un exemple hors-ligne dans chaque outil sans clé, et le choix du modèle IA par usage (modèle rapide pour les quiz, modèle plus réfléchi pour les fiches).',
@@ -3328,6 +3363,7 @@
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
         l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        clLot13: 'Batch 7 of the ideas: settings, comfort and data. Keyboard shortcuts (1–4, Enter, Esc), automatic reading of corrections, visible time bar, big buttons, distraction-free mode, reduced animations everywhere, confirm before leaving, automatic resume of sessions (quiz games and mental maths), sound volume separate from voice, quiet hours, voice per language, reading speed per mode, card playlist, Markdown export of a card or quiz, sharing and import of own quizzes by code or file, clean printing of cards and quizzes, storage health, local data journal with undo, local mental maths reminder and PWA shortcuts (Mental maths, Daily challenge).',
         clLot12: 'Batch 6 of the ideas: progression and balance. Streak freeze (one missed day covered per week), weekly goals (50 questions or 15 minutes), richer weekly report (time, success rate, strengths and weak points), separate accuracy and speed, personal records per mode, adaptive mental maths difficulty over the last 5 answers, replay the same draw in survival, sprint, marathon and duel, fairer duel (same timer and speed bonus), recalibrated medals per mode and difficulty, replay missed questions, theme analysis with the 3 weak points and average time per question.',
         clLot11: 'Batch 5 of the ideas: cards, content and tools. New Cards tab in Tools: AI home experiment, experiment of the day, science formula sheet (formula, units, worked example), Today screen with the last card, periodic table “find the element” quiz and side-by-side comparison of two elements, molecule name ↔ formula quiz, molecule of the day, guided paths (solar system, cell, water cycle), personal glossary, and four maths tools (date calculations, primes and factors, compound interest and percentages, calculation checker with steps).',
         clLot10: 'Batch 4 of the ideas: more useful AI. New AI+ tab in Tools with 8 tools (Quiz from a pasted text, Reverse flashcard, Explain another way, Simpler / more detail, Virtual teacher, 7-day revision plan, Trap mode, Debate), an offline example in every tool without a key, and the choice of AI model per use (fast model for quizzes, deeper model for cards).',
@@ -6037,6 +6073,7 @@
       try { if (typeof v4StopOffline === 'function') v4StopOffline(); } catch (e) {}
       try { if (typeof v3Express !== 'undefined' && v3Express.on) v3ExpressStop(); } catch (e) {}
       try { if (typeof v3QueuePlaying !== 'undefined' && v3QueuePlaying) v3QueueStop(); } catch (e) {}
+      try { if (typeof l13PlaylistStop === 'function') l13PlaylistStop(); } catch (e) {}
       stopSpeech();
       if (autoRead.on) {
         autoRead.on = false;
@@ -6115,6 +6152,14 @@
       const voices = deviceVoices().filter(v => v && v.lang);
       if (!voices.length) return null;
       const wanted = normalizeLang(lang) || 'fr-fr';
+      // Voix choisie pour cette langue (lot 7) : prioritaire sur la voix globale.
+      if (typeof l13VoiceFor === 'function') {
+        const picked = l13VoiceFor(lang);
+        if (picked) {
+          const found = voices.filter(v => v.voiceURI === picked || v.name === picked)[0];
+          if (found) return found;
+        }
+      }
       // Un choix manuel reste valable même hors de la langue de l'interface.
       if (autoRead.deviceVoice) {
         const chosen = voices.filter(v => v.voiceURI === autoRead.deviceVoice || v.name === autoRead.deviceVoice)[0];
@@ -6302,7 +6347,18 @@
       const value = String(text || '').replace(/\s+/g, ' ').trim();
       if (!value) return false;
       const opts = options || {};
-      const rate = Number(opts.rate) > 0 ? Number(opts.rate) : (autoRead.rate || DEFAULT_RATE);
+      // Heures calmes (lot 7) : aucun son de voix pendant la plage choisie.
+      if (opts.mode !== 'force' && typeof l13QuietNow === 'function' && l13QuietNow()) {
+        const nowQ = Date.now();
+        if (!window.__l13QuietNotified || nowQ - window.__l13QuietNotified > 60000) {
+          window.__l13QuietNotified = nowQ;
+          try { showToast(S('Heures calmes : la voix est en silence.', 'Quiet hours: voice is silent.')); } catch (e) {}
+        }
+        return false;
+      }
+      let rate = Number(opts.rate) > 0 ? Number(opts.rate) : (autoRead.rate || DEFAULT_RATE);
+      // Vitesse de lecture par mode (lot 7) : lente en découverte, rapide en révision.
+      if (typeof l13SpeechRate === 'function') { try { const r13 = l13SpeechRate(opts, rate); if (r13 > 0) rate = r13; } catch (e) {} }
       // Toujours couper la file en cours : jamais deux phrases en même temps,
       // et jamais une attente de trois secondes avant le premier mot.
       stopSpeech();
@@ -12417,6 +12473,7 @@
         try { navigator.vibrate(isCorrect ? 15 : [10, 40, 10]); } catch (e) {}
       }
       renderQuizFeedbackTools();
+      if (typeof l13AutoReadCorrection === 'function') { try { l13AutoReadCorrection(state.currentQuiz); } catch (e) {} }
     }
 
     // Après la réponse : boutons « Écouter la correction » et « Garder en carte ».
@@ -12564,6 +12621,8 @@
       if (card) card.classList.toggle('hidden', active);
       if (next) next.classList.toggle('hidden', active);
       if (game) game.classList.toggle('hidden', !active);
+      if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
+      if (typeof l13RefreshResumeBar === 'function') { try { l13RefreshResumeBar(); } catch (e) {} }
     }
     function sciGamePaintBar() {
       document.querySelectorAll('#quiz-mode-bar [data-qmode]').forEach(b => {
@@ -12596,6 +12655,7 @@
       const mode = g.mode;
       const rep = Array.isArray(g.replayList) && g.replayList.length ? g.replayList.slice() : null;
       g.replayList = null;
+      if (typeof l13ClearGameResume === 'function') { try { l13ClearGameResume(); } catch (e) {} }
       sciGameStopTimer();
       g.active = true; g.index = 0; g.score = 0; g.errors = 0; g.q = null; g.answered = false; g.picked = -1;
       g.error = ''; g.needKey = false; g.players = [0, 0]; g.turn = 0; g.picks = [-1, -1];
@@ -12640,16 +12700,17 @@
       g.timerId = setInterval(sciGameTick, 200);
       sciGameLoad();
     }
-    function sciGameOnQuestion() {
+    function sciGameOnQuestion(keepSeq) {
       const g = SCI_GAME;
       const now = performance.now();
       g.qStartAt = now;
-      if (g.q) g.sequence.push(g.q);
+      if (g.q && !keepSeq) g.sequence.push(g.q);
       if (g.mode === 'duel') {
         g.duelStart = now; g.duelTurnStart = now; g.duelDeadline = now + 15000;
         g.duelTimes = [0, 0]; g.duelBonuses = [false, false]; g.duelPts = [0, 0];
       }
       sciGameRender();
+      if (typeof l13SaveGameResume === 'function') { try { l13SaveGameResume(); } catch (e) {} }
     }
     async function sciGameLoad() {
       const g = SCI_GAME;
@@ -12738,6 +12799,8 @@
         } catch (e) {}
       }
       sciGameRender();
+      if (typeof l13SaveGameResume === 'function') { try { l13SaveGameResume(); } catch (e) {} }
+      if (typeof l13AutoReadCorrection === 'function') { try { l13AutoReadCorrection(q); } catch (e) {} }
     }
     function sciGameDuelTimeout() {
       const g = SCI_GAME;
@@ -12789,6 +12852,8 @@
       } else state.quizStats.streak = 0;
       safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok); if (typeof l4SciStat === 'function') l4SciStat('quiz', ok); });
       sciGameRender();
+      if (typeof l13SaveGameResume === 'function') { try { l13SaveGameResume(); } catch (e) {} }
+      if (typeof l13AutoReadCorrection === 'function') { try { l13AutoReadCorrection(q); } catch (e) {} }
       if (g.mode === 'sprint') {
         g.nextId = setTimeout(() => { if (g.active && g.answered && !g.ended) sciGameNext(); }, 1000);
       }
@@ -12824,6 +12889,8 @@
           else l12SetRecord('sci:' + g.mode, g.score);
         } catch (e) {}
       }
+      if (typeof l13ClearGameResume === 'function') { try { l13ClearGameResume(); } catch (e) {} }
+      if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
       sciGameRender();
       if (g.mode !== 'sprint') logAdd('INFO', 'Jeu sciences', g.mode + ' · ' + g.score + (g.total ? '/' + g.total : ''));
     }
@@ -13039,7 +13106,7 @@
           else sciGameLoad();
         }
         else if (a === 'settings') openApiSettings();
-        else if (a === 'quit') sciGameAbort();
+        else if (a === 'quit') { if (typeof l13QuitGame === 'function') l13QuitGame(); else sciGameAbort(); }
       });
       sciGamePaintBar();
     }
@@ -19043,7 +19110,7 @@
     // Voix en cours : l’ambiance descend à 10 % pour laisser passer les mots.
     function v5AmbDuck(on) {
       if (!v5Amb.on || !v5Amb.gain) return;
-      const base = Math.max(0.01, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100));
+      const base = Math.max(0.01, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100)) * (typeof l13SoundGain === 'function' ? l13SoundGain() : 1);
       const target = on ? Math.min(base, 0.1) : base;
       try {
         const now = v5Amb.ctx ? v5Amb.ctx.currentTime : 0;
@@ -19058,6 +19125,7 @@
       if (!quiet) showToast(S('Ambiance arrêtée.', 'Ambience stopped.'));
     }
     function v5AmbStart(type) {
+      if (typeof l13QuietNow === 'function' && l13QuietNow()) { showToast(S('Heures calmes : le son est coupé.', 'Quiet hours: sound is off.')); return; }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) { showToast(S('Le son d’ambiance n’est pas disponible ici.', 'Background sound is not available here.')); return; }
       v5AmbStop(true);
@@ -19078,7 +19146,7 @@
         filter.type = 'lowpass';
         filter.frequency.value = type === 'white' ? 12000 : type === 'brown' ? 420 : 1500;
         const gain = ctx.createGain();
-        gain.gain.value = Math.max(0.02, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100));
+        gain.gain.value = Math.max(0.02, Math.min(1, (Number(v4Read('sciscroll_v5_amb_vol', 40)) || 40) / 100)) * (typeof l13SoundGain === 'function' ? l13SoundGain() : 1);
         src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
         src.start(0);
         v5Amb.ctx = ctx; v5Amb.src = src; v5Amb.gain = gain; v5Amb.filter = filter;
@@ -19101,7 +19169,7 @@
         if (vol) vol.addEventListener('input', () => {
           const v = Number(vol.value) || 0;
           v4Write('sciscroll_v5_amb_vol', v);
-          if (v5Amb.gain) v5Amb.gain.gain.value = Math.max(0.01, v / 100);
+          if (v5Amb.gain) v5Amb.gain.gain.value = Math.max(0.01, v / 100) * (typeof l13SoundGain === 'function' ? l13SoundGain() : 1);
         });
         document.getElementById('v5-amb-stop').addEventListener('click', () => v5AmbStop());
       });
@@ -25152,6 +25220,853 @@
       });
     }
 
+    /* ===================== v2.47.0 : PARAMÈTRES, CONFORT ET DONNÉES (lot 7) ===================== */
+    const L13_CFG_KEY = 'sciscroll_l13_cfg_v1';
+    const L13_JOURNAL_KEY = 'sciscroll_l13_journal_v1';
+    const L13_GAME_RESUME_KEY = 'sciscroll_l13_game_resume_v1';
+    const L13_CALC_RESUME_KEY = 'sciscroll_l13_calc_resume_v1';
+    const L13_DEFAULTS = { autoReadFix: false, bigBtns: false, focus: false, confirmQuit: true, showTimer: true, quietOn: false, quietStart: '22:00', quietEnd: '07:00', soundVol: 70, discRate: 1, revRate: 1.5, voices: {}, reminderCalcOn: false, reminderCalcTime: '18:00', reminderCalcLast: '' };
+    function l13Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
+    function l13Cfg() {
+      let raw = null;
+      try { raw = JSON.parse(localStorage.getItem(L13_CFG_KEY) || 'null'); } catch (e) { raw = null; }
+      const c = Object.assign({}, L13_DEFAULTS, raw && typeof raw === 'object' ? raw : {});
+      c.autoReadFix = !!c.autoReadFix; c.bigBtns = !!c.bigBtns; c.focus = !!c.focus; c.confirmQuit = c.confirmQuit !== false; c.showTimer = c.showTimer !== false;
+      c.quietOn = !!c.quietOn;
+      c.quietStart = /^\d{2}:\d{2}$/.test(String(c.quietStart)) ? c.quietStart : '22:00';
+      c.quietEnd = /^\d{2}:\d{2}$/.test(String(c.quietEnd)) ? c.quietEnd : '07:00';
+      const sv = Number(c.soundVol);
+      c.soundVol = isFinite(sv) ? Math.max(0, Math.min(100, Math.round(sv))) : 70;
+      c.discRate = Number(c.discRate) > 0 ? Number(c.discRate) : 1;
+      c.revRate = Number(c.revRate) > 0 ? Number(c.revRate) : 1.5;
+      c.voices = (c.voices && typeof c.voices === 'object') ? c.voices : {};
+      c.reminderCalcOn = !!c.reminderCalcOn;
+      c.reminderCalcTime = /^\d{2}:\d{2}$/.test(String(c.reminderCalcTime)) ? c.reminderCalcTime : '18:00';
+      c.reminderCalcLast = String(c.reminderCalcLast || '');
+      return c;
+    }
+    function l13SaveCfg(c) { try { localStorage.setItem(L13_CFG_KEY, JSON.stringify(c)); } catch (e) {} l13ApplyCfg(); }
+    function l13SetCfg(key, val) { const c = l13Cfg(); c[key] = val; l13SaveCfg(c); return c; }
+    function l13ApplyCfg() {
+      const c = l13Cfg();
+      try {
+        document.documentElement.setAttribute('data-l13-big', c.bigBtns ? '1' : '0');
+        document.documentElement.setAttribute('data-l13-timer', c.showTimer ? 'on' : 'off');
+      } catch (e) {}
+      if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
+    }
+    // Heures calmes : silence automatique sur une plage horaire (peut passer minuit).
+    function l13QuietNow() {
+      const c = l13Cfg();
+      if (!c.quietOn) return false;
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      const parse = t => { const p = String(t || '').split(':'); return (Number(p[0]) || 0) * 60 + (Number(p[1]) || 0); };
+      const a = parse(c.quietStart), b = parse(c.quietEnd);
+      if (a === b) return false;
+      return a < b ? (mins >= a && mins < b) : (mins >= a || mins < b);
+    }
+    // Vitesse de lecture par mode : lente en découverte, rapide en révision.
+    function l13SpeechRate(opts, base) {
+      const c = l13Cfg();
+      let revision = false;
+      try {
+        revision = (typeof v3Express !== 'undefined' && v3Express && v3Express.on) || (typeof v3QueuePlaying !== 'undefined' && v3QueuePlaying) || (typeof v4Series !== 'undefined' && v4Series && v4Series.on) || (typeof L13_PLAY !== 'undefined' && L13_PLAY && L13_PLAY.on) || !!(opts && (opts.mode === 'revision' || opts.readMode === 'revision'));
+      } catch (e) {}
+      if (revision) return c.revRate;
+      if (opts && opts.mode === 'manual') return c.discRate;
+      return base;
+    }
+    function l13VoiceFor(lang) {
+      const c = l13Cfg();
+      const code = String(lang || '').slice(0, 2).toLowerCase();
+      const picked = c.voices && c.voices[code];
+      return typeof picked === 'string' ? picked : '';
+    }
+    // Volume des sons séparé de la voix : multiplicateur du son d'ambiance.
+    function l13SoundGain() { return l13Cfg().soundVol / 100; }
+    /* ---------- journal local des données (327) ----------
+       Chaque écriture d'une clé sciscroll est notée avec l'ancienne valeur.
+       « Revenir » restaure cette ancienne valeur. */
+    let L13_PATCHED = false;
+    function l13JournalList() {
+      try { const raw = JSON.parse(localStorage.getItem(L13_JOURNAL_KEY) || '[]'); return Array.isArray(raw) ? raw.filter(x => x && x.key) : []; } catch (e) { return []; }
+    }
+    function l13JournalRawWrite(list) { try { localStorage.setItem(L13_JOURNAL_KEY, JSON.stringify(list.slice(-80))); } catch (e) {} }
+    function l13JournalPush(key, oldVal) {
+      try {
+        const list = l13JournalList();
+        const now = Date.now();
+        list.push({ t: now, key: key, old: oldVal == null ? null : String(oldVal).slice(0, 40000) });
+        l13JournalRawWrite(list);
+      } catch (e) {}
+    }
+    (function l13InstallJournal() {
+      if (L13_PATCHED) return;
+      L13_PATCHED = true;
+      try {
+        const proto = window.Storage && window.Storage.prototype;
+        if (!proto || !proto.setItem || proto.__l13patched) return;
+        const origSet = proto.setItem;
+        const origGet = proto.getItem;
+        const origRemove = proto.removeItem;
+        proto.setItem = function (k, v) {
+          try {
+            if (typeof k === 'string' && k.indexOf('sciscroll') === 0 && k.indexOf('sciscroll_l13_') !== 0) {
+              const before = origGet.call(this, k);
+              const after = String(v);
+              if (before !== after) l13JournalPush(k, before);
+            }
+          } catch (e) {}
+          return origSet.call(this, k, v);
+        };
+        proto.__l13patched = true;
+        window.__l13OrigStorage = { set: origSet, get: origGet, remove: origRemove };
+      } catch (e) {}
+    })();
+    function l13JournalUndo(key, t) {
+      const list = l13JournalList();
+      const idx = list.findIndex(x => x.key === key && x.t === t);
+      if (idx < 0) { showToast(S('Changement introuvable.', 'Change not found.')); return false; }
+      const entry = list[idx];
+      try {
+        const orig = window.__l13OrigStorage || {};
+        if (entry.old == null) { if (orig.remove) orig.remove.call(localStorage, key); else localStorage.removeItem(key); }
+        else if (orig.set) orig.set.call(localStorage, key, entry.old);
+        else localStorage.setItem(key, entry.old);
+      } catch (e) { return false; }
+      list.splice(idx, 1);
+      l13JournalRawWrite(list);
+      showToast(S('Données restaurées : ' + key.replace('sciscroll_', ''), 'Data restored: ' + key.replace('sciscroll_', '')));
+      logAdd('CLIC', 'Journal des données', 'retour arrière · ' + key);
+      try { l13RenderSettings(); } catch (e) {}
+      return true;
+    }
+    function l13StorageHealth() {
+      let keys = 0, bytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          keys++;
+          bytes += (k.length + String(localStorage.getItem(k) || '').length) * 2;
+        }
+      } catch (e) {}
+      let lastCheck = 0;
+      try { lastCheck = Number(localStorage.getItem('sciscroll.lastCheck') || 0) || 0; } catch (e) {}
+      return {
+        version: (typeof APP_VERSION === 'string' ? APP_VERSION : '?'),
+        updated: (typeof APP_UPDATED === 'string' ? APP_UPDATED : '?'),
+        keys: keys, bytes: bytes,
+        ko: Math.round(bytes / 1024 * 10) / 10,
+        lastCheck: lastCheck ? new Date(lastCheck).toLocaleString() : S('jamais', 'never')
+      };
+    }
+    /* ---------- mode sans distraction (314) ---------- */
+    function l13SyncFocus() {
+      const c = l13Cfg();
+      let running = false;
+      try {
+        if (typeof SCI_GAME !== 'undefined' && SCI_GAME && SCI_GAME.active && !SCI_GAME.ended) running = true;
+        const calcBody = document.getElementById('math-calc-body');
+        if (calcBody && calcBody.dataset && calcBody.dataset.running === '1') running = true;
+      } catch (e) {}
+      try { document.body.classList.toggle('l13-focus', !!(c.focus && running)); } catch (e) {}
+    }
+    /* ---------- lecture automatique des corrections (311) ---------- */
+    function l13AutoReadCorrection(q) {
+      if (!l13Cfg().autoReadFix || !q) return;
+      try {
+        if (l13QuietNow()) return;
+        const good = (q.options && q.options[q.correctIndex]) || '';
+        const txt = S('Bonne réponse : ', 'Correct answer: ') + good + '. ' + (q.explanation || '');
+        setTimeout(function () {
+          try {
+            if (!l13Cfg().autoReadFix || l13QuietNow()) return;
+            if (typeof speakText === 'function') speakText(txt, { mode: 'manual', readMode: 'revision' });
+          } catch (e) {}
+        }, 350);
+      } catch (e) {}
+    }
+    function l13SpeakCalcFeedback(fb, answer) {
+      if (!l13Cfg().autoReadFix || !fb) return;
+      try {
+        if (l13QuietNow()) return;
+        const txt = fb.ok ? S('Bon calcul.', 'Correct.') : (S('Réponse : ', 'Answer: ') + String(answer == null ? '' : answer).replace('.', ',') + '.');
+        setTimeout(function () { try { if (l13Cfg().autoReadFix && !l13QuietNow()) speakText(txt, { mode: 'manual', readMode: 'revision' }); } catch (e) {} }, 350);
+      } catch (e) {}
+    }
+    /* ---------- confirmation avant de quitter (316) ---------- */
+    function l13IsGameRunning() {
+      try { return typeof SCI_GAME !== 'undefined' && SCI_GAME.active && !SCI_GAME.ended && !!SCI_GAME.q; } catch (e) { return false; }
+    }
+    function l13QuitGame() {
+      const g = (typeof SCI_GAME !== 'undefined') ? SCI_GAME : null;
+      if (!g) return;
+      if (l13Cfg().confirmQuit && g.active && !g.ended && (g.index > 0 || g.answered || g.q)) {
+        v4Sheet(S('Quitter la série ?', 'Quit the series?'), function (body, close) {
+          body.innerHTML = '<p class="text-[12px] text-slate-300 leading-relaxed">' + l13Esc(S('La série en cours sera perdue. Tu peux aussi la reprendre plus tard depuis l’onglet Quiz.', 'The current series will be lost. You can also resume it later from the Quiz tab.')) + '</p>' +
+            '<div class="grid grid-cols-2 gap-2 mt-2">' +
+            '<button type="button" data-l13="quit-cancel" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[12px] font-bold text-slate-200">' + l13Esc(S('Continuer', 'Keep playing')) + '</button>' +
+            '<button type="button" data-l13="quit-confirm" class="py-2.5 rounded-xl bg-rose-600 text-white text-[12px] font-bold">' + l13Esc(S('Quitter', 'Quit')) + '</button></div>';
+          body.querySelector('[data-l13="quit-cancel"]').addEventListener('click', function () { try { close(); } catch (e) { v4CloseSheet(); } });
+          body.querySelector('[data-l13="quit-confirm"]').addEventListener('click', function () {
+            try { close(); } catch (e) { v4CloseSheet(); }
+            l13ClearGameResume();
+            if (typeof sciGameAbort === 'function') sciGameAbort();
+          });
+        });
+        return;
+      }
+      l13ClearGameResume();
+      if (typeof sciGameAbort === 'function') sciGameAbort();
+    }
+    function l13GuardCalcQuit() {
+      const isRunning = () => { try { return window.SciMath && SciMath.isRunning && SciMath.isRunning(); } catch (e) { return false; } };
+      const doQuit = () => {
+        l13ClearCalcResume();
+        window.__l13CalcQuitBypass = true;
+        try {
+          const btn = document.querySelector('#math-calc-body [data-calc-act="quit"]');
+          if (btn) btn.click();
+        } finally { window.__l13CalcQuitBypass = false; }
+      };
+      if (!isRunning()) { const btn0 = document.querySelector('#math-calc-body [data-calc-act="quit"]'); if (btn0) btn0.click(); return; }
+      if (!l13Cfg().confirmQuit) { doQuit(); return; }
+      v4Sheet(S('Quitter la série ?', 'Quit the series?'), function (body, close) {
+        body.innerHTML = '<p class="text-[12px] text-slate-300 leading-relaxed">' + l13Esc(S('Le calcul en cours sera perdu. Tu peux aussi le reprendre plus tard.', 'The current calculation will be lost. You can also resume it later.')) + '</p>' +
+          '<div class="grid grid-cols-2 gap-2 mt-2">' +
+          '<button type="button" data-l13="quit-cancel" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[12px] font-bold text-slate-200">' + l13Esc(S('Continuer', 'Keep playing')) + '</button>' +
+          '<button type="button" data-l13="quit-confirm" class="py-2.5 rounded-xl bg-rose-600 text-white text-[12px] font-bold">' + l13Esc(S('Quitter', 'Quit')) + '</button></div>';
+        body.querySelector('[data-l13="quit-cancel"]').addEventListener('click', function () { try { close(); } catch (e) { v4CloseSheet(); } });
+        body.querySelector('[data-l13="quit-confirm"]').addEventListener('click', function () {
+          try { close(); } catch (e) { v4CloseSheet(); }
+          doQuit();
+        });
+      });
+    }
+    /* ---------- reprise automatique : jeux quiz (317) ---------- */
+    function l13SavedGame() {
+      try {
+        const s = JSON.parse(localStorage.getItem(L13_GAME_RESUME_KEY) || 'null');
+        if (!s || !s.q || !s.mode || s.mode === 'training' || !s.q.question) return null;
+        return s;
+      } catch (e) { return null; }
+    }
+    function l13ClearGameResume() {
+      try { localStorage.removeItem(L13_GAME_RESUME_KEY); } catch (e) {}
+      if (typeof l13RefreshResumeBar === 'function') { try { l13RefreshResumeBar(); } catch (e) {} }
+    }
+    function l13SaveGameResume() {
+      try {
+        const g = (typeof SCI_GAME !== 'undefined') ? SCI_GAME : null;
+        if (!g || !g.active || g.ended || g.mode === 'training' || !g.q) return;
+        const data = {
+          mode: g.mode, choice: g.choice || '', index: g.index || 0, score: g.score || 0, errors: g.errors || 0,
+          players: (g.players || [0, 0]).slice(), total: g.total || 0, sequence: (g.sequence || []).slice(-40),
+          q: g.q, answered: !!g.answered, picked: g.picked, picks: (g.picks || [-1, -1]).slice(), turn: g.turn || 0,
+          replay: !!g.replay, errList: g.replay && Array.isArray(g.errList) ? g.errList.slice() : null,
+          wrong: (g.wrong || []).slice(-20), times: (g.times || []).slice(-40),
+          duelTimes: (g.duelTimes || [0, 0]).slice(), duelBonuses: (g.duelBonuses || [false, false]).slice(),
+          duelPts: (g.duelPts || [0, 0]).slice(), duelCorrect: (g.duelCorrect || [0, 0]).slice(),
+          elapsedMs: Math.max(0, Math.round(performance.now() - (g.startAt || performance.now()))),
+          sprintLeft: g.mode === 'sprint' ? Math.max(0, Math.round((g.deadline || 0) - performance.now())) : 0,
+          t: Date.now()
+        };
+        localStorage.setItem(L13_GAME_RESUME_KEY, JSON.stringify(data));
+      } catch (e) {}
+      if (typeof l13RefreshResumeBar === 'function') { try { l13RefreshResumeBar(); } catch (e) {} }
+    }
+    function l13RefreshResumeBar() {
+      const bar = document.getElementById('l13-resume-bar');
+      if (!bar) return;
+      const s = l13SavedGame();
+      let active = false;
+      try { active = typeof SCI_GAME !== 'undefined' && SCI_GAME.active && !SCI_GAME.ended; } catch (e) {}
+      if (!s || active) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+      const label = (typeof sciGameLabel === 'function') ? sciGameLabel(s.mode) : s.mode;
+      bar.classList.remove('hidden');
+      bar.innerHTML = '<button type="button" data-l13="game-resume" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-indigo-500/15 border border-indigo-500/40 text-[11.5px] font-bold text-indigo-200 transition active:scale-95">' +
+        '<span>▶ ' + l13Esc(S('Reprendre la session interrompue', 'Resume the interrupted session')) + ' · ' + l13Esc(label) + (s.total ? ' (' + Math.min(s.index + 1, s.total) + '/' + s.total + ')' : '') + '</span>' +
+        '<span class="text-slate-400 text-[10px] font-semibold">' + l13Esc(S('Reprendre', 'Resume')) + '</span></button>';
+    }
+    function l13ResumeGame() {
+      const s = l13SavedGame();
+      if (!s) { showToast(S('Aucune session à reprendre.', 'No session to resume.')); return false; }
+      try {
+        const g = SCI_GAME;
+        if (g.active) sciGameAbort();
+        const prevToken = g.token || 0;
+        sciGameStopTimer();
+        g.token = prevToken + 1;
+        g.mode = s.mode; g.choice = s.choice || '';
+        g.active = true; g.ended = false; g.loading = false; g.setup = false; g.error = ''; g.needKey = false;
+        g.index = Math.max(0, Number(s.index) || 0);
+        g.score = Math.max(0, Number(s.score) || 0);
+        g.errors = Math.max(0, Number(s.errors) || 0);
+        g.players = Array.isArray(s.players) && s.players.length === 2 ? s.players.slice() : [0, 0];
+        g.total = Number(s.total) || sciGameGoal();
+        g.sequence = Array.isArray(s.sequence) ? s.sequence.slice() : [];
+        g.wrong = Array.isArray(s.wrong) ? s.wrong.slice() : [];
+        g.times = Array.isArray(s.times) ? s.times.slice() : [];
+        g.avgMs = 0; g.best = Number(sciGameBestAll()[s.mode]) || 0; g.newBest = false; g.medal = '';
+        g.replay = !!s.replay;
+        g.replayList = null;
+        g.errList = g.replay && Array.isArray(s.errList) ? s.errList.slice() : [];
+        g.q = s.q;
+        g.answered = !!s.answered;
+        g.picked = Number.isFinite(Number(s.picked)) ? Number(s.picked) : -1;
+        g.picks = Array.isArray(s.picks) && s.picks.length === 2 ? s.picks.slice() : [-1, -1];
+        g.turn = Number(s.turn) || 0;
+        g.startAt = performance.now() - (Number(s.elapsedMs) || 0);
+        g.deadline = s.mode === 'sprint' ? performance.now() + (Number(s.sprintLeft) || 60000) : 0;
+        g.qStartAt = performance.now();
+        if (s.mode === 'duel') {
+          g.duelTimes = Array.isArray(s.duelTimes) ? s.duelTimes.slice() : [0, 0];
+          g.duelBonuses = Array.isArray(s.duelBonuses) ? s.duelBonuses.slice() : [false, false];
+          g.duelPts = Array.isArray(s.duelPts) ? s.duelPts.slice() : [0, 0];
+          g.duelCorrect = Array.isArray(s.duelCorrect) ? s.duelCorrect.slice() : [0, 0];
+          g.duelStart = performance.now(); g.duelTurnStart = performance.now();
+          g.duelDeadline = g.answered ? 0 : performance.now() + 15000;
+        }
+        sciGameShow(true);
+        g.timerId = setInterval(sciGameTick, 200);
+        sciGameRender();
+        if (typeof l13RefreshResumeBar === 'function') { try { l13RefreshResumeBar(); } catch (e) {} }
+        if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
+        logAdd('CLIC', 'Jeu sciences', 'session reprise · ' + s.mode);
+        showToast(S('Session reprise.', 'Session resumed.'));
+        return true;
+      } catch (e) { showToast(S('Reprise impossible.', 'Resume failed.')); return false; }
+    }
+    /* ---------- reprise automatique : calcul mental (317) ---------- */
+    function l13CalcSaved() {
+      try {
+        const s = JSON.parse(localStorage.getItem(L13_CALC_RESUME_KEY) || 'null');
+        if (!s || !s.q || typeof s.q.text !== 'string' || !isFinite(Number(s.q.answer))) return null;
+        if (s.t && Date.now() - Number(s.t) > 72 * 3600000) return null;
+        return s;
+      } catch (e) { return null; }
+    }
+    function l13SaveCalcProgress(p) {
+      if (!p || !p.q) return;
+      const data = { mode: p.mode || 'classique', score: Number(p.score) || 0, errors: Number(p.errors) || 0, qNumber: Number(p.qNumber) || 1, q: p.q, history: Array.isArray(p.history) ? p.history.slice(-30) : [], t: Date.now() };
+      try { localStorage.setItem(L13_CALC_RESUME_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    function l13ClearCalcResume() { try { localStorage.removeItem(L13_CALC_RESUME_KEY); } catch (e) {} }
+    function l13CalcResumeHtml() {
+      const s = l13CalcSaved();
+      if (!s) return '';
+      return '<button type="button" data-l13="calc-resume" class="w-full py-2.5 rounded-2xl bg-indigo-500/15 border border-indigo-500/40 text-indigo-200 text-xs font-bold transition active:scale-95">▶ ' + l13Esc(S('Reprendre le calcul mental interrompu', 'Resume the interrupted mental maths')) + ' (' + s.score + ' ' + l13Esc(S('pts', 'pts')) + ')</button>';
+    }
+    /* ---------- playlist de fiches (322) ---------- */
+    const L13_PLAY = { on: false, list: [], idx: 0, ticket: 0, timer: null };
+    function l13PlaylistCards() {
+      const out = [];
+      const seen = {};
+      const push = c => { if (c && c.id && c.title && c.body && !seen[c.id]) { seen[c.id] = 1; out.push(c); } };
+      try {
+        if (typeof V2 !== 'undefined' && Array.isArray(V2.offline)) V2.offline.slice().reverse().forEach(e => push(e && e.card ? e.card : e));
+        if (Array.isArray(state.sessionHistory)) state.sessionHistory.slice().reverse().forEach(push);
+        if (typeof getAllKnownCards === 'function') (getAllKnownCards() || []).slice().reverse().forEach(push);
+        if (typeof v2DueCards === 'function') v2DueCards().forEach(e => push(e && e.card ? e.card : e));
+      } catch (e) {}
+      return out.slice(0, 12);
+    }
+    function l13PlaylistStop(quiet) {
+      L13_PLAY.on = false; L13_PLAY.ticket += 1;
+      if (L13_PLAY.timer) { clearTimeout(L13_PLAY.timer); L13_PLAY.timer = null; }
+      try { if (typeof stopSpeech === 'function') stopSpeech(); } catch (e) {}
+      const box = document.getElementById('l13-playlist-state');
+      if (box) box.textContent = S('Playlist arrêtée.', 'Playlist stopped.');
+    }
+    function l13PlaylistPlay() {
+      const list = l13PlaylistCards();
+      if (!list.length) { showToast(S('Aucune fiche à écouter pour le moment.', 'No card to listen to yet.')); return false; }
+      l13PlaylistStop(true);
+      L13_PLAY.on = true; L13_PLAY.list = list; L13_PLAY.idx = 0;
+      const ticket = ++L13_PLAY.ticket;
+      const step = () => {
+        if (!L13_PLAY.on || ticket !== L13_PLAY.ticket) return;
+        if (L13_PLAY.idx >= L13_PLAY.list.length) {
+          L13_PLAY.on = false;
+          const box0 = document.getElementById('l13-playlist-state');
+          if (box0) box0.textContent = S('Playlist terminée.', 'Playlist finished.');
+          showToast(S('Playlist terminée.', 'Playlist finished.'));
+          return;
+        }
+        const card = L13_PLAY.list[L13_PLAY.idx++];
+        const box = document.getElementById('l13-playlist-state');
+        if (box) box.textContent = S('Lecture ', 'Playing ') + L13_PLAY.idx + ' / ' + L13_PLAY.list.length + ' · ' + card.title;
+        const ok = speakText([card.title, card.body].filter(Boolean).join('. '), { mode: 'revision', readMode: 'revision' });
+        if (!ok) { L13_PLAY.on = false; return; }
+        const wait = () => {
+          if (!L13_PLAY.on || ticket !== L13_PLAY.ticket) return;
+          let speaking = false;
+          try { speaking = !!(typeof speech !== 'undefined' && speech && speech.on); } catch (e) {}
+          if (speaking) { L13_PLAY.timer = setTimeout(wait, 500); return; }
+          L13_PLAY.timer = setTimeout(step, 500);
+        };
+        L13_PLAY.timer = setTimeout(wait, 1200);
+      };
+      step();
+      logAdd('CLIC', 'Playlist de fiches', String(list.length));
+      return true;
+    }
+    function l13PlaylistSheet() {
+      v4Sheet(S('Playlist de fiches', 'Card playlist'), function (body, close) {
+        const list = l13PlaylistCards();
+        const rows = list.length ? list.map((c, i) => '<div class="flex items-center gap-2 py-1.5 border-b border-slate-800 last:border-0"><span class="text-[10px] font-bold text-slate-500">' + (i + 1) + '</span><span class="text-[11.5px] text-slate-200 leading-snug">' + l13Esc(c.title) + '</span></div>').join('') : '<p class="text-[11px] text-slate-500">' + l13Esc(S('Aucune fiche connue pour le moment. Lis quelques fiches puis reviens.', 'No known card yet. Read a few cards then come back.')) + '</p>';
+        body.innerHTML = '<p class="text-[11px] text-slate-400 leading-snug">' + l13Esc(S('Écoute jusqu’à 12 fiches récentes à la suite, comme un podcast. La voix et la vitesse de révision s’appliquent.', 'Listen to up to 12 recent cards in a row, like a podcast. The voice and revision speed apply.')) + '</p>' +
+          '<div id="l13-playlist-state" class="text-[11px] font-semibold text-cyan-200 min-h-[16px]"></div>' +
+          '<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3 max-h-48 overflow-y-auto">' + rows + '</div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+          '<button type="button" data-l13="playlist-play" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-extrabold">▶ ' + l13Esc(S('Écouter la playlist', 'Play the playlist')) + '</button>' +
+          '<button type="button" data-l13="playlist-stop" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">' + l13Esc(S('Arrêter', 'Stop')) + '</button></div>';
+      });
+    }
+    /* ---------- export Markdown, impression, partage (323, 324, 325) ---------- */
+    function l13Download(filename, text, mime) {
+      try {
+        const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+        showToast(S('Fichier créé : ', 'File created: ') + filename);
+        return true;
+      } catch (e) { showToast(S('Export impossible.', 'Export failed.')); return false; }
+    }
+    function l13CardMarkdown(card) {
+      if (!card) return '';
+      const lines = ['# ' + (card.title || ''), '', card.body || ''];
+      if (card.deep) lines.push('', '## ' + S('Pour aller plus loin', 'Going further'), '', card.deep);
+      if (card.category) lines.push('', '---', S('Catégorie : ', 'Category: ') + card.category);
+      if (card.sources && card.sources.length) lines.push('', '## ' + S('Sources', 'Sources'), '', card.sources.map(s => '- ' + (s.title || s.url || s)).join('\n'));
+      return lines.join('\n') + '\n';
+    }
+    function l13ExportCurrentCard() {
+      const card = state.currentCard;
+      if (!card) { showToast(S('Aucune fiche à exporter.', 'No card to export.')); return ''; }
+      const name = 'sciscroll-fiche-' + String(card.id || Date.now()).replace(/[^a-z0-9_-]/gi, '').slice(0, 40) + '.md';
+      l13Download(name, l13CardMarkdown(card), 'text/markdown;charset=utf-8');
+      logAdd('CLIC', 'Export Markdown fiche', String(card.title || '').slice(0, 60));
+      return name;
+    }
+    function l13QuizMarkdown(quiz) {
+      if (!quiz) return '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const lines = ['# ' + S('Quiz', 'Quiz') + (quiz.category && quiz.category !== 'Tout' ? ' · ' + quiz.category : ''), '', '**' + S('Question', 'Question') + ' :** ' + (quiz.question || ''), ''];
+      (quiz.options || []).slice(0, 4).forEach(function (o, i) { lines.push('- **' + letters[i] + '.** ' + o); });
+      lines.push('', '**' + S('Bonne réponse', 'Correct answer') + ' :** ' + letters[quiz.correctIndex] + '. ' + ((quiz.options || [])[quiz.correctIndex] || ''));
+      if (quiz.explanation) lines.push('', S('Explication', 'Explanation') + ' : ' + quiz.explanation);
+      return lines.join('\n') + '\n';
+    }
+    function l13ExportCurrentQuiz() {
+      const quiz = state.currentQuiz;
+      if (!quiz) { showToast(S('Aucun quiz à exporter.', 'No quiz to export.')); return ''; }
+      const name = 'sciscroll-quiz-' + new Date().toISOString().slice(0, 10) + '.md';
+      l13Download(name, l13QuizMarkdown(quiz), 'text/markdown;charset=utf-8');
+      logAdd('CLIC', 'Export Markdown quiz', String(quiz.question || '').slice(0, 60));
+      return name;
+    }
+    function l13PrintHtml(kind) {
+      let html = '';
+      if (kind === 'card') {
+        const card = state.currentCard;
+        if (!card) return '';
+        html = '<h1>' + l13Esc(card.title) + '</h1><p>' + l13Esc(card.body) + '</p>' + (card.deep ? '<h2>' + l13Esc(S('Pour aller plus loin', 'Going further')) + '</h2><p>' + l13Esc(card.deep) + '</p>' : '') +
+          (card.sources && card.sources.length ? '<h2>' + l13Esc(S('Sources', 'Sources')) + '</h2><ul>' + card.sources.map(s => '<li>' + l13Esc(s.title || s.url || s) + '</li>').join('') + '</ul>' : '') +
+          '<p style="font-size:10px;color:#666;margin-top:18px;">SciScroll · ' + l13Esc(typeof APP_VERSION === 'string' ? APP_VERSION : '') + ' · ' + l13Esc(card.category || '') + '</p>';
+      } else {
+        const quiz = state.currentQuiz;
+        if (!quiz) return '';
+        const letters = ['A', 'B', 'C', 'D'];
+        html = '<h1>' + l13Esc(S('Quiz', 'Quiz') + (quiz.category && quiz.category !== 'Tout' ? ' · ' + quiz.category : '')) + '</h1>' +
+          '<p style="font-weight:bold">' + l13Esc(quiz.question) + '</p><ul>' + (quiz.options || []).slice(0, 4).map((o, i) => '<li><b>' + letters[i] + '.</b> ' + l13Esc(o) + '</li>').join('') + '</ul>' +
+          '<p><b>' + l13Esc(S('Bonne réponse', 'Correct answer')) + ' :</b> ' + letters[quiz.correctIndex] + '. ' + l13Esc((quiz.options || [])[quiz.correctIndex] || '') + '</p>' +
+          (quiz.explanation ? '<p><b>' + l13Esc(S('Explication', 'Explanation')) + ' :</b> ' + l13Esc(quiz.explanation) + '</p>' : '') +
+          '<p style="font-size:10px;color:#666;margin-top:18px;">SciScroll · ' + l13Esc(typeof APP_VERSION === 'string' ? APP_VERSION : '') + '</p>';
+      }
+      return html;
+    }
+    function l13Print(kind) {
+      const html = l13PrintHtml(kind);
+      if (!html) { showToast(S('Rien à imprimer.', 'Nothing to print.')); return false; }
+      let area = document.getElementById('l13-print-area');
+      if (!area) { area = document.createElement('div'); area.id = 'l13-print-area'; document.body.appendChild(area); }
+      area.innerHTML = html;
+      try { window.print(); } catch (e) {}
+      logAdd('CLIC', 'Impression', kind);
+      return true;
+    }
+    function l13QuizShareCode(list) {
+      try {
+        const data = (list || []).map(q => ({ q: q.question, o: q.options, k: q.ok, e: q.explanation || '' }));
+        const json = JSON.stringify(data);
+        const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const code = 'SCI1-' + b64;
+        if (typeof copyTextToClipboard === 'function') copyTextToClipboard(code);
+        showToast(S('Code de partage copié (' + code.length + ' caractères).', 'Share code copied (' + code.length + ' characters).'));
+        logAdd('CLIC', 'Partage quiz perso', 'code ' + code.length);
+        return code;
+      } catch (e) { showToast(S('Partage impossible.', 'Sharing failed.')); return ''; }
+    }
+    function l13QuizDecode(code) {
+      try {
+        const raw = String(code || '').trim();
+        const m = /^SCI1-([A-Za-z0-9_-]+)$/.exec(raw);
+        if (!m) return null;
+        let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const json = decodeURIComponent(escape(atob(b64)));
+        const data = JSON.parse(json);
+        if (!Array.isArray(data)) return null;
+        return data.filter(x => x && typeof x.q === 'string' && Array.isArray(x.o) && x.o.length === 4).map(x => ({ question: String(x.q), options: x.o.map(String).slice(0, 4), ok: Math.max(0, Math.min(3, Number(x.k) || 0)), explanation: String(x.e || '') }));
+      } catch (e) { return null; }
+    }
+    function l13ImportQuizCode(code) {
+      const items = l13QuizDecode(code);
+      if (!items || !items.length) return 0;
+      if (typeof l6CqList !== 'function' || typeof l6CqSave !== 'function') return 0;
+      const list = l6CqList();
+      let added = 0;
+      items.forEach(function (it) {
+        if (list.some(q => q.question === it.question)) return;
+        list.push({ id: 'cq' + Date.now() + Math.floor(Math.random() * 100000), question: it.question, options: it.options, ok: it.ok, explanation: it.explanation });
+        added++;
+      });
+      if (added) l6CqSave(list);
+      if (added) logAdd('CLIC', 'Quiz perso importé', added + ' question(s)');
+      return added;
+    }
+    function l13ShareQuizFile(list) {
+      try {
+        const data = (list || []).map(q => ({ question: q.question, options: q.options, ok: q.ok, explanation: q.explanation || '' }));
+        const name = 'sciscroll-quiz-perso-' + new Date().toISOString().slice(0, 10) + '.json';
+        l13Download(name, JSON.stringify({ app: 'SciScroll', type: 'quiz-perso', v: 1, items: data }, null, 2), 'application/json');
+        return name;
+      } catch (e) { return ''; }
+    }
+    /* ---------- carte de réglages Confort (dans les réglages) ---------- */
+    function l13RateOptions(val) {
+      return [0.75, 1, 1.25, 1.5, 1.75, 2].map(r => '<option value="' + r + '"' + (Number(val) === r ? ' selected' : '') + '>' + String(r).replace('.', ',') + '×</option>').join('');
+    }
+    function l13RenderSettings() {
+      const host = document.getElementById('l13-settings');
+      if (!host) return;
+      const c = l13Cfg();
+      const cb = (key, label) => '<label class="flex items-center gap-2 py-1 text-[11.5px] text-slate-200 leading-snug"><input type="checkbox" data-l13-cfg="' + key + '"' + (c[key] ? ' checked' : '') + ' class="accent-cyan-500 shrink-0" /><span>' + l13Esc(label) + '</span></label>';
+      let voices = [];
+      try { voices = (typeof deviceVoices === 'function') ? deviceVoices().filter(v => v && v.lang) : []; } catch (e) { voices = []; }
+      const voiceSel = code => {
+        const picked = (c.voices && c.voices[code]) || '';
+        const pool = voices.filter(v => String(v.lang || '').toLowerCase().indexOf(code) === 0);
+        const src = pool.length ? pool : voices;
+        return '<select data-l13-voice="' + code + '" class="w-full mt-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200"><option value="">' + l13Esc(S('Automatique', 'Automatic')) + '</option>' + src.map(v => '<option value="' + l13Esc(v.voiceURI || v.name) + '"' + (picked && (picked === v.voiceURI || picked === v.name) ? ' selected' : '') + '>' + l13Esc(v.name + ' — ' + v.lang) + '</option>').join('') + '</select>';
+      };
+      const h = l13StorageHealth();
+      const motionOn = (typeof V2 !== 'undefined' && V2.prefs && V2.prefs.motion === 'on');
+      const journal = l13JournalList().slice().reverse().slice(0, 20);
+      const jRows = journal.length ? journal.map(e => '<div class="flex items-center gap-2 py-1 border-b border-slate-800/60 last:border-0"><span class="text-[10px] text-slate-500 w-12 shrink-0">' + new Date(e.t).toLocaleTimeString().slice(0, 5) + '</span><span class="text-[10.5px] text-slate-300 flex-1 truncate">' + l13Esc(e.key.replace('sciscroll_', '')) + '</span><button type="button" data-l13-journal="' + l13Esc(e.key) + '" data-l13-jtime="' + e.t + '" class="px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-amber-200">' + l13Esc(S('Revenir', 'Undo')) + '</button></div>').join('') : '<p class="text-[10.5px] text-slate-500">' + l13Esc(S('Aucun changement enregistré pour le moment.', 'No change recorded yet.')) + '</p>';
+      host.innerHTML = '<div class="p-3.5 rounded-2xl bg-[#0b0f19] border border-slate-800 mb-3">' +
+        '<div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-bold text-slate-200">🎛️ ' + l13Esc(S('Confort et paramètres', 'Comfort and settings')) + '</span><span class="text-[10px] font-bold text-cyan-300">v' + l13Esc(h.version) + '</span></div>' +
+        cb('autoReadFix', S('Lire automatiquement les corrections à voix haute', 'Read corrections aloud automatically')) +
+        cb('showTimer', S('Barre de temps visible dans les modes chronométrés', 'Visible time bar in timed modes')) +
+        cb('bigBtns', S('Gros boutons et grand texte', 'Big buttons and larger text')) +
+        cb('focus', S('Mode sans distraction : masquer les barres pendant une session', 'Distraction-free mode: hide the bars during a session')) +
+        cb('confirmQuit', S('Confirmer avant de quitter une série en cours', 'Confirm before leaving a running series')) +
+        '<div class="flex items-center justify-between gap-2 py-1"><span class="text-[11.5px] text-slate-200">' + l13Esc(S('Réduire les animations partout', 'Reduce animations everywhere')) + '</span><button type="button" id="l13-motion" role="switch" aria-checked="' + (!motionOn ? 'true' : 'false') + '" class="relative w-12 h-6 shrink-0 rounded-full border transition ' + (!motionOn ? 'bg-cyan-500 border-cyan-400' : 'bg-slate-700 border-slate-600') + '"><span class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform ' + (!motionOn ? 'translate-x-6' : '') + '"></span></button></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        cb('quietOn', S('Heures calmes : silence automatique', 'Quiet hours: automatic silence')) +
+        '<div class="grid grid-cols-2 gap-2 mt-1"><label class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l13Esc(S('Début', 'Start')) + '<input type="time" data-l13-cfg="quietStart" value="' + l13Esc(c.quietStart) + '" class="w-full mt-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" /></label>' +
+        '<label class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l13Esc(S('Fin', 'End')) + '<input type="time" data-l13-cfg="quietEnd" value="' + l13Esc(c.quietEnd) + '" class="w-full mt-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" /></label></div></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        '<div class="flex items-center justify-between gap-2"><label for="l13-sound-vol" class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">' + l13Esc(S('Volume des sons (ambiance)', 'Sound volume (ambience)')) + '</label><span id="l13-sound-vol-val" class="text-[11px] font-extrabold text-cyan-300">' + c.soundVol + ' %</span></div>' +
+        '<input id="l13-sound-vol" type="range" min="0" max="100" step="5" value="' + c.soundVol + '" class="w-full mt-1 accent-cyan-500" />' +
+        '<p class="text-[10px] text-slate-500 leading-snug">' + l13Esc(S('Le volume de la voix reste réglé plus haut, dans « Lecture automatique ».', 'Voice volume is still set above, in “Auto-Read”.')) + '</p></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        '<p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">' + l13Esc(S('Voix par langue', 'Voice per language')) + '</p>' +
+        '<div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-semibold text-slate-400">Français ' + voiceSel('fr') + '</label><label class="text-[10px] font-semibold text-slate-400">English ' + voiceSel('en') + '</label></div>' +
+        '<div class="grid grid-cols-2 gap-2 mt-2"><label class="text-[10px] font-semibold text-slate-400">' + l13Esc(S('Vitesse découverte', 'Discovery speed')) + ' <select data-l13-cfg="discRate" class="w-full mt-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + l13RateOptions(c.discRate) + '</select></label>' +
+        '<label class="text-[10px] font-semibold text-slate-400">' + l13Esc(S('Vitesse révision', 'Revision speed')) + ' <select data-l13-cfg="revRate" class="w-full mt-1 bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">' + l13RateOptions(c.revRate) + '</select></label></div>' +
+        '<p class="text-[10px] text-slate-500 leading-snug mt-1">' + l13Esc(S('Découverte : lecture d’une fiche ou d’un quiz. Révision : file d’écoute, révision express, playlist, corrections lues.', 'Discovery: reading a card or quiz. Revision: listening queue, quick review, playlist, spoken corrections.')) + '</p></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        '<p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">📊 ' + l13Esc(S('Santé du stockage', 'Storage health')) + '</p>' +
+        '<div id="l13-health" class="text-[10.5px] text-slate-300 leading-relaxed">' +
+        '<p>' + l13Esc(S('Version', 'Version')) + ' : <b>' + l13Esc(h.version) + '</b> · ' + l13Esc(S('mise à jour', 'updated')) + ' <b>' + l13Esc(h.updated) + '</b></p>' +
+        '<p>' + l13Esc(S('Place utilisée', 'Space used')) + ' : <b>' + h.ko + ' Ko</b> · ' + h.keys + ' ' + l13Esc(S('clé(s)', 'key(s)')) + '</p>' +
+        '<p>' + l13Esc(S('Dernière vérification de mise à jour', 'Last update check')) + ' : ' + l13Esc(h.lastCheck) + '</p></div></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        '<p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">🗒️ ' + l13Esc(S('Journal local des données', 'Local data journal')) + '</p>' +
+        '<p class="text-[10px] text-slate-500 leading-snug mb-1">' + l13Esc(S('Chaque changement est noté. « Revenir » remet la valeur d’avant.', 'Each change is logged. “Undo” restores the previous value.')) + '</p>' +
+        '<div id="l13-journal" class="max-h-36 overflow-y-auto">' + jRows + '</div></div>' +
+        '<div class="mt-2 pt-2 border-t border-slate-800">' +
+        cb('reminderCalcOn', S('Rappel local : calcul mental chaque jour', 'Local reminder: daily mental maths')) +
+        '<div class="flex items-center justify-between gap-2 mt-1"><span class="text-[10px] text-slate-500">' + l13Esc(S('Heure du rappel', 'Reminder time')) + '</span><input type="time" data-l13-cfg="reminderCalcTime" value="' + l13Esc(c.reminderCalcTime) + '" class="bg-[#0d1320] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" /></div>' +
+        '<p class="text-[10px] text-slate-500 leading-snug mt-1">' + l13Esc(S('Raccourcis PWA : « Calcul mental » et « Défi du jour » s’ajoutent à l’écran d’accueil quand l’appli est installée.', 'PWA shortcuts: “Mental maths” and “Daily challenge” are added to the home screen when the app is installed.')) + '</p></div>' +
+        '</div>';
+      l13BindSettings();
+    }
+    function l13BindSettings() {
+      const host = document.getElementById('l13-settings');
+      if (!host) return;
+      host.onchange = function (e) {
+        const el = e.target; if (!el) return;
+        const key = el.getAttribute('data-l13-cfg');
+        if (key) {
+          let val;
+          if (el.type === 'checkbox') val = !!el.checked;
+          else if (key === 'discRate' || key === 'revRate') val = Number(el.value) || (key === 'discRate' ? 1 : 1.5);
+          else val = el.value;
+          l13SetCfg(key, val);
+          showToast(S('Réglage enregistré.', 'Setting saved.'));
+          logAdd('SAISIE', 'Réglage confort', key + ' = ' + val);
+          l13RenderSettings();
+          return;
+        }
+        const voiceLang = el.getAttribute('data-l13-voice');
+        if (voiceLang) {
+          const c = l13Cfg();
+          c.voices = Object.assign({}, c.voices);
+          if (el.value) c.voices[voiceLang] = el.value; else delete c.voices[voiceLang];
+          l13SaveCfg(c);
+          if (typeof stopSpeech === 'function') stopSpeech();
+          if (typeof renderVoiceUI === 'function') renderVoiceUI();
+          showToast(S('Voix enregistrée pour cette langue.', 'Voice saved for this language.'));
+          logAdd('SAISIE', 'Voix par langue', voiceLang + ' · ' + (el.value || 'auto'));
+        }
+      };
+      host.oninput = function (e) {
+        const el = e.target; if (!el || el.id !== 'l13-sound-vol') return;
+        const v = Math.max(0, Math.min(100, Math.round(Number(el.value) || 0)));
+        const c = l13Cfg(); c.soundVol = v; l13SaveCfg(c);
+        const lab = document.getElementById('l13-sound-vol-val'); if (lab) lab.textContent = v + ' %';
+        try { if (typeof v5Amb !== 'undefined' && v5Amb.on && typeof v5AmbDuck === 'function') v5AmbDuck(typeof speech !== 'undefined' && speech && speech.on); } catch (err) {}
+      };
+      host.onclick = function (e) {
+        const t = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        if (t.id === 'l13-motion' && typeof v2SetPref === 'function' && typeof V2 !== 'undefined') {
+          v2SetPref('motion', V2.prefs.motion === 'on' ? 'off' : 'on');
+          l13RenderSettings();
+          showToast(S(V2.prefs.motion === 'off' ? 'Animations réduites.' : 'Animations normales.', V2.prefs.motion === 'off' ? 'Animations reduced.' : 'Animations normal.'));
+          return;
+        }
+        const jk = t.getAttribute('data-l13-journal');
+        if (jk) {
+          l13JournalUndo(jk, Number(t.getAttribute('data-l13-jtime')));
+        }
+      };
+    }
+    /* ---------- PWA : manifeste et raccourcis (328) ---------- */
+    function l13InjectManifest() {
+      try {
+        if (document.getElementById('l13-manifest')) return;
+        const base = (location && location.href ? location.href.split('#')[0].split('?')[0] : './');
+        const manifest = { name: 'SciScroll', short_name: 'SciScroll', start_url: base, scope: base.replace(/\/[^/]*$/, '/'), display: 'standalone', background_color: '#0b0f19', theme_color: '#0b0f19',
+          shortcuts: [
+            { name: S('Calcul mental', 'Mental maths'), short_name: S('Calcul mental', 'Mental maths'), url: base + '?open=calc' },
+            { name: S('Défi du jour', 'Daily challenge'), short_name: S('Défi du jour', 'Daily challenge'), url: base + '?open=math-daily' }
+          ] };
+        let href = '';
+        if (window.URL && typeof URL.createObjectURL === 'function' && typeof Blob === 'function') href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        else href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        const link = document.createElement('link'); link.id = 'l13-manifest'; link.rel = 'manifest'; link.href = href;
+        document.head.appendChild(link);
+        let meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; meta.content = '#0b0f19'; document.head.appendChild(meta); }
+      } catch (e) {}
+    }
+    function l13OpenShortcut(name) {
+      if (name !== 'calc' && name !== 'math-daily') return false;
+      try {
+        switchView(name === 'calc' ? 'math-calc' : 'math-daily');
+        logAdd('AUTO', 'Raccourci PWA', name);
+        return true;
+      } catch (e) { return false; }
+    }
+    function l13ReminderFire() {
+      const c = l13Cfg();
+      if (!c.reminderCalcOn || document.hidden) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const today = (typeof dayStamp === 'function') ? dayStamp(now) : now.toISOString().slice(0, 10);
+      if (hh !== c.reminderCalcTime || c.reminderCalcLast === today) return;
+      c.reminderCalcLast = today; l13SaveCfg(c);
+      const title = S('SciScroll — calcul mental', 'SciScroll — mental maths');
+      const body = S('Un petit calcul mental pour garder le rythme ?', 'A quick mental maths session to keep the habit?');
+      let shown = false;
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try {
+          const n = new Notification(title, { body: body, tag: 'sciscroll-calc-reminder' });
+          n.onclick = function () { try { window.focus(); l13OpenShortcut('calc'); } catch (e) {} };
+          shown = true;
+        } catch (e) { shown = false; }
+      }
+      showToast(title + ' — ' + body);
+      logAdd('AUTO', 'Rappel calcul mental', shown ? 'notification système' : 'message dans l’appli');
+    }
+    function lot13Init() {
+      if (window.__l13Init) return;
+      window.__l13Init = true;
+      try { l13ApplyCfg(); } catch (e) {}
+      try { l13InjectManifest(); } catch (e) {}
+      // Carte de réglages Confort dans les réglages.
+      try {
+        const anchor = document.getElementById('sfx-state-card') || document.getElementById('btn-clear-history-modal');
+        if (anchor && !document.getElementById('l13-settings')) {
+          const host = document.createElement('div');
+          host.id = 'l13-settings';
+          anchor.parentNode.insertBefore(host, anchor);
+          l13RenderSettings();
+        }
+      } catch (e) {}
+      // Bandeau de reprise dans l'onglet Quiz.
+      try {
+        const bar = document.getElementById('quiz-mode-bar');
+        if (bar && !document.getElementById('l13-resume-bar')) {
+          bar.insertAdjacentHTML('afterend', '<div id="l13-resume-bar" class="hidden"></div>');
+        }
+        l13RefreshResumeBar();
+      } catch (e) {}
+      // Boutons de la carte : Markdown, impression.
+      try {
+        const tools = document.getElementById('sfx-card-tools');
+        if (tools && !document.getElementById('l13-md-card')) {
+          tools.insertAdjacentHTML('beforeend',
+            '<button id="l13-md-card" type="button" class="px-2 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-amber-300 text-[10px] font-extrabold transition active:scale-95" title="' + l13Esc(S('Exporter en Markdown', 'Export as Markdown')) + '">MD</button>' +
+            '<button id="l13-print-card" type="button" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" title="' + l13Esc(S('Imprimer la fiche', 'Print the card')) + '">🖨</button>');
+        }
+      } catch (e) {}
+      // Boutons du quiz : Markdown, impression.
+      try {
+        const nextBtn = document.getElementById('btn-quiz-next');
+        if (nextBtn && !document.getElementById('l13-quiz-export')) {
+          nextBtn.insertAdjacentHTML('beforebegin', '<div id="l13-quiz-export" class="grid grid-cols-2 gap-2">' +
+            '<button id="l13-md-quiz" type="button" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-amber-200 transition active:scale-95">' + l13Esc(S('Exporter en Markdown', 'Export as Markdown')) + '</button>' +
+            '<button id="l13-print-quiz" type="button" class="py-2 rounded-xl bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-200 transition active:scale-95">' + l13Esc(S('Imprimer le quiz', 'Print the quiz')) + '</button></div>');
+        }
+      } catch (e) {}
+      // Playlist de fiches dans l'onglet Outils > Plus.
+      try {
+        const extra = document.getElementById('tool-extra');
+        if (extra && !document.getElementById('l13-playlist-card')) {
+          extra.insertAdjacentHTML('afterbegin', '<div id="l13-playlist-card" class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2 card-glow">' +
+            '<p class="text-sm font-bold text-white">🎧 ' + l13Esc(S('Playlist de fiches', 'Card playlist')) + '</p>' +
+            '<p class="text-[11px] text-slate-400 leading-snug">' + l13Esc(S('Écouter plusieurs fiches à la suite, comme un podcast.', 'Listen to several cards in a row, like a podcast.')) + '</p>' +
+            '<button type="button" data-l13="playlist" class="py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#06121a] text-xs font-bold transition active:scale-95">' + l13Esc(S('Ouvrir la playlist', 'Open the playlist')) + '</button></div>');
+        }
+      } catch (e) {}
+      // Clics délégués (reprise, playlist).
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-l13]') : null;
+        if (!el) return;
+        const a = el.getAttribute('data-l13');
+        try {
+          if (a === 'game-resume') l13ResumeGame();
+          else if (a === 'calc-resume') { if (window.SciMath && SciMath.resume) SciMath.resume(); }
+          else if (a === 'playlist') l13PlaylistSheet();
+          else if (a === 'playlist-play') l13PlaylistPlay();
+          else if (a === 'playlist-stop') l13PlaylistStop();
+        } catch (err) {}
+      });
+      // Boutons carte / quiz (export Markdown, impression).
+      document.addEventListener('click', function (e) {
+        const t = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        const id = t.id;
+        if (id === 'l13-md-card') l13ExportCurrentCard();
+        else if (id === 'l13-md-quiz') l13ExportCurrentQuiz();
+        else if (id === 'l13-print-card') l13Print('card');
+        else if (id === 'l13-print-quiz') l13Print('quiz');
+      });
+      // Confirmation avant de quitter le calcul mental (capture, avant le gestionnaire interne).
+      document.addEventListener('click', function (e) {
+        const el = e.target && e.target.closest ? e.target.closest('[data-calc-act="quit"]') : null;
+        if (!el || window.__l13CalcQuitBypass) return;
+        let running = false;
+        try { running = window.SciMath && SciMath.isRunning && SciMath.isRunning(); } catch (err) {}
+        if (!running || !l13Cfg().confirmQuit) return;
+        e.preventDefault(); e.stopPropagation();
+        l13GuardCalcQuit();
+      }, true);
+      // Raccourcis clavier : 1–4 répondre, Entrée valider, Échap quitter.
+      document.addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        const typing = t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
+        const key = e.key;
+        try {
+          if (key === 'Escape') {
+            const settings = document.getElementById('settings-modal');
+            if (settings && !settings.classList.contains('hidden')) return;
+            const sheet = document.getElementById('v4-sheet');
+            if (sheet) { e.preventDefault(); v4CloseSheet(); return; }
+            if (l13IsGameRunning()) { e.preventDefault(); l13QuitGame(); return; }
+            if (state.activeView === 'math-calc' && window.SciMath && SciMath.isRunning && SciMath.isRunning()) { e.preventDefault(); l13GuardCalcQuit(); return; }
+            return;
+          }
+          if (typing) return;
+          if (key >= '1' && key <= '4') {
+            const n = Number(key) - 1;
+            if (l13IsGameRunning() && typeof SCI_GAME !== 'undefined' && SCI_GAME.q && !SCI_GAME.answered) {
+              const b = document.querySelector('#quiz-game [data-sg-opt="' + n + '"]');
+              if (b) { e.preventDefault(); b.click(); }
+              return;
+            }
+            if (state.activeView === 'quiz' && !(typeof SCI_GAME !== 'undefined' && SCI_GAME.active)) {
+              const b = document.querySelector('#quiz-options button[data-index="' + n + '"]');
+              if (b && !b.disabled) { e.preventDefault(); b.click(); }
+              return;
+            }
+          }
+          if (key === 'Enter') {
+            if (l13IsGameRunning()) {
+              const b = document.querySelector('#quiz-game [data-sg="next"]');
+              if (b) { e.preventDefault(); b.click(); }
+              return;
+            }
+            if (state.activeView === 'quiz' && !(typeof SCI_GAME !== 'undefined' && SCI_GAME.active) && state.quizAnswered) {
+              const b = document.getElementById('btn-quiz-next');
+              if (b && !b.disabled) { e.preventDefault(); b.click(); }
+              return;
+            }
+            if (state.activeView === 'math-calc' && window.SciMath && SciMath.isRunning && SciMath.isRunning()) {
+              const b = document.querySelector('#math-calc-body [data-calc-k="ok"]');
+              if (b) { e.preventDefault(); b.click(); }
+              return;
+            }
+          }
+        } catch (err) {}
+      });
+      // Prévenir avant de fermer l'onglet pendant une série.
+      window.addEventListener('beforeunload', function (e) {
+        let active = l13IsGameRunning();
+        try { if (state.activeView === 'math-calc' && window.SciMath && SciMath.isRunning && SciMath.isRunning()) active = true; } catch (err) {}
+        if (!active) return undefined;
+        e.preventDefault(); e.returnValue = ''; return '';
+      });
+      // Raccourci PWA (?open=calc ou ?open=math-daily).
+      try {
+        const params = new URLSearchParams(location.search || '');
+        const open = params.get('open');
+        if (open) setTimeout(function () { l13OpenShortcut(open); }, 500);
+      } catch (e) {}
+      // Rappel local calcul mental + silence automatique des heures calmes.
+      try { l13ReminderFire(); } catch (e) {}
+      setInterval(function () {
+        try { l13ReminderFire(); } catch (e) {}
+        try { if (l13QuietNow() && typeof speech !== 'undefined' && speech && speech.on && typeof stopSpeech === 'function') stopSpeech(); } catch (e) {}
+        try { if (l13QuietNow() && typeof v5Amb !== 'undefined' && v5Amb.on && typeof v5AmbStop === 'function') v5AmbStop(true); } catch (e) {}
+      }, 30000);
+      if (typeof speechSynthesis !== 'undefined' && typeof speechSynthesis.addEventListener === 'function') {
+        try { speechSynthesis.addEventListener('voiceschanged', function () { try { l13RenderSettings(); } catch (e) {} }); } catch (e) {}
+      }
+      window.L13 = { cfg: l13Cfg, setCfg: l13SetCfg, quietNow: l13QuietNow, speechRate: l13SpeechRate, saveCalcProgress: l13SaveCalcProgress, journal: l13JournalList, undo: l13JournalUndo, shareCode: l13QuizShareCode, decode: l13QuizDecode, print: l13Print, markdown: l13CardMarkdown, quizMarkdown: l13QuizMarkdown, openShortcut: l13OpenShortcut, storageHealth: l13StorageHealth };
+    }
+
     function lot4Init() {
       if (typeof l4Init === 'function') { try { l4Init(); } catch (e) {} }
     }
@@ -25361,7 +26276,34 @@
               v4Button(S('Enregistrer la question', 'Save the question'), 'l6-cq-add', 'ok')) +
             v4Section(S('Mes questions', 'My questions') + ' (' + list.length + ')',
               (list.length ? '<div class="mb-2">' + v4Button(S('Jouer mes questions', 'Play my questions'), 'l6-cq-play', 'ok') + '</div>' : '') +
-              '<div class="flex flex-col gap-1.5">' + rows + '</div>');
+              '<div class="flex flex-col gap-1.5">' + rows + '</div>') +
+            v4Section(S('Partager ou importer', 'Share or import'),
+              '<div class="grid grid-cols-2 gap-1.5">' +
+              v4Button(S('Copier un code de partage', 'Copy a share code'), 'l6-cq-share', 'ok') +
+              v4Button(S('Exporter en fichier', 'Export to file'), 'l6-cq-sharefile', 'ghost') +
+              '</div>' +
+              '<div class="flex gap-1.5 mt-1.5"><input id="l6-cq-import" type="text" autocomplete="off" placeholder="' + sfxEscape(S('Code reçu…', 'Code received…')) + '" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500" />' +
+              v4Button(S('Importer', 'Import'), 'l6-cq-importgo', 'ok') + '</div>');
+          const shareBtn = document.getElementById('l6-cq-share');
+          if (shareBtn) shareBtn.addEventListener('click', () => {
+            const list2 = l6CqList();
+            if (!list2.length) { showToast(S('Aucune question à partager.', 'No question to share.')); return; }
+            if (typeof l13ShareQuizCode === 'function') l13ShareQuizCode(list2);
+          });
+          const shareFile = document.getElementById('l6-cq-sharefile');
+          if (shareFile) shareFile.addEventListener('click', () => {
+            const list2 = l6CqList();
+            if (!list2.length) { showToast(S('Aucune question à partager.', 'No question to share.')); return; }
+            if (typeof l13ShareQuizFile === 'function') l13ShareQuizFile(list2);
+          });
+          const importGo = document.getElementById('l6-cq-importgo');
+          if (importGo) importGo.addEventListener('click', () => {
+            const code = String((document.getElementById('l6-cq-import') || {}).value || '').trim();
+            if (typeof l13ImportQuizCode !== 'function') return;
+            const added = l13ImportQuizCode(code);
+            if (added > 0) { showToast(S(added + ' question(s) importée(s).', added + ' question(s) imported.')); render(); }
+            else showToast(S('Code invalide ou déjà importé.', 'Invalid code or already imported.'));
+          });
           document.getElementById('l6-cq-add').addEventListener('click', () => {
             const question = String((document.getElementById('l6-cq-q') || {}).value || '').trim();
             const options = [0, 1, 2, 3].map(i => String((document.getElementById('l6-cq-a' + i) || {}).value || '').trim());
@@ -28470,6 +29412,7 @@
           ${adaptiveLine}
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcReviewNote'))}</p>
           <button type="button" data-calc-act="start" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-500/20 transition active:scale-[0.98]">${esc(t(mode === 'survie' ? 'mathStartSurvival' : 'mathStart'))}</button>
+          ${typeof l13CalcResumeHtml === 'function' ? l13CalcResumeHtml() : ''}
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathCalcSub'))}</p>
           ${typeof l8EntryHtml === 'function' ? l8EntryHtml() : ''}`;
       }
@@ -28541,7 +29484,9 @@
         if (!body) return;
         const c = rt.calc;
         body.innerHTML = c.running ? calcGameHtml() : c.ended ? calcResultHtml() : renderCalcIdle();
+        body.dataset.running = c.running ? '1' : '0';
         if (c.running) calcPaint();
+        if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
       }
       function calcPaint() {
         const c = rt.calc;
@@ -28623,6 +29568,7 @@
         c.qTime = CHRONOS[MATH.calc.chrono] * 1000;
         c.deadline = performance.now() + c.qTime;
         c.qStartAt = performance.now();
+        if (typeof l13SaveCalcProgress === 'function') { try { l13SaveCalcProgress({ mode: c.mode, score: c.score, errors: c.errors, qNumber: c.qNumber, q: c.q, history: c.history.slice(-30) }); } catch (e) {} }
       }
       function calcStart() {
         const c = rt.calc;
@@ -28632,6 +29578,7 @@
         c.mode = MATH.calc.mode;
         c.score = 0; c.errors = 0; c.qNumber = 0; c.input = ''; c.feedback = null; c.locked = false; c.history = [];
         c.startAt = performance.now();
+        if (typeof l13ClearCalcResume === 'function') { try { l13ClearCalcResume(); } catch (e) {} }
         if (c.mode === 'sprint') c.sprintEnd = performance.now() + 60000;
         calcAsk();
         renderCalc();
@@ -28643,6 +29590,29 @@
         if (c.timerId) { clearInterval(c.timerId); c.timerId = null; }
         if (c.waitId) { clearTimeout(c.waitId); c.waitId = null; }
         c.running = false; c.ended = false; c.result = null; c.q = null; c.feedback = null; c.input = ''; c.locked = false;
+      }
+      function calcResumeSaved() {
+        const s = (typeof l13CalcSaved === 'function') ? l13CalcSaved() : null;
+        if (!s || !s.q || typeof s.q.text !== 'string') return false;
+        calcStop();
+        const c = rt.calc;
+        c.running = true; c.ended = false; c.result = null;
+        c.mode = ['classique', 'sprint', 'survie', 'marathon', 'tables', 'divisions'].indexOf(s.mode) >= 0 ? s.mode : 'classique';
+        MATH.calc.mode = c.mode;
+        c.score = Math.max(0, Number(s.score) || 0);
+        c.errors = Math.max(0, Number(s.errors) || 0);
+        c.qNumber = Math.max(1, Number(s.qNumber) || 1);
+        c.input = ''; c.feedback = null; c.locked = false; c.history = Array.isArray(s.history) ? s.history.slice(-30) : [];
+        c.startAt = performance.now();
+        if (c.mode === 'sprint') c.sprintEnd = performance.now() + 60000;
+        c.q = s.q;
+        c.qTime = CHRONOS[MATH.calc.chrono] * 1000;
+        c.deadline = performance.now() + c.qTime;
+        c.qStartAt = performance.now();
+        renderCalc();
+        c.timerId = setInterval(calcTick, 80);
+        logAdd('CLIC', 'Maths', 'calcul mental repris', c.mode);
+        return true;
       }
       function calcEnd() {
         const c = rt.calc;
@@ -28658,6 +29628,7 @@
         const msTotal = Math.max(0, Math.round(performance.now() - (c.startAt || performance.now())));
         if (typeof l12SetRecord === 'function') { try { l12SetRecord('math:' + c.mode + ':' + MATH.calc.diff, c.score); } catch (e) {} }
         c.result = { mode: c.mode, score: c.score, errors: c.errors, best: Math.max(prev, c.score), newBest: newBest, ms: msTotal, diff: MATH.calc.diff };
+        if (typeof l13ClearCalcResume === 'function') { try { l13ClearCalcResume(); } catch (e) {} }
         c.q = null; c.feedback = null; c.input = '';
         renderCalc();
       }
@@ -28685,6 +29656,7 @@
         if (good) { c.score++; calcReviewResolve(c.q.text); c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
         else { c.errors++; calcReviewAdd(c.q); c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
         renderCalc();
+        if (typeof l13SpeakCalcFeedback === 'function') { try { l13SpeakCalcFeedback(c.feedback, c.q ? c.q.answer : ''); } catch (e) {} }
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, good ? 480 : 1100);
       }
       function calcTimeout() {
@@ -28698,6 +29670,7 @@
         calcReviewAdd(c.q);
         c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 3) }) };
         renderCalc();
+        if (typeof l13SpeakCalcFeedback === 'function') { try { l13SpeakCalcFeedback(c.feedback, c.q ? c.q.answer : ''); } catch (e) {} }
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, 1300);
       }
       function calcKey(k) {
@@ -31123,7 +32096,7 @@
         feedSetCurrent(id);
         switchView('math-feed');
       }
-      return { init: init, onView: onView, refreshLang: refreshLang, screenText: screenText, openTool: openMathTool, openCard: openMathCard, medalFor: calcMedal, adaptiveNext: calcAdaptiveNext, metrics: calcMetrics };
+      return { init: init, onView: onView, refreshLang: refreshLang, screenText: screenText, openTool: openMathTool, openCard: openMathCard, medalFor: calcMedal, adaptiveNext: calcAdaptiveNext, metrics: calcMetrics, resume: calcResumeSaved, isRunning: () => rt.calc.running };
     })();
 
 
@@ -31195,6 +32168,8 @@
       if (typeof lot11Init === 'function') { try { lot11Init(); } catch (e) {} }
       // v2.46 : progression et équilibrage (lot 6).
       if (typeof lot12Init === 'function') { try { lot12Init(); } catch (e) {} }
+      // v2.47 : paramètres, confort et données (lot 7).
+      if (typeof lot13Init === 'function') { try { lot13Init(); } catch (e) {} }
       // v2.30 : page Maths (formules, calcul mental, problèmes, défis, outils).
       if (window.SciMath && window.SciMath.init) { try { window.SciMath.init(); } catch (e) { logAdd('ERREUR', 'Maths', 'init', String(e && e.message || e)); } }
       // Tout a démarré : la version installée est saine, on ne la désinstalle pas au prochain lancement.
