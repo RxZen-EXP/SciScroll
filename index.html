@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="860273848754aa829fad2c200849e8be149249b086325162f009c7e07f889d45">
+  <meta name="app-build" content="639f481de484b90cc4b93a10c9f7c58b2c228ac9b45ccb8fdee16b35bd5634ed">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1930,8 +1930,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.30.0';
-    const APP_UPDATED = '2026-12-22';
+    const APP_VERSION = '2.31.0';
+    const APP_UPDATED = '2026-12-23';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2542,6 +2542,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.31.0', d: '2026-12-23', k: 'clMathGen' },
       { v: '2.30.0', d: '2026-12-22', k: 'clMath' },
       { v: '2.29.0', d: '2026-12-21', k: 'clPerf' },
       { v: '2.28.0', d: '2026-12-21', k: 'clDebug' },
@@ -2682,6 +2683,7 @@
         glossarySimple: 'En clair', glossaryDeep: 'Pour aller plus loin', glossaryClose: 'Fermer', glossaryEmpty: 'Aucune définition disponible.',
         clPerf: 'Questions rééquilibrées : le niveau Intermédiaire (et Débutant) vise des questions claires réussies par la plupart des curieux, sans piège savant ni chiffre à mémoriser. IA plus rapide : réponse directe sans réflexion cachée, bascule immédiate vers un autre modèle Gemini en cas de surcharge, vérification plus courte. Nouveautés : 5 thèmes de couleur (Corail, Royal, Menthe, Aube, Lagon), 2 paquets (Corps humain, Climat & énergie), 4 calculs (vitesse, énergie cinétique, poids, loi d’Ohm), boutons Écouter la correction et Garder en carte dans le quiz, vibration sur la réponse.',
         quizVerifying: 'Vérification des sources…',
+        clMathGen: 'Calcul mental : générateur entièrement aléatoire. Le type de calcul est tiré au hasard selon la difficulté (additions, soustractions, multiplications, divisions, calculs décimaux, fractions, pourcentages, puissances, racines, priorités, nombres négatifs, équations avec x, moyennes…), puis les nombres sont tirés au hasard. Les réponses à virgule et négatives sont acceptées, avec une touche virgule sur le pavé. Les questions récentes ne se répètent plus. Problèmes : plusieurs formes et contextes tirés au hasard par thème et par niveau, sans répétition immédiate.',
         clMath: 'Page Maths : un sélecteur en haut change de page (Sciences ou Maths), et chaque page garde ses propres onglets en bas. Côté maths : fil de formules (Pythagore, Thalès, Fibonacci, nombres premiers, factorielle, puissances…), recherche limitée aux maths, calcul mental local avec calculs et chrono réglables (Facile 45 s, Moyen 30 s, Difficile 20 s, Extrême 10 s) et trois modes (Classique, Sprint 60 s, Survie avec 3 erreurs et décompte 3-2-1), problèmes corrigés étape par étape, défi du jour, Compte est bon et convertisseur d’unités.',
         pageSciences: 'Sciences', pageMaths: 'Maths', pageSwitchTitle: 'Changer de page',
         pagePickerTitle: 'Choisir une page', pagePickerSub: 'Chaque page garde ses propres onglets en bas.',
@@ -2823,6 +2825,7 @@
         glossarySimple: 'In plain words', glossaryDeep: 'Going further', glossaryClose: 'Close', glossaryEmpty: 'No definition available.',
         clPerf: 'Rebalanced questions: the Intermediate (and Beginner) level now aims at clear questions most curious people get right, with no expert trap and no number to memorise. Faster AI: direct answer without hidden thinking, instant switch to another Gemini model on overload, shorter check. New: 5 colour themes (Coral, Royal, Mint, Dawn, Lagoon), 2 packs (Human body, Climate & energy), 4 calculators (speed, kinetic energy, weight, Ohm law), Listen to the correction and Save as card buttons in the quiz, vibration on the answer.',
         quizVerifying: 'Checking the sources…',
+        clMathGen: 'Mental maths: a fully random generator. The calculation type is drawn at random for the current level (additions, subtractions, multiplications, divisions, decimal sums, fractions, percentages, powers, roots, order of operations, negative numbers, equations with x, averages…), then the numbers are drawn at random. Decimal and negative answers are accepted, with a comma key on the keypad. Recent questions no longer repeat. Problems: several forms and contexts drawn at random for each theme and level, without immediate repeats.',
         clMath: 'Maths page: a selector at the top switches page (Science or Maths), and each page keeps its own bottom tabs. In Maths: formula feed (Pythagoras, Thales, Fibonacci, primes, factorial, powers…), maths-only search, local mental arithmetic with adjustable calculations and timer (Easy 45 s, Medium 30 s, Hard 20 s, Extreme 10 s) and three modes (Classic, 60 s Sprint, Survival with 3 mistakes and a 3-2-1 countdown), problems with step-by-step solutions, daily challenge, Countdown numbers and unit converter.',
         pageSciences: 'Science', pageMaths: 'Maths', pageSwitchTitle: 'Switch page',
         pagePickerTitle: 'Choose a page', pagePickerSub: 'Each page keeps its own bottom tabs.',
@@ -18256,7 +18259,7 @@
       function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const r = a % b; a = b; b = r; } return a; }
       function matchesAnswer(answer, value) {
         if (!isFinite(value)) return false;
-        const tol = Number.isInteger(answer) ? 1e-6 : 0.011;
+        const tol = Number.isInteger(answer) ? 1e-6 : 0.006;
         return Math.abs(value - answer) <= tol;
       }
       function clampInt(v, min, max, fallback) {
@@ -18574,315 +18577,515 @@
       ];
 
       /* ---------- PROBLÈMES (générés localement, avec étapes) ---------- */
-      const TRIPLES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [7, 24, 25], [12, 16, 20], [20, 21, 29], [10, 24, 26], [15, 20, 25], [12, 35, 37]];
-
+      const FIRST_NAMES = ['Léa', 'Tom', 'Inès', 'Noah', 'Chloé', 'Lucas', 'Emma', 'Hugo', 'Sarah', 'Adam', 'Lina', 'Jules', 'Zoé', 'Nathan', 'Camille', 'Yanis'];
+      const randName = () => pick(FIRST_NAMES);
+      function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function pythTriples(maxC) {
+        const seen = {}, out = [];
+        for (let m = 2; m <= 9; m++) {
+          for (let n = 1; n < m; n++) {
+            const a = m * m - n * n, b = 2 * m * n, c = m * m + n * n;
+            for (let k = 1; k * c <= maxC; k++) {
+              const x = Math.min(a * k, b * k), y = Math.max(a * k, b * k), z = c * k;
+              const key = x + ',' + y + ',' + z;
+              if (!seen[key]) { seen[key] = 1; out.push([x, y, z]); }
+            }
+          }
+        }
+        return out.length ? out : [[3, 4, 5]];
+      }
       function makePythagore(level) {
         const findHyp = level <= 2;
-        let [a, b, c] = findHyp
-          ? pick(TRIPLES.filter(t => t[2] <= (level === 1 ? 13 : 25)))
-          : pick(TRIPLES.filter(t => t[2] >= 13 && t[0] >= 5));
-        if (!findHyp) { const k = pick([1, 1, 2]); a *= k; b *= k; c *= k; }
+        const maxC = findHyp ? (level === 1 ? 15 : 30) : (level === 3 ? 30 : 65);
+        const tri = pick(pythTriples(maxC));
+        const a = tri[0], b = tri[1], c = tri[2];
+        const ctx = ri(0, 3);
         if (findHyp) {
-          return {
+          if (ctx === 0) return {
             statement: `Un triangle est rectangle. Les deux côtés de l’angle droit mesurent ${a} cm et ${b} cm. Quelle est la longueur de l’hypoténuse ?`,
             answer: c, unit: 'cm', hint: 'Théorème de Pythagore : h² = a² + b².',
             steps: ['Le triangle est rectangle, donc h² = a² + b².', `h² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `h = √${c * c} = ${c} cm.`]
           };
+          if (ctx === 1) return {
+            statement: `Un terrain rectangulaire mesure ${a} m de long et ${b} m de large. Quelle est la longueur de sa diagonale ?`,
+            answer: c, unit: 'm', hint: 'La diagonale d’un rectangle est l’hypoténuse d’un triangle rectangle.',
+            steps: ['La diagonale forme un triangle rectangle avec la longueur et la largeur.', `d² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `d = √${c * c} = ${c} m.`]
+          };
+          if (ctx === 2) return {
+            statement: `Une échelle est posée contre un mur. Son pied est à ${a} m du mur et le haut de l’échelle est à ${b} m du sol. Quelle est la longueur de l’échelle ?`,
+            answer: c, unit: 'm', hint: 'L’échelle est l’hypoténuse d’un triangle rectangle.',
+            steps: ['Le mur, le sol et l’échelle forment un triangle rectangle.', `L² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `L = √${c * c} = ${c} m.`]
+          };
+          return {
+            statement: `Un avion vole ${a} km vers le nord, puis ${b} km vers l’est. À quelle distance en ligne droite est-il de son point de départ ?`,
+            answer: c, unit: 'km', hint: 'Les deux trajets forment un triangle rectangle.',
+            steps: ['Les trajets vers le nord et vers l’est forment un angle droit.', `d² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}.`, `d = √${c * c} = ${c} km.`]
+          };
         }
+        const g = ctx === 3 ? a : pick([a, b]);
+        const other = g === a ? b : a;
+        const labels = [
+          { where: `L’hypoténuse d’un triangle rectangle mesure ${c} cm. Un des côtés de l’angle droit mesure ${g} cm. Combien mesure l’autre côté ?`, unit: 'cm', primer: 'Le triangle est rectangle, donc h² = a² + b².' },
+          { where: `La diagonale d’un terrain rectangulaire mesure ${c} m. Le terrain mesure ${g} m de long. Quelle est sa largeur ?`, unit: 'm', primer: 'La diagonale forme un triangle rectangle avec la longueur et la largeur.' },
+          { where: `Une échelle de ${c} m est appuyée contre un mur. Son pied est à ${g} m du mur. Quelle hauteur atteint le haut de l’échelle ?`, unit: 'm', primer: 'Le mur, le sol et l’échelle forment un triangle rectangle.' },
+          { where: `Un avion est à ${c} km de son point de départ. Il a volé ${g} km vers le nord. Combien de km a-t-il volés vers l’est ?`, unit: 'km', primer: 'Les trajets vers le nord et vers l’est forment un angle droit.' }
+        ];
+        const L = labels[ctx];
         return {
-          statement: `L’hypoténuse d’un triangle rectangle mesure ${c} cm. Un des côtés de l’angle droit mesure ${a} cm. Combien mesure l’autre côté ?`,
-          answer: b, unit: 'cm', hint: 'Théorème de Pythagore : h² = a² + b², donc b² = h² − a².',
-          steps: [`Le triangle est rectangle, donc h² = a² + b².`, `b² = h² − a² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}.`, `b = √${b * b} = ${b} cm.`]
+          statement: L.where, answer: other, unit: L.unit,
+          hint: 'Théorème de Pythagore : h² = a² + b², donc côté² = h² − côté connu².',
+          steps: [L.primer, `côté² = h² − côté² = ${c}² − ${g}² = ${c * c} − ${g * g} = ${other * other}.`, `côté = √${other * other} = ${other} ${L.unit}.`]
         };
       }
       function makeThales(level) {
-        const k = level <= 2 ? pick([2, 3]) : pick([2, 3, 4]);
-        const am = ri(2, level <= 2 ? 6 : 9);
+        const k = level <= 2 ? ri(2, 5) : ri(2, 7);
+        const am = ri(2, level <= 2 ? 9 : 14);
         const ab = am * k;
-        const mn = ri(2, level <= 2 ? 8 : 12);
+        const mn = ri(2, level <= 2 ? 10 : 16);
         const bc = mn * k;
-        if (level >= 4) {
-          return {
-            statement: `Dans un triangle ABC, M est sur [AB] et N est sur [AC]. La droite (MN) est parallèle à (BC). On donne AB = ${ab} cm, MN = ${mn} cm et BC = ${bc} cm. Quelle est la longueur AM ?`,
-            answer: am, unit: 'cm', hint: 'Thalès : AM/AB = AN/AC = MN/BC.',
-            steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `AM = AB × MN ÷ BC = ${ab} × ${mn} ÷ ${bc} = ${am} cm.`]
-          };
-        }
-        return {
-          statement: `Dans un triangle ABC, M est sur [AB] et N est sur [AC]. La droite (MN) est parallèle à (BC). On donne AM = ${am} cm, AB = ${ab} cm et MN = ${mn} cm. Quelle est la longueur BC ?`,
+        const mode = level <= 2 ? pick(['bc', 'mn']) : pick(['bc', 'mn', 'am']);
+        const intro = pick([
+          `Dans un triangle ABC, M est sur [AB] et N est sur [AC]. La droite (MN) est parallèle à (BC).`,
+          `Dans un triangle ABC, les points M et N appartiennent à [AB] et [AC]. Les droites (MN) et (BC) sont parallèles.`
+        ]);
+        if (mode === 'bc') return {
+          statement: `${intro} On donne AM = ${am} cm, AB = ${ab} cm et MN = ${mn} cm. Quelle est la longueur BC ?`,
           answer: bc, unit: 'cm', hint: 'Thalès : AM/AB = AN/AC = MN/BC.',
           steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `BC = MN × AB ÷ AM = ${mn} × ${ab} ÷ ${am} = ${bc} cm.`]
         };
+        if (mode === 'mn') return {
+          statement: `${intro} On donne AM = ${am} cm, AB = ${ab} cm et BC = ${bc} cm. Quelle est la longueur MN ?`,
+          answer: mn, unit: 'cm', hint: 'Thalès : AM/AB = AN/AC = MN/BC.',
+          steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `MN = BC × AM ÷ AB = ${bc} × ${am} ÷ ${ab} = ${mn} cm.`]
+        };
+        return {
+          statement: `${intro} On donne AB = ${ab} cm, MN = ${mn} cm et BC = ${bc} cm. Quelle est la longueur AM ?`,
+          answer: am, unit: 'cm', hint: 'Thalès : AM/AB = MN/BC.',
+          steps: ['Les droites (MN) et (BC) sont parallèles, donc d’après le théorème de Thalès : AM/AB = MN/BC.', `AM = AB × MN ÷ BC = ${ab} × ${mn} ÷ ${bc} = ${am} cm.`]
+        };
       }
       function makeProportion(level) {
-        const unit = ri(level <= 2 ? 2 : 4, level <= 2 ? 6 : 12);
-        const a = ri(level <= 2 ? 2 : 3, level <= 2 ? 4 : 7);
-        let b = ri(2, level <= 2 ? 6 : 9);
+        const lo = level <= 2 ? 2 : 4, hi = level <= 2 ? 6 : 14;
+        const u = ri(lo, hi);
+        let a = ri(2, level <= 2 ? 5 : 9);
+        let b = ri(2, level <= 2 ? 7 : 12);
         if (b === a) b += 1;
-        if (Math.random() < 0.5) {
-          const p = a * unit;
-          const ans = b * unit;
+        const ctx = ri(0, 5);
+        if (ctx === 0) {
+          const item = pick(['pommes', 'poires', 'cerises', 'fraises', 'tomates', 'abricots', 'prunes']);
           return {
-            statement: `${a} kg de pommes coûtent ${p} €. Combien coûtent ${b} kg ?`,
-            answer: ans, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un kg.',
-            steps: [`Prix d’un kg : ${p} ÷ ${a} = ${unit} €.`, `Pour ${b} kg : ${b} × ${unit} = ${ans} €.`]
+            statement: `${a} kg de ${item} coûtent ${a * u} €. Combien coûtent ${b} kg ?`,
+            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un kg.',
+            steps: [`Prix d’un kg : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} kg : ${b} × ${u} = ${b * u} €.`]
           };
         }
-        const per = ri(level <= 2 ? 50 : 80, level <= 2 ? 120 : 180);
-        const q = a * per;
-        const ans = b * per;
+        if (ctx === 1) {
+          return {
+            statement: `${a} L d’essence coûtent ${a * u} €. Combien coûtent ${b} L ?`,
+            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un litre.',
+            steps: [`Prix d’un litre : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} L : ${b} × ${u} = ${b * u} €.`]
+          };
+        }
+        if (ctx === 2) {
+          const ing = pick(['farine', 'sucre', 'riz', 'semoule', 'lentilles', 'chocolat']);
+          const per = ri(level <= 2 ? 30 : 40, level <= 2 ? 120 : 180);
+          return {
+            statement: `Une recette pour ${a} personnes demande ${a * per} g de ${ing}. Combien faut-il de ${ing} pour ${b} personnes ?`,
+            answer: b * per, unit: 'g', hint: 'Règle de trois : commence par la quantité pour une personne.',
+            steps: [`Quantité pour une personne : ${a * per} ÷ ${a} = ${per} g.`, `Pour ${b} personnes : ${b} × ${per} = ${b * per} g.`]
+          };
+        }
+        if (ctx === 3) {
+          const obj = pick(['pots de peinture', 'cahiers', 'stylos', 'livres', 'bouteilles']);
+          return {
+            statement: `${a} ${obj} coûtent ${a * u} €. Combien coûtent ${b} ${obj} ?`,
+            answer: b * u, unit: '€', hint: 'Règle de trois : trouve d’abord le prix d’un objet.',
+            steps: [`Prix d’un objet : ${a * u} ÷ ${a} = ${u} €.`, `Pour ${b} : ${b} × ${u} = ${b * u} €.`]
+          };
+        }
+        if (ctx === 4) {
+          const mov = pick(['Un coureur', 'Un cycliste', 'Un automobiliste']);
+          return {
+            statement: `${mov} parcourt ${a * u} km en ${a} min. Combien de km parcourt-il en ${b} min à la même vitesse ?`,
+            answer: b * u, unit: 'km', hint: 'Règle de trois : trouve la distance parcourue en 1 minute.',
+            steps: [`Distance en 1 min : ${a * u} ÷ ${a} = ${u} km.`, `En ${b} min : ${b} × ${u} = ${b * u} km.`]
+          };
+        }
+        const obj = pick(['bouteilles', 'paquets', 'œufs', 'bonbons']);
         return {
-          statement: `Une recette pour ${a} personnes demande ${q} g de farine. Combien faut-il de farine pour ${b} personnes ?`,
-          answer: ans, unit: 'g', hint: 'Règle de trois : commence par la quantité pour une personne.',
-          steps: [`Quantité pour une personne : ${q} ÷ ${a} = ${per} g.`, `Pour ${b} personnes : ${b} × ${per} = ${ans} g.`]
+          statement: `${a} cartons contiennent ${a * u} ${obj}. Combien en contiennent ${b} cartons ?`,
+          answer: b * u, unit: '', hint: 'Règle de trois : trouve le contenu d’un carton.',
+          steps: [`Contenu d’un carton : ${a * u} ÷ ${a} = ${u}.`, `Pour ${b} cartons : ${b} × ${u} = ${b * u} ${obj}.`]
         };
       }
       function makePercent(level) {
-        if (level <= 2) {
+        const items = ['un vélo', 'un casque', 'un livre', 'un téléphone', 'un sac', 'une montre', 'un jeu', 'un appareil photo', 'une trottinette'];
+        const item = pick(items);
+        const Item = capFirst(item);
+        if (level === 1) {
           const p = pick([10, 20, 25, 50]);
-          const P = ri(1, level === 1 ? 10 : 15) * 20;
-          const drop = P * p / 100;
-          const ans = P - drop;
+          const P = ri(2, 15) * 20;
+          const up = Math.random() < 0.5;
+          const part = P * p / 100;
+          const ans = r2d(P * (100 + (up ? p : -p)) / 100);
           return {
-            statement: `Un article coûte ${P} €. Son prix baisse de ${p} %. Quel est son nouveau prix ?`,
+            statement: `${Item} coûte ${P} €. Son prix ${up ? 'augmente' : 'baisse'} de ${p} %. Quel est son nouveau prix ?`,
             answer: ans, unit: '€', hint: 'p % de P = (p ÷ 100) × P.',
-            steps: [`Baisse : ${p} % de ${P} = ${fmt(p / 100, 2)} × ${P} = ${drop} €.`, `Nouveau prix : ${P} − ${drop} = ${ans} €.`]
+            steps: [`${up ? 'Hausse' : 'Baisse'} : ${p} % de ${P} = ${fmt(p / 100, 2)} × ${P} = ${fmt(part, 2)} €.`, `Nouveau prix : ${P} ${up ? '+' : '−'} ${fmt(part, 2)} = ${fmt(ans, 2)} €.`]
           };
         }
-        if (level === 3) {
-          const n = ri(5, 30) * 20;
-          const p = ri(1, 9) * 10;
+        if (level === 2) {
+          const n = ri(2, 20) * 20;
+          const p = pick([10, 15, 20, 25, 30, 40, 50, 60, 75]);
           const ans = n * p / 100;
-          return {
+          const k = ri(0, 2);
+          const name = randName();
+          if (k === 0) return {
             statement: `Dans un collège de ${n} élèves, ${p} % sont des filles. Combien y a-t-il de filles ?`,
             answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
             steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il y a ${ans} filles.`]
           };
-        }
-        const p = pick([10, 20, 25, 50]);
-        const P = ri(2, 10) * 100;
-        const A = P * (100 - p) / 100;
-        return {
-          statement: `Après une baisse de ${p} %, un vélo coûte ${A} €. Quel était son prix avant la baisse ?`,
-          answer: P, unit: '€', hint: 'Le prix final vaut (1 − p/100) × prix de départ.',
-          steps: [`Le prix final représente ${100 - p} % du prix de départ.`, `Prix de départ : ${A} × 100 ÷ ${100 - p} = ${P} €.`]
-        };
-      }
-      function makeSpeed(level) {
-        if (level <= 2) {
-          const v = ri(8, level === 1 ? 20 : 35);
-          const t = ri(2, level === 1 ? 4 : 6);
-          const d = v * t;
+          if (k === 1) return {
+            statement: `Sur un parking de ${n} voitures, ${p} % sont électriques. Combien de voitures sont électriques ?`,
+            answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
+            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il y a ${ans} voitures électriques.`]
+          };
           return {
-            statement: `Un cycliste parcourt ${d} km en ${t} h. Quelle est sa vitesse moyenne en km/h ?`,
-            answer: v, unit: 'km/h', hint: 'Vitesse = distance ÷ temps.',
-            steps: [`v = d ÷ t = ${d} ÷ ${t} = ${v} km/h.`]
+            statement: `${name} a ${n} € sur son compte. Il dépense ${p} % de cette somme. Combien dépense-t-il ?`,
+            answer: ans, unit: '€', hint: 'p % de N = (p ÷ 100) × N.',
+            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans} €.`]
           };
         }
         if (level === 3) {
-          const v = ri(30, 110);
-          const t = ri(2, 6);
-          const d = v * t;
+          if (Math.random() < 0.5) {
+            const p = pick([10, 20, 25, 50]);
+            const P = ri(2, 20) * 100;
+            const up = Math.random() < 0.5;
+            const A = P * (100 + (up ? p : -p)) / 100;
+            return {
+              statement: `Après une ${up ? 'hausse' : 'baisse'} de ${p} %, ${item} coûte ${A} €. Quel était son prix avant la ${up ? 'hausse' : 'baisse'} ?`,
+              answer: P, unit: '€', hint: `Le prix final vaut ${up ? 100 + p : 100 - p} % du prix de départ.`,
+              steps: [`Le prix final représente ${100 + (up ? p : -p)} % du prix de départ.`, `Prix de départ : ${A} × 100 ÷ ${100 + (up ? p : -p)} = ${P} €.`]
+            };
+          }
+          const n = ri(4, 40) * 20;
+          const p = pick([10, 20, 25, 30, 40, 50, 60, 75]);
+          const ans = n * p / 100;
+          const name = randName();
           return {
-            statement: `Un train roule à la vitesse moyenne de ${v} km/h pendant ${t} h. Quelle distance parcourt-il ?`,
-            answer: d, unit: 'km', hint: 'Distance = vitesse × temps.',
-            steps: [`d = v × t = ${v} × ${t} = ${d} km.`]
+            statement: `${name} possède ${n} timbres. Il en donne ${p} % à un ami. Combien de timbres donne-t-il ?`,
+            answer: ans, unit: '', hint: 'p % de N = (p ÷ 100) × N.',
+            steps: [`${p} % de ${n} = ${fmt(p / 100, 2)} × ${n} = ${ans}.`, `Il donne ${ans} timbres.`]
           };
         }
-        const v = ri(4, 25);
-        const ans = v * 3.6;
+        const p = pick([10, 20, 25, 30, 40, 50]);
+        const P = ri(3, 25) * 100;
+        const A = P * (100 - p) / 100;
+        if (Math.random() < 0.5) {
+          return {
+            statement: `Après une baisse de ${p} %, ${item} coûte ${A} €. Quel était son prix avant la baisse ?`,
+            answer: P, unit: '€', hint: 'Le prix final vaut (1 − p/100) × prix de départ.',
+            steps: [`Le prix final représente ${100 - p} % du prix de départ.`, `Prix de départ : ${A} × 100 ÷ ${100 - p} = ${P} €.`]
+          };
+        }
         return {
-          statement: `Un coureur court à ${v} m/s. Quelle est sa vitesse en km/h ?`,
-          answer: ans, unit: 'km/h', hint: '1 m/s = 3,6 km/h.',
-          steps: ['1 heure = 3 600 s, donc 1 m/s = 3,6 km/h.', `${v} × 3,6 = ${fmt(ans, 2)} km/h.`]
+          statement: `${Item} coûtait ${P} €. Il coûte maintenant ${A} €. Quelle est la remise en pourcentage ?`,
+          answer: p, unit: '%', hint: 'Remise en % = (remise ÷ prix de départ) × 100.',
+          steps: [`Remise : ${P} − ${A} = ${P - A} €.`, `Pourcentage : (${P - A} ÷ ${P}) × 100 = ${p} %.`]
+        };
+      }
+      function makeSpeed(level) {
+        const ctx = pick([
+          { name: 'cycliste', vmin: 12, vmax: 35 },
+          { name: 'automobiliste', vmin: 50, vmax: 130 },
+          { name: 'train', vmin: 80, vmax: 300 },
+          { name: 'bus', vmin: 40, vmax: 90 },
+          { name: 'camion', vmin: 50, vmax: 90 },
+          { name: 'marcheur', vmin: 4, vmax: 7 },
+          { name: 'motard', vmin: 60, vmax: 120 }
+        ]);
+        const v = ri(ctx.vmin, ctx.vmax);
+        const t = level >= 3 && Math.random() < 0.3 ? ri(2, 9) / 2 : ri(2, level <= 2 ? 4 : 6);
+        const d = r2d(v * t);
+        const modes = level <= 2 ? ['speed', 'dist'] : level === 3 ? ['speed', 'dist', 'time'] : ['speed', 'dist', 'time', 'convert'];
+        const mode = pick(modes);
+        if (mode === 'speed') return {
+          statement: `Un ${ctx.name} parcourt ${fmt(d, 2)} km en ${fmt(t, 1)} h. Quelle est sa vitesse moyenne en km/h ?`,
+          answer: v, unit: 'km/h', hint: 'Vitesse = distance ÷ temps.',
+          steps: [`v = d ÷ t = ${fmt(d, 2)} ÷ ${fmt(t, 1)} = ${v} km/h.`]
+        };
+        if (mode === 'dist') return {
+          statement: `Un ${ctx.name} roule à la vitesse moyenne de ${v} km/h pendant ${fmt(t, 1)} h. Quelle distance parcourt-il ?`,
+          answer: d, unit: 'km', hint: 'Distance = vitesse × temps.',
+          steps: [`d = v × t = ${v} × ${fmt(t, 1)} = ${fmt(d, 2)} km.`]
+        };
+        if (mode === 'time') return {
+          statement: `Un ${ctx.name} parcourt ${fmt(d, 2)} km à la vitesse moyenne de ${v} km/h. Combien de temps met-il ? (en heures)`,
+          answer: t, unit: 'h', hint: 'Temps = distance ÷ vitesse.',
+          steps: [`t = d ÷ v = ${fmt(d, 2)} ÷ ${v} = ${fmt(t, 2)} h.`]
+        };
+        const ms = ri(4, level === 4 ? 35 : 20);
+        const vm = r2d(ms * 3.6);
+        return {
+          statement: `Un ${ctx.name} se déplace à ${ms} m/s. Quelle est sa vitesse en km/h ?`,
+          answer: vm, unit: 'km/h', hint: '1 m/s = 3,6 km/h.',
+          steps: ['1 heure = 3 600 s, donc 1 m/s = 3,6 km/h.', `${ms} × 3,6 = ${fmt(vm, 2)} km/h.`]
         };
       }
       function makeAreas(level) {
         if (level === 1) {
+          const k = ri(0, 3);
           const L = ri(4, 15), l = ri(2, 9);
-          const ans = L * l;
-          return {
-            statement: `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quelle est son aire en cm² ?`,
-            answer: ans, unit: 'cm²', hint: 'Aire du rectangle = longueur × largeur.',
-            steps: [`A = L × l = ${L} × ${l} = ${ans} cm².`]
-          };
+          if (k === 0) return { statement: `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quelle est son aire en cm² ?`, answer: L * l, unit: 'cm²', hint: 'Aire du rectangle = longueur × largeur.', steps: [`A = L × l = ${L} × ${l} = ${L * l} cm².`] };
+          if (k === 1) return { statement: `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quel est son périmètre en cm ?`, answer: 2 * (L + l), unit: 'cm', hint: 'Périmètre du rectangle = 2 × (longueur + largeur).', steps: [`P = 2 × (${L} + ${l}) = 2 × ${L + l} = ${2 * (L + l)} cm.`] };
+          const c = ri(3, 15);
+          if (k === 2) return { statement: `Un carré a un côté de ${c} cm. Quelle est son aire en cm² ?`, answer: c * c, unit: 'cm²', hint: 'Aire du carré = côté × côté.', steps: [`A = c × c = ${c} × ${c} = ${c * c} cm².`] };
+          return { statement: `Un carré a un côté de ${c} cm. Quel est son périmètre en cm ?`, answer: 4 * c, unit: 'cm', hint: 'Périmètre du carré = 4 × côté.', steps: [`P = 4 × c = 4 × ${c} = ${4 * c} cm.`] };
         }
         if (level === 2) {
-          const b = ri(2, 10) * 2, h = ri(3, 15);
-          const ans = b * h / 2;
-          return {
-            statement: `Un triangle a une base de ${b} cm et une hauteur de ${h} cm. Quelle est son aire en cm² ?`,
-            answer: ans, unit: 'cm²', hint: 'Aire du triangle = (base × hauteur) ÷ 2.',
-            steps: [`A = (b × h) ÷ 2 = (${b} × ${h}) ÷ 2 = ${ans} cm².`]
-          };
+          const k = ri(0, 2);
+          if (k === 0) {
+            const L = ri(5, 20), l = ri(3, 12);
+            return { statement: `Un jardin rectangulaire mesure ${L} m de long et ${l} m de large. Quelle est la longueur de sa clôture (périmètre) en m ?`, answer: 2 * (L + l), unit: 'm', hint: 'Périmètre du rectangle = 2 × (longueur + largeur).', steps: [`P = 2 × (${L} + ${l}) = 2 × ${L + l} = ${2 * (L + l)} m.`] };
+          }
+          if (k === 1) {
+            const b = ri(2, 12) * 2, h = ri(3, 15);
+            return { statement: `Un triangle a une base de ${b} cm et une hauteur de ${h} cm. Quelle est son aire en cm² ?`, answer: b * h / 2, unit: 'cm²', hint: 'Aire du triangle = (base × hauteur) ÷ 2.', steps: [`A = (b × h) ÷ 2 = (${b} × ${h}) ÷ 2 = ${b * h / 2} cm².`] };
+          }
+          const a = ri(3, 14), b = ri(2, 10) * 2;
+          return { statement: `Un triangle rectangle a des côtés de l’angle droit mesurant ${a} cm et ${b} cm. Quelle est son aire en cm² ?`, answer: a * b / 2, unit: 'cm²', hint: 'Aire du triangle rectangle = (côté 1 × côté 2) ÷ 2.', steps: [`A = (${a} × ${b}) ÷ 2 = ${a * b / 2} cm².`] };
         }
         if (level === 3) {
-          if (Math.random() < 0.5) {
-            const a = ri(2, 9);
-            const ans = a * a * a;
-            return {
-              statement: `Un cube a une arête de ${a} cm. Quel est son volume en cm³ ?`,
-              answer: ans, unit: 'cm³', hint: 'Volume d’un cube = arête × arête × arête.',
-              steps: [`V = c³ = ${a}³ = ${ans} cm³.`]
-            };
-          }
-          const L = ri(2, 8), l = ri(2, 6), h = ri(2, 5);
-          const ans = L * l * h;
-          return {
-            statement: `Un pavé droit mesure ${L} cm de long, ${l} cm de large et ${h} cm de haut. Quel est son volume en cm³ ?`,
-            answer: ans, unit: 'cm³', hint: 'Volume d’un pavé = longueur × largeur × hauteur.',
-            steps: [`V = L × l × h = ${L} × ${l} × ${h} = ${ans} cm³.`]
-          };
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(2, 10); return { statement: `Un cube a une arête de ${a} cm. Quel est son volume en cm³ ?`, answer: a * a * a, unit: 'cm³', hint: 'Volume d’un cube = arête × arête × arête.', steps: [`V = c³ = ${a}³ = ${a * a * a} cm³.`] }; }
+          if (k === 1) { const L = ri(3, 10), l = ri(2, 8), h = ri(2, 8); return { statement: `Un pavé droit mesure ${L} cm de long, ${l} cm de large et ${h} cm de haut. Quel est son volume en cm³ ?`, answer: L * l * h, unit: 'cm³', hint: 'Volume d’un pavé = longueur × largeur × hauteur.', steps: [`V = L × l × h = ${L} × ${l} × ${h} = ${L * l * h} cm³.`] }; }
+          const a = ri(2, 9);
+          return { statement: `Un cube a une arête de ${a} cm. Quelle est son aire totale en cm² ?`, answer: 6 * a * a, unit: 'cm²', hint: 'Un cube a 6 faces carrées : aire totale = 6 × côté².', steps: [`A = 6 × c² = 6 × ${a}² = 6 × ${a * a} = ${6 * a * a} cm².`] };
         }
+        const k = ri(0, 3);
         const r = ri(2, 10);
-        if (Math.random() < 0.5) {
-          const ans = 3.14 * r * r;
-          return {
-            statement: `Un cercle a un rayon de ${r} cm. Quelle est son aire en cm² ? (π ≈ 3,14)`,
-            answer: ans, unit: 'cm²', hint: 'Aire du cercle = π × r².',
-            steps: [`A = π × r² ≈ 3,14 × ${r}² = ${fmt(ans, 2)} cm².`]
-          };
-        }
-        const h = ri(3, 10);
-        const ans = 3.14 * r * r * h;
-        return {
-          statement: `Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quel est son volume en cm³ ? (π ≈ 3,14)`,
-          answer: ans, unit: 'cm³', hint: 'Volume du cylindre = π × r² × hauteur.',
-          steps: [`V = π × r² × h ≈ 3,14 × ${r}² × ${h} = ${fmt(ans, 2)} cm³.`]
-        };
+        if (k === 0) { const ans = r2d(3.14 * r * r); return { statement: `Un cercle a un rayon de ${r} cm. Quelle est son aire en cm² ? (π ≈ 3,14)`, answer: ans, unit: 'cm²', hint: 'Aire du cercle = π × r².', steps: [`A = π × r² ≈ 3,14 × ${r}² = ${fmt(ans, 2)} cm².`] }; }
+        if (k === 1) { const ans = r2d(2 * 3.14 * r); return { statement: `Un cercle a un rayon de ${r} cm. Quelle est la longueur de son périmètre en cm ? (π ≈ 3,14)`, answer: ans, unit: 'cm', hint: 'Périmètre du cercle = 2 × π × r.', steps: [`P = 2 × π × r ≈ 2 × 3,14 × ${r} = ${fmt(ans, 2)} cm.`] }; }
+        if (k === 2) { const h = ri(3, 12); const ans = r2d(3.14 * r * r * h); return { statement: `Un cylindre a un rayon de ${r} cm et une hauteur de ${h} cm. Quel est son volume en cm³ ? (π ≈ 3,14)`, answer: ans, unit: 'cm³', hint: 'Volume du cylindre = π × r² × hauteur.', steps: [`V = π × r² × h ≈ 3,14 × ${r}² × ${h} = ${fmt(ans, 2)} cm³.`] }; }
+        const h = ri(2, 10) * 3, ans = r2d(3.14 * r * r * h / 3);
+        return { statement: `Un cône a un rayon de ${r} cm et une hauteur de ${h} cm. Quel est son volume en cm³ ? (π ≈ 3,14)`, answer: ans, unit: 'cm³', hint: 'Volume du cône = (π × r² × hauteur) ÷ 3.', steps: [`V = (π × r² × h) ÷ 3 ≈ (3,14 × ${r}² × ${h}) ÷ 3 = ${fmt(ans, 2)} cm³.`] };
       }
       function makeEquations(level) {
         if (level === 1) {
-          const a = ri(2, 9), x = ri(2, 10);
-          const c = a * x;
-          return {
-            statement: `Résous l’équation : ${a}x = ${c}. Quelle est la valeur de x ?`,
-            answer: x, unit: '', hint: 'Divise les deux côtés par le coefficient de x.',
-            steps: [`${a}x = ${c}`, `x = ${c} ÷ ${a} = ${x}.`]
-          };
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(2, 9), x = ri(2, 10); return { statement: `Résous l’équation : ${a}x = ${a * x}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise les deux côtés par le coefficient de x.', steps: [`${a}x = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] }; }
+          if (k === 1) { const a = ri(2, 20), x = ri(2, 20); return { statement: `Résous l’équation : x + ${a} = ${a + x}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Retire le même nombre des deux côtés.', steps: [`x = ${a + x} − ${a} = ${x}.`] }; }
+          const a = ri(2, 15), x = ri(a + 1, a + 20);
+          return { statement: `Résous l’équation : x − ${a} = ${x - a}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Ajoute le même nombre des deux côtés.', steps: [`x = ${x - a} + ${a} = ${x}.`] };
         }
         if (level === 2) {
+          const k = ri(0, 3);
           const a = ri(2, 9), x = ri(2, 10), b = ri(1, 15);
-          const c = a * x + b;
-          return {
-            statement: `Résous l’équation : ${a}x + ${b} = ${c}. Quelle est la valeur de x ?`,
-            answer: x, unit: '', hint: 'Retire b des deux côtés, puis divise par a.',
-            steps: [`${a}x = ${c} − ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`]
-          };
+          if (k === 0) return { statement: `Résous l’équation : ${a}x + ${b} = ${a * x + b}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Retire b des deux côtés, puis divise par a.', steps: [`${a}x = ${a * x + b} − ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] };
+          if (k === 1) { const xx = ri(b + 1, b + 15); return { statement: `Résous l’équation : ${a}x − ${b} = ${a * xx - b}. Quelle est la valeur de x ?`, answer: xx, unit: '', hint: 'Ajoute b des deux côtés, puis divise par a.', steps: [`${a}x = ${a * xx - b} + ${b} = ${a * xx}`, `x = ${a * xx} ÷ ${a} = ${xx}.`] }; }
+          if (k === 2) { const c = ri(2, 8), xx = ri(2, 12); return { statement: `Résous l’équation : ${a}(x + ${c}) = ${a * (xx + c)}. Quelle est la valeur de x ?`, answer: xx, unit: '', hint: 'Divise d’abord les deux côtés par le facteur devant la parenthèse.', steps: [`On divise par ${a} : x + ${c} = ${xx + c}`, `x = ${xx + c} − ${c} = ${xx}.`] }; }
+          const q = ri(2, 12), bb = ri(2, 10);
+          return { statement: `Résous l’équation : x ÷ ${bb} = ${q}. Quelle est la valeur de x ?`, answer: bb * q, unit: '', hint: 'Multiplie les deux côtés par le diviseur.', steps: [`x = ${bb} × ${q} = ${bb * q}.`] };
         }
         if (level === 3) {
-          if (Math.random() < 0.5) {
-            const a = ri(2, 6), b = ri(2, 9), x = ri(2, 10);
-            const c = a * (x + b);
-            return {
-              statement: `Résous l’équation : ${a}(x + ${b}) = ${c}. Quelle est la valeur de x ?`,
-              answer: x, unit: '', hint: 'Divise d’abord les deux côtés par le facteur devant la parenthèse.',
-              steps: [`On divise par ${a} : x + ${b} = ${c / a}`, `x = ${c / a} − ${b} = ${x}.`]
-            };
-          }
-          const x = ri(2, 10), a = ri(2, 7), b = ri(2, 15);
-          const c = a * x + b;
-          return {
-            statement: `Je pense à un nombre. Je le multiplie par ${a}, puis j’ajoute ${b}. J’obtiens ${c}. Quel est ce nombre ?`,
-            answer: x, unit: '', hint: 'Écris l’équation, puis isole x.',
-            steps: [`On appelle x le nombre cherché : ${a}x + ${b} = ${c}.`, `${a}x = ${c - b}`, `x = ${c - b} ÷ ${a} = ${x}.`]
-          };
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(3, 9), c = ri(2, 12), x = ri(2, 10); return { statement: `Résous l’équation : ${a}(x + ${c}) = ${a * (x + c)}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise d’abord les deux côtés par le facteur devant la parenthèse.', steps: [`On divise par ${a} : x + ${c} = ${x + c}`, `x = ${x + c} − ${c} = ${x}.`] }; }
+          if (k === 1) { const a = ri(3, 9), x = ri(2, 12), b = ri(2, Math.max(2, a * x - 1)); return { statement: `Je pense à un nombre. Je le multiplie par ${a}, puis j’ajoute ${b}. J’obtiens ${a * x + b}. Quel est ce nombre ?`, answer: x, unit: '', hint: 'Écris l’équation, puis isole x.', steps: [`On appelle x le nombre cherché : ${a}x + ${b} = ${a * x + b}.`, `${a}x = ${a * x + b} − ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] }; }
+          const b = ri(2, 9), q = ri(2, 12), a = ri(2, Math.max(2, b * q - 1));
+          return { statement: `Résous l’équation : (x + ${a}) ÷ ${b} = ${q}. Quelle est la valeur de x ?`, answer: b * q - a, unit: '', hint: 'Multiplie par b, puis retire a.', steps: [`x + ${a} = ${b} × ${q} = ${b * q}`, `x = ${b * q} − ${a} = ${b * q - a}.`] };
         }
-        const a = ri(4, 9), c = ri(1, a - 1), x = ri(2, 10), b = ri(2, 20);
-        const d = (a - c) * x + b;
-        return {
-          statement: `Résous l’équation : ${a}x + ${b} = ${c}x + ${d}. Quelle est la valeur de x ?`,
-          answer: x, unit: '', hint: 'Regroupe les termes en x d’un côté et les nombres de l’autre.',
-          steps: [`On regroupe les x à gauche : ${a}x − ${c}x = ${d} − ${b}`, `${a - c}x = ${(a - c) * x}`, `x = ${(a - c) * x} ÷ ${a - c} = ${x}.`]
-        };
+        const k = ri(0, 2);
+        if (k === 0) {
+          const a = ri(4, 9), c = ri(1, a - 1), x = ri(2, 10), b = ri(2, 20), d = (a - c) * x + b;
+          return { statement: `Résous l’équation : ${a}x + ${b} = ${c}x + ${d}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Regroupe les termes en x d’un côté et les nombres de l’autre.', steps: [`On regroupe les x à gauche : ${a}x − ${c}x = ${d} − ${b}`, `${a - c}x = ${(a - c) * x}`, `x = ${(a - c) * x} ÷ ${a - c} = ${x}.`] };
+        }
+        if (k === 1) {
+          const a = ri(3, 9), x = ri(2, 12), b = ri(2, Math.max(2, a * x - 1));
+          return { statement: `Je pense à un nombre. Je le multiplie par ${a}, puis je retire ${b}. J’obtiens ${a * x - b}. Quel est ce nombre ?`, answer: x, unit: '', hint: 'Écris l’équation, puis isole x.', steps: [`On appelle x le nombre cherché : ${a}x − ${b} = ${a * x - b}.`, `${a}x = ${a * x - b} + ${b} = ${a * x}`, `x = ${a * x} ÷ ${a} = ${x}.`] };
+        }
+        const a = ri(3, 12), x = ri(3, 14), b = ri(1, x - 1);
+        return { statement: `Résous l’équation : ${a}(x − ${b}) = ${a * (x - b)}. Quelle est la valeur de x ?`, answer: x, unit: '', hint: 'Divise par le facteur, puis ajoute b.', steps: [`On divise par ${a} : x − ${b} = ${x - b}`, `x = ${x - b} + ${b} = ${x}.`] };
       }
       function makeProbability(level) {
-        let total, red;
-        if (level <= 2) { total = pick([10, 20]); red = ri(1, total - 1); }
-        else { total = pick([20, 25, 50, 100]); red = ri(Math.max(2, Math.round(total * 0.15)), total - 2); }
-        const blue = total - red;
-        const ans = red / total * 100;
+        const mode = level <= 1 ? 'balls' : pick(['balls', 'balls', 'die', 'spinner']);
+        if (mode === 'balls') {
+          const colors = [['rouges', 'rouge'], ['bleues', 'bleue'], ['vertes', 'verte'], ['jaunes', 'jaune'], ['noires', 'noire']];
+          const col = pick(colors);
+          const other = pick(colors.filter(c => c[0] !== col[0]));
+          let total, fav;
+          if (level <= 2) { total = pick([10, 20]); fav = ri(1, total - 1); }
+          else { total = pick([20, 25, 50, 100]); fav = ri(Math.max(2, Math.round(total * 0.15)), total - 2); }
+          const rest = total - fav;
+          const ans = r2d(fav / total * 100);
+          return {
+            statement: `Un sac contient ${fav} boules ${col[0]} et ${rest} boules ${other[0]}, identiques au toucher. On tire une boule au hasard. Quelle est la probabilité d’obtenir une boule ${col[1]}, en pourcentage ?`,
+            answer: ans, unit: '%', hint: 'P = cas favorables ÷ cas possibles, puis × 100.',
+            steps: [`Cas favorables : ${fav}. Cas possibles : ${fav} + ${rest} = ${total}.`, `P = ${fav}/${total} = ${fmt(fav / total, 4)} = ${fmt(ans, 2)} %.`]
+          };
+        }
+        if (mode === 'die') {
+          const events = [
+            { txt: 'un nombre pair', fav: 3, den: 6, why: '2, 4 et 6 sont pairs : 3 cas sur 6.' },
+            { txt: 'un nombre impair', fav: 3, den: 6, why: '1, 3 et 5 sont impairs : 3 cas sur 6.' },
+            { txt: 'un nombre supérieur ou égal à 5', fav: 2, den: 6, why: '5 et 6 conviennent : 2 cas sur 6.' },
+            { txt: 'un multiple de 3', fav: 2, den: 6, why: '3 et 6 sont des multiples de 3 : 2 cas sur 6.' },
+            { txt: 'la face 6', fav: 1, den: 6, why: 'Une seule face porte le 6 : 1 cas sur 6.' },
+            { txt: 'un nombre inférieur à 3', fav: 2, den: 6, why: '1 et 2 conviennent : 2 cas sur 6.' }
+          ];
+          const ev = pick(events);
+          const ans = ev.fav / ev.den * 100;
+          return {
+            statement: `On lance un dé à 6 faces bien équilibré. Quelle est la probabilité d’obtenir ${ev.txt}, en pourcentage ? (arrondis au centième)`,
+            answer: ans, unit: '%', hint: 'P = cas favorables ÷ cas possibles, puis × 100.',
+            steps: [ev.why, `P = ${ev.fav}/${ev.den} = ${fmt(ans, 2)} %.`]
+          };
+        }
+        const total = pick([4, 5, 8, 10, 20]);
+        const fav = ri(1, total - 1);
+        const col = pick([['rouges', 'rouge'], ['bleus', 'bleu'], ['verts', 'vert'], ['jaunes', 'jaune']]);
+        const ans = fav / total * 100;
         return {
-          statement: `Un sac contient ${red} boules rouges et ${blue} boules bleues, identiques au toucher. On tire une boule au hasard. Quelle est la probabilité d’obtenir une boule rouge, en pourcentage ?`,
-          answer: ans, unit: '%', hint: 'P = cas favorables ÷ cas possibles, puis × 100.',
-          steps: [`Cas favorables : ${red}. Cas possibles : ${red} + ${blue} = ${total}.`, `P = ${red}/${total} = ${fmt(red / total, 4)} = ${fmt(ans, 2)} %.`]
+          statement: `Une roue est partagée en ${total} secteurs égaux. ${fav} secteurs sont ${col[0]}. On tourne la roue. Quelle est la probabilité de tomber sur ${col[1]}, en pourcentage ?`,
+          answer: ans, unit: '%', hint: 'P = secteurs favorables ÷ secteurs possibles, puis × 100.',
+          steps: [`Secteurs favorables : ${fav}. Secteurs possibles : ${total}.`, `P = ${fav}/${total} = ${fmt(ans, 2)} %.`]
         };
       }
       function makeStats(level) {
+        const name = randName();
         if (level <= 2) {
           const n = level === 1 ? 4 : 5;
           let notes = null, m = 12;
-          for (let t = 0; t < 80 && !notes; t++) {
-            m = ri(8, 16);
+          for (let t = 0; t < 100 && !notes; t++) {
+            const target = ri(8, 16);
             const tmp = [];
             let sum = 0;
             for (let i = 0; i < n - 1; i++) { const v = ri(6, 18); tmp.push(v); sum += v; }
-            const last = m * n - sum;
-            if (last >= 0 && last <= 20) { tmp.push(last); notes = tmp; }
+            const last = target * n - sum;
+            if (last >= 0 && last <= 20) { tmp.push(last); notes = tmp; m = target; }
           }
           if (!notes) { m = 12; notes = n === 4 ? [10, 14, 12, 12] : [10, 12, 14, 12, 12]; }
           for (let i = notes.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [notes[i], notes[j]] = [notes[j], notes[i]]; }
-          return {
-            statement: `Voici les notes de Léa : ${notes.join(', ')}. Quelle est sa moyenne ?`,
+          const k = ri(0, 3);
+          const list = notes.join(', ');
+          if (k === 0) return {
+            statement: `Voici les notes de ${name} : ${list}. Quelle est sa moyenne ?`,
             answer: m, unit: '', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
             steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m}.`]
           };
-        }
-        if (level === 3) {
-          const start = ri(5, 12);
-          const vals = [start];
-          for (let i = 1; i < 5; i++) vals.push(vals[i - 1] + ri(1, 4));
-          const med = vals[2];
+          if (k === 1) return {
+            statement: `Voici les températures relevées pendant ${n} jours : ${list} (en °C). Quelle est la température moyenne ?`,
+            answer: m, unit: '°C', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
+            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} °C.`]
+          };
+          if (k === 2) return {
+            statement: `${name} a mis ${list} minutes pour ses ${n} trajets. Quelle est la durée moyenne d’un trajet ?`,
+            answer: m, unit: 'min', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
+            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} min.`]
+          };
           return {
-            statement: `Voici une série de notes : ${vals.join(', ')}. Quelle est la médiane ?`,
-            answer: med, unit: '', hint: 'Range les valeurs dans l’ordre, puis prends celle du milieu.',
-            steps: [`Série triée : ${vals.join(', ')}.`, `Il y a 5 valeurs : la médiane est la 3e, soit ${med}.`]
+            statement: `${name} a dépensé ${list} € pendant ${n} jours. Combien a-t-il dépensé en moyenne par jour ?`,
+            answer: m, unit: '€', hint: 'Moyenne = somme des valeurs ÷ nombre de valeurs.',
+            steps: [`Somme : ${notes.join(' + ')} = ${m * n}.`, `Moyenne : ${m * n} ÷ ${n} = ${m} €.`]
           };
         }
-        let a = 0, b = 12, c = 12, m = 12;
-        for (let t = 0; t < 120; t++) {
-          m = ri(9, 15); b = ri(8, 16); c = ri(8, 16);
-          a = m * 5 - 2 * b - 2 * c;
-          if (a >= 0 && a <= 20) break;
+        if (level === 3) {
+          const count = pick([4, 5]);
+          const pool = [];
+          for (let i = 0; i < count; i++) pool.push(ri(5, 18));
+          pool.sort((a, b) => a - b);
+          const med = count === 5 ? pool[2] : r2d((pool[1] + pool[2]) / 2);
+          const list = pool.join(', ');
+          if (Math.random() < 0.5) return {
+            statement: `Voici les notes de ${name} : ${list}. Quelle est la médiane ?`,
+            answer: med, unit: '', hint: 'Range les valeurs dans l’ordre, puis prends la valeur du milieu (ou la moyenne des deux valeurs centrales).',
+            steps: [`Série triée : ${list}.`, count === 5 ? `Il y a 5 valeurs : la médiane est la 3e, soit ${med}.` : `Il y a 4 valeurs : la médiane est (${pool[1]} + ${pool[2]}) ÷ 2 = ${fmt(med, 2)}.`]
+          };
+          return {
+            statement: `Voici les temps de trajet de ${name} pendant ${count} jours (en minutes) : ${list}. Quelle est la médiane ?`,
+            answer: med, unit: '', hint: 'Range les valeurs dans l’ordre, puis prends la valeur du milieu (ou la moyenne des deux valeurs centrales).',
+            steps: [`Série triée : ${list}.`, count === 5 ? `Il y a 5 valeurs : la médiane est la 3e, soit ${med}.` : `Il y a 4 valeurs : la médiane est (${pool[1]} + ${pool[2]}) ÷ 2 = ${fmt(med, 2)}.`]
+          };
         }
-        if (a < 0 || a > 20) { m = 12; a = 10; b = 12; c = 13; }
+        if (Math.random() < 0.5) {
+          for (let t = 0; t < 200; t++) {
+            const coeffs = pick([[1, 2, 3], [1, 2, 2], [2, 3, 5], [1, 1, 3], [1, 2, 4], [2, 2, 1]]);
+            const notes = [ri(6, 18), ri(6, 18), ri(6, 18)];
+            const sumC = coeffs[0] + coeffs[1] + coeffs[2];
+            const total = notes[0] * coeffs[0] + notes[1] * coeffs[1] + notes[2] * coeffs[2];
+            if ((total * 100) % sumC !== 0) continue;
+            const mean = r2d(total / sumC);
+            const parts = notes.map((v, i) => `${v} (coefficient ${coeffs[i]})`).join(', ');
+            return {
+              statement: `${name} a obtenu ${parts}. Quelle est sa moyenne pondérée ?`,
+              answer: mean, unit: '', hint: 'Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.',
+              steps: [`Total des coefficients : ${coeffs[0]} + ${coeffs[1]} + ${coeffs[2]} = ${sumC}.`, `Moyenne = (${notes[0]}×${coeffs[0]} + ${notes[1]}×${coeffs[1]} + ${notes[2]}×${coeffs[2]}) ÷ ${sumC} = ${total} ÷ ${sumC} = ${fmt(mean, 2)}.`]
+            };
+          }
+        }
+        for (let t = 0; t < 120; t++) {
+          const m = ri(8, 16);
+          const vals = [ri(4, 18), ri(4, 18), ri(4, 18)];
+          const sum = vals.reduce((s, x) => s + x, 0);
+          const last = m * 4 - sum;
+          if (last >= 0 && last <= 20) return {
+            statement: `La moyenne de 4 notes est ${m}. Trois notes sont ${vals.join(', ')}. Quelle est la quatrième note ?`,
+            answer: last, unit: '', hint: 'La somme des 4 notes vaut moyenne × 4.',
+            steps: [`Somme des 4 notes : ${m} × 4 = ${m * 4}.`, `Somme connue : ${vals.join(' + ')} = ${sum}.`, `Quatrième note : ${m * 4} − ${sum} = ${last}.`]
+          };
+        }
         return {
-          statement: `Un élève a obtenu ${a} (coefficient 1), ${b} (coefficient 2) et ${c} (coefficient 2). Quelle est sa moyenne pondérée ?`,
-          answer: m, unit: '', hint: 'Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.',
-          steps: ['Total des coefficients : 1 + 2 + 2 = 5.', `Moyenne = (${a}×1 + ${b}×2 + ${c}×2) ÷ 5 = ${a + 2 * b + 2 * c} ÷ 5 = ${m}.`]
+          statement: `Un élève a obtenu 12 (coefficient 1), 15 (coefficient 2) et 9 (coefficient 2). Quelle est sa moyenne pondérée ?`,
+          answer: 12, unit: '', hint: 'Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.',
+          steps: ['Total des coefficients : 1 + 2 + 2 = 5.', 'Moyenne = (12×1 + 15×2 + 9×2) ÷ 5 = 60 ÷ 5 = 12.']
         };
       }
       function makeArithmetic(level) {
-        const pairs = [[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [5, 6], [2, 7], [3, 7], [4, 7], [5, 8], [3, 8], [5, 7]];
+        const pairs = [[2, 3], [2, 5], [3, 4], [3, 5], [4, 5], [5, 6], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [5, 8], [3, 8], [7, 8], [2, 9], [4, 9], [5, 9], [7, 9], [8, 9], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11], [5, 12], [7, 12], [11, 12]];
         if (level === 1) {
-          const b = ri(3, 9), q = ri(5, 20), r = ri(1, b - 1);
+          const b = ri(3, 12), q = ri(4, 20), r = ri(1, b - 1);
           const a = b * q + r;
-          return {
+          if (Math.random() < 0.5) return {
             statement: `Quel est le reste de la division euclidienne de ${a} par ${b} ?`,
             answer: r, unit: '', hint: 'a = b × q + r, avec 0 ≤ r < b.',
             steps: [`${b} × ${q} = ${b * q}.`, `${a} − ${b * q} = ${r}, et ${r} < ${b}. Le reste est ${r}.`]
           };
+          return {
+            statement: `Dans la division euclidienne de ${a} par ${b}, quel est le quotient entier ?`,
+            answer: q, unit: '', hint: 'a = b × q + r, avec 0 ≤ r < b.',
+            steps: [`${b} × ${q} = ${b * q} et ${b} × ${q + 1} = ${b * (q + 1)}.`, `${a} est compris entre ces deux produits : le quotient est ${q} (et le reste ${r}).`]
+          };
         }
         if (level === 2) {
-          const g = ri(2, 12), pr = pick(pairs);
+          const g = ri(2, 15), pr = pick(pairs);
           const a = g * pr[0], b = g * pr[1];
-          return {
+          if (Math.random() < 0.5) return {
             statement: `Quel est le PGCD de ${a} et ${b} ?`,
             answer: g, unit: '', hint: 'Le PGCD est le plus grand nombre qui divise les deux.',
-            steps: [`On cherche le plus grand diviseur commun (algorithme d’Euclide).`, `PGCD(${a}, ${b}) = ${g}.`]
+            steps: ['On cherche le plus grand diviseur commun (algorithme d’Euclide).', `PGCD(${a}, ${b}) = ${g}.`]
+          };
+          return {
+            statement: `Simplifie la fraction ${a}/${b}. Par quel nombre faut-il diviser le numérateur et le dénominateur pour obtenir une fraction irréductible ?`,
+            answer: g, unit: '', hint: 'Divise le numérateur et le dénominateur par leur PGCD.',
+            steps: [`PGCD(${a}, ${b}) = ${g}.`, `${a} ÷ ${g} = ${a / g} et ${b} ÷ ${g} = ${b / g}, donc ${a}/${b} = ${a / g}/${b / g}.`]
           };
         }
         if (level === 3) {
-          const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113];
-          const n = ri(10, 85);
+          const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149];
+          const n = ri(12, 130);
           const next = primes.find(p => p > n);
-          return {
+          if (Math.random() < 0.5) return {
             statement: `Quel est le plus petit nombre premier strictement supérieur à ${n} ?`,
             answer: next, unit: '', hint: 'Teste les divisions par les nombres premiers jusqu’à la racine carrée.',
             steps: [`On teste les nombres après ${n} : un nombre premier n’a aucun diviseur autre que 1 et lui-même.`, `Le premier qui convient est ${next}.`]
           };
+          const prev = primes.slice().reverse().find(p => p < n);
+          return {
+            statement: `Quel est le plus grand nombre premier strictement inférieur à ${n} ?`,
+            answer: prev, unit: '', hint: 'Teste les divisions par les nombres premiers jusqu’à la racine carrée.',
+            steps: [`On teste les nombres avant ${n} : un nombre premier n’a aucun diviseur autre que 1 et lui-même.`, `Le premier qui convient est ${prev}.`]
+          };
         }
-        const g = ri(2, 9), pr = pick(pairs);
+        const g = ri(2, 12), pr = pick(pairs);
         const a = g * pr[0], b = g * pr[1];
         const lcm = g * pr[0] * pr[1];
         return {
@@ -18904,101 +19107,548 @@
         { id: 'arithmetic', key: 'mathThemeArithmetic', make: makeArithmetic, keys: 'pgcd ppcm reste division premier arithmetique' }
       ];
 
-      /* ---------- CALCUL MENTAL : générateur local ---------- */
-      function calcQuestion(level) {
-        const L = Math.max(0, Math.min(3, level));
-        const types = L === 0 ? ['add', 'sub', 'mul', 'div']
-          : L === 1 ? ['addsub', 'table', 'mult1', 'div', 'pct', 'square', 'prio']
-            : L === 2 ? ['mult2', 'div', 'pct', 'power', 'square', 'root', 'prio', 'equation', 'neg']
-              : ['mult22', 'mult3', 'div', 'pct', 'power', 'square', 'root', 'prio2', 'equation2', 'frac'];
-        const type = pick(types);
-        if (type === 'add') { const a = ri(2, 19), b = ri(2, 19); return { text: `${a} + ${b}`, answer: a + b }; }
-        if (type === 'sub') { const a = ri(5, 20), b = ri(1, a - 1); return { text: `${a} − ${b}`, answer: a - b }; }
-        if (type === 'mul') { const a = ri(2, 6), b = ri(2, 9); return { text: `${a} × ${b}`, answer: a * b }; }
-        if (type === 'addsub') {
-          const a = ri(20, 99), b = ri(20, 99);
-          return Math.random() < 0.5 ? { text: `${a} + ${b}`, answer: a + b } : { text: `${Math.max(a, b)} − ${Math.min(a, b)}`, answer: Math.abs(a - b) };
+      /* ---------- CALCUL MENTAL : générateur local aléatoire ---------- */
+      // Toute question est créée à la volée : le type est tiré au hasard selon la
+      // difficulté, les nombres sont tirés au hasard, puis le résultat est calculé
+      // par le script. Aucune liste de questions n'est codée en dur.
+      const r2d = x => Math.round(x * 100) / 100;
+      const r3d = x => Math.round(x * 1000) / 1000;
+      function calcChoice(list) {
+        let total = 0;
+        for (let i = 0; i < list.length; i++) total += list[i].w || 1;
+        let r = Math.random() * total;
+        for (let i = 0; i < list.length; i++) { r -= (list[i].w || 1); if (r < 0) return list[i].fn; }
+        return list[list.length - 1].fn;
+      }
+      function clean3(x) {
+        if (!isFinite(x) || x <= 0 || x > 20) return null;
+        const k = Math.round(x * 1000);
+        if (Math.abs(x * 1000 - k) > 1e-7) return null;
+        return k / 1000;
+      }
+      function gAdd(L) {
+        if (L === 0) { const a = ri(2, 19), b = ri(2, 19); return { text: `${a} + ${b}`, answer: a + b }; }
+        if (L === 1) { const a = ri(21, 99), b = ri(12, 89); return { text: `${a} + ${b}`, answer: a + b }; }
+        if (L === 2) {
+          if (Math.random() < 0.45) { const aT = ri(35, 180), bT = ri(15, 140); return { text: `${fmt(aT / 10, 1)} + ${fmt(bT / 10, 1)}`, answer: r2d((aT + bT) / 10) }; }
+          const a = ri(45, 199), b = ri(28, 179);
+          return { text: `${a} + ${b}`, answer: a + b };
         }
-        if (type === 'table') { const a = ri(2, 10), b = ri(2, 10); return { text: `${a} × ${b}`, answer: a * b }; }
-        if (type === 'mult1' || type === 'mult2') {
-          const a = type === 'mult1' ? ri(12, 25) : ri(12, 29), b = ri(3, 9);
-          return { text: `${a} × ${b}`, answer: a * b };
-        }
-        if (type === 'div') {
-          if (L === 0) { const b = ri(2, 5), q = ri(2, 9); return { text: `${b * q} ÷ ${b}`, answer: q }; }
-          if (L === 1) { const b = ri(2, 9), q = ri(2, 12); return { text: `${b * q} ÷ ${b}`, answer: q }; }
-          if (L === 2) { const b = ri(3, 12), q = ri(5, 20); return { text: `${b * q} ÷ ${b}`, answer: q }; }
-          const b = ri(3, 15), q = ri(12, 40);
-          return { text: `${b * q} ÷ ${b}`, answer: q };
-        }
-        if (type === 'pct') {
-          if (L === 1) { const p = pick([10, 20, 25, 50]), n = ri(1, 10) * 20; return { text: `${p} % de ${n}`, answer: n * p / 100 }; }
-          if (L === 2) { const p = pick([5, 15, 30, 40, 60, 75]), n = ri(2, 20) * 20; return { text: `${p} % de ${n}`, answer: n * p / 100 }; }
-          const p = ri(1, 19) * 5, n = ri(1, 8) * 100;
-          return { text: `${p} % de ${n}`, answer: n * p / 100 };
-        }
-        if (type === 'power') {
-          let a, n;
-          if (L === 2) { const opts = [[2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [3, 2], [3, 3], [3, 4], [4, 2], [4, 3], [5, 2], [5, 3]]; [a, n] = pick(opts); }
-          else { const opts = [[2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [3, 4], [3, 5], [4, 3], [4, 4], [5, 3], [6, 2], [7, 2], [8, 2], [9, 2]]; [a, n] = pick(opts); }
-          return { text: `${a}${sup(n)}`, answer: Math.pow(a, n) };
-        }
-        if (type === 'square') {
-          const n = L === 1 ? ri(2, 12) : L === 2 ? ri(11, 20) : ri(13, 25);
-          return { text: `${n}²`, answer: n * n };
-        }
-        if (type === 'root') {
-          const n = L === 2 ? ri(5, 15) : ri(12, 25);
-          return { text: `√${n * n}`, answer: n };
-        }
-        if (type === 'prio' || type === 'prio2') {
-          if (L === 1) { const a = ri(1, 10), b = ri(2, 6), c = ri(2, 9); return { text: `${a} + ${b} × ${c}`, answer: a + b * c }; }
-          if (L === 2) {
-            const a = ri(2, 15), b = ri(3, 9), c = ri(2, 9), d = ri(1, 20);
-            const k = ri(0, 3);
-            if (k === 0) return { text: `${a} × ${b} + ${c}`, answer: a * b + c };
-            if (k === 1) { const aa = ri(4, 15), bb = ri(2, Math.min(9, aa - 1)); return { text: `${aa} × ${bb} − ${c}`, answer: aa * bb - c }; }
-            if (k === 2) return { text: `(${a} + ${b}) × ${c}`, answer: (a + b) * c };
-            return { text: `${a} + ${b} × ${c} − ${d}`, answer: a + b * c - d };
-          }
-          const a = ri(2, 15), b = ri(2, 15), c = ri(2, 9), d = ri(2, 9);
-          const k = ri(0, 3);
-          if (k === 0) return { text: `(${a} + ${b}) × ${c}`, answer: (a + b) * c };
-          if (k === 1) return { text: `${a} × ${b} + ${c} × ${d}`, answer: a * b + c * d };
-          if (k === 2) return { text: `${a} + ${b} × ${c} − ${d}`, answer: a + b * c - d };
-          return { text: `(${a} − ${b}) × ${c} + ${d}`, answer: (a - b) * c + d };
-        }
-        if (type === 'equation' || type === 'equation2') {
-          if (L === 2) {
-            const a = ri(2, 9), x = ri(2, 12), b = ri(2, 20);
-            if (Math.random() < 0.5) return { text: `${a}x + ${b} = ${a * x + b}`, answer: x };
-            const c = a * x - b;
-            if (c > 0) return { text: `${a}x − ${b} = ${c}`, answer: x };
-            return { text: `${a}x + ${b} = ${a * x + b}`, answer: x };
-          }
-          const a = ri(4, 9), c = ri(1, a - 1), x = ri(2, 10), b = ri(2, 20);
-          return { text: `${a}x + ${b} = ${c}x + ${(a - c) * x + b}`, answer: x };
-        }
-        if (type === 'neg') {
-          const a = ri(2, 15), b = ri(a + 1, a + 20);
+        const k = Math.random();
+        if (k < 0.4) { const aH = ri(125, 890), bH = ri(35, 420); return { text: `${fmt(aH / 100, 2)} + ${fmt(bH / 100, 2)}`, answer: r2d((aH + bH) / 100) }; }
+        if (k < 0.7) { const aT = ri(150, 650), bT = ri(80, 380), cT = ri(25, 190); return { text: `${fmt(aT / 10, 1)} + ${fmt(bT / 10, 1)} + ${fmt(cT / 10, 1)}`, answer: r2d((aT + bT + cT) / 10) }; }
+        const a = ri(120, 680), b = ri(45, 290), c = ri(12, 90);
+        return { text: `${a} + ${b} + ${c}`, answer: a + b + c };
+      }
+      function gSub(L) {
+        if (L === 0) { const a = ri(6, 20), b = ri(1, a - 1); return { text: `${a} − ${b}`, answer: a - b }; }
+        if (L === 1) { const a = ri(35, 99), b = ri(8, a - 1); return { text: `${a} − ${b}`, answer: a - b }; }
+        if (L === 2) {
+          if (Math.random() < 0.45) { const aT = ri(60, 220), bT = ri(15, aT - 10); return { text: `${fmt(aT / 10, 1)} − ${fmt(bT / 10, 1)}`, answer: r2d((aT - bT) / 10) }; }
+          const a = ri(75, 320), b = ri(15, a - 5);
           return { text: `${a} − ${b}`, answer: a - b };
         }
-        if (type === 'mult22') {
-          const a = ri(12, 24), b = ri(12, 19);
-          return { text: `${a} × ${b}`, answer: a * b };
+        if (Math.random() < 0.45) { const aH = ri(260, 960), bH = ri(45, aH - 20); return { text: `${fmt(aH / 100, 2)} − ${fmt(bH / 100, 2)}`, answer: r2d((aH - bH) / 100) }; }
+        const b = ri(45, 180), c = ri(15, 120), a = b + c + ri(20, 300);
+        return { text: `${a} − ${b} − ${c}`, answer: a - b - c };
+      }
+      function gMissing(L) {
+        const kinds = L === 0 ? ['add', 'sub2', 'mul', 'div']
+          : L === 1 ? ['add', 'sub1', 'mul', 'div', 'div2']
+            : ['add', 'sub1', 'sub2', 'mul', 'div', 'div2'];
+        const kind = pick(kinds);
+        if (kind === 'add') {
+          if (L === 3 && Math.random() < 0.35) {
+            const aT = ri(25, 140), bT = ri(15, 190);
+            return { text: `? + ${fmt(aT / 10, 1)} = ${fmt((aT + bT) / 10, 1)}`, answer: r2d(bT / 10) };
+          }
+          const max = L === 0 ? 18 : L === 1 ? 80 : L === 2 ? 250 : 600;
+          const a = ri(L === 0 ? 2 : 12, max), b = ri(L === 0 ? 2 : 9, max);
+          return { text: `${a} + ? = ${a + b}`, answer: b };
         }
-        if (type === 'mult3') {
-          const a = ri(112, 299), b = ri(3, 9);
-          return { text: `${a} × ${b}`, answer: a * b };
+        if (kind === 'sub1') {
+          const max = L === 1 ? 90 : L === 2 ? 300 : 700;
+          const a = ri(Math.floor(max * 0.4), max), b = ri(5, a - 5);
+          return { text: `${a} − ? = ${a - b}`, answer: b };
         }
-        if (type === 'frac') {
-          const d = ri(2, 8), n = ri(1, d - 1), k = ri(3, 15);
+        if (kind === 'sub2') {
+          const max = L === 0 ? 18 : L === 1 ? 90 : L === 2 ? 300 : 500;
+          const b = ri(2, max - 4), c = ri(1, max - b);
+          return { text: `? − ${b} = ${c}`, answer: b + c };
+        }
+        const aMax = L === 0 ? 9 : L === 1 ? 12 : L === 2 ? 25 : 40;
+        const bMax = L === 0 ? 9 : L === 1 ? 9 : L === 2 ? 9 : 12;
+        const a = ri(L === 0 ? 2 : 3, aMax), b = ri(2, bMax);
+        if (kind === 'mul') return { text: `${a} × ? = ${a * b}`, answer: b };
+        const q = ri(2, L === 0 ? 9 : L === 1 ? 12 : L === 2 ? 20 : 40);
+        if (kind === 'div') return { text: `? ÷ ${a} = ${q}`, answer: a * q };
+        return { text: `${a * q} ÷ ? = ${q}`, answer: a };
+      }
+      function gMul(L) {
+        if (L === 0) { const a = ri(2, 9), b = ri(2, 9); return { text: `${a} × ${b}`, answer: a * b }; }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const a = ri(2, 12), b = ri(2, 9); return { text: `${a} × ${b}`, answer: a * b }; }
+          if (k === 1) { const a = ri(11, 29), b = ri(3, 9); return { text: `${a} × ${b}`, answer: a * b }; }
+          if (k === 2) { const a = ri(12, 48); return { text: `${a} × 11`, answer: a * 11 }; }
+          const a = ri(2, 12), b = ri(2, 12); return { text: `${a} × ${b}`, answer: a * b };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const a = ri(13, 29), b = ri(3, 9); return { text: `${a} × ${b}`, answer: a * b }; }
+          if (k === 1) { const a = ri(12, 19), b = ri(11, 19); return { text: `${a} × ${b}`, answer: a * b }; }
+          if (k === 2) { const a = ri(21, 60), b = ri(3, 8); return { text: `${a} × ${b}`, answer: a * b }; }
+          if (k === 3) { const a = ri(4, 24) * 4; return { text: `${a} × 25`, answer: a * 25 }; }
+          const a = ri(6, 40) * 2; return { text: `${a} × 50`, answer: a * 50 };
+        }
+        const k = ri(0, 5);
+        if (k === 0) { const a = ri(14, 39), b = ri(12, 29); return { text: `${a} × ${b}`, answer: a * b }; }
+        if (k === 1) { const a = ri(112, 899), b = ri(3, 9); return { text: `${a} × ${b}`, answer: a * b }; }
+        if (k === 2) { const a = ri(16, 96); return { text: `${a} × 0,5`, answer: r2d(a / 2) }; }
+        if (k === 3) { const a = ri(8, 48); return { text: `${a} × 1,5`, answer: r2d(a * 1.5) }; }
+        if (k === 4) { const a = ri(12, 48); return { text: `${a} × 2,5`, answer: r2d(a * 2.5) }; }
+        const a = ri(6, 18) * 4; return { text: `${a} × 25`, answer: a * 25 };
+      }
+      function gDiv(L) {
+        if (L === 0) { const b = ri(2, 5), q = ri(2, 9); return { text: `${b * q} ÷ ${b}`, answer: q }; }
+        if (L === 1) { const b = ri(2, 9), q = ri(2, 12); return { text: `${b * q} ÷ ${b}`, answer: q }; }
+        if (L === 2) {
+          if (Math.random() < 0.5) { const b = ri(3, 12), q = ri(5, 20); return { text: `${b * q} ÷ ${b}`, answer: q }; }
+          const b = ri(3, 9), q = ri(12, 40); return { text: `${b * q} ÷ ${b}`, answer: q };
+        }
+        if (Math.random() < 0.5) { const b = ri(11, 25), q = ri(4, 20); return { text: `${b * q} ÷ ${b}`, answer: q }; }
+        const b = ri(12, 30), q = ri(6, 18); return { text: `${b * q} ÷ ${b}`, answer: q };
+      }
+      function gDivDec(L) {
+        if (L === 0) return gDiv(0);
+        if (L === 1) {
+          const b = pick([2, 4, 6, 8, 10]);
+          const q2 = ri(2, 15) * 2 + 1;
+          const q = q2 / 2;
+          const a = b * q;
+          return { text: `${fmt(a, 1)} ÷ ${b}`, answer: r2d(q) };
+        }
+        if (L === 2) {
+          const b = pick([2, 4, 5, 8, 10, 20]);
+          let q4 = ri(5, 60);
+          if (q4 % 4 === 0) q4 += 1;
+          const q = q4 / 4;
+          const a = r3d(b * q);
+          return { text: `${fmt(a, 3)} ÷ ${b}`, answer: r2d(q) };
+        }
+        const bT = pick([2, 4, 5, 8, 12, 15, 20, 25]);
+        const b = bT / 10;
+        const qT = ri(12, 90);
+        const q = qT / 10;
+        const a = r3d(b * q);
+        return { text: `${fmt(a, 3)} ÷ ${fmt(b, 1)}`, answer: r2d(q) };
+      }
+      function gDecAdd(L) {
+        if (L <= 0) { const aT = ri(12, 45), bT = ri(11, 35); return { text: `${fmt(aT / 10, 1)} + ${fmt(bT / 10, 1)}`, answer: r2d((aT + bT) / 10) }; }
+        if (L === 1) {
+          const aT = ri(15, 95), bT = ri(11, 85);
+          if (Math.random() < 0.5) return { text: `${fmt(aT / 10, 1)} + ${fmt(bT / 10, 1)}`, answer: r2d((aT + bT) / 10) };
+          const hi = Math.max(aT, bT), lo = Math.min(aT, bT);
+          if (hi === lo) return { text: `${fmt(aT / 10, 1)} + ${fmt(bT / 10, 1)}`, answer: r2d((aT + bT) / 10) };
+          return { text: `${fmt(hi / 10, 1)} − ${fmt(lo / 10, 1)}`, answer: r2d((hi - lo) / 10) };
+        }
+        if (L === 2) {
+          const aT = ri(25, 180), bH = ri(115, 880);
+          const a = aT / 10, b = bH / 100;
+          if (Math.random() < 0.5) return { text: `${fmt(a, 1)} + ${fmt(b, 2)}`, answer: r2d(a + b) };
+          const hi = Math.max(a, b), lo = Math.min(a, b);
+          if (hi - lo > 1) return { text: `${fmt(hi, 2)} − ${fmt(lo, 2)}`, answer: r2d(hi - lo) };
+          return { text: `${fmt(a, 1)} + ${fmt(b, 2)}`, answer: r2d(a + b) };
+        }
+        const aH = ri(125, 920), bT = ri(15, 90), cH = ri(15, 260);
+        if (Math.random() < 0.5) return { text: `${fmt(aH / 100, 2)} + ${fmt(bT / 10, 1)} + ${fmt(cH / 100, 2)}`, answer: r2d((aH + bT * 10 + cH) / 100) };
+        const hiH = aH + bT * 10;
+        return { text: `${fmt(hiH / 100, 2)} − ${fmt(cH / 100, 2)}`, answer: r2d((hiH - cH) / 100) };
+      }
+      function gDecMul(L) {
+        if (L === 0) {
+          const n = ri(2, 20);
+          return Math.random() < 0.5
+            ? { text: `0,5 × ${n}`, answer: r2d(n / 2) }
+            : { text: `${n} × 0,5`, answer: r2d(n / 2) };
+        }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const aT = ri(12, 95); return { text: `${fmt(aT / 10, 1)} × 10`, answer: aT }; }
+          if (k === 1) { const a = ri(2, 18); return { text: `1,5 × ${a}`, answer: r2d(a * 1.5) }; }
+          if (k === 2) { const aT = ri(12, 48); return { text: `${fmt(aT / 10, 1)} × 5`, answer: r2d(aT / 2) }; }
+          const aT = ri(12, 65); return { text: `${fmt(aT / 10, 1)} × 100`, answer: aT * 10 };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const aT = ri(12, 95), b = ri(3, 9); return { text: `${fmt(aT / 10, 1)} × ${b}`, answer: r2d(aT * b / 10) }; }
+          if (k === 1) { const aT = ri(2, 9), bT = ri(2, 9); return { text: `${fmt(aT / 10, 1)} × ${fmt(bT / 10, 1)}`, answer: r2d(aT * bT / 100) }; }
+          if (k === 2) { const aT = ri(13, 86); return { text: `${fmt(aT / 10, 1)} × 0,5`, answer: r2d(aT / 20) }; }
+          if (k === 3) { const a = ri(6, 36); return { text: `${a} × 2,5`, answer: r2d(a * 2.5) }; }
+          const aT = ri(12, 60); return { text: `${fmt(aT / 10, 1)} × 20`, answer: r2d(aT * 2) };
+        }
+        const k = ri(0, 4);
+        if (k === 0) { const aH = ri(105, 950), bT = ri(12, 48); return { text: `${fmt(aH / 100, 2)} × ${fmt(bT / 10, 1)}`, answer: r3d(aH * bT / 1000) }; }
+        if (k === 1) { const aT = ri(15, 250), b = ri(12, 29); return { text: `${fmt(aT / 10, 1)} × ${b}`, answer: r2d(aT * b / 10) }; }
+        if (k === 2) { const a = ri(8, 60); return { text: `${a} × 1,5`, answer: r2d(a * 1.5) }; }
+        if (k === 3) { const a = ri(8, 80); return { text: `${a} × 0,25`, answer: r2d(a / 4) }; }
+        const aT = ri(13, 80); return { text: `${fmt(aT / 10, 1)} × 0,1`, answer: r2d(aT / 100) };
+      }
+      function gPct(L) {
+        if (L === 0) {
+          const p = pick([50, 25, 10, 50]);
+          const n = ri(2, 10) * 20;
+          return { text: `${p} % de ${n}`, answer: r2d(n * p / 100) };
+        }
+        if (L === 1) {
+          const p = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]);
+          const n = ri(2, 20) * 20;
+          return { text: `${p} % de ${n}`, answer: r2d(n * p / 100) };
+        }
+        if (L === 2) {
+          const p = ri(1, 19) * 5;
+          const n = ri(2, 60) * 10;
+          return { text: `${p} % de ${n}`, answer: r2d(n * p / 100) };
+        }
+        if (Math.random() < 0.5) {
+          const p = ri(3, 97);
+          const n = ri(2, 80) * 10;
+          return { text: `${p} % de ${n}`, answer: r2d(n * p / 100) };
+        }
+        const p = ri(3, 97);
+        const n = ri(2, 40) * 100;
+        return { text: `${p} % de ${n}`, answer: r2d(n * p / 100) };
+      }
+      function gPctChange(L) {
+        if (L === 0) {
+          const P = ri(2, 10) * 20, p = pick([10, 20, 25, 50]);
+          return { text: `${P} € − ${p} % = ?`, answer: r2d(P * (100 - p) / 100) };
+        }
+        if (L === 1) {
+          const P = ri(2, 20) * 10, p = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]);
+          const up = Math.random() < 0.5;
+          return { text: `${P} € ${up ? '+ ' : '− '}${p} % = ?`, answer: r2d(P * (100 + (up ? p : -p)) / 100) };
+        }
+        if (L === 2) {
+          const P = ri(2, 40) * 5, p = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]);
+          const up = Math.random() < 0.5;
+          return { text: `${P} € ${up ? '+ ' : '− '}${p} % = ?`, answer: r2d(P * (100 + (up ? p : -p)) / 100) };
+        }
+        if (Math.random() < 0.45) {
+          const P = ri(4, 60) * 10;
+          const p1 = ri(1, 9) * 10, p2 = ri(1, 9) * 10;
+          return { text: `${P} € : +${p1} % puis −${p2} % = ?`, answer: r2d(P * (100 + p1) / 100 * (100 - p2) / 100) };
+        }
+        const P = ri(4, 60) * 10, p = ri(1, 19) * 5;
+        const up = Math.random() < 0.5;
+        return { text: `${P} € ${up ? '+ ' : '− '}${p} % = ?`, answer: r2d(P * (100 + (up ? p : -p)) / 100) };
+      }
+      function gPower(L) {
+        if (L === 0) { const n = ri(2, 9); return { text: `${n}²`, answer: n * n }; }
+        if (L === 1) {
+          const k = ri(0, 2);
+          if (k === 0) { const n = ri(2, 13); return { text: `${n}²`, answer: n * n }; }
+          if (k === 1) { const n = ri(2, 5); return { text: `2${sup(n)}`, answer: Math.pow(2, n) }; }
+          const n = ri(2, 3); return { text: `10${sup(n)}`, answer: Math.pow(10, n) };
+        }
+        if (L === 2) {
+          const k = ri(0, 3);
+          if (k === 0) { const n = ri(11, 20); return { text: `${n}²`, answer: n * n }; }
+          if (k === 1) { const n = ri(2, 5); return { text: `${n}³`, answer: n * n * n }; }
+          if (k === 2) { const n = ri(3, 9); return { text: `2${sup(n)}`, answer: Math.pow(2, n) }; }
+          const n = ri(1, 4); return { text: `10${sup(n)}`, answer: Math.pow(10, n) };
+        }
+        const k = ri(0, 4);
+        if (k === 0) { const n = ri(13, 25); return { text: `${n}²`, answer: n * n }; }
+        if (k === 1) { const n = ri(3, 7); return { text: `${n}³`, answer: n * n * n }; }
+        if (k === 2) { const n = ri(8, 12); return { text: `2${sup(n)}`, answer: Math.pow(2, n) }; }
+        if (k === 3) { const n = ri(3, 4); return { text: `${n}${sup(4)}`, answer: Math.pow(n, 4) }; }
+        const a = pick([2, 3, 4, 5, 6]), n = ri(2, 3);
+        return { text: `${a}${sup(n)}`, answer: Math.pow(a, n) };
+      }
+      function gRoot(L) {
+        if (L === 0) { const n = ri(2, 9); return { text: `√${n * n}`, answer: n }; }
+        if (L === 1) { const n = ri(2, 13); return { text: `√${n * n}`, answer: n }; }
+        if (L === 2) {
+          if (Math.random() < 0.5) { const n = ri(6, 20); return { text: `√${n * n}`, answer: n }; }
+          const nT = ri(2, 20);
+          return { text: `√${fmt((nT * nT) / 100, 2)}`, answer: r2d(nT / 10) };
+        }
+        if (Math.random() < 0.5) { const n = ri(14, 30); return { text: `√${n * n}`, answer: n }; }
+        const nT = ri(12, 45);
+        return { text: `√${fmt((nT * nT) / 100, 2)}`, answer: r2d(nT / 10) };
+      }
+      function gPrio(L) {
+        if (L === 0) {
+          const a = ri(1, 9), b = ri(2, 5), c = ri(2, 5);
+          if (Math.random() < 0.5) return { text: `${a} + ${b} × ${c}`, answer: a + b * c };
+          if (b * c > a) return { text: `${b} × ${c} − ${a}`, answer: b * c - a };
+          return { text: `(${a} + ${b}) × ${c}`, answer: (a + b) * c };
+        }
+        if (L === 1) {
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(2, 12), b = ri(2, 6), c = ri(2, 9); return { text: `${a} + ${b} × ${c}`, answer: a + b * c }; }
+          if (k === 1) {
+            const a = ri(3, 9), b = ri(2, 6), c = ri(1, Math.max(1, a * b - 1));
+            if (a * b > c) return { text: `${a} × ${b} − ${c}`, answer: a * b - c };
+          }
+          const a = ri(1, 9), b = ri(1, 9), c = ri(2, 6);
+          return { text: `(${a} + ${b}) × ${c}`, answer: (a + b) * c };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const a = ri(2, 15), b = ri(3, 9), c = ri(2, 9); return { text: `${a} + ${b} × ${c}`, answer: a + b * c }; }
+          if (k === 1) {
+            const a = ri(3, 12), b = ri(3, 9), c = ri(2, 8), d = ri(2, 8);
+            return a * b >= c * d
+              ? { text: `${a} × ${b} − ${c} × ${d}`, answer: a * b - c * d }
+              : { text: `${c} × ${d} − ${a} × ${b}`, answer: c * d - a * b };
+          }
+          if (k === 2) { const a = ri(2, 12), b = ri(2, 9), c = ri(2, 9), d = ri(1, 15); return { text: `(${a} + ${b}) × ${c} − ${d}`, answer: (a + b) * c - d }; }
+          if (k === 3) { const d = ri(2, 9), q = ri(2, 9), c = d * q, a = ri(2, 12), b = ri(2, 9); return { text: `${a} × ${b} + ${c} ÷ ${d}`, answer: a * b + q }; }
+          const a = ri(2, 12), b = ri(2, 9), c = ri(2, 9), d = ri(1, 10);
+          return { text: `${a} + ${b} × ${c} − ${d}`, answer: a + b * c - d };
+        }
+        const k = ri(0, 4);
+        if (k === 0) { const a = ri(4, 15), b = ri(2, 12), c = ri(11, 22), d = ri(2, 9); return { text: `(${a} + ${b}) × (${c} − ${d})`, answer: (a + b) * (c - d) }; }
+        if (k === 1) {
+          const a = ri(11, 25), b = ri(3, 9), c = ri(4, 12), d = ri(2, 9);
+          return a * b >= c * d
+            ? { text: `${a} × ${b} − ${c} × ${d}`, answer: a * b - c * d }
+            : { text: `${c} × ${d} − ${a} × ${b}`, answer: c * d - a * b };
+        }
+        if (k === 2) { const d = ri(2, 9), q = ri(3, 12), c = d * q, a = ri(4, 40), b = ri(2, 9); return { text: `${a} + ${b} × ${c} ÷ ${d}`, answer: a + b * q }; }
+        if (k === 3) { const a = ri(2, 6), b = ri(2, 9), c = ri(2, 6), d = ri(2, 6); return { text: `${a} × (${b} + ${c} × ${d})`, answer: a * (b + c * d) }; }
+        const b = ri(2, 9), q = ri(2, 12), a = b * q, c = ri(2, 9), d = ri(2, 9);
+        return { text: `${a} ÷ ${b} + ${c} × ${d}`, answer: q + c * d };
+      }
+      function gNeg(L) {
+        if (L === 0) { const a = ri(2, 9), b = ri(a + 1, a + 10); return { text: `${a} − ${b}`, answer: a - b }; }
+        if (L === 1) {
+          const k = ri(0, 2);
+          if (k === 0) { const a = ri(2, 12), b = ri(a + 1, a + 20); return { text: `${a} − ${b}`, answer: a - b }; }
+          if (k === 1) { const a = ri(2, 12), b = ri(1, 20); return { text: `(−${a}) + ${b}`, answer: b - a }; }
+          const a = ri(2, 12), b = ri(2, 9); return { text: `(−${a}) × ${b}`, answer: -a * b };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const a = ri(3, 25), b = ri(a + 1, a + 40); return { text: `${a} − ${b}`, answer: a - b }; }
+          if (k === 1) { const a = ri(3, 20), b = ri(2, 30); return { text: `(−${a}) + ${b}`, answer: b - a }; }
+          if (k === 2) { const a = ri(3, 12), b = ri(2, 9); return { text: `(−${a}) × ${b}`, answer: -a * b }; }
+          if (k === 3) { const a = ri(3, 12), b = ri(2, 9); return { text: `(−${a}) × (−${b})`, answer: a * b }; }
+          const a = ri(3, 20), b = ri(3, 20); return { text: `(−${a}) + (−${b})`, answer: -a - b };
+        }
+        const k = ri(0, 5);
+        if (k === 0) { const a = ri(15, 90), b = ri(a + 5, a + 80); return { text: `${a} − ${b}`, answer: a - b }; }
+        if (k === 1) { const a = ri(6, 25), b = ri(3, 12); return { text: `(−${a}) × ${b}`, answer: -a * b }; }
+        if (k === 2) { const a = ri(6, 20), b = ri(3, 12); return { text: `(−${a}) × (−${b})`, answer: a * b }; }
+        if (k === 3) { const a = ri(5, 30), b = ri(3, 20); return { text: `${a} − (−${b})`, answer: a + b }; }
+        if (k === 4) { const a = ri(20, 90), b = ri(3, 15); return { text: `(−${a}) + ${b}`, answer: b - a }; }
+        const b = ri(3, 12), q = ri(3, 15), a = b * q;
+        return { text: `(−${a}) ÷ ${b}`, answer: -q };
+      }
+      function gEquation(L) {
+        if (L === 0) {
+          const k = ri(0, 2);
+          if (k === 0) { const x = ri(1, 9), a = ri(1, 9); return { text: `x + ${a} = ${x + a} → x = ?`, answer: x }; }
+          if (k === 1) { const x = ri(2, 12), a = ri(1, x - 1); return { text: `x − ${a} = ${x - a} → x = ?`, answer: x }; }
+          const a = ri(2, 5), x = ri(2, 6); return { text: `${a}x = ${a * x} → x = ?`, answer: x };
+        }
+        if (L === 1) {
+          const k = ri(0, 4);
+          if (k === 0) { const a = ri(2, 30), x = ri(2, 30); return { text: `x + ${a} = ${a + x} → x = ?`, answer: x }; }
+          if (k === 1) { const a = ri(2, 25), x = ri(a + 1, a + 30); return { text: `x − ${a} = ${x - a} → x = ?`, answer: x }; }
+          if (k === 2) { const a = ri(2, 9), x = ri(2, 12); return { text: `${a}x = ${a * x} → x = ?`, answer: x }; }
+          if (k === 3) { const a = ri(2, 9), x = ri(2, 12), b = ri(1, 15); return { text: `${a}x + ${b} = ${a * x + b} → x = ?`, answer: x }; }
+          const a = ri(2, 9), b = ri(2, 12), x = a * b;
+          return { text: `x ÷ ${a} = ${b} → x = ?`, answer: x };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const a = ri(2, 9), x = ri(2, 20), b = ri(1, 30); return { text: `${a}x + ${b} = ${a * x + b} → x = ?`, answer: x }; }
+          if (k === 1) { const a = ri(2, 9), x = ri(3, 20), b = ri(1, Math.min(30, a * x - 1)); return { text: `${a}x − ${b} = ${a * x - b} → x = ?`, answer: x }; }
+          if (k === 2) { const a = ri(2, 7), b = ri(2, 12), x = ri(2, 15); return { text: `${a}(x + ${b}) = ${a * (x + b)} → x = ?`, answer: x }; }
+          if (k === 3) { const b = ri(2, 9), q = ri(2, 15); return { text: `x ÷ ${b} = ${q} → x = ?`, answer: b * q }; }
+          const a = pick([2, 4, 6, 8, 10, 12, 20]), x2 = ri(2, 19) * 2 + 1, x = x2 / 2;
+          return { text: `${a}x = ${fmt(a * x, 1)} → x = ?`, answer: r2d(x) };
+        }
+        const k = ri(0, 5);
+        if (k === 0) {
+          const a = ri(4, 12), c = ri(1, a - 1), x = ri(2, 15), b = ri(2, 40);
+          return { text: `${a}x + ${b} = ${c}x + ${(a - c) * x + b} → x = ?`, answer: x };
+        }
+        if (k === 1) { const a = ri(3, 12), b = ri(2, 15), x = ri(2, 20); return { text: `${a}(x + ${b}) = ${a * (x + b)} → x = ?`, answer: x }; }
+        if (k === 2) { const a = ri(3, 12), b = ri(1, 12), x = ri(b + 1, b + 20); return { text: `${a}(x − ${b}) = ${a * (x - b)} → x = ?`, answer: x }; }
+        if (k === 3) {
+          const b = ri(3, 12), c = ri(3, 15);
+          const a = ri(2, Math.max(2, Math.min(25, b * c - 2)));
+          return { text: `(x + ${a}) ÷ ${b} = ${c} → x = ?`, answer: b * c - a };
+        }
+        if (k === 4) { const a = ri(3, 12), x = ri(2, 20), b = ri(2, 40); return { text: `${a}x − ${b} = ${a * x - b} → x = ?`, answer: x }; }
+        const a = ri(5, 12), x = ri(4, 20), b = ri(5, 40);
+        return { text: `${a}x + ${b} = ${a * x + b} → x = ?`, answer: x };
+      }
+      function gFracNum(L) {
+        if (L === 0) {
+          const d = pick([2, 3, 4]);
+          const n = d === 2 ? 1 : d === 3 ? pick([1, 2]) : pick([1, 3]);
+          const k = ri(2, 9);
           return { text: `${n}/${d} de ${d * k}`, answer: n * k };
         }
-        const a = ri(2, 10), b = ri(2, 10);
-        return { text: `${a} + ${b}`, answer: a + b };
+        if (Math.random() < (L >= 2 ? 0.35 : 0.15)) {
+          const d = pick(L === 1 ? [2, 3, 4, 5] : [2, 3, 4, 5, 6, 8, 10, 12]);
+          const n = ri(1, d - 1), k = ri(L === 1 ? 3 : 4, L === 1 ? 12 : L === 2 ? 25 : 40);
+          return { text: `? × ${n}/${d} = ${n * k}`, answer: d * k };
+        }
+        const d = pick(L === 1 ? [2, 3, 4, 5, 6, 8] : [2, 3, 4, 5, 6, 8, 10, 12]);
+        const n = ri(1, d - 1), k = ri(L === 1 ? 2 : 3, L === 1 ? 15 : L === 2 ? 25 : 40);
+        return { text: `${n}/${d} de ${d * k}`, answer: n * k };
       }
-
+      function gFracDec(L) {
+        const dens = L <= 1 ? [2, 4, 5, 8, 10] : [2, 4, 5, 8, 10, 20, 25, 50, 100];
+        const d = pick(dens), n = ri(1, d - 1);
+        return { text: `Écris ${n}/${d} en décimal`, answer: r3d(n / d) };
+      }
+      function gFracOps(L) {
+        const dens = L <= 2 ? [2, 4, 5, 8, 10] : [2, 4, 5, 8, 10, 20];
+        for (let tries = 0; tries < 40; tries++) {
+          let d1 = pick(dens), d2 = pick(dens);
+          let n1 = ri(1, d1 - 1), n2 = ri(1, d2 - 1);
+          const op = L <= 1 ? '+' : pick(['+', '−', '×', '÷']);
+          if (op === '+' || op === '−') {
+            if (op === '−' && n1 / d1 < n2 / d2) {
+              let t = n1; n1 = n2; n2 = t;
+              t = d1; d1 = d2; d2 = t;
+            }
+            const num = op === '+' ? n1 * d2 + n2 * d1 : n1 * d2 - n2 * d1;
+            const v = clean3(num / (d1 * d2));
+            if (v == null) continue;
+            return { text: `${n1}/${d1} ${op} ${n2}/${d2}`, answer: v };
+          }
+          const raw = op === '×' ? (n1 * n2) / (d1 * d2) : (n1 * d2) / (d1 * n2);
+          const v = clean3(raw);
+          if (v == null) continue;
+          return { text: `${n1}/${d1} ${op} ${n2}/${d2}`, answer: v };
+        }
+        return { text: '1/2 + 1/4', answer: 0.75 };
+      }
+      function gRemainder(L) {
+        if (L === 0) { const b = ri(2, 5), q = ri(2, 6), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
+        if (L === 1) { const b = ri(3, 9), q = ri(3, 10), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
+        if (L === 2) { const b = ri(4, 12), q = ri(6, 30), r = ri(1, b - 1); return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r }; }
+        const b = ri(6, 15), q = ri(10, 50), r = ri(1, b - 1);
+        return { text: `Reste de ${b * q + r} ÷ ${b}`, answer: r };
+      }
+      function gDoubleHalf(L) {
+        if (L === 0) {
+          const k = ri(0, 2);
+          if (k === 0) { const n = ri(3, 20); return { text: `Le double de ${n}`, answer: n * 2 }; }
+          if (k === 1) { const n = ri(2, 10) * 2; return { text: `La moitié de ${n}`, answer: n / 2 }; }
+          const n = ri(2, 10); return { text: `Le triple de ${n}`, answer: n * 3 };
+        }
+        if (L === 1) {
+          const k = ri(0, 3);
+          if (k === 0) { const n = ri(12, 80); return { text: `Le double de ${n}`, answer: n * 2 }; }
+          if (k === 1) { const n = ri(13, 99); return { text: `La moitié de ${n}`, answer: r2d(n / 2) }; }
+          if (k === 2) { const n = ri(6, 25) * 4; return { text: `Le quart de ${n}`, answer: n / 4 }; }
+          const n = ri(6, 25); return { text: `Le triple de ${n}`, answer: n * 3 };
+        }
+        if (L === 2) {
+          const k = ri(0, 4);
+          if (k === 0) { const n = ri(21, 150); return { text: `La moitié de ${n}`, answer: r2d(n / 2) }; }
+          if (k === 1) { const n = ri(15, 60) * 4; return { text: `Le quart de ${n}`, answer: n / 4 }; }
+          if (k === 2) { const n = ri(45, 180); return { text: `Le double de ${n}`, answer: n * 2 }; }
+          if (k === 3) { const n = ri(12, 45); return { text: `Le triple de ${n}`, answer: n * 3 }; }
+          const n = ri(5, 80) * 10; return { text: `Le dixième de ${n}`, answer: n / 10 };
+        }
+        const k = ri(0, 4);
+        if (k === 0) { const n = ri(150, 480); return { text: `La moitié de ${n}`, answer: r2d(n / 2) }; }
+        if (k === 1) { const n = ri(25, 90) * 4; return { text: `Le quart de ${n}`, answer: n / 4 }; }
+        if (k === 2) { const n = ri(60, 240); return { text: `Le triple de ${n}`, answer: n * 3 }; }
+        if (k === 3) { const n = ri(6, 90) * 10; return { text: `Le dixième de ${n}`, answer: n / 10 }; }
+        const n = ri(120, 400); return { text: `Le double de ${n}`, answer: n * 2 };
+      }
+      function gAvg(L) {
+        if (L === 0) {
+          const a = ri(2, 20), b = ri(2, 20);
+          return { text: `Moyenne de ${a} et ${b}`, answer: r2d((a + b) / 2) };
+        }
+        if (L === 1) {
+          for (let t = 0; t < 60; t++) {
+            const target = ri(5, 20), a = ri(2, 25), b = ri(2, 25), c = target * 3 - a - b;
+            if (c >= 2 && c <= 30) return { text: `Moyenne de ${a}, ${b}, ${c}`, answer: target };
+          }
+          return { text: 'Moyenne de 10, 14, 12', answer: 12 };
+        }
+        if (L === 2) {
+          for (let t = 0; t < 80; t++) {
+            const target2 = ri(12, 36), a = ri(2, 25), b = ri(2, 25), c = ri(2, 25), d = target2 * 2 - a - b - c;
+            if (d >= 2 && d <= 30) {
+              const list = [a, b, c, d];
+              for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+              return { text: `Moyenne de ${list.join(', ')}`, answer: r2d(target2 / 2) };
+            }
+          }
+          return { text: 'Moyenne de 4, 6, 8', answer: 6 };
+        }
+        for (let t = 0; t < 120; t++) {
+          const count = pick([4, 5]);
+          const targetQ = ri(24, 68);
+          const sum = (targetQ * count) / 4;
+          if (!Number.isInteger(sum)) continue;
+          const list = [];
+          let used = 0;
+          for (let i = 0; i < count - 1; i++) { const v = ri(2, 28); list.push(v); used += v; }
+          const last = sum - used;
+          if (last < 2 || last > 30) continue;
+          list.push(last);
+          for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+          return { text: `Moyenne de ${list.join(', ')}`, answer: r2d(targetQ / 4) };
+        }
+        return { text: 'Moyenne de 10, 12, 14, 16', answer: 13 };
+      }
+      const CALC_POOLS = [
+        [
+          { fn: gAdd, w: 3 }, { fn: gSub, w: 3 }, { fn: gMul, w: 3 }, { fn: gDiv, w: 2 },
+          { fn: gMissing, w: 2 }, { fn: gDoubleHalf, w: 2 }, { fn: gFracNum, w: 1 },
+          { fn: gPct, w: 2 }, { fn: gPower, w: 1 }, { fn: gPrio, w: 1 }, { fn: gEquation, w: 1 },
+          { fn: gDecMul, w: 1 }, { fn: gRemainder, w: 1 }, { fn: gAvg, w: 1 }
+        ],
+        [
+          { fn: gAdd, w: 2 }, { fn: gSub, w: 2 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 2 },
+          { fn: gDivDec, w: 1 }, { fn: gDecAdd, w: 2 }, { fn: gDecMul, w: 1 }, { fn: gPct, w: 2 },
+          { fn: gPctChange, w: 1 }, { fn: gPower, w: 1 }, { fn: gRoot, w: 1 }, { fn: gPrio, w: 2 },
+          { fn: gFracNum, w: 2 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 1 }, { fn: gMissing, w: 2 },
+          { fn: gNeg, w: 1 }, { fn: gEquation, w: 2 }, { fn: gDoubleHalf, w: 1 }, { fn: gAvg, w: 1 },
+          { fn: gRemainder, w: 1 }
+        ],
+        [
+          { fn: gAdd, w: 1 }, { fn: gSub, w: 1 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 1 },
+          { fn: gDivDec, w: 2 }, { fn: gDecAdd, w: 2 }, { fn: gDecMul, w: 2 }, { fn: gPct, w: 2 },
+          { fn: gPctChange, w: 2 }, { fn: gPower, w: 2 }, { fn: gRoot, w: 1 }, { fn: gPrio, w: 2 },
+          { fn: gFracNum, w: 2 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 2 }, { fn: gMissing, w: 1 },
+          { fn: gNeg, w: 2 }, { fn: gEquation, w: 2 }, { fn: gDoubleHalf, w: 1 }, { fn: gAvg, w: 1 },
+          { fn: gRemainder, w: 1 }
+        ],
+        [
+          { fn: gAdd, w: 1 }, { fn: gSub, w: 1 }, { fn: gMul, w: 2 }, { fn: gDiv, w: 1 },
+          { fn: gDivDec, w: 2 }, { fn: gDecAdd, w: 1 }, { fn: gDecMul, w: 2 }, { fn: gPct, w: 2 },
+          { fn: gPctChange, w: 2 }, { fn: gPower, w: 2 }, { fn: gRoot, w: 2 }, { fn: gPrio, w: 2 },
+          { fn: gFracNum, w: 1 }, { fn: gFracDec, w: 1 }, { fn: gFracOps, w: 2 }, { fn: gMissing, w: 1 },
+          { fn: gNeg, w: 2 }, { fn: gEquation, w: 2 }, { fn: gAvg, w: 1 }, { fn: gRemainder, w: 1 }
+        ]
+      ];
+      function calcQuestion(level) {
+        const L = Math.max(0, Math.min(3, level));
+        for (let tries = 0; tries < 50; tries++) {
+          const gen = calcChoice(CALC_POOLS[L]);
+          const q = gen(L);
+          if (!q || typeof q.text !== 'string' || !q.text || !isFinite(q.answer)) continue;
+          if (Math.abs(q.answer) > 1000000) continue;
+          return q;
+        }
+        return gAdd(L);
+      }
       /* ---------- DÉFI DU JOUR : même contenu toute la journée ---------- */
       function hashStr(s) {
         let h = 2166136261;
@@ -19131,8 +19781,8 @@
       const rt = {
         page: 'sciences', lastView: 'feed', lastScience: 'feed', lastMath: '',
         feed: { cat: 'all', favOnly: false },
-        calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null },
-        problems: { theme: 'all', level: 2, current: null, input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false },
+        calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
+        problems: { theme: 'all', level: 2, current: null, input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, history: [] },
         daily: { date: '', items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
         count: { inited: false },
         tools: { cat: 'longueur', from: 'm', to: 'km', value: '1' },
@@ -19354,10 +20004,10 @@
         const c = rt.calc;
         const mode = c.mode;
         const total = mode === 'sprint' ? 60000 : c.qTime;
-        const keysHtml = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '−', '0', '⌫'].map(k => {
-          const val = k === '−' ? '-' : k === '⌫' ? 'back' : k;
-          return `<button type="button" data-calc-k="${val}" class="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xl font-extrabold text-white transition active:scale-95">${k}</button>`;
-        }).join('');
+        const keyDefs = [['7', '7', ''], ['8', '8', ''], ['9', '9', ''], ['⌫', 'back', ''], ['4', '4', ''], ['5', '5', ''], ['6', '6', ''], ['−', '-', ''], ['1', '1', ''], ['2', '2', ''], ['3', '3', ''], [',', ',', ''], ['0', '0', 'col-span-3']];
+        const keysHtml = keyDefs.map(k => `<button type="button" data-calc-k="${k[1]}" class="${k[2]} py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xl font-extrabold text-white transition active:scale-95">${k[0]}</button>`).join('');
+        const qText = c.q ? c.q.text : '';
+        const qCls = qText.length > 34 ? 'text-lg sm:text-xl' : qText.length > 20 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl';
         const fb = c.feedback;
         const lives = mode === 'survie' ? `<span class="text-rose-300 tracking-widest" id="math-calc-lives">${'❤'.repeat(Math.max(0, 3 - c.errors))}${'♡'.repeat(Math.max(0, Math.min(3, c.errors)))}</span>`
           : `<span class="text-slate-400">${esc(t('mathCalcErrors'))} : <span id="math-calc-errors">${c.errors}</span></span>`;
@@ -19375,11 +20025,11 @@
             </div>
             <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="math-calc-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:100%"></div></div>
             ${progressLine}
-            <p id="math-calc-question" class="text-center text-2xl sm:text-3xl font-extrabold text-white leading-snug py-2 break-words select-text">${esc(c.q ? c.q.text : '')}</p>
+            <p id="math-calc-question" class="text-center ${qCls} font-extrabold text-white leading-snug py-2 break-words select-text">${esc(qText)}</p>
             <div id="math-calc-input" class="min-h-[52px] flex items-center justify-center rounded-2xl bg-[#0d1320] border ${fb ? (fb.ok ? 'border-emerald-500/60' : 'border-rose-500/60') : 'border-slate-700'} text-2xl font-black text-cyan-200 tracking-wider">${esc(c.input || '—')}</div>
             <p id="math-calc-feedback" class="text-center text-[12px] font-semibold min-h-[18px] leading-snug ${fb ? (fb.ok ? 'text-emerald-300' : 'text-rose-300') : 'text-transparent'}">${esc(fb ? fb.text : '·')}</p>
           </div>
-          <div class="grid grid-cols-3 gap-2">${keysHtml}</div>
+          <div class="grid grid-cols-4 gap-2">${keysHtml}</div>
           <button type="button" data-calc-k="ok" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:opacity-95 text-white font-extrabold text-base shadow-lg shadow-cyan-500/20 transition active:scale-[0.98]">${esc(t('mathValidate'))}</button>`;
       }
       function calcResultHtml() {
@@ -19433,7 +20083,15 @@
       function calcAsk() {
         const c = rt.calc;
         c.qNumber++;
-        c.q = calcQuestion(MATH.calc.diff);
+        if (!Array.isArray(c.history)) c.history = [];
+        let q = calcQuestion(MATH.calc.diff);
+        for (let t = 0; t < 30; t++) {
+          if (c.history.indexOf(q.text) < 0) break;
+          q = calcQuestion(MATH.calc.diff);
+        }
+        c.history.push(q.text);
+        if (c.history.length > 80) c.history.shift();
+        c.q = q;
         c.input = '';
         c.feedback = null;
         c.locked = false;
@@ -19446,7 +20104,7 @@
         if (c.waitId) { clearTimeout(c.waitId); c.waitId = null; }
         c.running = true; c.ended = false; c.result = null;
         c.mode = MATH.calc.mode;
-        c.score = 0; c.errors = 0; c.qNumber = 0; c.input = ''; c.feedback = null; c.locked = false;
+        c.score = 0; c.errors = 0; c.qNumber = 0; c.input = ''; c.feedback = null; c.locked = false; c.history = [];
         if (c.mode === 'sprint') c.sprintEnd = performance.now() + 60000;
         calcAsk();
         renderCalc();
@@ -19487,12 +20145,12 @@
         const c = rt.calc;
         if (!c.running || c.locked || !c.q) return;
         if (c.input === '' || c.input === '-') return;
-        const val = Number(c.input);
+        const val = num(c.input);
         if (!isFinite(val)) return;
-        const good = val === c.q.answer;
+        const good = matchesAnswer(c.q.answer, val);
         c.locked = true;
         if (good) { c.score++; c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
-        else { c.errors++; c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 2) }) }; }
+        else { c.errors++; c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
         renderCalc();
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, good ? 480 : 1100);
       }
@@ -19500,7 +20158,7 @@
         const c = rt.calc;
         if (!c.running || c.locked || !c.q) return;
         c.locked = true; c.errors++;
-        c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 2) }) };
+        c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 3) }) };
         renderCalc();
         c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, 1300);
       }
@@ -19512,9 +20170,16 @@
         else if (k === '-') {
           if (c.input === '') c.input = '-';
           else if (c.input.charAt(0) === '-') c.input = c.input.slice(1);
+          else return;
+        } else if (k === ',' || k === '.') {
+          if (c.input.length >= 10 || c.input.indexOf(',') >= 0) return;
+          if (c.input === '') c.input = '0,';
+          else if (c.input === '-') c.input = '-0,';
+          else c.input += ',';
         } else if (/^[0-9]$/.test(k)) {
-          if (c.input.length >= 8) return;
+          if (c.input.length >= 10) return;
           if (c.input === '0') c.input = k;
+          else if (c.input === '-0') c.input = '-' + k;
           else c.input += k;
         }
         const el = document.getElementById('math-calc-input');
@@ -19624,10 +20289,18 @@
       function problemsNew() {
         const st = rt.problems;
         const defs = PROBLEM_THEMES.filter(th => st.theme === 'all' || th.id === st.theme);
-        const def = pick(defs.length ? defs : PROBLEM_THEMES);
-        const p = def.make(st.level);
-        p.theme = def.id;
-        p.themeLabel = t(def.key);
+        if (!Array.isArray(st.history)) st.history = [];
+        let p = null;
+        for (let tries = 0; tries < 20; tries++) {
+          const def = pick(defs.length ? defs : PROBLEM_THEMES);
+          const cand = def.make(st.level);
+          cand.theme = def.id;
+          cand.themeLabel = t(def.key);
+          p = cand;
+          if (st.history.indexOf(cand.statement) < 0) break;
+        }
+        st.history.push(p.statement);
+        if (st.history.length > 40) st.history.shift();
         st.current = p;
         st.input = ''; st.feedback = ''; st.feedbackOk = false; st.showHint = false; st.showSolution = false; st.solved = false;
         renderProblems();
@@ -20063,6 +20736,7 @@
         if (mm && !mm.classList.contains('hidden')) return;
         if (/^[0-9]$/.test(e.key)) { e.preventDefault(); calcKey(e.key); }
         else if (e.key === '-') { e.preventDefault(); calcKey('-'); }
+        else if (e.key === ',' || e.key === '.') { e.preventDefault(); calcKey(','); }
         else if (e.key === 'Backspace') { e.preventDefault(); calcKey('back'); }
         else if (e.key === 'Enter') { e.preventDefault(); calcKey('ok'); }
       }
