@@ -1,0 +1,85 @@
+# SciFlash — journal des actions
+# version 2.54.0 · mise à jour 2026-12-24 · build 2e7bd195d62b8f1ac6f586ca45035d1e950a64b8c78786e0b65216e18694665f
+# session 2026-12-24 11:43:40.568 · 82 ligne(s)
+2026-12-24 11:43:40.569 | APP | Lancement SciFlash V 2.54.0 | build 2e7bd195d62b8f1a · about:
+2026-12-24 11:43:40.569 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 11:43:40.569 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 11:43:40.569 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 11:43:40.758 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-24 11:43:40.825 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-24 11:43:40.855 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 11:43:40.855 | APP | Ajouts v2.11 prêts
+2026-12-24 11:43:40.859 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 11:43:40.861 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 11:43:40.892 | INFO | Voix | voix en ligne
+2026-12-24 11:43:41.458 | AUTO | Recherche d’une mise à jour
+2026-12-24 11:43:41.628 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 168 ms
+2026-12-24 11:43:54.839 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-24 11:43:59.946 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 11:44:05.055 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2026-12-24 11:44:10.163 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-24 11:44:15.265 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-24 11:44:20.387 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-24 11:44:24.380 | CLIC | button #btn-open-settings · API
+2026-12-24 11:44:25.481 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-24 11:44:25.602 | CLIC | button #btn-toggle-key-visibility · apiShow · Voir
+2026-12-24 11:44:26.126 | CLIC | input #api-key-input
+2026-12-24 11:44:27.738 | CLIC | input #api-key-input
+2026-12-24 11:44:27.891 | CLIC | input #api-key-input
+2026-12-24 11:44:28.026 | CLIC | input #api-key-input
+2026-12-24 11:44:30.603 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 100 ms
+2026-12-24 11:44:34.061 | SAISIE | input #api-key-input | valeur masquée (53 car.)
+2026-12-24 11:44:34.110 | CLIC | button #btn-save-api · save · Enregistrer
+2026-12-24 11:44:34.611 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 464 ms
+2026-12-24 11:44:34.820 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 197 ms
+2026-12-24 11:44:35.692 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-24 11:44:39.143 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 4312 ms
+2026-12-24 11:44:39.708 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 538 ms
+2026-12-24 11:44:40.051 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 313 ms
+2026-12-24 11:44:40.101 | AUTO | Carte affichée | La lithographie extrême ultraviolet : graver l'infiniment petit avec de la lumière · Hardware
+2026-12-24 11:44:40.771 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 42 ms
+2026-12-24 11:44:46.230 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 440 ms
+2026-12-24 11:44:51.672 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 416 ms
+2026-12-24 11:45:03.464 | CLIC | button #btn-open-settings · API
+2026-12-24 11:45:06.013 | CLIC | button #btn-test-api · test · Tester la clé
+2026-12-24 11:45:06.319 | RESEAU | GET generativelanguage.googleapis.com/v1beta/models → 200 | 295 ms
+2026-12-24 11:45:06.639 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent → 503 | 306 ms
+2026-12-24 11:45:06.780 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent → 200 | 445 ms
+2026-12-24 11:45:06.804 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent → 429 | 141 ms
+2026-12-24 11:45:07.091 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent → 404 | 280 ms
+2026-12-24 11:45:07.102 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent → 404 | 309 ms
+2026-12-24 11:45:07.256 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent → 404 | 140 ms
+2026-12-24 11:45:07.415 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent → 429 | 149 ms
+2026-12-24 11:45:07.579 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview-customtools:generateContent → 429 | 154 ms
+2026-12-24 11:45:07.757 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent → 200 | 633 ms
+2026-12-24 11:45:08.776 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent → 200 | 1182 ms
+2026-12-24 11:45:08.955 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-2.1:generateContent → 429 | 156 ms
+2026-12-24 11:45:09.119 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent → 429 | 155 ms
+2026-12-24 11:45:23.809 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemma-4-26b-a4b-it:generateContent → 200 | 17476 ms
+2026-12-24 11:45:25.027 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1183 ms
+2026-12-24 11:45:25.328 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent → 429 | 263 ms
+2026-12-24 11:45:26.397 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent → 200 | 17267 ms
+2026-12-24 11:45:36.345 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent → ÉCHEC | signal is aborted without reason · 30010 ms
+2026-12-24 11:45:36.700 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-argon:generateContent → 404 | 331 ms
+2026-12-24 11:45:36.925 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-carbon:generateContent → 429 | 214 ms
+2026-12-24 11:45:37.770 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent → ÉCHEC | signal is aborted without reason · 30001 ms
+2026-12-24 11:45:38.033 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent → 429 | 254 ms
+2026-12-24 11:45:38.891 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent → 503 | 1931 ms
+2026-12-24 11:45:51.992 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 301 ms
+2026-12-24 11:45:55.353 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent → ÉCHEC | signal is aborted without reason · 30002 ms
+2026-12-24 11:45:56.419 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent → ÉCHEC | signal is aborted without reason · 30000 ms
+2026-12-24 11:46:08.047 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent → ÉCHEC | signal is aborted without reason · 30002 ms
+2026-12-24 11:46:08.915 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-helium:generateContent → ÉCHEC | signal is aborted without reason · 30001 ms
+2026-12-24 11:46:29.721 | CLIC | button #btn-save-api · save · Enregistrer
+2026-12-24 11:46:30.005 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 226 ms
+2026-12-24 11:46:30.981 | CLIC | button #btn-open-settings · API
+2026-12-24 11:46:31.139 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 1124 ms
+2026-12-24 11:46:31.908 | CLIC | button #btn-toggle-key-visibility · apiShow · Masquer
+2026-12-24 11:46:32.595 | CLIC | button #btn-toggle-key-visibility · apiShow · Voir
+2026-12-24 11:46:32.915 | CLIC | button #btn-toggle-key-visibility · apiShow · Masquer
+2026-12-24 11:46:33.257 | CLIC | select #model-select · gemma-4-26b-a4b-it gemini-flash-lite-latest gemini-3-flash-preview gem
+2026-12-24 11:46:33.633 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2463 ms
+2026-12-24 11:46:41.540 | CLIC | button #btn-save-api · save · Enregistrer
+2026-12-24 11:46:43.669 | CLIC | button #nav-tab-games · Jeux
+2026-12-24 11:46:45.839 | CLIC | button 👥 2 JOUEURS Multijoueur local Duel à deux sur cet appareil, ou lobby
+2026-12-24 11:46:47.638 | AUTO | Application en arrière-plan
