@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="20e961bb2df82eaffbee72f38305d063083b8145c5c57235b381519fb90cd5d4">
+  <meta name="app-build" content="131e97571586086aa6a7395e722b7e9c10e05ea20e5c96e4b65f6c2ba2196c2d">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2172,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.63.0';
+    const APP_VERSION = '2.64.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2823,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.64.0', d: '2026-12-24', k: 'clLot29' },
       { v: '2.63.0', d: '2026-12-24', k: 'clLot28' },
       { v: '2.62.0', d: '2026-12-24', k: 'clLot27' },
       { v: '2.61.0', d: '2026-12-24', k: 'clLot26' },
@@ -3117,6 +3118,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot29: 'Appels IA corrigés : plus de requêtes refusées (HTTP 400) avant chaque génération avec le modèle rapide. La génération commence par la bonne requête, avec le schéma JSON attendu par l’API.',
         clLot28: 'Mini-jeu Tableau périodique (élément ou composé) : numéro atomique, électronégativité avec tolérance ± 0,2, catégorie et symbole, corrigés champ par champ avec un bilan détaillé. En cas de dernière vie perdue ou de temps écoulé, la bonne réponse reste affichée avec un bouton Continuer avant le bilan. Quiz perso : import d’un code SCI1-… ou de JSON avec messages clairs, et copie du code de partage même sans permission presse-papiers (code affiché à la main).',
         clLot27: 'Révision ciblée : quiz sur les questions ratées le plus souvent (compteur et taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour et score sur 10. Online Maths : problèmes, théorèmes, suites et propriétés selon le niveau. Mini-jeu Texte à trous dans les mini-jeux.',
         clLot26: 'Code secret plus juste : 8 essais (au lieu de 6), 240 secondes (au lieu de 150) et chiffres absents indiqués à chaque essai. Les maths n’ont plus d’onglet séparé : la barre commune reste visible et tous les modes maths (calcul mental, problèmes, défi du jour, compte est bon, formules, recherche, outils, stats, jeux maths) sont dans Mini-jeux. Mini-jeu d’association : toutes les cartes ont la même taille (hauteur fixe, 3 lignes maximum). Questions plus variées : pools élargis, anti-répétition sur la session, dédupe des jeux maths et consigne de variété dans l’IA. Réponses numériques plus tolérantes : virgule ou point, espaces, milliers, fractions, signe moins unicode, unités et %, et message d’erreur jamais identique à la saisie. Clics plus réactifs : délais raccourcis, décompte sautable, touche pour passer la correction, quiz perso sans double abandon. Memory : tous les « ? » ont exactement le même style.',
@@ -3336,6 +3338,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot29: 'AI calls fixed: no more rejected requests (HTTP 400) before each generation with the fast model. Generation starts with the correct request, with the JSON schema expected by the API.',
         clLot28: 'Periodic table mini-game (element or compound): atomic number, electronegativity with ± 0.2 tolerance, category and symbol, checked field by field with a detailed review. When the last life is lost or time runs out, the right answer stays on screen with a Continue button before the result. Custom quizzes: import a SCI1-… code or JSON with clear messages, and copy the share code even without clipboard permission (code shown for manual copy).',
         clLot27: 'Targeted review: quiz on the most frequently missed questions (mistake count and failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day and score out of 10. Online Maths: word problems, theorems, sequences and properties by level. Fill-in-the-blanks mini-game in the mini-games.',
         clLot26: 'Fairer secret code: 8 tries (instead of 6), 240 seconds (instead of 150) and absent digits shown after each try. Maths no longer has a separate tab: the common bar stays visible and all maths modes (mental maths, problems, daily challenge, countdown numbers, formulas, search, tools, stats, maths games) are in Mini-games. Matching mini-game: all cards have the same size (fixed height, 3 lines maximum). More varied questions: larger pools, in-session anti-repetition, maths games dedupe and variety instruction in the AI prompt. More tolerant number answers: comma or dot, spaces, thousands, fractions, Unicode minus sign, units and %, and an error message never identical to the input. Snappier taps: shorter delays, skippable countdown, tap to skip feedback, own quiz without double abort. Memory: all “?” have exactly the same style.',
@@ -7998,15 +8001,27 @@
     }
 
     async function callGeminiModel({ apiKey, model, prompt, systemInstruction, responseSchema, temperature, maxOutputTokens, timeoutMs, thinking }) {
-      const generationConfig = { temperature };
+      // Correct dès le premier essai : l’API attend responseMimeType + responseSchema.
+      // Avant, responseFormat puis thinkingConfig provoquaient deux HTTP 400 avant chaque succès
+      // sur gemini-3.5-flash-lite (constaté dans les journaux d’utilisation).
+      const baseConfig = { temperature };
       if (responseSchema) {
-        generationConfig.responseFormat = { text: { mimeType: 'APPLICATION_JSON', schema: responseSchema } };
+        baseConfig.responseMimeType = 'application/json';
+        baseConfig.responseSchema = responseSchema;
       }
-      if (Number(maxOutputTokens) > 0) generationConfig.maxOutputTokens = Number(maxOutputTokens);
-      // Réponse directe, sans phase de réflexion cachée : beaucoup plus rapide.
-      if (thinking !== true) generationConfig.thinkingConfig = { thinkingBudget: 0 };
-      const payload = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig };
-      if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      if (Number(maxOutputTokens) > 0) baseConfig.maxOutputTokens = Number(maxOutputTokens);
+      const noThinking = {};
+      // Les modèles « flash-lite » refusent thinkingConfig : on ne l’envoie pas.
+      const payloadFor = candidate => {
+        const gc = Object.assign({}, baseConfig);
+        if (thinking !== true && !/flash-lite/i.test(String(candidate || '')) && !noThinking[candidate]) {
+          gc.thinkingConfig = { thinkingBudget: 0 };
+        }
+        const payload = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: gc };
+        if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+        return payload;
+      };
+      let schemaOn = !!responseSchema;
 
       const provider = PROVIDERS[0];
       const list = aiCandidateList(provider, model);
@@ -8020,9 +8035,10 @@
         if (left < 1200) break;
         const waitMs = Math.min(plan.perTry, Math.max(1200, left));
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const body = payloadFor(candidate);
         let r;
         try {
-          r = await apiRequest(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, waitMs);
+          r = await apiRequest(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, waitMs);
         } catch (err) {
           // Délai dépassé : la requête est annulée, on envoie une nouvelle requête sur le modèle suivant.
           lastError = err;
@@ -8045,19 +8061,21 @@
           throw err;
         }
         if (status === 400) {
-          let fixed = false;
-          if (generationConfig.responseFormat && !isAuthError(400, message)) {
-            delete generationConfig.responseFormat;
-            generationConfig.responseMimeType = 'application/json';
-            generationConfig.responseSchema = responseSchema;
-            fixed = true;
-          } else if (generationConfig.thinkingConfig) {
-            delete generationConfig.thinkingConfig;
-            fixed = true;
-          }
-          payload.generationConfig = generationConfig;
           lastError = new Error(message);
-          if (fixed) { index -= 1; continue; }
+          if (body.generationConfig && body.generationConfig.thinkingConfig) {
+            // Ce modèle refuse thinkingConfig : on réessaie sans, sur le même modèle.
+            noThinking[candidate] = true;
+            index -= 1;
+            continue;
+          }
+          if (schemaOn && baseConfig.responseSchema) {
+            // Ce modèle refuse le schéma JSON : on redemande en texte simple.
+            delete baseConfig.responseMimeType;
+            delete baseConfig.responseSchema;
+            schemaOn = false;
+            index -= 1;
+            continue;
+          }
           continue;
         }
         if (isModelUnavailableError(status, message)) {
@@ -15853,6 +15871,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Appels IA réparés : le modèle rapide ne gaspille plus deux requêtes refusées avant chaque génération. Les parties et les fiches se lancent plus vite.', 'AI calls fixed: the fast model no longer wastes two rejected requests before each generation. Games and cards start faster.'),
         S('Mini-jeu Tableau périodique : élément ou composé affiché, à toi de trouver numéro atomique, électronégativité (± 0,2), catégorie et symbole, avec correction champ par champ et bilan détaillé. La bonne réponse reste affichée avec un bouton Continuer quand tu perds ou que le temps finit. Quiz perso : Import et Copie du code réparés (code affiché même sans permission presse-papiers).', 'Periodic table mini-game: an element or compound is shown, find its atomic number, electronegativity (± 0.2), category and symbol, with field-by-field correction and a detailed review. The right answer stays on screen with a Continue button when you lose or time runs out. Custom quizzes: Import and Copy code fixed (code shown even without clipboard permission).'),
         S('Révision repensée : quiz ciblé sur les questions ratées le plus souvent (compteur, taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour, score sur 10 et récapitulatif. Online Maths enrichi : problèmes concrets, Pythagore, Thalès, suites et propriétés selon le niveau. Nouveau mini-jeu Texte à trous.', 'Review reworked: targeted quiz on the most frequently missed questions (counter, failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day, score out of 10 and recap. Enriched Online Maths: word problems, Pythagoras, Thales, sequences and properties by level. New Fill-in-the-blanks mini-game.'),
         S('Code secret plus juste (8 essais, 240 s, chiffres absents indiqués), maths réunis dans Mini-jeux sans onglet séparé, cartes d’association de taille égale, « ? » identiques dans le memory, réponses numériques plus tolérantes, questions plus variées et clics plus réactifs.', 'Fairer secret code (8 tries, 240 s, absent digits shown), maths gathered in Mini-games without a separate tab, equal-size matching cards, identical “?” in memory, more tolerant number answers, more varied questions and snappier taps.'),
