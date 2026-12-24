@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="71e1af1fc43f257b95182cb34e073029463758def16bedfc4b70780a1b5187be">
+  <meta name="app-build" content="01ad3717b22c7a7e633c9b8e85c97f2c74bfacef6758b68ee0918cabb553ff81">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2087,6 +2087,7 @@
           <option value="intermediaire">Intermédiaire</option>
           <option value="expert">Expert</option>
           <option value="savant">Savant</option>
+          <option value="extreme">Extrême</option>
         </select>
         <p id="difficulty-desc" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed"></p>
       </div>
@@ -2239,8 +2240,8 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.48.0';
-    const APP_UPDATED = '2026-12-23';
+    const APP_VERSION = '2.49.0';
+    const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
     /* ===================== MISE À JOUR & SAUVEGARDE =====================
@@ -2890,6 +2891,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.49.0', d: '2026-12-24', k: 'clDuelLocal' },
       { v: '2.48.0', d: '2026-12-23', k: 'clLot14' },
       { v: '2.47.0', d: '2026-12-23', k: 'clLot13' },
       { v: '2.46.0', d: '2026-12-23', k: 'clLot12' },
@@ -3167,6 +3169,8 @@
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Génération de la question…', sciGameScore: 'Score',
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
+        diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clDuelLocal: 'Duel local amélioré : choix de la matière (Sciences, Maths ou Sciences + Maths), difficulté (Normale, Difficile, Extrême), nombre de questions (5, 10 ou 15) et noms des deux joueurs, retenus pour la prochaine fois. Nouvelles statistiques de duel (précision, vitesse, meilleure série, réponse la plus rapide, écart) et bouton Réglages du duel sur le résultat. Difficulté Extrême ajoutée aux questions : niveau concours et olympiades, avec calculs de maths difficiles (fractions, pourcentages, puissances, racines, équations, moyennes).',
         sciGameDuelWin: '{p} gagne !', sciGameDuelDraw: 'Égalité !', sciGameCorrect: '✓ Bonne réponse !', sciGameWrong: '✕ La bonne réponse était {letter}.',
         sciGameNextQ: 'Question suivante →', sciGameSeeResult: 'Voir le résultat →', sciGameReplay: 'Rejouer', sciGameQuit: 'Quitter',
         sciGameDoneMarathon: 'Marathon terminé', sciGameDoneSurvival: 'Partie terminée', sciGameDoneSprint: 'Temps écoulé !', sciGameDoneDuel: 'Duel terminé',
@@ -3369,6 +3373,8 @@
         sciGameQuestionOf: 'Question {i} / {n}', sciGameLoading: 'Generating the question…', sciGameScore: 'Score',
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
+        diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clDuelLocal: 'Local duel improved: pick the subject (Science, Maths or Science + Maths), the difficulty (Normal, Hard, Extreme), the number of questions (5, 10 or 15) and both player names, all remembered for next time. New duel statistics (accuracy, speed, best streak, fastest answer, gap) and a Duel settings button on the result screen. Extreme difficulty added to the questions: competition and olympiad level, with harder maths (fractions, percentages, powers, roots, equations, averages).',
         sciGameDuelWin: '{p} wins!', sciGameDuelDraw: 'Draw!', sciGameCorrect: '✓ Right answer!', sciGameWrong: '✕ The right answer was {letter}.',
         sciGameNextQ: 'Next question →', sciGameSeeResult: 'See result →', sciGameReplay: 'Play again', sciGameQuit: 'Quit',
         sciGameDoneMarathon: 'Marathon over', sciGameDoneSurvival: 'Game over', sciGameDoneSprint: 'Time’s up!', sciGameDoneDuel: 'Duel over',
@@ -3783,6 +3789,13 @@
         prompt: 'Niveau SAVANT (pour spécialistes, inutile pour le grand public) : la question porte sur un point que seule une personne du domaine connaît, et qui n\'a aucune utilité dans la vie courante. ' +
           'Exemples de type : cas limite d\'un modèle, terme d\'ordre supérieur, effet contre-intuitif mesuré, condition de validité oubliée, terminologie de laboratoire, valeur numérique de référence d\'une constante, détail d\'un protocole expérimental, exception rare documentée. ' +
           'La question reste vérifiable et sans ambiguïté, mais elle suppose un vrai bagage et un intérêt marqué pour le domaine. Les 3 distracteurs sont des erreurs de spécialistes : mauvais régime, hypothèse non respectée, terme négligé, confusion entre deux modèles.'
+      },
+      {
+        id: 'extreme', label: 'Extrême', level: 5, short: 'niveau concours',
+        desc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.',
+        prompt: 'Niveau EXTRÊME (concours scientifique, olympiades, niveau master) : la question demande un raisonnement en plusieurs étapes ou une connaissance fine d’un résultat, d’une condition de validité ou d’un cas limite. ' +
+          'Sujets autorisés : tous les domaines scientifiques, avec un caractère exigeant : enchaînement de mécanismes, ordres de grandeur délicats, comparaisons quantitatives entre deux modèles, exceptions théoriques, cas limites. ' +
+          'La question reste courte, sans ambiguïté et vérifiable ; la bonne réponse ne doit pas dépendre d’une convention discutable. Les 3 distracteurs sont des erreurs plausibles de niveau avancé : terme négligé, hypothèse oubliée, confusion entre deux régimes ou deux définitions voisines.'
       }
     ];
 
@@ -3792,7 +3805,8 @@
       debutant: ' Calibrage : un adulte sans formation scientifique doit répondre juste en moins de 10 secondes, 9 fois sur 10. Aucun chiffre à mémoriser, aucun nom propre.',
       intermediaire: ' CALIBRAGE PRIORITAIRE (il prime sur les sujets autorisés ci-dessus) : la question est faite pour une personne curieuse sans études scientifiques, niveau fin de collège. Objectif : 3 personnes sur 4 répondent juste en moins de 30 secondes, sans calculatrice et sans rien mémoriser de précis. Chaque question porte sur une seule idée claire, formulée simplement, avec des mots courants ; si un terme technique est indispensable, explique-le dans la question. Sont INTERDITS à ce niveau, même si mentionnés plus haut : la physique quantique pointue (superposition, intrication, dualité onde-particule), les composés organiques ou réactions complexes, les constantes et valeurs numériques précises, les calculs, les cas limites, les sigles non expliqués, les noms propres de chercheurs, de missions ou d’expériences, les dates, les découvertes ou actualités de moins de vingt ans. La réponse ne doit jamais dépendre d’un chiffre appris par cœur. Les 3 distracteurs sont crédibles pour un débutant mais clairement faux pour une personne qui réfléchit ; pas de chiffres proches ni de variantes à un mot près. Exemple de calibre (ne pas le reprendre) : « Pourquoi la Lune nous montre-t-elle toujours la même face ? » Réponse : elle tourne sur elle-même en même temps qu’elle tourne autour de la Terre.',
       expert: ' Calibrage : la question doit être réussie par environ une personne sur deux ayant un vrai bagage scientifique (étudiant en sciences ou passionné avancé).',
-      savant: ' Calibrage : question réservée aux spécialistes du domaine ; un scientifique d’un autre domaine ne doit pas connaître la réponse.'
+      savant: ' Calibrage : question réservée aux spécialistes du domaine ; un scientifique d’un autre domaine ne doit pas connaître la réponse.',
+      extreme: ' Calibrage : question réussie par moins d’une personne sur cinq ayant un master scientifique. Plusieurs étapes de raisonnement ou un piège théorique fin, mais une seule réponse exacte, vérifiable et sans ambiguïté de convention.'
     };
 
     function getDifficulty(id) {
@@ -12839,12 +12853,98 @@
       answered: false, picked: -1, loading: false, error: '', needKey: false, token: 0,
       timerId: null, deadline: 0, startAt: 0, elapsed: 0, players: [0, 0], turn: 0, picks: [-1, -1],
       best: 0, newBest: false, ended: false, medal: '', nextId: null,
-      setup: false, choice: '', errList: [],
+      setup: false, choice: '', errList: [], duelCfg: null, duelChoice: '',
+      duelNames: ['', ''], duelStreaks: [0, 0], duelBestStreaks: [0, 0], duelTimeSum: [0, 0], duelFastest: [0, 0],
       sequence: [], replay: false, replayList: null, wrong: [], times: [], qStartAt: 0,
       duelTimes: [0, 0], duelBonuses: [false, false], duelPts: [0, 0], duelCorrect: [0, 0],
       duelStart: 0, duelTurnStart: 0, duelDeadline: 0, avgMs: 0
     };
     const SCI_GAME_LABELS = { training: 'sciGameTraining', marathon: 'sciGameMarathon', survival: 'sciGameSurvival', sprint: 'sciGameSprint', duel: 'sciGameDuel', level: 'sciGameLevel', theme: 'sciGameTheme', errors: 'sciGameErrors' };
+    /* ---------- Duel local : réglages, noms et libellés (v2.49) ---------- */
+    const DUEL_CFG_KEY = 'sciscroll_duel_v1';
+    const DUEL_DEFAULT_CFG = { subject: 'sciences', diff: 'normal', count: 10, p1: '', p2: '' };
+    function duelLoadCfg() {
+      let raw = null;
+      try { raw = JSON.parse(localStorage.getItem(DUEL_CFG_KEY) || 'null'); } catch (e) { raw = null; }
+      const c = Object.assign({}, DUEL_DEFAULT_CFG, raw && typeof raw === 'object' ? raw : {});
+      c.subject = ['sciences', 'maths', 'mixte'].indexOf(c.subject) >= 0 ? c.subject : 'sciences';
+      c.diff = ['normal', 'hard', 'extreme'].indexOf(c.diff) >= 0 ? c.diff : 'normal';
+      c.count = [5, 10, 15].indexOf(Number(c.count)) >= 0 ? Number(c.count) : 10;
+      c.p1 = String(c.p1 == null ? '' : c.p1).slice(0, 16);
+      c.p2 = String(c.p2 == null ? '' : c.p2).slice(0, 16);
+      return c;
+    }
+    function duelSaveCfg(patch) {
+      const c = Object.assign({}, duelLoadCfg(), patch || {});
+      try { localStorage.setItem(DUEL_CFG_KEY, JSON.stringify(c)); } catch (e) {}
+      return duelLoadCfg();
+    }
+    function duelNames(g) {
+      const c = (g && g.duelCfg) || duelLoadCfg();
+      const d1 = S('Joueur 1', 'Player 1');
+      const d2 = S('Joueur 2', 'Player 2');
+      return [String(c.p1 || '').trim() || d1, String(c.p2 || '').trim() || d2];
+    }
+    function duelSubjLabel(id) {
+      return id === 'maths' ? S('Maths', 'Maths') : id === 'mixte' ? S('Sciences + Maths', 'Science + Maths') : S('Sciences', 'Science');
+    }
+    function duelDiffLabel(id) {
+      return id === 'extreme' ? S('Extrême', 'Extreme') : id === 'hard' ? S('Difficile', 'Hard') : S('Normale', 'Normal');
+    }
+    function duelScienceDiff(id) {
+      return id === 'extreme' ? 'extreme' : id === 'hard' ? 'expert' : 'intermediaire';
+    }
+    function duelMathLevel(id) {
+      return id === 'extreme' ? 3 : id === 'hard' ? 2 : 1;
+    }
+    function duelFormPatch() {
+      const p1 = document.getElementById('duel-p1');
+      const p2 = document.getElementById('duel-p2');
+      const patch = {};
+      if (p1) patch.p1 = String(p1.value || '').slice(0, 16);
+      if (p2) patch.p2 = String(p2.value || '').slice(0, 16);
+      return patch;
+    }
+    function duelChipCls(on) {
+      return 'py-2 px-1 rounded-xl border text-[11px] font-bold transition active:scale-95 ' +
+        (on ? 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500');
+    }
+    function duelSetupHtml(g, quitBtn) {
+      const c = (g && g.duelCfg) || duelLoadCfg();
+      const chip = (attr, val, label, on) => `<button type="button" ${attr}="${val}" aria-pressed="${on ? 'true' : 'false'}" class="${duelChipCls(on)}">${sciEsc(label)}</button>`;
+      const subj = [['sciences', S('Sciences', 'Science')], ['maths', S('Maths', 'Maths')], ['mixte', S('Sciences + Maths', 'Science + Maths')]]
+        .map(x => chip('data-duel-subj', x[0], x[1], c.subject === x[0])).join('');
+      const diff = [['normal', S('Normale', 'Normal')], ['hard', S('Difficile', 'Hard')], ['extreme', S('Extrême', 'Extreme')]]
+        .map(x => chip('data-duel-diff', x[0], x[1], c.diff === x[0])).join('');
+      const count = [5, 10, 15].map(n => chip('data-duel-count', n, S(n + ' questions', n + ' questions'), c.count === n)).join('');
+      const note = c.subject === 'maths'
+        ? `<p class="text-[10.5px] text-emerald-300 leading-snug">${sciEsc(S('Calculs créés dans l’appli : aucune clé API ni Internet nécessaire.', 'Calculations made in the app: no API key or Internet needed.'))}</p>`
+        : (!isConfigured()
+          ? `<p class="text-[10.5px] text-amber-300 leading-snug">${sciEsc(S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.'))}</p>`
+          : `<p class="text-[10.5px] text-slate-400 leading-snug">${sciEsc(S('Questions de sciences générées par l’IA.', 'Science questions generated by the AI.'))}</p>`);
+      const inputCls = 'w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white outline-none focus:border-fuchsia-500/60 select-text';
+      return `<div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel('duel'))}</span>
+          ${quitBtn}
+        </div>
+        <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
+          <p class="text-[11px] text-slate-400 leading-snug">${sciEsc(S('Même question pour les deux joueurs, chacun son tour. Bonne réponse : 1 point, +1 bonus si la réponse arrive en 5 s ou moins. 15 s par joueur.', 'Same question for both players, one after the other. Right answer: 1 point, +1 bonus if answered in 5 s or less. 15 s per player.'))}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${sciEsc(S('Joueur 1', 'Player 1'))}</span>
+              <input id="duel-p1" type="text" maxlength="16" autocomplete="off" value="${sciEsc(c.p1 || '')}" placeholder="${sciEsc(S('Joueur 1', 'Player 1'))}" class="${inputCls}" /></label>
+            <label class="flex flex-col gap-1"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${sciEsc(S('Joueur 2', 'Player 2'))}</span>
+              <input id="duel-p2" type="text" maxlength="16" autocomplete="off" value="${sciEsc(c.p2 || '')}" placeholder="${sciEsc(S('Joueur 2', 'Player 2'))}" class="${inputCls}" /></label>
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${sciEsc(S('Matière', 'Subject'))}</p>
+          <div class="grid grid-cols-3 gap-1.5">${subj}</div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${sciEsc(S('Difficulté', 'Difficulty'))}</p>
+          <div class="grid grid-cols-3 gap-1.5">${diff}</div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${sciEsc(S('Questions', 'Questions'))}</p>
+          <div class="grid grid-cols-3 gap-1.5">${count}</div>
+          ${note}
+          <button type="button" data-sg="duel-start" class="w-full py-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">${sciEsc(S('Commencer le duel', 'Start the duel'))}</button>
+        </div>`;
+    }
     const SCI_LEVELS = [
       { id: 'college', fr: 'Collège', en: 'College', brief: 'Niveau collège (11-15 ans) : notions de base, vocabulaire simple, une seule idée par question.' },
       { id: 'lycee', fr: 'Lycée', en: 'High school', brief: 'Niveau lycée (15-18 ans) : programmes de seconde, première et terminale, raisonnement en deux étapes.' },
@@ -12933,6 +13033,7 @@
       SCI_GAME.active = false; SCI_GAME.mode = 'training'; SCI_GAME.token += 1;
       SCI_GAME.ended = false; SCI_GAME.loading = false; SCI_GAME.q = null;
       SCI_GAME.setup = false; SCI_GAME.choice = ''; SCI_GAME.errList = [];
+      SCI_GAME.duelCfg = null; SCI_GAME.duelChoice = '';
       SCI_GAME.sequence = []; SCI_GAME.replay = false; SCI_GAME.replayList = null; SCI_GAME.wrong = []; SCI_GAME.times = [];
       SCI_GAME.duelDeadline = 0; SCI_GAME.avgMs = 0;
       sciGameShow(false);
@@ -12940,7 +13041,9 @@
     }
     function sciGameGoal() {
       const m = SCI_GAME.mode;
-      return m === 'marathon' ? 20 : (m === 'duel' || m === 'level' || m === 'theme') ? 10 : 0;
+      if (m === 'marathon') return 20;
+      if (m === 'duel') { const c = SCI_GAME.duelCfg; const n = c ? Number(c.count) : 10; return [5, 10, 15].indexOf(n) >= 0 ? n : 10; }
+      return (m === 'level' || m === 'theme') ? 10 : 0;
     }
     function sciGameStart() {
       const g = SCI_GAME;
@@ -12955,8 +13058,20 @@
       g.best = Number(sciGameBestAll()[mode]) || 0; g.newBest = false; g.ended = false; g.medal = '';
       g.setup = false; g.loading = false; g.errList = []; g.sequence = []; g.wrong = []; g.times = []; g.avgMs = 0;
       g.replay = false; g.qStartAt = 0; g.duelTimes = [0, 0]; g.duelBonuses = [false, false]; g.duelPts = [0, 0]; g.duelCorrect = [0, 0]; g.duelDeadline = 0;
+      g.duelStreaks = [0, 0]; g.duelBestStreaks = [0, 0]; g.duelTimeSum = [0, 0]; g.duelFastest = [0, 0]; g.duelNames = ['', ''];
       if (mode !== 'level' && mode !== 'theme') g.choice = '';
       sciGameShow(true);
+      // Duel local : on choisit d’abord la matière, la difficulté, le nombre de questions et les noms.
+      if (mode === 'duel') {
+        if (!g.duelCfg) g.duelCfg = duelLoadCfg();
+        if (!rep && !g.duelChoice) {
+          g.setup = true;
+          sciGameRender();
+          return;
+        }
+        g.duelNames = duelNames(g);
+        g.total = rep ? rep.length : g.duelCfg.count;
+      }
       // Rejouer le même tirage ou les questions manquées : série locale, sans IA.
       if (rep) {
         g.replay = true; g.errList = rep; g.total = rep.length;
@@ -12984,8 +13099,10 @@
         sciGameLoad();
         return;
       }
-      if (!isConfigured()) {
-        g.loading = false; g.needKey = true; g.error = t('noKeyTitle');
+      const duelNoAi = mode === 'duel' && g.duelCfg && g.duelCfg.subject === 'maths';
+      if (!duelNoAi && !isConfigured()) {
+        g.loading = false; g.needKey = true;
+        g.error = mode === 'duel' ? S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.') : t('noKeyTitle');
         sciGameRender();
         return;
       }
@@ -13017,26 +13134,50 @@
         sciGameOnQuestion();
         return;
       }
+      const dc = g.mode === 'duel' ? (g.duelCfg || duelLoadCfg()) : null;
+      const wantMaths = !!dc && (dc.subject === 'maths' || (dc.subject === 'mixte' && g.index % 2 === 0));
+      if (wantMaths) {
+        // Maths : calcul créé dans l’appli, instantané et hors ligne.
+        try {
+          const mq = l7bMathQuestion(duelMathLevel(dc.diff));
+          if (tk !== g.token || !g.active) return;
+          mq.category = S('Maths', 'Maths');
+          mq.duelMaths = true;
+          g.q = mq; g.loading = false;
+          sciGameOnQuestion();
+        } catch (err) {
+          if (tk !== g.token || !g.active) return;
+          g.loading = false;
+          g.error = S('Impossible de créer un calcul. Réessaie.', 'Could not build a calculation. Try again.');
+          sciGameRender();
+        }
+        return;
+      }
       sciGameRender();
-      const dom = g.mode === 'marathon' || g.mode === 'level'
+      const dom = g.mode === 'marathon' || g.mode === 'level' || (dc && dc.subject === 'mixte')
         ? 'Tout'
         : g.mode === 'theme' ? sciThemeFor(g.choice).dom : (state.activeCategory || 'Tout');
       let opts = null;
       if (g.mode === 'level') opts = { levelBrief: sciLevelFor(g.choice).brief };
       else if (g.mode === 'theme') opts = { topic: sciThemeFor(g.choice).focus };
+      const prevDiff = state.difficulty;
+      if (dc) state.difficulty = duelScienceDiff(dc.diff);
+      let quiz = null, loadErr = null;
       try {
-        const q = await generateUniqueQuizViaGemini(dom, undefined, opts);
-        if (tk !== g.token || !g.active) return;
-        g.q = q; g.loading = false;
-        if (g.mode === 'sprint' && !g.deadline) g.deadline = performance.now() + 60000;
-        sciGameOnQuestion();
-      } catch (err) {
-        if (tk !== g.token || !g.active) return;
+        quiz = await generateUniqueQuizViaGemini(dom, undefined, opts);
+      } catch (err) { loadErr = err; }
+      if (dc) state.difficulty = prevDiff;
+      if (tk !== g.token || !g.active) return;
+      if (loadErr) {
         g.loading = false;
-        g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
-        g.error = formatGeminiError(err);
+        g.needKey = !!(loadErr && (loadErr.message === 'NO_API_KEY' || loadErr.code === 'NO_API_KEY'));
+        g.error = formatGeminiError(loadErr);
         sciGameRender();
+        return;
       }
+      g.q = quiz; g.loading = false;
+      if (g.mode === 'sprint' && !g.deadline) g.deadline = performance.now() + 60000;
+      sciGameOnQuestion();
     }
     function sciGameTick() {
       const g = SCI_GAME;
@@ -13078,12 +13219,25 @@
       g.duelBonuses = [b1, b2]; g.duelPts = [pts1, pts2];
       g.times.push(Math.max(g.duelTimes[0] || 0, g.duelTimes[1] || 0) || 15000);
       if (!ok1 || !ok2) g.wrong.push(q);
-      safe(() => v3NoteQuizAnswer(q, ok1));
-      safe(() => v3NoteQuizAnswer(q, ok2));
+      const isMath = !!q.duelMaths;
+      [0, 1].forEach(i => {
+        const ok = i === 0 ? ok1 : ok2;
+        const ms = g.duelTimes[i] > 0 ? g.duelTimes[i] : 15000;
+        g.duelTimeSum[i] = (Number(g.duelTimeSum[i]) || 0) + ms;
+        if (ok) {
+          g.duelStreaks[i] = (Number(g.duelStreaks[i]) || 0) + 1;
+          if (g.duelStreaks[i] > (Number(g.duelBestStreaks[i]) || 0)) g.duelBestStreaks[i] = g.duelStreaks[i];
+          if (!g.duelFastest[i] || ms < g.duelFastest[i]) g.duelFastest[i] = ms;
+        } else g.duelStreaks[i] = 0;
+      });
+      if (!isMath) {
+        safe(() => v3NoteQuizAnswer(q, ok1));
+        safe(() => v3NoteQuizAnswer(q, ok2));
+      }
       state.quizStats.total += 2;
       state.quizStats.correct += (ok1 ? 1 : 0) + (ok2 ? 1 : 0);
       if (ok2) state.quizStats.streak += 1; else state.quizStats.streak = 0;
-      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); domRecord(q.category || 'Tout', ok1); if (typeof l4SciStat === 'function') { l4SciStat('quiz', ok1); l4SciStat('quiz', ok2); } });
+      safe(() => { saveState(); updateQuizStatsUI(); dailyTick('quiz'); if (!isMath) { domRecord(q.category || 'Tout', ok1); if (typeof l4SciStat === 'function') { l4SciStat('quiz', ok1); l4SciStat('quiz', ok2); } } });
       if (typeof l12RecordTime === 'function') {
         try {
           if (g.duelTimes[0] > 0) l12RecordTime('duel', q.category || 'Tout', g.duelTimes[0]);
@@ -13097,16 +13251,17 @@
     function sciGameDuelTimeout() {
       const g = SCI_GAME;
       if (!g.q || g.answered) return;
+      const nm = duelNames(g);
       if (g.turn === 0) {
         g.picks[0] = -1; g.duelTimes[0] = 15000;
         g.turn = 1; g.duelTurnStart = performance.now(); g.duelDeadline = g.duelTurnStart + 15000;
         g.duelBonuses = [false, false];
-        showToast(S('Temps écoulé pour le joueur 1.', 'Time is up for player 1.'));
+        showToast(S('Temps écoulé pour {p}.', 'Time is up for {p}.').replace('{p}', nm[0]));
         sciGameRender();
         return;
       }
       g.picks[1] = -1; g.duelTimes[1] = 15000;
-      showToast(S('Temps écoulé pour le joueur 2.', 'Time is up for player 2.'));
+      showToast(S('Temps écoulé pour {p}.', 'Time is up for {p}.').replace('{p}', nm[1]));
       sciGameDuelResolve();
     }
     function sciGameAnswer(idx) {
@@ -13199,15 +13354,23 @@
         let main = '';
         if (mode === 'duel') {
           const p = g.players;
-          const win = p[0] === p[1] ? t('sciGameDuelDraw') : t('sciGameDuelWin', { p: t(p[0] > p[1] ? 'sciGamePlayer1' : 'sciGamePlayer2') });
-          const qCount = Math.max(1, g.index + 1);
-          const avgQ = g.times.length ? Math.round(g.times.reduce((s, x) => s + x, 0) / g.times.length / 100) / 10 : 0;
-          const prec1 = Math.min(100, Math.round((g.duelCorrect ? g.duelCorrect[0] : 0) / qCount * 100));
-          const prec2 = Math.min(100, Math.round((g.duelCorrect ? g.duelCorrect[1] : 0) / qCount * 100));
+          const nm = duelNames(g);
+          const dc = g.duelCfg || duelLoadCfg();
+          const win = p[0] === p[1] ? t('sciGameDuelDraw') : t('sciGameDuelWin', { p: nm[p[0] > p[1] ? 0 : 1] });
+          const qCount = Math.max(1, g.total || (g.index + 1));
+          const prec = i => Math.min(100, Math.round((g.duelCorrect ? g.duelCorrect[i] : 0) / qCount * 100));
+          const avgT = i => Math.round(((Number(g.duelTimeSum && g.duelTimeSum[i]) || 0) / qCount) / 100) / 10;
+          const fastest = i => (g.duelFastest && g.duelFastest[i]) ? Math.round(g.duelFastest[i] / 100) / 10 + ' s' : '—';
+          const row = i => `<div class="rounded-2xl border p-2.5 text-left ${p[i] >= p[1 - i] ? 'bg-emerald-950/30 border-emerald-700/50' : 'bg-[#0d1320] border-slate-800'}">
+              <p class="text-[13px] font-extrabold ${i === 0 ? 'text-cyan-200' : 'text-fuchsia-200'} truncate">${sciEsc(nm[i])} · <b>${p[i]} ${sciEsc(S('pts', 'pts'))}</b></p>
+              <p class="text-[11px] text-slate-300 mt-1">🎯 ${sciEsc(S('Précision', 'Accuracy'))} : <b>${prec(i)} %</b> (${(g.duelCorrect ? g.duelCorrect[i] : 0)}/${qCount})</p>
+              <p class="text-[11px] text-slate-300">⚡ ${sciEsc(S('Vitesse', 'Speed'))} : <b>${avgT(i)} s/${sciEsc(S('question', 'question'))}</b> · 🔥 ${sciEsc(S('Meilleure série', 'Best streak'))} : <b>${(g.duelBestStreaks ? g.duelBestStreaks[i] : 0)}</b></p>
+              <p class="text-[11px] text-slate-300">🚀 ${sciEsc(S('Réponse la plus rapide', 'Fastest answer'))} : <b>${fastest(i)}</b></p>
+            </div>`;
           main = `<p class="text-lg font-extrabold ${p[0] === p[1] ? 'text-amber-300' : 'text-emerald-300'}">${sciEsc(win)}</p>
-            <p class="text-[13px] text-slate-200">${sciEsc(t('sciGamePlayer1'))} : <b>${p[0]}</b> · ${sciEsc(t('sciGamePlayer2'))} : <b>${p[1]}</b></p>
-            <p class="text-[11px] text-slate-300">🎯 ${sciEsc(S('Précision', 'Accuracy'))} : J1 <b>${prec1} %</b> · J2 <b>${prec2} %</b></p>
-            <p class="text-[11px] text-slate-300">⚡ ${sciEsc(S('Vitesse', 'Speed'))} : <b>${avgQ} s/${sciEsc(S('question', 'question'))}</b></p>`;
+            <p class="text-[11px] text-slate-400">${sciEsc(duelSubjLabel(dc.subject))} · ${sciEsc(duelDiffLabel(dc.diff))} · ${qCount} ${sciEsc(S('questions', 'questions'))}</p>
+            <div class="flex flex-col gap-2 mt-1">${row(0)}${row(1)}</div>
+            <p class="text-[11.5px] text-slate-300">${sciEsc(S('Écart : ', 'Gap: '))}<b>${Math.abs(p[0] - p[1])} ${sciEsc(S('point', 'point'))}${Math.abs(p[0] - p[1]) > 1 ? 's' : ''}</b></p>`;
         } else {
           const medalKey = g.medal === 'gold' ? 'sciGameMedalGold' : g.medal === 'silver' ? 'sciGameMedalSilver' : g.medal === 'bronze' ? 'sciGameMedalBronze' : '';
           const answeredCount = g.score + g.errors;
@@ -13224,10 +13387,15 @@
           </div>
           ${((mode === 'marathon' || mode === 'survival' || mode === 'sprint' || mode === 'duel') && g.sequence.length >= 2) ? `<button type="button" data-sg="replay-draw" class="w-full py-3 rounded-2xl bg-indigo-500 text-white text-xs font-extrabold transition active:scale-95">${sciEsc(S('Rejouer le même tirage', 'Replay the same draw'))}</button>` : ''}
           ${g.wrong.length ? `<button type="button" data-sg="replay-wrong" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(S('Rejouer les questions manquées (' + g.wrong.length + ')', 'Replay missed questions (' + g.wrong.length + ')'))}</button>` : ''}
+          ${mode === 'duel' ? `<button type="button" data-sg="duel-setup" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-extrabold transition active:scale-95">${sciEsc(S('⚙ Réglages du duel', '⚙ Duel settings'))}</button>` : ''}
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-sg="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(t('sciGameReplay'))}</button>
             ${quitBtn}
           </div>`;
+        return;
+      }
+      if (g.setup && mode === 'duel') {
+        box.innerHTML = duelSetupHtml(g, quitBtn);
         return;
       }
       if (g.setup) {
@@ -13282,14 +13450,24 @@
       const progress = (mode === 'marathon' || mode === 'duel' || mode === 'level' || mode === 'theme' || mode === 'errors')
         ? `<p class="text-center text-[10px] text-slate-500">${sciEsc(t('sciGameQuestionOf', { i: Math.min(g.index + 1, g.total), n: g.total }))}</p>`
         : '';
-      const duelHead = mode === 'duel'
-        ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-2.5 text-center">
-            <p class="text-[11px] font-bold text-amber-200">${sciEsc(t('sciGamePlayer1'))} : ${g.players[0]} · ${sciEsc(t('sciGamePlayer2'))} : ${g.players[1]}</p>
-            <p class="text-[11px] font-semibold text-slate-200 mt-0.5">${sciEsc(g.turn === 1 ? t('sciGameP1Hidden') : t('sciGameTurn', { p: t('sciGamePlayer1') }))}</p>
+      let duelHead = '';
+      if (mode === 'duel') {
+        const nm = duelNames(g);
+        const dc = g.duelCfg || duelLoadCfg();
+        const turnText = g.turn === 1
+          ? S('{p} a répondu. Au tour de {p2}.', '{p} answered. {p2}’s turn.').replace('{p}', nm[0]).replace('{p2}', nm[1])
+          : S('Au tour de {p}', '{p}’s turn').replace('{p}', nm[0]);
+        duelHead = `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-2.5 text-center">
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <span class="px-2 py-1 rounded-xl border truncate ${g.turn === 0 ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-100' : 'bg-[#0d1320] border-slate-700 text-slate-300'}">${sciEsc(nm[0])} · ${g.players[0]}</span>
+              <span class="px-2 py-1 rounded-xl border truncate ${g.turn === 1 ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-fuchsia-100' : 'bg-[#0d1320] border-slate-700 text-slate-300'}">${sciEsc(nm[1])} · ${g.players[1]}</span>
+            </div>
+            <p class="text-[11px] font-semibold text-slate-200 mt-1.5">${sciEsc(turnText)}</p>
             <p class="text-[11px] font-bold text-cyan-200 mt-0.5">⏱ <b id="sg-time">${g.duelDeadline ? Math.max(0, Math.ceil((g.duelDeadline - performance.now()) / 1000)) : 15} s</b> · ⚡ ${sciEsc(S('bonus si réponse en 5 s ou moins', 'bonus if answered in 5 s or less'))}</p>
             <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden mt-1"><div id="sg-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:${g.duelDeadline ? Math.max(0, Math.min(100, (g.duelDeadline - performance.now()) / 150)) : 100}%"></div></div>
-          </div>`
-        : '';
+            <p class="text-[10px] text-slate-400 mt-1">${sciEsc(duelSubjLabel(dc.subject))} · ${sciEsc(duelDiffLabel(dc.diff))}${q.duelMaths ? ' · ' + sciEsc(S('calcul mental', 'mental maths')) : ''}</p>
+          </div>`;
+      }
       const opts = q.options.slice(0, 4).map((opt, idx) => {
         let cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 text-[13px] text-slate-200 font-medium flex items-start gap-3 transition active:scale-[0.99]';
         if (g.answered) {
@@ -13311,10 +13489,12 @@
         let verdict = '';
         if (mode === 'duel') {
           const ok1 = g.picks[0] === q.correctIndex;
+          const nm = duelNames(g);
           const fmtT = ms => ms > 0 ? Math.round(ms / 100) / 10 + ' s' : '—';
           const pts = g.duelPts || [0, 0];
           const bon = g.duelBonuses || [false, false];
-          verdict = `${sciEsc(t('sciGamePlayer1'))} : ${ok1 ? '✓' : '✕'} ${ok1 ? '+' + pts[0] : ''}${bon[0] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[0])}) · ${sciEsc(t('sciGamePlayer2'))} : ${okMain ? '✓' : '✕'} ${okMain ? '+' + pts[1] : ''}${bon[1] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[1])}) — ${sciEsc(t('sciGameWrong', { letter: goodLetter }))}`;
+          const pickL = i => (g.picks[i] >= 0 && g.picks[i] < 4) ? letters[g.picks[i]] : '—';
+          verdict = `<span class="text-cyan-200">${sciEsc(nm[0])}</span> : ${ok1 ? '✓' : '✕'} ${pickL(0)} ${ok1 ? '+' + pts[0] : ''}${bon[0] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[0])}) · <span class="text-fuchsia-200">${sciEsc(nm[1])}</span> : ${okMain ? '✓' : '✕'} ${pickL(1)} ${okMain ? '+' + pts[1] : ''}${bon[1] ? ' ' + sciEsc(S('bonus rapidité', 'speed bonus')) : ''} (${fmtT(g.duelTimes[1])}) — ${sciEsc(t('sciGameWrong', { letter: goodLetter }))}`;
         } else if (okMain) verdict = sciEsc(t('sciGameCorrect'));
         else verdict = sciEsc(t('sciGameWrong', { letter: goodLetter }));
         fb = `<div id="sg-feedback" class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12.5px] leading-relaxed ${okMain ? 'text-emerald-200' : 'text-rose-200'}">
@@ -13364,11 +13544,18 @@
         if (['marathon', 'survival', 'sprint', 'duel', 'level', 'theme', 'errors'].indexOf(m) < 0) return;
         SCI_GAME.mode = m;
         SCI_GAME.choice = '';
+        SCI_GAME.duelChoice = '';
         sciGamePaintBar();
         sciGameStart();
       });
       const game = document.getElementById('quiz-game');
       if (game) game.addEventListener('click', e => {
+        const dsubj = e.target.closest('[data-duel-subj]');
+        if (dsubj) { SCI_GAME.duelCfg = duelSaveCfg(Object.assign(duelFormPatch(), { subject: dsubj.getAttribute('data-duel-subj') })); sciGameRender(); return; }
+        const ddiff = e.target.closest('[data-duel-diff]');
+        if (ddiff) { SCI_GAME.duelCfg = duelSaveCfg(Object.assign(duelFormPatch(), { diff: ddiff.getAttribute('data-duel-diff') })); sciGameRender(); return; }
+        const dcount = e.target.closest('[data-duel-count]');
+        if (dcount) { SCI_GAME.duelCfg = duelSaveCfg(Object.assign(duelFormPatch(), { count: Number(dcount.getAttribute('data-duel-count')) })); sciGameRender(); return; }
         const choice = e.target.closest('[data-sg-choice]');
         if (choice) { SCI_GAME.choice = choice.getAttribute('data-sg-choice'); sciGameStart(); return; }
         const opt = e.target.closest('[data-sg-opt]');
@@ -13388,19 +13575,39 @@
         const act = e.target.closest('[data-sg]');
         if (!act) return;
         const a = act.getAttribute('data-sg');
-        if (a === 'next') sciGameNext();
+        if (a === 'duel-start') { SCI_GAME.duelCfg = duelSaveCfg(duelFormPatch()); SCI_GAME.duelChoice = '1'; sciGameStart(); }
+        else if (a === 'duel-setup') { SCI_GAME.duelCfg = duelLoadCfg(); SCI_GAME.duelChoice = ''; sciGameStart(); }
+        else if (a === 'next') sciGameNext();
         else if (a === 'replay') sciGameStart();
         else if (a === 'replay-draw') { SCI_GAME.replayList = SCI_GAME.sequence.slice(); sciGameStart(); }
         else if (a === 'replay-wrong') { SCI_GAME.replayList = SCI_GAME.wrong.slice(); sciGameStart(); }
         else if (a === 'retry') {
           SCI_GAME.error = ''; SCI_GAME.needKey = false;
           if (SCI_GAME.mode === 'errors' || SCI_GAME.mode === 'level' || SCI_GAME.mode === 'theme') sciGameStart();
-          else if (!isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
+          else if (!(SCI_GAME.mode === 'duel' && SCI_GAME.duelCfg && SCI_GAME.duelCfg.subject === 'maths') && !isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
           else sciGameLoad();
         }
         else if (a === 'settings') openApiSettings();
         else if (a === 'quit') { if (typeof l13QuitGame === 'function') l13QuitGame(); else sciGameAbort(); }
       });
+      if (game) {
+        // Noms des joueurs : enregistrés au fil de la frappe, sans perdre la saisie.
+        game.addEventListener('input', e => {
+          const tgt = e.target;
+          if (!tgt || (tgt.id !== 'duel-p1' && tgt.id !== 'duel-p2')) return;
+          SCI_GAME.duelCfg = duelSaveCfg(duelFormPatch());
+        });
+        // Entrée dans un nom de joueur : le duel démarre.
+        game.addEventListener('keydown', e => {
+          const tgt = e.target;
+          if (e.key === 'Enter' && tgt && (tgt.id === 'duel-p1' || tgt.id === 'duel-p2')) {
+            e.preventDefault();
+            SCI_GAME.duelCfg = duelSaveCfg(duelFormPatch());
+            SCI_GAME.duelChoice = '1';
+            sciGameStart();
+          }
+        });
+      }
       sciGamePaintBar();
     }
 
@@ -21479,19 +21686,31 @@
       return out;
     }
     function l7bMathQuestion(diff) {
-      const L = [0, 1, 2].indexOf(Number(diff)) >= 0 ? Number(diff) : 1;
+      const L = [0, 1, 2, 3].indexOf(Number(diff)) >= 0 ? Number(diff) : 1;
       const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-      const kinds = L === 0 ? ['add', 'sub', 'mul', 'pct'] : L === 1 ? ['mul', 'div', 'pct', 'add', 'eq'] : ['mul2', 'div', 'pct', 'square', 'eq', 'neg'];
+      const kinds = L === 0 ? ['add', 'sub', 'mul', 'pct']
+        : L === 1 ? ['mul', 'div', 'pct', 'add', 'eq']
+        : L === 2 ? ['mul2', 'div', 'pct', 'square', 'eq', 'neg']
+        : ['mul3', 'div2', 'pct2', 'frac', 'power', 'root', 'eq2', 'avg', 'neg2'];
       const kind = l7Pick(kinds);
-      let text = '', ans = 0, why = '';
+      let text = '', ans = 0;
       if (kind === 'add') { const a = ri(2, 30), b = ri(2, 30); text = a + ' + ' + b + ' = ?'; ans = a + b; }
       else if (kind === 'sub') { const a = ri(10, 40), b = ri(1, a); text = a + ' − ' + b + ' = ?'; ans = a - b; }
       else if (kind === 'mul') { const a = ri(2, 9), b = ri(2, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
       else if (kind === 'mul2') { const a = ri(11, 29), b = ri(3, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
+      else if (kind === 'mul3') { const a = ri(13, 39), b = ri(12, 24); text = a + ' × ' + b + ' = ?'; ans = a * b; }
       else if (kind === 'div') { const b = ri(2, 9), q = ri(2, 12); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
+      else if (kind === 'div2') { const b = ri(11, 19), q = ri(6, 16); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
       else if (kind === 'pct') { const p = l7Pick(L === 0 ? [10, 50, 100] : [10, 20, 25, 50]); const n = ri(2, 10) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
+      else if (kind === 'pct2') { const p = l7Pick([15, 30, 35, 45, 55, 65, 85]); const n = ri(4, 24) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
       else if (kind === 'square') { const n = ri(11, 20); text = n + '² = ?'; ans = n * n; }
+      else if (kind === 'root') { const n = ri(13, 25); text = '√' + (n * n) + ' = ?'; ans = n; }
+      else if (kind === 'frac') { const den = l7Pick([3, 4, 5, 6, 8]); const num = ri(1, den - 1); const k = ri(4, 14); text = num + '/' + den + S(' de ', ' of ') + (den * k) + ' = ?'; ans = num * k; }
+      else if (kind === 'power') { const base = l7Pick([2, 2, 3, 5]); const exp = base === 2 ? ri(6, 10) : base === 3 ? ri(4, 5) : ri(3, 4); const sup = String(exp).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(Number(d))).join(''); text = base + sup + ' = ?'; ans = Math.pow(base, exp); }
       else if (kind === 'eq') { const a = ri(2, 9), x = ri(2, 12), b = ri(1, 15); text = a + 'x + ' + b + ' = ' + (a * x + b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
+      else if (kind === 'eq2') { const a = ri(4, 12), x = ri(3, 15), b = ri(3, 30); text = a + 'x − ' + b + ' = ' + (a * x - b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
+      else if (kind === 'avg') { const m = ri(8, 30), d1 = ri(1, 6), d2 = ri(1, 5); const list = [m - d1, m + d1 - d2, m + d2]; text = S('Moyenne de {l} = ?', 'Average of {l} = ?').replace('{l}', list.join(', ')); ans = m; }
+      else if (kind === 'neg2') { const x = ri(15, 45), y = ri(15, 45); const big = Math.max(x, y), small = Math.min(x, y); text = big + ' − ' + small + ' = ?'; ans = big - small; }
       else { const a = ri(2, 20), b = ri(2, 20); text = '−' + a + ' + ' + b + ' = ?'; ans = -a + b; }
       const options = shuffleArray([ans].concat(l7bDistractors(ans, L))).map(v => String(v));
       return { question: text, options: options, correctIndex: options.indexOf(String(ans)), explanation: S('La réponse est {a}.', 'The answer is {a}.').replace('{a}', ans) };
@@ -25774,6 +25993,10 @@
           wrong: (g.wrong || []).slice(-20), times: (g.times || []).slice(-40),
           duelTimes: (g.duelTimes || [0, 0]).slice(), duelBonuses: (g.duelBonuses || [false, false]).slice(),
           duelPts: (g.duelPts || [0, 0]).slice(), duelCorrect: (g.duelCorrect || [0, 0]).slice(),
+          duelCfg: g.mode === 'duel' && g.duelCfg ? Object.assign({}, g.duelCfg) : null,
+          duelNames: g.mode === 'duel' ? (g.duelNames || []).slice() : null,
+          duelStreaks: (g.duelStreaks || [0, 0]).slice(), duelBestStreaks: (g.duelBestStreaks || [0, 0]).slice(),
+          duelTimeSum: (g.duelTimeSum || [0, 0]).slice(), duelFastest: (g.duelFastest || [0, 0]).slice(),
           elapsedMs: Math.max(0, Math.round(performance.now() - (g.startAt || performance.now()))),
           sprintLeft: g.mode === 'sprint' ? Math.max(0, Math.round((g.deadline || 0) - performance.now())) : 0,
           t: Date.now()
@@ -25822,6 +26045,15 @@
         g.answered = !!s.answered;
         g.picked = Number.isFinite(Number(s.picked)) ? Number(s.picked) : -1;
         g.picks = Array.isArray(s.picks) && s.picks.length === 2 ? s.picks.slice() : [-1, -1];
+        if (s.mode === 'duel') {
+          g.duelCfg = (s.duelCfg && typeof s.duelCfg === 'object') ? s.duelCfg : duelLoadCfg();
+          g.duelChoice = '1';
+          g.duelNames = Array.isArray(s.duelNames) && s.duelNames.length === 2 ? s.duelNames.slice() : duelNames(g);
+          g.duelStreaks = Array.isArray(s.duelStreaks) && s.duelStreaks.length === 2 ? s.duelStreaks.slice() : [0, 0];
+          g.duelBestStreaks = Array.isArray(s.duelBestStreaks) && s.duelBestStreaks.length === 2 ? s.duelBestStreaks.slice() : [0, 0];
+          g.duelTimeSum = Array.isArray(s.duelTimeSum) && s.duelTimeSum.length === 2 ? s.duelTimeSum.slice() : [0, 0];
+          g.duelFastest = Array.isArray(s.duelFastest) && s.duelFastest.length === 2 ? s.duelFastest.slice() : [0, 0];
+        }
         g.turn = Number(s.turn) || 0;
         g.startAt = performance.now() - (Number(s.elapsedMs) || 0);
         g.deadline = s.mode === 'sprint' ? performance.now() + (Number(s.sprintLeft) || 60000) : 0;
