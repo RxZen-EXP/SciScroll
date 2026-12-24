@@ -1,0 +1,150 @@
+# SciFlash — journal des actions
+# version 2.48.0 · mise à jour 2026-12-23 · build 71e1af1fc43f257b95182cb34e073029463758def16bedfc4b70780a1b5187be
+# session 2026-12-24 09:02:36.843 · 147 ligne(s)
+2026-12-24 09:02:36.844 | APP | Lancement SciFlash V 2.48.0 | build 71e1af1fc43f257b · about:
+2026-12-24 09:02:36.844 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 09:02:36.844 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 09:02:36.844 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 09:02:37.032 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-24 09:02:37.077 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-24 09:02:37.098 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 09:02:37.098 | APP | Ajouts v2.11 prêts
+2026-12-24 09:02:37.104 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 09:02:37.106 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 09:02:37.138 | INFO | Voix | voix en ligne
+2026-12-24 09:02:37.732 | AUTO | Recherche d’une mise à jour
+2026-12-24 09:02:37.978 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 244 ms
+2026-12-24 09:02:51.124 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 88 ms
+2026-12-24 09:02:56.269 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 129 ms
+2026-12-24 09:03:01.803 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 495 ms
+2026-12-24 09:03:01.990 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-24 09:03:02.778 | CLIC | button sciGameSprint · 60 s
+2026-12-24 09:03:03.197 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 1192 ms
+2026-12-24 09:03:03.778 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 986 ms
+2026-12-24 09:03:04.345 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 1138 ms
+2026-12-24 09:03:04.497 | CLIC | button l7Lobby · Lobby
+2026-12-24 09:03:04.861 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 1074 ms
+2026-12-24 09:03:05.709 | CLIC | input #l7b-code
+2026-12-24 09:03:06.905 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-24 09:03:11.154 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 6283 ms
+2026-12-24 09:03:12.756 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 832 ms
+2026-12-24 09:03:13.506 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 9148 ms
+2026-12-24 09:03:13.561 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 2364 ms
+2026-12-24 09:03:13.998 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 480 ms
+2026-12-24 09:03:14.354 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 785 ms
+2026-12-24 09:03:18.193 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 421 ms
+2026-12-24 09:03:18.468 | CLIC | input #l7b-code
+2026-12-24 09:03:18.782 | CLIC | input #l7b-code
+2026-12-24 09:03:23.328 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 106 ms
+2026-12-24 09:03:23.779 | CLIC | button Créer un lobby
+2026-12-24 09:03:28.683 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 317 ms
+2026-12-24 09:03:33.794 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-24 09:03:38.909 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-24 09:03:44.064 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 114 ms
+2026-12-24 09:03:50.395 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 1314 ms
+2026-12-24 09:04:00.820 | CLIC | button Maths
+2026-12-24 09:04:02.696 | CLIC | button Sciences
+2026-12-24 09:04:03.302 | CLIC | button Maths
+2026-12-24 09:04:03.736 | CLIC | button Sciences
+2026-12-24 09:04:04.513 | CLIC | button Maths
+2026-12-24 09:04:04.838 | CLIC | button Sciences
+2026-12-24 09:04:05.745 | CLIC | button Maths
+2026-12-24 09:04:10.636 | CLIC | button 30 s
+2026-12-24 09:04:28.498 | CLIC | button Lancer la partie
+2026-12-24 09:04:33.439 | CLIC | button D 35
+2026-12-24 09:04:39.239 | CLIC | button C 2
+2026-12-24 09:04:45.589 | CLIC | button C 81
+2026-12-24 09:04:50.502 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-24 09:04:50.649 | CLIC | button C 11
+2026-12-24 09:04:58.533 | CLIC | button D 10
+2026-12-24 09:05:03.709 | CLIC | button B 14
+2026-12-24 09:05:11.435 | CLIC | button A 12
+2026-12-24 09:05:18.033 | CLIC | button B 13
+2026-12-24 09:05:22.125 | CLIC | button A 11
+2026-12-24 09:05:32.203 | CLIC | button B 16
+2026-12-24 09:05:49.614 | CLIC | button C 6
+2026-12-24 09:05:50.587 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-24 09:05:53.928 | CLIC | button B 10
+2026-12-24 09:06:07.880 | CLIC | button D 9
+2026-12-24 09:06:13.215 | CLIC | button B 11
+2026-12-24 09:06:22.072 | CLIC | button B 2
+2026-12-24 09:06:33.726 | CLIC | button C 9
+2026-12-24 09:06:50.118 | CLIC | button B 24
+2026-12-24 09:06:50.659 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 43 ms
+2026-12-24 09:06:55.035 | CLIC | button A 20
+2026-12-24 09:07:05.449 | CLIC | button B 8
+2026-12-24 09:07:15.179 | CLIC | button C 54
+2026-12-24 09:07:27.113 | CLIC | button Quitter
+2026-12-24 09:07:28.457 | CLIC | button Créer un lobby
+2026-12-24 09:07:50.784 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 101 ms
+2026-12-24 09:08:37.389 | CLIC | button Sciences
+2026-12-24 09:08:38.138 | CLIC | button Maths
+2026-12-24 09:08:38.439 | CLIC | button Sciences
+2026-12-24 09:08:38.621 | CLIC | button Maths
+2026-12-24 09:08:38.881 | CLIC | button Sciences
+2026-12-24 09:08:39.139 | CLIC | button Maths
+2026-12-24 09:08:39.456 | CLIC | button Sciences
+2026-12-24 09:08:40.476 | CLIC | button Sciences
+2026-12-24 09:08:40.831 | CLIC | button Maths
+2026-12-24 09:08:41.180 | CLIC | button Sciences
+2026-12-24 09:08:41.823 | CLIC | button Maths
+2026-12-24 09:08:42.273 | CLIC | button Sciences
+2026-12-24 09:08:50.900 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-24 09:08:51.078 | CLIC | button Lancer la partie
+2026-12-24 09:08:51.870 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 782 ms
+2026-12-24 09:08:52.326 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 443 ms
+2026-12-24 09:08:55.302 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2961 ms
+2026-12-24 09:08:56.545 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 1213 ms
+2026-12-24 09:08:57.232 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 665 ms
+2026-12-24 09:09:23.675 | CLIC | button D Parce que le volume sonore maximal au plus près de l'auditeur fatigu
+2026-12-24 09:09:26.594 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 301 ms
+2026-12-24 09:09:26.922 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 313 ms
+2026-12-24 09:09:28.788 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 1839 ms
+2026-12-24 09:09:29.187 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 374 ms
+2026-12-24 09:09:29.559 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 358 ms
+2026-12-24 09:09:38.463 | CLIC | button A Parce que la lumière met un certain temps à traverser l'espace pour
+2026-12-24 09:09:50.986 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 54 ms
+2026-12-24 09:09:51.871 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 318 ms
+2026-12-24 09:09:52.186 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 301 ms
+2026-12-24 09:09:54.327 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2130 ms
+2026-12-24 09:09:54.773 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 417 ms
+2026-12-24 09:09:55.158 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 356 ms
+2026-12-24 09:10:10.988 | CLIC | button D L'effet photoélectrique
+2026-12-24 09:10:18.045 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 282 ms
+2026-12-24 09:10:18.365 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 308 ms
+2026-12-24 09:10:22.750 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 4373 ms
+2026-12-24 09:10:23.181 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 400 ms
+2026-12-24 09:10:23.752 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 543 ms
+2026-12-24 09:10:38.170 | CLIC | button B Le vent solaire et la pression de rayonnement poussent les gaz et le
+2026-12-24 09:10:51.087 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 77 ms
+2026-12-24 09:10:58.550 | CLIC | button Quitter
+2026-12-24 09:11:00.315 | CLIC | input #l7b-code
+2026-12-24 09:11:01.861 | CLIC | button Créer un lobby
+2026-12-24 09:11:21.647 | CLIC | button Maths
+2026-12-24 09:11:22.563 | CLIC | button Difficile
+2026-12-24 09:11:23.943 | CLIC | button 20 s
+2026-12-24 09:11:28.463 | CLIC | button Lancer la partie
+2026-12-24 09:11:34.672 | CLIC | button D 108
+2026-12-24 09:11:48.875 | CLIC | button B 11
+2026-12-24 09:11:51.200 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-24 09:12:01.274 | CLIC | button D 8
+2026-12-24 09:12:15.266 | CLIC | button C -2
+2026-12-24 09:12:23.477 | CLIC | button D 1
+2026-12-24 09:12:31.184 | CLIC | button B 4
+2026-12-24 09:12:36.123 | CLIC | button D 60
+2026-12-24 09:12:43.253 | CLIC | button A 13
+2026-12-24 09:12:47.952 | CLIC | button B 18
+2026-12-24 09:12:51.323 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-24 09:12:54.713 | CLIC | button C 8
+2026-12-24 09:13:12.782 | CLIC | button C 361
+2026-12-24 09:13:21.523 | CLIC | button D -5
+2026-12-24 09:13:29.841 | CLIC | button A 198
+2026-12-24 09:13:39.009 | CLIC | button A 8
+2026-12-24 09:13:43.934 | CLIC | button D 4
+2026-12-24 09:13:51.420 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-24 09:13:53.426 | CLIC | button D 145
+2026-12-24 09:14:02.611 | CLIC | button A 3
+2026-12-24 09:14:07.437 | CLIC | button D 10
+2026-12-24 09:14:17.512 | CLIC | button B -4
+2026-12-24 09:14:23.930 | CLIC | button D -16
+2026-12-24 09:14:30.664 | AUTO | Application en arrière-plan
