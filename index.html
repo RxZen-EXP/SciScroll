@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="47b09b6835aab6a13a662903db1c7be8b151f02abd4a3d34e262aa1edc4cf7d2">
+  <meta name="app-build" content="c8d8d9aa77eaf667b63b223b33f4c9aff160816ce1b225e87870dc0ee65a98c4">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2172,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.61.0';
+    const APP_VERSION = '2.62.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2823,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.62.0', d: '2026-12-24', k: 'clLot27' },
       { v: '2.61.0', d: '2026-12-24', k: 'clLot26' },
       { v: '2.60.0', d: '2026-12-24', k: 'clLot25' },
       { v: '2.59.0', d: '2026-12-24', k: 'clLot24' },
@@ -3115,6 +3116,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot27: 'Révision ciblée : quiz sur les questions ratées le plus souvent (compteur et taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour et score sur 10. Online Maths : problèmes, théorèmes, suites et propriétés selon le niveau. Mini-jeu Texte à trous dans les mini-jeux.',
         clLot26: 'Code secret plus juste : 8 essais (au lieu de 6), 240 secondes (au lieu de 150) et chiffres absents indiqués à chaque essai. Les maths n’ont plus d’onglet séparé : la barre commune reste visible et tous les modes maths (calcul mental, problèmes, défi du jour, compte est bon, formules, recherche, outils, stats, jeux maths) sont dans Mini-jeux. Mini-jeu d’association : toutes les cartes ont la même taille (hauteur fixe, 3 lignes maximum). Questions plus variées : pools élargis, anti-répétition sur la session, dédupe des jeux maths et consigne de variété dans l’IA. Réponses numériques plus tolérantes : virgule ou point, espaces, milliers, fractions, signe moins unicode, unités et %, et message d’erreur jamais identique à la saisie. Clics plus réactifs : délais raccourcis, décompte sautable, touche pour passer la correction, quiz perso sans double abandon. Memory : tous les « ? » ont exactement le même style.',
         clLot25: 'Enjeux pour tous les jeux : Marathon 20, Niveau et Thème (quiz sciences) ont maintenant un chronomètre (15 s par question) et 3 vies (❤), comme la survie. Vrai/Faux (30 s par affirmation), Mes quiz perso (30 s par question) et le Défi du jour maths (180 s) ont aussi un chrono et 3 vies. L’entraînement, Mes erreurs, les problèmes maths et les cartes à lire (Idées reçues) restent sans enjeu.',
         clLot24: 'Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
@@ -3332,6 +3334,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot27: 'Targeted review: quiz on the most frequently missed questions (mistake count and failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day and score out of 10. Online Maths: word problems, theorems, sequences and properties by level. Fill-in-the-blanks mini-game in the mini-games.',
         clLot26: 'Fairer secret code: 8 tries (instead of 6), 240 seconds (instead of 150) and absent digits shown after each try. Maths no longer has a separate tab: the common bar stays visible and all maths modes (mental maths, problems, daily challenge, countdown numbers, formulas, search, tools, stats, maths games) are in Mini-games. Matching mini-game: all cards have the same size (fixed height, 3 lines maximum). More varied questions: larger pools, in-session anti-repetition, maths games dedupe and variety instruction in the AI prompt. More tolerant number answers: comma or dot, spaces, thousands, fractions, Unicode minus sign, units and %, and an error message never identical to the input. Snappier taps: shorter delays, skippable countdown, tap to skip feedback, own quiz without double abort. Memory: all “?” have exactly the same style.',
         clLot25: 'Stakes for every game: Marathon 20, Level and Theme (science quiz) now have a clock (15 s per question) and 3 lives (❤), like survival. True/False (30 s per statement), My quizzes (30 s per question) and the maths Daily challenge (180 s) also have a clock and 3 lives. Training, My mistakes, maths problems and reading cards (Misconceptions) stay without stakes.',
         clLot24: 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
@@ -4790,11 +4793,13 @@
       v2RenderReviewBadge();
       const sub = document.getElementById('review-sub');
       const session = V2.review;
+      if (session && session.mode === 'target') { v3RenderTargetReview(); return; }
       if (sub) sub.textContent = session ? Math.min(session.index + 1, session.cards.length) + ' / ' + session.cards.length : '';
 
       if (!session) {
         const due = v2DueCards().length;
         body.innerHTML = `
+          ${typeof v3ReviewPanelHtml === 'function' ? v3ReviewPanelHtml() : ''}
           <div class="rounded-2xl border border-slate-800 bg-[#131a2a] p-4 flex flex-col gap-2">
             <p class="text-sm font-bold text-white">${escapeHtml(t('reviewTitle'))}</p>
             <p class="text-[11.5px] text-slate-400 leading-snug">${escapeHtml(t('reviewEmpty'))}</p>
@@ -4811,6 +4816,8 @@
           if (!Object.keys(V2.srs).length) { showToast(t('reviewEmpty')); return; }
           v2StartReview('daily');
         });
+        const targetBtn = document.getElementById('btn-review-target');
+        if (targetBtn) targetBtn.addEventListener('click', v3StartTargetQuiz);
         return;
       }
 
@@ -6823,7 +6830,7 @@
       }
       if (name === 'review') {
         const session = V2.review;
-        if (session && session.index < session.cards.length) {
+        if (session && session.mode !== 'target' && Array.isArray(session.cards) && session.index < session.cards.length) {
           const entry = session.cards[session.index];
           const card = entry.card || entry;
           const parts = [];
@@ -12096,7 +12103,9 @@
         updateReviewFilterCount();
         const filter = reviewFilterState();
         const filtering = filter.q || filter.cat !== 'all';
-        if (!V2.review || V2.review.index >= V2.review.cards.length) {
+        if (V2.review && V2.review.mode === 'target') {
+          v2RenderReview();
+        } else if (!V2.review || V2.review.index >= V2.review.cards.length) {
           if (filtering) {
             if (reviewFilteredCards().length) v2StartFilteredReview();
             else { V2.review = null; v2RenderReview(); }
@@ -13146,7 +13155,7 @@
       const labels = {
         training: S('Entraînement', 'Training'), marathon: S('Marathon 20', 'Marathon 20'), survival: S('Survie', 'Survival'),
         sprint: S('60 s', '60 s'), level: S('Niveau', 'Level'), theme: S('Thème', 'Theme'), errors: S('Mes erreurs', 'My mistakes'),
-        minigames: S('Mini-jeux', 'Mini-games'), lobby: S('Multijoueur local', 'Local multiplayer'), duel: S('Duel 2 joueurs', '2-player duel')
+        minigames: S('Mini-jeux', 'Mini-games'), lobby: S('Multijoueur local', 'Local multiplayer'), duel: S('Duel 2 joueurs', '2-player duel'), daily: S('Défi du jour', 'Daily challenge')
       };
       return labels[m] || S('Jeux', 'Games');
     }
@@ -13175,7 +13184,8 @@
         { mode: 'sprint', icon: '⏱️', title: S('60 s', '60 s'), sub: S('Un maximum de questions en 60 secondes.', 'As many questions as you can in 60 seconds.'), rec: 'sprint', cls: dark, titleCls: 'text-cyan-200' },
         { mode: 'level', icon: '🎓', title: S('Niveau', 'Level'), sub: S('Choisis ton niveau scolaire.', 'Pick your school level.'), rec: 'level', cls: dark, titleCls: 'text-cyan-200' },
         { mode: 'theme', icon: '🧭', title: S('Thème', 'Theme'), sub: S('Choisis un thème précis.', 'Pick a precise topic.'), rec: 'theme', cls: dark, titleCls: 'text-cyan-200' },
-        { mode: 'errors', icon: '🔁', title: S('Mes erreurs', 'My mistakes'), sub: S('Révise les questions que tu as ratées.', 'Review the questions you missed.'), rec: 'errors', cls: dark, titleCls: 'text-cyan-200' }
+        { mode: 'errors', icon: '🔁', title: S('Mes erreurs', 'My mistakes'), sub: S('Révise les questions que tu as ratées.', 'Review the questions you missed.'), rec: 'errors', cls: dark, titleCls: 'text-cyan-200' },
+        { mode: 'daily', icon: '🗓️', title: S('Défi du jour', 'Daily challenge'), sub: S('10 questions, 1 seul essai par jour.', '10 questions, 1 try a day.'), badge: (typeof dcHubBadge === 'function' ? dcHubBadge() : ''), cls: dark, titleCls: 'text-cyan-200' }
       ];
       const otherTiles = [
         { mode: 'tf', icon: '✅', title: S('Vrai/Faux', 'True/False'), sub: S('Des affirmations à juger, générées par l’IA.', 'Statements to judge, generated by AI.'), badge: iaBadge, cls: dark, titleCls: 'text-cyan-200' },
@@ -13752,6 +13762,7 @@
           if (!state.currentQuiz && !state.quizNotice) loadNextQuizQuestion();
           return;
         }
+        if (m === 'daily') { if (typeof dcOpen === 'function') dcOpen(); return; }
         if (['marathon', 'survival', 'sprint', 'level', 'theme', 'errors'].indexOf(m) < 0) return;
         SCI_GAME.mode = m;
         SCI_GAME.choice = '';
@@ -15135,10 +15146,10 @@
       const play = document.getElementById('proj-play');
       if (play) play.addEventListener('click', playProjectile);
       const reviewSearch = document.getElementById('review-search');
-      if (reviewSearch) reviewSearch.addEventListener('input', () => { updateReviewFilterCount(); if (state.activeView === 'review' && (!V2.review || V2.review.index >= V2.review.cards.length)) v2RenderReview(); });
+      if (reviewSearch) reviewSearch.addEventListener('input', () => { updateReviewFilterCount(); if (state.activeView === 'review' && (!V2.review || (V2.review.mode !== 'target' && V2.review.index >= V2.review.cards.length))) v2RenderReview(); });
       renderReviewCategorySelect();
       const reviewCat = document.getElementById('review-cat');
-      if (reviewCat) reviewCat.addEventListener('change', () => { updateReviewFilterCount(); if (state.activeView === 'review' && (!V2.review || V2.review.index >= V2.review.cards.length)) v2RenderReview(); });
+      if (reviewCat) reviewCat.addEventListener('change', () => { updateReviewFilterCount(); if (state.activeView === 'review' && (!V2.review || (V2.review.mode !== 'target' && V2.review.index >= V2.review.cards.length))) v2RenderReview(); });
       const favSearch = document.getElementById('fav-search');
       if (favSearch) favSearch.addEventListener('input', () => { favFilter.q = favSearch.value; renderFavorites(); });
       window.addEventListener('online', updateOfflineNotice);
@@ -15826,6 +15837,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Révision repensée : quiz ciblé sur les questions ratées le plus souvent (compteur, taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour, score sur 10 et récapitulatif. Online Maths enrichi : problèmes concrets, Pythagore, Thalès, suites et propriétés selon le niveau. Nouveau mini-jeu Texte à trous.', 'Review reworked: targeted quiz on the most frequently missed questions (counter, failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day, score out of 10 and recap. Enriched Online Maths: word problems, Pythagoras, Thales, sequences and properties by level. New Fill-in-the-blanks mini-game.'),
         S('Code secret plus juste (8 essais, 240 s, chiffres absents indiqués), maths réunis dans Mini-jeux sans onglet séparé, cartes d’association de taille égale, « ? » identiques dans le memory, réponses numériques plus tolérantes, questions plus variées et clics plus réactifs.', 'Fairer secret code (8 tries, 240 s, absent digits shown), maths gathered in Mini-games without a separate tab, equal-size matching cards, identical “?” in memory, more tolerant number answers, more varied questions and snappier taps.'),
         S('Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir 5, 10, 15 ou 20 paires.', 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose 5, 10, 15 or 20 pairs.'),
         S('Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.', 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.'),
@@ -16495,6 +16507,7 @@
     const V3_KEYS = {
       SIZE: 'sciscroll_fontsize_v1',
       ERRORS: 'sciscroll_errors_v1',
+      DAILY: 'sciscroll_daily10_v1',
       QUIZCACHE: 'sciscroll_quizcache_v1',
       RESUME: 'sciscroll_resume_v1',
       TEST: 'sciscroll_voicetest_v1',
@@ -16552,35 +16565,243 @@
       return ok[Math.floor(Math.random() * ok.length)];
     }
 
-    /* ---------- erreurs du quiz ---------- */
+    /* ---------- erreurs du quiz : historique et compteur par question ---------- */
     function v3Errors() {
       const list = v3Read(V3_KEYS.ERRORS, []);
-      return Array.isArray(list) ? list.filter(e => e && e.q && e.card) : [];
+      const arr = Array.isArray(list) ? list.filter(e => e && e.q && e.card) : [];
+      return arr.map(function (e) {
+        const wrong = Math.max(0, Number(e.wrong) || 0);
+        const total = Math.max(wrong, Number(e.total) || 0);
+        return Object.assign({}, e, { wrong: wrong || 1, total: total || 1, last: Number(e.last) || 0 });
+      });
+    }
+    function v3ErrorRate(e) {
+      const wrong = Math.max(0, Number(e.wrong) || 0);
+      const total = Math.max(wrong, Number(e.total) || 0, 1);
+      return wrong / total;
+    }
+    function v3ErrorRanked() {
+      return v3Errors().filter(function (e) {
+        return (Number(e.wrong) || 0) > 0 && Array.isArray(e.options) && e.options.length >= 2 &&
+          Number.isInteger(Number(e.correctIndex)) && Number(e.correctIndex) >= 0 && Number(e.correctIndex) < e.options.length;
+      }).sort(function (a, b) {
+        return (v3ErrorRate(b) - v3ErrorRate(a)) || ((Number(b.wrong) || 0) - (Number(a.wrong) || 0)) || ((Number(b.last) || 0) - (Number(a.last) || 0));
+      });
     }
     function v3NoteQuizAnswer(quiz, correct) {
       if (!quiz || !quiz.question) return;
       try { if (typeof l4ReviewNote === 'function') l4ReviewNote(quiz, correct); } catch (e) {}
-      const list = v3Errors().filter(e => e.q !== quiz.question);
-      if (!correct) {
-        const opts = Array.isArray(quiz.options) ? quiz.options.slice(0, 4) : [];
-        const ci = Number(quiz.correctIndex);
-        const canReplay = opts.length >= 2 && Number.isInteger(ci) && ci >= 0 && ci < opts.length;
+      const key = normalizeText(quiz.question);
+      if (!key) return;
+      const list = v3Errors();
+      const now = Date.now();
+      const opts = Array.isArray(quiz.options) ? quiz.options.slice(0, 4) : [];
+      const ci = Number(quiz.correctIndex);
+      const canReplay = opts.length >= 2 && Number.isInteger(ci) && ci >= 0 && ci < opts.length;
+      let idx = -1;
+      for (let i = 0; i < list.length; i++) { if (normalizeText(list[i].q) === key) { idx = i; break; } }
+      if (idx >= 0) {
+        const e = list[idx];
+        e.total = Math.max(1, Number(e.total) || 1) + 1;
+        if (!correct) e.wrong = Math.max(0, Number(e.wrong) || 0) + 1;
+        e.last = now;
+        if (canReplay && (!Array.isArray(e.options) || e.options.length < 2 || !Number.isInteger(Number(e.correctIndex)))) {
+          e.options = opts; e.correctIndex = ci; e.explanation = quiz.explanation || e.explanation || '';
+        }
+        list[idx] = e;
+      } else if (!correct) {
         list.push({
           q: quiz.question,
           options: canReplay ? opts : undefined,
           correctIndex: canReplay ? ci : undefined,
           explanation: quiz.explanation || '',
           category: quiz.category || 'Tout',
+          wrong: 1, total: 1, last: now,
           card: {
-            id: 'err-' + Date.now(),
+            id: 'err-' + now,
             title: quiz.question,
             body: `${(quiz.options && quiz.options[quiz.correctIndex]) || ''} — ${quiz.explanation || ''}`,
             deep: '', tag: '#Erreur', category: quiz.category || 'Tout', verification: '', sources: []
           }
         });
+      } else return;
+      if (list.length > 80) {
+        list.sort(function (a, b) { return (Number(b.last) || 0) - (Number(a.last) || 0); });
+        list.splice(80);
       }
-      v3Write(V3_KEYS.ERRORS, list.slice(-60));
+      v3Write(V3_KEYS.ERRORS, list);
       v3RenderErrors();
+    }
+    /* Banque locale de secours pour le quiz ciblé (aucune connexion requise). */
+    const V3_FALLBACK_QUIZ = [
+      { fr: '7 × 8 = ?', en: '7 × 8 = ?', of: ['54', '56', '63', '48'], oe: ['54', '56', '63', '48'], a: 1, ef: '7 × 8 = 56.', ee: '7 × 8 = 56.' },
+      { fr: 'Combien de côtés a un hexagone ?', en: 'How many sides does a hexagon have?', of: ['5', '6', '7', '8'], oe: ['5', '6', '7', '8'], a: 1, ef: 'Un hexagone a 6 côtés.', ee: 'A hexagon has 6 sides.' },
+      { fr: '15 % de 200 = ?', en: '15 % of 200 = ?', of: ['15', '30', '20', '45'], oe: ['15', '30', '20', '45'], a: 1, ef: '200 × 15 ÷ 100 = 30.', ee: '200 × 15 ÷ 100 = 30.' },
+      { fr: 'Aire d’un rectangle de 6 cm sur 4 cm ?', en: 'Area of a 6 cm by 4 cm rectangle?', of: ['10 cm²', '24 cm²', '20 cm²', '12 cm²'], oe: ['10 cm²', '24 cm²', '20 cm²', '12 cm²'], a: 1, ef: 'Aire = 6 × 4 = 24 cm².', ee: 'Area = 6 × 4 = 24 cm².' },
+      { fr: 'Somme des angles d’un triangle ?', en: 'Sum of the angles of a triangle?', of: ['90°', '180°', '270°', '360°'], oe: ['90°', '180°', '270°', '360°'], a: 1, ef: 'La somme vaut toujours 180°.', ee: 'The sum is always 180°.' },
+      { fr: '3² + 4² = ?', en: '3² + 4² = ?', of: ['7', '25', '12', '49'], oe: ['7', '25', '12', '49'], a: 1, ef: '9 + 16 = 25.', ee: '9 + 16 = 25.' },
+      { fr: 'La moitié de 46 est ?', en: 'Half of 46 is?', of: ['23', '22', '24', '32'], oe: ['23', '22', '24', '32'], a: 0, ef: '46 ÷ 2 = 23.', ee: '46 ÷ 2 = 23.' },
+      { fr: 'Combien de minutes dans 2 heures ?', en: 'How many minutes in 2 hours?', of: ['90', '120', '100', '150'], oe: ['90', '120', '100', '150'], a: 1, ef: '2 × 60 = 120 minutes.', ee: '2 × 60 = 120 minutes.' },
+      { fr: 'PGCD de 12 et 18 ?', en: 'GCD of 12 and 18?', of: ['3', '6', '2', '9'], oe: ['3', '6', '2', '9'], a: 1, ef: 'Le plus grand diviseur commun est 6.', ee: 'The greatest common divisor is 6.' },
+      { fr: '5 × 6 − 4 = ?', en: '5 × 6 − 4 = ?', of: ['26', '30', '34', '20'], oe: ['26', '30', '34', '20'], a: 0, ef: '30 − 4 = 26.', ee: '30 − 4 = 26.' },
+      { fr: 'Périmètre d’un carré de côté 5 cm ?', en: 'Perimeter of a square with side 5 cm?', of: ['10 cm', '20 cm', '25 cm', '15 cm'], oe: ['10 cm', '20 cm', '25 cm', '15 cm'], a: 1, ef: '4 × 5 = 20 cm.', ee: '4 × 5 = 20 cm.' },
+      { fr: 'Suite : 2, 4, 8, 16, … ?', en: 'Sequence: 2, 4, 8, 16, … ?', of: ['18', '24', '32', '20'], oe: ['18', '24', '32', '20'], a: 2, ef: 'On multiplie par 2 : 16 × 2 = 32.', ee: 'Multiply by 2: 16 × 2 = 32.' },
+      { fr: 'Quel est le plus petit nombre premier ?', en: 'What is the smallest prime number?', of: ['0', '1', '2', '3'], oe: ['0', '1', '2', '3'], a: 2, ef: '2 est le seul nombre premier pair et le plus petit.', ee: '2 is the only even prime and the smallest one.' },
+      { fr: 'Moyenne de 4, 8 et 12 ?', en: 'Average of 4, 8 and 12?', of: ['8', '6', '10', '24'], oe: ['8', '6', '10', '24'], a: 0, ef: '(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.', ee: '(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.' }
+    ];
+    function v3FallbackList() {
+      return V3_FALLBACK_QUIZ.map(function (it) {
+        return {
+          question: S(it.fr, it.en), options: it.of.map(function (x, i) { return S(x, it.oe[i]); }),
+          correctIndex: it.a, explanation: S(it.ef, it.ee), category: S('Maths', 'Maths')
+        };
+      });
+    }
+    /* Pool du quiz ciblé : erreurs triées par taux d'échec, complétées proprement par des questions de secours. */
+    function v3TargetReviewPool(limit) {
+      const max = Math.max(1, Number(limit) || 10);
+      const seen = {};
+      const items = [];
+      v3ErrorRanked().forEach(function (e) {
+        if (items.length >= max) return;
+        const key = normalizeText(e.q);
+        if (!key || seen[key]) return;
+        seen[key] = 1;
+        const wrong = Math.max(1, Number(e.wrong) || 1);
+        items.push({
+          quiz: { question: e.q, options: e.options.slice(0, 4), correctIndex: Number(e.correctIndex), explanation: e.explanation || '', category: e.category || 'Tout' },
+          stat: { wrong: wrong, total: Math.max(wrong, Number(e.total) || wrong) }
+        });
+      });
+      const targeted = items.length;
+      const saved = v3Read(V3_KEYS.QUIZCACHE, []);
+      const cacheList = Array.isArray(saved) ? saved.filter(function (q) {
+        return q && q.question && Array.isArray(q.options) && q.options.length >= 2 &&
+          Number.isInteger(Number(q.correctIndex)) && Number(q.correctIndex) >= 0 && Number(q.correctIndex) < q.options.length;
+      }).map(function (q) {
+        return { quiz: { question: q.question, options: q.options.slice(0, 4), correctIndex: Number(q.correctIndex), explanation: q.explanation || '', category: q.category || 'Tout' }, stat: null };
+      }) : [];
+      const fallback = cacheList.concat(v3FallbackList().map(function (q) { return { quiz: q, stat: null }; }));
+      for (let i = 0; i < fallback.length && items.length < max; i++) {
+        const it = fallback[i];
+        const key = normalizeText(it.quiz.question);
+        if (!key || seen[key]) continue;
+        seen[key] = 1;
+        items.push(it);
+      }
+      return { items: items, targeted: targeted, total: items.length, fallback: items.length - targeted };
+    }
+    function v3StartTargetQuiz() {
+      const pool = v3TargetReviewPool(10);
+      if (!pool.items.length) { showToast(S('Aucune question disponible.', 'No question available.')); return; }
+      V2.review = { mode: 'target', items: pool.items, index: 0, picked: -1, answered: false, correct: 0, results: [], targeted: pool.targeted, fallback: pool.fallback };
+      v2RenderReview();
+      logAdd('CLIC', 'Quiz ciblé révision', pool.targeted + '/' + pool.total);
+    }
+    function v3AnswerTarget(idx) {
+      const s = V2.review;
+      if (!s || s.mode !== 'target' || s.answered || s.index >= s.items.length) return;
+      const it = s.items[s.index];
+      const q = it.quiz;
+      if (!(idx >= 0 && idx < q.options.length)) return;
+      s.picked = idx; s.answered = true;
+      const ok = idx === q.correctIndex;
+      if (ok) s.correct += 1;
+      s.results.push({ quiz: q, picked: idx, ok: ok, targeted: !!it.stat });
+      v3NoteQuizAnswer(q, ok);
+      v2RenderReview();
+    }
+    function v3NextTarget() {
+      const s = V2.review;
+      if (!s || s.mode !== 'target' || !s.answered) return;
+      s.index += 1; s.picked = -1; s.answered = false;
+      v2RenderReview();
+    }
+    function v3ReviewPanelHtml() {
+      const esc = escapeHtml;
+      const ranked = v3ErrorRanked();
+      const pool = v3TargetReviewPool(10);
+      const preview = ranked.slice(0, 3).map(function (e) {
+        const rate = Math.round(v3ErrorRate(e) * 100);
+        const q = e.q.length > 64 ? e.q.slice(0, 61) + '…' : e.q;
+        return '<li class="flex items-start justify-between gap-2 text-[10.5px] text-amber-100/85 leading-snug"><span>' + esc(q) + '</span><span class="shrink-0 font-bold text-amber-200">' + e.wrong + '/' + e.total + ' · ' + rate + '%</span></li>';
+      }).join('');
+      let hint;
+      if (!ranked.length) hint = S('Pas encore d’erreurs enregistrées : le quiz démarre avec des questions de secours.', 'No saved mistakes yet: the quiz starts with backup questions.');
+      else if (pool.fallback > 0) hint = S('{n} question(s) ciblée(s) sur tes erreurs, complétée(s) par {f} question(s) de secours.', '{n} question(s) targeting your mistakes, completed with {f} backup question(s).').replace('{n}', pool.targeted).replace('{f}', pool.fallback);
+      else hint = S('{n} questions ciblées sur tes erreurs, triées par taux d’échec.', '{n} questions targeting your mistakes, sorted by failure rate.').replace('{n}', pool.targeted);
+      return '<div class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 flex flex-col gap-2">' +
+        '<p class="text-sm font-bold text-amber-200">' + esc(S('Quiz ciblé sur tes erreurs', 'Quiz targeting your mistakes')) + '</p>' +
+        '<p class="text-[11.5px] text-amber-100/80 leading-snug">' + esc(S('Les questions ratées le plus souvent reviennent en premier, triées par taux d’échec.', 'The most frequently missed questions come first, sorted by failure rate.')) + '</p>' +
+        (preview ? '<ul class="flex flex-col gap-1 rounded-xl bg-black/20 border border-amber-500/20 p-2">' + preview + '</ul>' : '') +
+        '<p class="text-[11px] font-bold text-amber-100/90 leading-snug">' + esc(hint) + '</p>' +
+        '<button id="btn-review-target" type="button" class="mt-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold transition active:scale-95">' + esc(S('Lancer le quiz ciblé', 'Start targeted quiz')) + (pool.total ? ' (' + pool.total + ')' : '') + '</button></div>';
+    }
+    function v3RenderTargetReview() {
+      const body = document.getElementById('review-body');
+      if (!body) return;
+      const s = V2.review;
+      if (!s || s.mode !== 'target') return;
+      const esc = escapeHtml;
+      const total = s.items.length;
+      const sub = document.getElementById('review-sub');
+      if (sub) sub.textContent = s.index >= total ? total + ' / ' + total : (s.index + 1) + ' / ' + total;
+      if (s.index >= total) {
+        const rows = s.results.map(function (r, i) {
+          const q = r.quiz;
+          const tag = r.targeted ? S('Ciblée', 'Targeted') : S('Secours', 'Backup');
+          return '<li class="p-3 rounded-xl border ' + (r.ok ? 'border-emerald-700/50 bg-emerald-950/30' : 'border-rose-800/50 bg-rose-950/25') + '">' +
+            '<div class="flex items-start justify-between gap-2"><p class="text-[11.5px] font-bold leading-snug ' + (r.ok ? 'text-emerald-200' : 'text-rose-200') + '">' + (r.ok ? '✓' : '✕') + ' ' + esc(q.question) + '</p>' +
+            '<span class="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">' + esc(tag) + '</span></div>' +
+            (r.ok ? '' : '<p class="text-[10.5px] text-slate-300 leading-snug mt-1">' + esc(S('Bonne réponse : ', 'Right answer: ')) + esc(q.options[q.correctIndex] || '') + (q.explanation ? ' — ' + esc(q.explanation) : '') + '</p>') +
+            '</li>';
+        }).join('');
+        body.innerHTML = '<div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex flex-col gap-2">' +
+          '<p class="text-sm font-bold text-amber-200">' + esc(S('Quiz ciblé terminé', 'Targeted quiz finished')) + '</p>' +
+          '<p class="text-3xl font-black text-center text-amber-200 py-1">' + s.correct + '<span class="text-base text-slate-400"> / ' + total + '</span></p>' +
+          '<p class="text-[11px] text-center text-amber-100/80 leading-snug">' + esc(S('{n} question(s) ciblée(s) · {f} de secours. Les compteurs d’erreurs sont mis à jour.', '{n} targeted question(s) · {f} backup. Mistake counters are updated.').replace('{n}', s.targeted).replace('{f}', s.fallback)) + '</p>' +
+          '<div class="flex gap-2 mt-1"><button id="rv-target-again" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold transition active:scale-95">' + esc(S('Refaire un quiz ciblé', 'New targeted quiz')) + '</button>' +
+          '<button id="rv-target-quit" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">' + esc(S('Retour', 'Back')) + '</button></div></div>' +
+          '<ol class="flex flex-col gap-2">' + rows + '</ol>';
+        const again = document.getElementById('rv-target-again');
+        if (again) again.addEventListener('click', v3StartTargetQuiz);
+        const quit = document.getElementById('rv-target-quit');
+        if (quit) quit.addEventListener('click', function () { V2.review = null; v2RenderReview(); });
+        return;
+      }
+      const it = s.items[s.index];
+      const q = it.quiz;
+      const letters = ['A', 'B', 'C', 'D'];
+      const statTxt = it.stat ? S('Ciblée · {w} / {t} essais ratés', 'Targeted · {w} / {t} wrong tries').replace('{w}', it.stat.wrong).replace('{t}', it.stat.total) : S('Question de secours', 'Backup question');
+      const opts = q.options.slice(0, 4).map(function (opt, idx) {
+        let cls = 'w-full text-left p-3 rounded-2xl border text-[13px] font-semibold flex items-center gap-2.5 transition active:scale-[0.99] ';
+        if (s.answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          else if (idx === s.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+          else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
+        } else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
+        return '<button type="button" data-rv-opt="' + idx + '" ' + (s.answered ? 'disabled' : '') + ' class="' + cls + '">' +
+          '<span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 font-extrabold text-xs flex items-center justify-center">' + (letters[idx] || (idx + 1)) + '</span>' +
+          '<span class="leading-snug">' + esc(opt) + '</span></button>';
+      }).join('');
+      const ok = s.answered && s.picked === q.correctIndex;
+      const fb = s.answered ? '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80">' +
+        '<p class="text-[12px] font-bold mb-1 ' + (ok ? 'text-emerald-300' : 'text-rose-300') + '">' + esc(ok ? S('✓ Bonne réponse !', '✓ Right answer!') : (S('✕ Mauvaise réponse. La bonne réponse était : ', '✕ Wrong answer. The right answer was: ') + (q.options[q.correctIndex] || ''))) + '</p>' +
+        (q.explanation ? '<p class="text-[11px] text-slate-300 leading-snug">' + esc(q.explanation) + '</p>' : '') + '</div>' : '';
+      const next = s.answered ? '<button type="button" id="rv-target-next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-sm font-extrabold transition active:scale-95">' + esc(s.index + 1 >= total ? S('Voir mon score', 'See my score') : S('Question suivante', 'Next question')) + '</button>' : '';
+      body.innerHTML = '<div class="flex items-center justify-between gap-2">' +
+          '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-500/30">' + esc(S('Quiz ciblé', 'Targeted quiz')) + ' · ' + esc(S('Question {i} / {n}', 'Question {i} / {n}').replace('{i}', s.index + 1).replace('{n}', total)) + '</span>' +
+          '<span class="text-[10px] font-bold text-slate-300">' + esc(statTxt) + '</span></div>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-amber-400" style="width:' + Math.round(s.index / total * 100) + '%"></div></div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+          (q.category ? '<p class="text-[10px] font-bold uppercase tracking-wider text-amber-300">' + esc(q.category) + '</p>' : '') +
+          '<p class="text-[15px] font-extrabold text-white leading-snug select-text">' + esc(q.question) + '</p>' +
+          '<div class="flex flex-col gap-2">' + opts + '</div>' + fb + next + '</div>';
+      body.querySelectorAll('[data-rv-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () { v3AnswerTarget(Number(btn.getAttribute('data-rv-opt'))); });
+      });
+      const nx = document.getElementById('rv-target-next');
+      if (nx) nx.addEventListener('click', v3NextTarget);
     }
     function v3RenderErrors() {
       const el = document.getElementById('v3-err-count');
@@ -21795,8 +22016,8 @@
         '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-cyan-200">∑ ' + l7Esc(S('Jeux maths (12)', 'Maths games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
         '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Fractions, pourcentages, puissances, relatifs, priorités, suites, équations, horloge, monnaie, comparaison, grille des tables…', 'Fractions, percentages, powers, negatives, order of operations, sequences, equations, clock, money, compare, times table grid…')) + '</p></button>' +
         '<button type="button" data-l9-act="open" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-fuchsia-500/40 transition active:scale-[0.98]">' +
-        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (11)', 'New mini-games (11)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
-        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Molécule à construire, combien de fois, tri express, code secret, mot mystère, memory, planète en orbite…', 'Build a molecule, how many, speed sort, secret code, mystery word, memory, orbiting planet…')) + '</p></button>';
+        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (12)', 'New mini-games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Molécule à construire, combien de fois, tri express, code secret, texte à trous, mot mystère, memory, planète en orbite…', 'Build a molecule, how many, speed sort, secret code, fill in the blanks, mystery word, memory, orbiting planet…')) + '</p></button>';
     }
     function l7gRenderQuestion() {
       const g = L7G, q = g.q, letters = ['A', 'B', 'C', 'D'];
@@ -22272,12 +22493,15 @@
     function l7bMathQuestion(diff) {
       const L = [0, 1, 2, 3].indexOf(Number(diff)) >= 0 ? Number(diff) : 1;
       const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-      const kinds = L === 0 ? ['add', 'sub', 'mul', 'pct']
-        : L === 1 ? ['mul', 'div', 'pct', 'add', 'eq']
-        : L === 2 ? ['mul2', 'div', 'pct', 'square', 'eq', 'neg']
-        : ['mul3', 'div2', 'pct2', 'frac', 'power', 'root', 'eq2', 'avg', 'neg2'];
-      const kind = l7Pick(kinds);
-      let text = '', ans = 0;
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const kindsByLevel = [
+        ['add', 'sub', 'mul', 'pct', 'wordp', 'suite', 'seqgeo', 'props'],
+        ['mul', 'div', 'pct', 'add', 'eq', 'wordp', 'wordv', 'suite', 'seqgeo', 'pyth', 'props'],
+        ['mul2', 'div', 'pct', 'pct2', 'square', 'eq', 'neg', 'wordp', 'wordv', 'suite', 'fib', 'pyth', 'thales', 'props', 'props2'],
+        ['mul3', 'div2', 'pct', 'pct2', 'frac', 'power', 'root', 'eq2', 'avg', 'neg2', 'wordp', 'wordv', 'suite', 'fib', 'pyth', 'thales', 'props2', 'median']
+      ];
+      const kind = pick(kindsByLevel[L]);
+      let text = '', ans = 0, expl = '';
       if (kind === 'add') { const a = ri(2, 30), b = ri(2, 30); text = a + ' + ' + b + ' = ?'; ans = a + b; }
       else if (kind === 'sub') { const a = ri(10, 40), b = ri(1, a); text = a + ' − ' + b + ' = ?'; ans = a - b; }
       else if (kind === 'mul') { const a = ri(2, 9), b = ri(2, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
@@ -22285,19 +22509,98 @@
       else if (kind === 'mul3') { const a = ri(13, 39), b = ri(12, 24); text = a + ' × ' + b + ' = ?'; ans = a * b; }
       else if (kind === 'div') { const b = ri(2, 9), q = ri(2, 12); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
       else if (kind === 'div2') { const b = ri(11, 19), q = ri(6, 16); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
-      else if (kind === 'pct') { const p = l7Pick(L === 0 ? [10, 50, 100] : [10, 20, 25, 50]); const n = ri(2, 10) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
-      else if (kind === 'pct2') { const p = l7Pick([15, 30, 35, 45, 55, 65, 85]); const n = ri(4, 24) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
+      else if (kind === 'pct') { const p = pick(L === 0 ? [10, 50, 100] : [10, 20, 25, 50]); const n = ri(2, 10) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
+      else if (kind === 'pct2') { const p = pick([15, 30, 35, 45, 55, 65, 85]); const n = ri(4, 24) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
       else if (kind === 'square') { const n = ri(11, 20); text = n + '² = ?'; ans = n * n; }
       else if (kind === 'root') { const n = ri(13, 25); text = '√' + (n * n) + ' = ?'; ans = n; }
-      else if (kind === 'frac') { const den = l7Pick([3, 4, 5, 6, 8]); const num = ri(1, den - 1); const k = ri(4, 14); text = num + '/' + den + S(' de ', ' of ') + (den * k) + ' = ?'; ans = num * k; }
-      else if (kind === 'power') { const base = l7Pick([2, 2, 3, 5]); const exp = base === 2 ? ri(6, 10) : base === 3 ? ri(4, 5) : ri(3, 4); const sup = String(exp).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(Number(d))).join(''); text = base + sup + ' = ?'; ans = Math.pow(base, exp); }
+      else if (kind === 'frac') { const den = pick([3, 4, 5, 6, 8]); const num = ri(1, den - 1); const k = ri(4, 14); text = num + '/' + den + S(' de ', ' of ') + (den * k) + ' = ?'; ans = num * k; }
+      else if (kind === 'power') { const base = pick([2, 2, 3, 5]); const exp = base === 2 ? ri(6, 10) : base === 3 ? ri(4, 5) : ri(3, 4); const sup = String(exp).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(Number(d))).join(''); text = base + sup + ' = ?'; ans = Math.pow(base, exp); }
       else if (kind === 'eq') { const a = ri(2, 9), x = ri(2, 12), b = ri(1, 15); text = a + 'x + ' + b + ' = ' + (a * x + b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
       else if (kind === 'eq2') { const a = ri(4, 12), x = ri(3, 15), b = ri(3, 30); text = a + 'x − ' + b + ' = ' + (a * x - b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
       else if (kind === 'avg') { const m = ri(8, 30), d1 = ri(1, 6), d2 = ri(1, 5); const list = [m - d1, m + d1 - d2, m + d2]; text = S('Moyenne de {l} = ?', 'Average of {l} = ?').replace('{l}', list.join(', ')); ans = m; }
       else if (kind === 'neg2') { const x = ri(15, 45), y = ri(15, 45); const big = Math.max(x, y), small = Math.min(x, y); text = big + ' − ' + small + ' = ?'; ans = big - small; }
+      else if (kind === 'wordp') {
+        if (L === 0) { const n = ri(2, 6), p = ri(2, 5); ans = n * p; text = S('{n} stylos coûtent {p} € chacun. Combien coûtent-ils ?', '{n} pens cost {p} € each. How much do they cost?').replace('{n}', n).replace('{p}', p); expl = S('{n} × {p} = {a} €.', '{n} × {p} = {a} €.').replace('{n}', n).replace('{p}', p).replace('{a}', ans); }
+        else if (L === 1) { const n = ri(3, 9), p = ri(2, 8); ans = n * p; text = S('Un cahier coûte {p} €. Combien coûtent {n} cahiers ?', 'One notebook costs {p} €. How much do {n} notebooks cost?').replace('{p}', p).replace('{n}', n); expl = S('{n} × {p} = {a} €.', '{n} × {p} = {a} €.').replace('{n}', n).replace('{p}', p).replace('{a}', ans); }
+        else if (L === 2) { const u = ri(2, 6), a = ri(2, 5), b = ri(3, 8); ans = b * u; text = S('{a} kg de pommes coûtent {p} €. Combien coûtent {b} kg ?', '{a} kg of apples cost {p} €. How much do {b} kg cost?').replace('{a}', a).replace('{p}', a * u).replace('{b}', b); expl = S('Prix d’un kg : {p} ÷ {a} = {u} €, puis {u} × {b} = {d} €.', 'Price per kg: {p} ÷ {a} = {u} €, then {u} × {b} = {d} €.').replace('{p}', a * u).replace('{a}', a).replace('{u}', u).replace('{b}', b).replace('{d}', ans); }
+        else { const P = ri(3, 12) * 20, p = pick([10, 20, 25, 50]); ans = P * (100 - p) / 100; text = S('Un article coûte {P} €. Son prix baisse de {p} %. Quel est son nouveau prix ?', 'An item costs {P} €. Its price drops by {p} %. What is the new price?').replace('{P}', P).replace('{p}', p); expl = S('Remise : {P} × {p} ÷ 100 = {r} €, donc {P} − {r} = {a} €.', 'Discount: {P} × {p} ÷ 100 = {r} €, so {P} − {r} = {a} €.').replace('{P}', P).replace('{p}', p).replace('{r}', P - ans).replace('{a}', ans); }
+      }
+      else if (kind === 'wordv') {
+        if (L === 1) { const v = ri(8, 20), t = ri(2, 4); ans = v * t; text = S('Un cycliste roule à {v} km/h pendant {t} h. Quelle distance parcourt-il ?', 'A cyclist rides at {v} km/h for {t} h. What distance?').replace('{v}', v).replace('{t}', t); expl = S('Distance = vitesse × durée = {v} × {t} = {a} km.', 'Distance = speed × time = {v} × {t} = {a} km.').replace('{v}', v).replace('{t}', t).replace('{a}', ans); }
+        else if (L === 2) { const t = ri(2, 4), v = ri(30, 90); ans = v; const d = v * t; text = S('Une voiture parcourt {d} km en {t} h. Quelle est sa vitesse en km/h ?', 'A car travels {d} km in {t} h. What is its speed in km/h?').replace('{d}', d).replace('{t}', t); expl = S('Vitesse = distance ÷ durée = {d} ÷ {t} = {v} km/h.', 'Speed = distance ÷ time = {d} ÷ {t} = {v} km/h.').replace('{d}', d).replace('{t}', t).replace('{v}', ans); }
+        else { const v = pick([60, 90, 120]), t = pick([10, 15, 20, 30]); ans = v * t / 60; text = S('Un train roule à {v} km/h pendant {t} min. Quelle distance parcourt-il (en km) ?', 'A train travels at {v} km/h for {t} min. What distance (in km)?').replace('{v}', v).replace('{t}', t); expl = S('{t} min = {t} ÷ 60 h, donc {v} × {t} ÷ 60 = {a} km.', '{t} min = {t} ÷ 60 h, so {v} × {t} ÷ 60 = {a} km.').replace('{t}', t).replace('{v}', v).replace('{a}', ans); }
+      }
+      else if (kind === 'suite' || kind === 'seqgeo') {
+        if (kind === 'suite') {
+          const start = ri(1, L === 0 ? 9 : 15), step = L === 0 ? ri(2, 5) : ri(3, 9);
+          const seq = [start, start + step, start + 2 * step, start + 3 * step];
+          ans = start + 4 * step;
+          text = seq.join(', ') + ', …';
+          expl = S('On ajoute {s} à chaque terme : {a}.', 'Add {s} to each term: {a}.').replace('{s}', step).replace('{a}', ans);
+        } else {
+          const start = ri(1, 5), ratio = L === 0 ? 2 : pick([2, 3]);
+          const seq = [start, start * ratio, start * ratio * ratio, start * ratio * ratio * ratio];
+          ans = start * Math.pow(ratio, 4);
+          text = seq.join(', ') + ', …';
+          expl = S('On multiplie par {r} à chaque terme : {a}.', 'Multiply by {r} each term: {a}.').replace('{r}', ratio).replace('{a}', ans);
+        }
+      }
+      else if (kind === 'fib') {
+        const a = ri(1, L === 3 ? 4 : 2), b = ri(2, L === 3 ? 6 : 4);
+        const seq = [a, b, a + b, a + 2 * b, 2 * a + 3 * b];
+        ans = 3 * a + 5 * b;
+        text = seq.join(', ') + ', …';
+        expl = S('Chaque terme est la somme des deux précédents : {a}.', 'Each term is the sum of the two previous ones: {a}.').replace('{a}', ans);
+      }
+      else if (kind === 'pyth') {
+        const pool = L === 1 ? [[3, 4, 5], [6, 8, 10]] : L === 2 ? [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]] : [[5, 12, 13], [9, 12, 15], [8, 15, 17], [7, 24, 25], [12, 16, 20], [20, 21, 29]];
+        const tr = pick(pool); const a = tr[0], b = tr[1], c = tr[2];
+        if (L >= 2 && Math.random() < 0.5) {
+          ans = b;
+          text = S('Un triangle rectangle a une hypoténuse de {c} cm et un côté de {a} cm. Combien mesure l’autre côté (en cm) ?', 'A right triangle has a hypotenuse of {c} cm and one side of {a} cm. How long is the other side (in cm)?').replace('{c}', c).replace('{a}', a);
+          expl = S('Pythagore : {c}² − {a}² = {b}², donc l’autre côté mesure {b} cm.', 'Pythagoras: {c}² − {a}² = {b}², so the other side is {b} cm.').replace('{c}', c).replace('{a}', a).replace('{b}', b);
+        } else {
+          ans = c;
+          text = S('Un triangle rectangle a des côtés de l’angle droit de {a} cm et {b} cm. Combien mesure l’hypoténuse (en cm) ?', 'A right triangle has legs of {a} cm and {b} cm. How long is the hypotenuse (in cm)?').replace('{a}', a).replace('{b}', b);
+          expl = S('Pythagore : {a}² + {b}² = {s}, et √{s} = {c} cm.', 'Pythagoras: {a}² + {b}² = {s}, and √{s} = {c} cm.').replace('{a}', a).replace('{b}', b).replace('{s}', c * c).replace('{c}', c);
+        }
+      }
+      else if (kind === 'thales') {
+        const a = ri(2, 5), k = L === 3 ? ri(3, 6) : ri(2, 4), b = a * k, m = ri(2, 4), d = b * m;
+        ans = a * m;
+        text = S('Thalès : {a} / {b} = x / {d}. Combien vaut x ?', 'Thales: {a} / {b} = x / {d}. What is x?').replace('{a}', a).replace('{b}', b).replace('{d}', d);
+        expl = S('Produit en croix : x = {a} × {d} ÷ {b} = {x}.', 'Cross-multiply: x = {a} × {d} ÷ {b} = {x}.').replace('{a}', a).replace('{d}', d).replace('{b}', b).replace('{x}', ans);
+      }
+      else if (kind === 'props' || kind === 'props2') {
+        if (L <= 1) {
+          const which = ri(0, 3);
+          if (which === 0) { ans = 180; text = S('Combien mesure la somme des angles d’un triangle (en degrés) ?', 'What is the sum of the angles of a triangle (in degrees)?'); expl = S('La somme des angles d’un triangle vaut toujours 180°.', 'The angles of a triangle always add up to 180°.'); }
+          else if (which === 1) { const c = ri(3, 9); ans = c * c; text = S('Quelle est l’aire d’un carré de côté {s} cm (en cm²) ?', 'What is the area of a square with side {s} cm (in cm²)?').replace('{s}', c); expl = S('Aire = côté × côté = {s} × {s} = {a} cm².', 'Area = side × side = {s} × {s} = {a} cm².').replace('{s}', c).replace('{a}', ans); }
+          else if (which === 2) { const Lr = ri(4, 12), lr = ri(3, 9); ans = 2 * (Lr + lr); text = S('Périmètre d’un rectangle de {L} cm sur {l} cm (en cm) ?', 'Perimeter of a {L} cm by {l} cm rectangle (in cm)?').replace('{L}', Lr).replace('{l}', lr); expl = S('Périmètre = 2 × ({L} + {l}) = {a} cm.', 'Perimeter = 2 × ({L} + {l}) = {a} cm.').replace('{L}', Lr).replace('{l}', lr).replace('{a}', ans); }
+          else { const h = ri(2, 5); ans = 60 * h; text = S('Combien de minutes dans {h} heures ?', 'How many minutes are in {h} hours?').replace('{h}', h); expl = S('{h} × 60 = {a} minutes.', '{h} × 60 = {a} minutes.').replace('{h}', h).replace('{a}', ans); }
+        } else if (L === 2) {
+          const which = ri(0, 3);
+          if (which === 0) { ans = 29; text = S('Quel est le plus grand nombre premier inférieur à 30 ?', 'What is the largest prime number below 30?'); expl = S('29 n’est divisible que par 1 et 29.', '29 is divisible only by 1 and 29.'); }
+          else if (which === 1) { const pairs = [[18, 24, 6], [20, 30, 10], [12, 18, 6], [24, 36, 12], [15, 25, 5]]; const pp = pick(pairs); ans = pp[2]; text = S('Quel est le PGCD de {a} et {b} ?', 'What is the GCD of {a} and {b}?').replace('{a}', pp[0]).replace('{b}', pp[1]); expl = S('Le plus grand diviseur commun de {a} et {b} est {g}.', 'The greatest common divisor of {a} and {b} is {g}.').replace('{a}', pp[0]).replace('{b}', pp[1]).replace('{g}', pp[2]); }
+          else if (which === 2) { ans = 12; text = S('Combien d’arêtes a un cube ?', 'How many edges does a cube have?'); expl = S('Un cube a 12 arêtes, 6 faces et 8 sommets.', 'A cube has 12 edges, 6 faces and 8 vertices.'); }
+          else { ans = 6; text = S('Combien de côtés a un hexagone ?', 'How many sides does a hexagon have?'); expl = S('Un hexagone a 6 côtés.', 'A hexagon has 6 sides.'); }
+        } else {
+          const which = ri(0, 3);
+          if (which === 0) { const pairs = [[4, 6, 12], [6, 8, 24], [9, 12, 36], [10, 15, 30], [8, 12, 24]]; const pp = pick(pairs); ans = pp[2]; text = S('Quel est le PPCM de {a} et {b} ?', 'What is the LCM of {a} and {b}?').replace('{a}', pp[0]).replace('{b}', pp[1]); expl = S('Le plus petit multiple commun de {a} et {b} est {l}.', 'The least common multiple of {a} and {b} is {l}.').replace('{a}', pp[0]).replace('{b}', pp[1]).replace('{l}', pp[2]); }
+          else if (which === 1) { ans = 540; text = S('Combien mesure la somme des angles d’un pentagone (en degrés) ?', 'What is the sum of the angles of a pentagon (in degrees)?'); expl = S('(5 − 2) × 180 = 540°.', '(5 − 2) × 180 = 540°.'); }
+          else if (which === 2) { ans = 47; text = S('Quel est le plus grand nombre premier inférieur à 50 ?', 'What is the largest prime number below 50?'); expl = S('47 n’est divisible que par 1 et 47.', '47 is divisible only by 1 and 47.'); }
+          else { ans = 9; text = S('Combien de diagonales a un hexagone ?', 'How many diagonals does a hexagon have?'); expl = S('Formule : n × (n − 3) ÷ 2 = 6 × 3 ÷ 2 = 9.', 'Formula: n × (n − 3) ÷ 2 = 6 × 3 ÷ 2 = 9.'); }
+        }
+      }
+      else if (kind === 'median') {
+        const m = ri(10, 30); const set = [m - 6, m - 2, m, m + 3, m + 7];
+        ans = m; text = S('Quelle est la médiane de la série {l} ?', 'What is the median of the series {l}?').replace('{l}', set.join(', '));
+        expl = S('La valeur du milieu, après tri, est {m}.', 'The middle value after sorting is {m}.').replace('{m}', m);
+      }
       else { const a = ri(2, 20), b = ri(2, 20); text = '−' + a + ' + ' + b + ' = ?'; ans = -a + b; }
+      if (!expl) expl = S('La réponse est {a}.', 'The answer is {a}.').replace('{a}', ans);
       const options = shuffleArray([ans].concat(l7bDistractors(ans, L))).map(v => String(v));
-      return { question: text, options: options, correctIndex: options.indexOf(String(ans)), explanation: S('La réponse est {a}.', 'The answer is {a}.').replace('{a}', ans) };
+      return { question: text, options: options, correctIndex: options.indexOf(String(ans)), explanation: expl };
     }
     // __L7_LOBBY_END__
     function l7bHostStart() {
@@ -23452,7 +23755,7 @@
     const L9 = {
       open: false, view: 'hub', game: '', round: 0, total: 0, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false,
       deck: [], ended: false, newBest: false, best: 0, timer: null, pending: null, endId: null, deadline: 0, startAt: 0, msg: '', msgOk: false,
-      mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null,
+      mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null, trous: null,
       token: 0, loading: false, hangDeck: [], chainDeck: [], molDeck: [], reflexDeck: [], triSet: null, memDeck: [],
       lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '', memPairs: 5
     };
@@ -23469,11 +23772,12 @@
       { id: 'chain', icon: '🦊', fr: 'Chaîne alimentaire', en: 'Food chain', dfr: 'Remets dans l’ordre : qui mange qui ?', den: 'Put in order: who eats whom?', ia: true },
       { id: 'build', icon: '🧱', fr: 'Défi construction', en: 'Build challenge', dfr: 'Avec 4 nombres, atteins la cible.', den: 'With 4 numbers, reach the target.' },
       { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Choisis 5, 10, 15 ou 20 paires. Trouve les paires avant la fin du chrono.', den: 'Choose 5, 10, 15 or 20 pairs. Find the pairs before time runs out.' },
+      { id: 'trous', icon: '🧩', fr: 'Texte à trous', en: 'Fill in the blanks', dfr: 'Complète une définition ou une formule avec le bon mot ou la bonne valeur.', den: 'Complete a definition or formula with the right word or value.' },
       { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
     ];
-    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 240, hang: 90, chain: 90, build: 120, orbit: 90 };
+    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 240, hang: 90, chain: 90, build: 120, trous: 120, orbit: 90 };
     const L9_CODE_TRIES = 8;
-    const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, orbit: 3 };
+    const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, trous: 3, orbit: 3 };
     const L9_MEM_SIZES = [5, 10, 15, 20];
     const L9_MOLS = [
       { f: 'H₂O', fr: 'eau', en: 'water', a: { H: 2, O: 1 } },
@@ -23592,6 +23896,24 @@
       ['Plankton', 'Shrimp', 'Fish', 'Shark'], ['Seed', 'Mouse', 'Snake', 'Buzzard'],
       ['Phytoplankton', 'Krill', 'Whale', 'Orca'], ['Moss', 'Rabbit', 'Fox', 'Eagle'],
       ['Nectar', 'Bee', 'Swallow', 'Sparrowhawk'], ['Berries', 'Blackbird', 'Cat', 'Eagle']
+    ];
+    const L9_TROUS = [
+      { fr: 'L’aire d’un rectangle se calcule par : longueur × ___ .', en: 'The area of a rectangle is: length × ___ .', of: ['largeur', 'hauteur', 'périmètre', 'diagonale'], oe: ['width', 'height', 'perimeter', 'diagonal'], a: 0, ef: 'Aire du rectangle = longueur × largeur.', ee: 'Rectangle area = length × width.' },
+      { fr: 'Théorème de Pythagore : a² + b² = ___ .', en: 'Pythagoras theorem: a² + b² = ___ .', of: ['c²', '2ab', 'c', 'a × b'], oe: ['c²', '2ab', 'c', 'a × b'], a: 0, ef: 'Dans un triangle rectangle, le carré de l’hypoténuse est la somme des carrés des deux autres côtés.', ee: 'In a right triangle, the hypotenuse squared equals the sum of the squares of the other two sides.' },
+      { fr: 'La somme des angles d’un triangle vaut ___ degrés.', en: 'The sum of the angles of a triangle is ___ degrees.', of: ['90', '180', '270', '360'], oe: ['90', '180', '270', '360'], a: 1, ef: 'La somme des angles d’un triangle est toujours 180°.', ee: 'The angles of a triangle always add up to 180°.' },
+      { fr: 'Le périmètre d’un cercle est P = 2 × ___ × r.', en: 'The circumference of a circle is C = 2 × ___ × r.', of: ['π', 'r²', 'd', '2'], oe: ['π', 'r²', 'd', '2'], a: 0, ef: 'P = 2πr, où r est le rayon.', ee: 'C = 2πr, where r is the radius.' },
+      { fr: 'Un nombre premier est divisible seulement par 1 et par ___ .', en: 'A prime number is divisible only by 1 and by ___ .', of: ['lui-même', '2', '0', '10'], oe: ['itself', '2', '0', '10'], a: 0, ef: 'Un nombre premier a exactement deux diviseurs : 1 et lui-même.', ee: 'A prime number has exactly two divisors: 1 and itself.' },
+      { fr: 'La moyenne de 4, 6 et 8 est ___ .', en: 'The average of 4, 6 and 8 is ___ .', of: ['6', '5', '7', '18'], oe: ['6', '5', '7', '18'], a: 0, ef: '(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6.', ee: '(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6.' },
+      { fr: 'Dans un triangle rectangle, le côté le plus long est l’___ .', en: 'In a right triangle, the longest side is the ___ .', of: ['hypoténuse', 'angle droit', 'côté adjacent', 'périmètre'], oe: ['hypotenuse', 'right angle', 'adjacent side', 'perimeter'], a: 0, ef: 'L’hypoténuse est le côté opposé à l’angle droit.', ee: 'The hypotenuse is the side opposite the right angle.' },
+      { fr: 'L’aire d’un triangle = (base × hauteur) ÷ ___ .', en: 'The area of a triangle = (base × height) ÷ ___ .', of: ['2', '3', '4', 'π'], oe: ['2', '3', '4', 'π'], a: 0, ef: 'Aire du triangle = (base × hauteur) ÷ 2.', ee: 'Triangle area = (base × height) ÷ 2.' },
+      { fr: 'Le volume d’un cube d’arête a est V = ___ .', en: 'The volume of a cube with edge a is V = ___ .', of: ['a³', '3a', 'a²', '6a²'], oe: ['a³', '3a', 'a²', '6a²'], a: 0, ef: 'Volume du cube = a × a × a = a³.', ee: 'Cube volume = a × a × a = a³.' },
+      { fr: 'La dérivée de x² par rapport à x est ___ .', en: 'The derivative of x² with respect to x is ___ .', of: ['2x', 'x', 'x³ ÷ 3', '2'], oe: ['2x', 'x', 'x³ ÷ 3', '2'], a: 0, ef: 'La dérivée de xⁿ est n·xⁿ⁻¹, donc celle de x² est 2x.', ee: 'The derivative of xⁿ is n·xⁿ⁻¹, so the derivative of x² is 2x.' },
+      { fr: 'Le PGCD de 12 et 18 est ___ .', en: 'The GCD of 12 and 18 is ___ .', of: ['6', '3', '2', '36'], oe: ['6', '3', '2', '36'], a: 0, ef: 'Les diviseurs communs de 12 et 18 sont 1, 2, 3 et 6 : le plus grand est 6.', ee: 'Common divisors of 12 and 18 are 1, 2, 3 and 6: the largest is 6.' },
+      { fr: 'En probabilité, la somme des probabilités de tous les résultats vaut ___ .', en: 'In probability, the sum of the probabilities of all outcomes is ___ .', of: ['1', '0', '100', '2'], oe: ['1', '0', '100', '2'], a: 0, ef: 'La somme des probabilités de tous les résultats possibles vaut toujours 1.', ee: 'The probabilities of all possible outcomes always add up to 1.' },
+      { fr: 'La racine carrée de 81 est ___ .', en: 'The square root of 81 is ___ .', of: ['9', '8', '18', '81'], oe: ['9', '8', '18', '81'], a: 0, ef: '9 × 9 = 81, donc √81 = 9.', ee: '9 × 9 = 81, so √81 = 9.' },
+      { fr: 'Le théorème de Thalès s’applique avec deux droites ___ .', en: 'Thales’ theorem applies with two ___ lines.', of: ['parallèles', 'perpendiculaires', 'courbes', 'nulles'], oe: ['parallel', 'perpendicular', 'curved', 'zero'], a: 0, ef: 'Thalès utilise deux droites parallèles coupées par deux sécantes.', ee: 'Thales uses two parallel lines cut by two transversals.' },
+      { fr: 'La dérivée de x³ est ___ .', en: 'The derivative of x³ is ___ .', of: ['3x²', 'x²', '3x', 'x³'], oe: ['3x²', 'x²', '3x', 'x³'], a: 0, ef: 'La dérivée de x³ est 3x².', ee: 'The derivative of x³ is 3x².' },
+      { fr: 'Le théorème de Pythagore s’applique dans un triangle ___ .', en: 'Pythagoras theorem applies in a ___ triangle.', of: ['rectangle', 'équilatéral', 'isocèle', 'quelconque'], oe: ['right', 'equilateral', 'isosceles', 'any'], a: 0, ef: 'Pythagore s’applique seulement dans un triangle rectangle.', ee: 'Pythagoras applies only in a right triangle.' }
     ];
     const L9_FORMULAS = [
       { f: 'a² + b² = c²', fr: 'Théorème de Pythagore', en: 'Pythagoras theorem' },
@@ -23752,7 +24074,7 @@
       if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; }
       L9.maxLives = L9_LIVES[id] || 0; L9.lives = L9.maxLives;
       L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
-      L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null;
+      L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null; L9.trous = null;
       L9.deck = []; L9.hangDeck = []; L9.chainDeck = []; L9.molDeck = []; L9.reflexDeck = []; L9.triSet = null; L9.memDeck = [];
       if (id === 'memory') {
         L9.view = 'memsetup'; L9.msg = '';
@@ -23781,6 +24103,8 @@
         }
         L9.reflex = { order: l9Shuffle((L9.reflexDeck.length ? L9.reflexDeck : L9_REFLEX).map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
         l9ReflexNext();
+      } else if (id === 'trous') {
+        L9.view = 'trous'; L9.total = 8; L9.round = 0; L9.trous = l9TrousNew(); l9TrousNext(); l9ClockStart(L9_CLOCK.trous);
       } else if (id === 'molecule') {
         L9.view = 'molecule'; L9.total = 8; L9.mol = l9MolNew(); l9ClockStart(L9_CLOCK.molecule);
       } else if (id === 'tri') {
@@ -23990,6 +24314,7 @@
       else if (L9.game === 'chain') L9.chain = l9ChainNew();
       else if (L9.game === 'build') L9.bld = l9BldNew();
       else if (L9.game === 'orbit') L9.orbit = l9OrbitNew();
+      else if (L9.game === 'trous') l9TrousNext();
       l9Render();
     }
     function l9RenderEnd() {
@@ -24679,6 +25004,64 @@
         l9Help(S('Retrouve les paires : une formule et son nom. Touche 2 cartes. Si elles vont ensemble (même paire), elles restent visibles. Sinon, elles se retournent. Le but est de tout retrouver avant la fin du chrono (5 paires : 40 s, 10 paires : 80 s, 15 paires : 120 s, 20 paires : 160 s).', 'Find the pairs: a formula and its name. Tap 2 cards. If they match (same pair), they stay visible. If not, they flip back. The goal is to find all pairs before the clock runs out (5 pairs: 40 s, 10 pairs: 80 s, 15 pairs: 120 s, 20 pairs: 160 s).')) +
         '<div class="grid ' + (m.cards.length <= 10 ? 'grid-cols-5' : 'grid-cols-4 sm:grid-cols-5') + ' gap-1.5 sm:gap-2">' + cards + '</div></div>';
     }
+    /* ---------- Texte à trous (définitions et formules maths) ---------- */
+    function l9TrousNew() {
+      return { order: l9Shuffle(L9_TROUS.map(function (_, i) { return i; })).slice(0, 8), pos: 0, item: null, options: [], correctIndex: -1, picked: -1, answered: false, ok: false };
+    }
+    function l9TrousNext() {
+      const tr = L9.trous;
+      if (!tr) return;
+      if (tr.pos >= tr.order.length) { l9Finish(); return; }
+      const it = L9_TROUS[tr.order[tr.pos]];
+      tr.pos += 1;
+      const opts = it.of.map(function (x, i) { return S(x, it.oe[i]); });
+      const right = S(it.of[it.a], it.oe[it.a]);
+      const shuffled = l9Shuffle(opts);
+      tr.item = it; tr.options = shuffled; tr.correctIndex = shuffled.indexOf(right);
+      tr.picked = -1; tr.answered = false; tr.ok = false;
+    }
+    function l9TrousAnswer(idx) {
+      const g = L9, tr = g.trous;
+      if (!tr || !tr.item || tr.answered || g.ended) return;
+      if (!(idx >= 0 && idx < tr.options.length)) return;
+      tr.picked = idx; tr.answered = true;
+      tr.ok = idx === tr.correctIndex;
+      if (tr.ok) g.score++;
+      else { if (l9LoseLife()) return; }
+      l9Render();
+    }
+    function l9TrousNextRound() {
+      const g = L9, tr = g.trous;
+      if (!tr || g.ended) return;
+      if (g.round + 1 >= g.total) { l9Finish(); return; }
+      g.round += 1;
+      l9TrousNext();
+      l9Render();
+    }
+    function l9RenderTrous() {
+      const g = L9, tr = g.trous, gm = l9Mini('trous');
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
+      if (!tr || !tr.item) return head;
+      const it = tr.item;
+      const blank = tr.answered ? l9Esc(tr.options[tr.correctIndex]) : '?';
+      const sentence = l9Esc(S(it.fr, it.en)).replace('___', '<span class="inline-block min-w-[54px] px-2 border-b-2 border-fuchsia-400 text-fuchsia-200 font-black text-center">' + blank + '</span>');
+      const opts = tr.options.map(function (opt, idx) {
+        let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
+        if (tr.answered) {
+          if (idx === tr.correctIndex) cls += 'bg-emerald-950/60 border-emerald-500 text-emerald-100';
+          else if (idx === tr.picked) cls += 'bg-rose-950/60 border-rose-500 text-rose-100';
+          else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
+        } else cls += 'bg-[#0d1320] border-slate-700 text-slate-200 hover:bg-slate-800';
+        return '<button type="button" data-l9-act="trous-opt" data-l9-idx="' + idx + '" ' + (tr.answered ? 'disabled' : '') + ' class="' + cls + '">' + l9Esc(opt) + '</button>';
+      }).join('');
+      const fb = tr.answered ? '<p class="text-center text-[12px] font-bold ' + (tr.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(tr.ok ? S('✓ Bonne réponse !', '✓ Right answer!') : S('✕ Bonne réponse : {a}', '✕ Right answer: {a}').replace('{a}', tr.options[tr.correctIndex])) + '</p>' +
+        '<p class="text-[11.5px] text-slate-300 leading-snug">' + l9Esc(S(it.ef, it.ee)) + '</p>' : '';
+      const next = tr.answered ? '<button type="button" data-l9-act="trous-next" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button>' : '';
+      return head + l9Help(S('Complète chaque phrase avec le bon mot ou la bonne valeur. Touche une réponse. Vert = correct, rouge = erreur. Tu as 120 secondes et 3 vies : 3 erreurs ou 0 s = fin de la manche.', 'Complete each sentence with the right word or value. Tap an answer. Green = correct, red = mistake. You have 120 seconds and 3 lives: 3 mistakes or 0 s = end of the round.')) +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[14px] font-extrabold text-white leading-relaxed select-text">' + sentence + '</p>' +
+        '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + next + '</div>';
+    }
     /* ---------- Planète en orbite ---------- */
     function l9OrbitNew() {
       const rs = [2, 4, 5, 7, 9];
@@ -24763,6 +25146,7 @@
       else if (L9.view === 'chain') body.innerHTML = l9RenderChain();
       else if (L9.view === 'build') body.innerHTML = l9RenderBuild();
       else if (L9.view === 'memory') body.innerHTML = l9RenderMemory();
+      else if (L9.view === 'trous') body.innerHTML = l9RenderTrous();
       else if (L9.view === 'orbit') body.innerHTML = l9RenderOrbit();
     }
     function l9Handle(a, el) {
@@ -24776,6 +25160,8 @@
       const idx = Number(el.getAttribute('data-l9-idx'));
       if (a === 'combien-opt') { l9CombienAnswer(idx); return; }
       if (a === 'reflex-ans') { l9ReflexAnswer(Number(v)); return; }
+      if (a === 'trous-opt') { l9TrousAnswer(idx); return; }
+      if (a === 'trous-next') { l9TrousNextRound(); return; }
       if (a === 'mol-add') { l9MolAdd(el.getAttribute('data-l9-el') || '', 1); return; }
       if (a === 'mol-del') { l9MolAdd(el.getAttribute('data-l9-el') || '', -1); return; }
       if (a === 'mol-reset') {
@@ -24818,6 +25204,242 @@
         if (e.target && e.target.id === 'l9-code-input' && e.key === 'Enter') { e.preventDefault(); l9CodeGo(); }
       });
     }
+
+    /* ===================== v2.62.0 : DÉFI DU JOUR (10 questions, 1 essai/jour) =====================
+       10 questions identiques pour tous les joueurs sur la date courante (seed déterministe),
+       verrouillage persisté d'un seul essai par jour, score /10 et récapitulatif. */
+    const DC_TOTAL = 10;
+    const DC_BANK = [
+      { fr: 'Quelle planète est la plus proche du Soleil ?', en: 'Which planet is closest to the Sun?', of: ['Mercure', 'Vénus', 'Mars', 'Jupiter'], oe: ['Mercury', 'Venus', 'Mars', 'Jupiter'], a: 0, ef: 'Mercure est la planète la plus proche du Soleil.', ee: 'Mercury is the closest planet to the Sun.' },
+      { fr: 'Quel gaz les plantes absorbent-elles pour la photosynthèse ?', en: 'Which gas do plants take in for photosynthesis?', of: ['Le dioxyde de carbone', 'Le dioxygène', 'L’azote', 'L’hélium'], oe: ['Carbon dioxide', 'Oxygen', 'Nitrogen', 'Helium'], a: 0, ef: 'Les plantes absorbent du dioxyde de carbone et rejettent du dioxygène.', ee: 'Plants take in carbon dioxide and release oxygen.' },
+      { fr: 'Combien d’os compte le squelette humain adulte (environ) ?', en: 'How many bones are in the adult human skeleton (about)?', of: ['206', '186', '226', '156'], oe: ['206', '186', '226', '156'], a: 0, ef: 'Le squelette d’un adulte compte 206 os.', ee: 'An adult skeleton has 206 bones.' },
+      { fr: 'Quelle est l’unité de mesure de l’intensité électrique ?', en: 'What is the unit of electric current?', of: ['L’ampère', 'Le volt', 'L’ohm', 'Le watt'], oe: ['Ampere', 'Volt', 'Ohm', 'Watt'], a: 0, ef: 'L’intensité électrique se mesure en ampères (A).', ee: 'Electric current is measured in amperes (A).' },
+      { fr: 'Quel organe pompe le sang dans le corps ?', en: 'Which organ pumps blood around the body?', of: ['Le cœur', 'Le foie', 'Le poumon', 'Le rein'], oe: ['The heart', 'The liver', 'The lung', 'The kidney'], a: 0, ef: 'Le cœur est une pompe qui fait circuler le sang.', ee: 'The heart is a pump that moves blood around the body.' },
+      { fr: 'Quelle particule a une charge négative ?', en: 'Which particle has a negative charge?', of: ['L’électron', 'Le proton', 'Le neutron', 'Le photon'], oe: ['The electron', 'The proton', 'The neutron', 'The photon'], a: 0, ef: 'L’électron porte une charge négative.', ee: 'The electron carries a negative charge.' },
+      { fr: 'Quelle est la formule chimique de l’eau ?', en: 'What is the chemical formula of water?', of: ['H₂O', 'CO₂', 'O₂', 'NaCl'], oe: ['H₂O', 'CO₂', 'O₂', 'NaCl'], a: 0, ef: 'Une molécule d’eau est formée de deux atomes d’hydrogène et d’un atome d’oxygène.', ee: 'A water molecule has two hydrogen atoms and one oxygen atom.' },
+      { fr: 'Quelle planète est surnommée la planète rouge ?', en: 'Which planet is called the red planet?', of: ['Mars', 'Vénus', 'Saturne', 'Neptune'], oe: ['Mars', 'Venus', 'Saturn', 'Neptune'], a: 0, ef: 'Mars paraît rouge à cause de l’oxyde de fer présent à sa surface.', ee: 'Mars looks red because of iron oxide on its surface.' },
+      { fr: 'Quel phénomène transforme l’eau liquide en vapeur ?', en: 'Which process turns liquid water into vapour?', of: ['L’évaporation', 'La condensation', 'La fusion', 'La solidification'], oe: ['Evaporation', 'Condensation', 'Melting', 'Freezing'], a: 0, ef: 'L’évaporation fait passer l’eau de l’état liquide à l’état gazeux.', ee: 'Evaporation changes water from liquid to gas.' },
+      { fr: 'Quelle est la vitesse approximative de la lumière dans le vide ?', en: 'What is the approximate speed of light in vacuum?', of: ['300 000 km/s', '30 000 km/s', '3 000 km/s', '300 km/s'], oe: ['300,000 km/s', '30,000 km/s', '3,000 km/s', '300 km/s'], a: 0, ef: 'La lumière parcourt environ 300 000 km par seconde dans le vide.', ee: 'Light travels about 300,000 km per second in vacuum.' },
+      { fr: 'Quel est le plus grand organe du corps humain ?', en: 'What is the largest organ of the human body?', of: ['La peau', 'Le foie', 'Les poumons', 'Le cerveau'], oe: ['The skin', 'The liver', 'The lungs', 'The brain'], a: 0, ef: 'La peau est le plus grand organe du corps humain.', ee: 'The skin is the largest organ of the human body.' },
+      { fr: 'Quelle force attire les objets vers la Terre ?', en: 'Which force pulls objects towards the Earth?', of: ['La gravité', 'Le magnétisme', 'L’électricité', 'L’inertie'], oe: ['Gravity', 'Magnetism', 'Electricity', 'Inertia'], a: 0, ef: 'La gravité attire les masses les unes vers les autres.', ee: 'Gravity pulls masses towards each other.' },
+      { fr: 'Combien de jours compte une année bissextile ?', en: 'How many days are in a leap year?', of: ['366 jours', '365 jours', '364 jours', '367 jours'], oe: ['366 days', '365 days', '364 days', '367 days'], a: 0, ef: 'Une année bissextile compte 366 jours, avec le 29 février.', ee: 'A leap year has 366 days, with 29 February.' },
+      { fr: 'Quel scientifique a proposé la théorie de la relativité ?', en: 'Which scientist proposed the theory of relativity?', of: ['Albert Einstein', 'Isaac Newton', 'Galilée', 'Marie Curie'], oe: ['Albert Einstein', 'Isaac Newton', 'Galileo', 'Marie Curie'], a: 0, ef: 'Albert Einstein a publié la relativité restreinte en 1905 puis la relativité générale en 1915.', ee: 'Albert Einstein published special relativity in 1905 and general relativity in 1915.' }
+    ];
+    function dcPad2(n) { return (n < 10 ? '0' : '') + n; }
+    function dcToday() { const d = new Date(); return d.getFullYear() + '-' + dcPad2(d.getMonth() + 1) + '-' + dcPad2(d.getDate()); }
+    function dcHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function dcRng(seed) {
+      let a = seed | 0;
+      return function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function dcLoad() {
+      const today = dcToday();
+      const saved = (typeof v3Read === 'function') ? v3Read(V3_KEYS.DAILY, null) : null;
+      if (saved && saved.date === today && saved.started) {
+        const answers = Array.isArray(saved.answers) ? saved.answers.slice(0, DC_TOTAL).map(function (a) {
+          return a && typeof a === 'object' ? { picked: Number(a.picked), ok: !!a.ok } : { picked: -1, ok: false };
+        }) : [];
+        return {
+          date: today, started: true, done: !!saved.done,
+          index: Math.max(0, Math.min(DC_TOTAL, Number(saved.index) || 0)),
+          score: Math.max(0, Math.min(DC_TOTAL, Number(saved.score) || 0)),
+          answers: answers, items: []
+        };
+      }
+      return { date: today, started: false, done: false, index: 0, score: 0, answers: [], items: [] };
+    }
+    function dcSave() {
+      if (typeof v3Write !== 'function') return;
+      v3Write(V3_KEYS.DAILY, { date: DC.date, started: DC.started, done: DC.done, index: DC.index, score: DC.score, answers: DC.answers });
+    }
+    let DC = dcLoad();
+    function dcBuild(dateKey) {
+      const R = dcRng(dcHash('sciscroll-dc10-' + dateKey));
+      const ri = (a, b) => a + Math.floor(R() * (b - a + 1));
+      const pick = arr => arr[Math.floor(R() * arr.length)];
+      const maths = [];
+      const near = (ans, spread) => {
+        const out = []; let guard = 0;
+        while (out.length < 3 && guard++ < 80) {
+          const d = 1 + Math.floor(R() * (spread || Math.max(3, Math.round(Math.abs(ans) * 0.25))));
+          const v = ans + (R() < 0.5 ? -d : d);
+          if (v === ans || v < 0 || out.indexOf(String(v)) >= 0) continue;
+          out.push(String(v));
+        }
+        let k = 1;
+        while (out.length < 3) { const v = ans + k * 7; if (v !== ans && out.indexOf(String(v)) < 0) out.push(String(v)); k++; }
+        return out;
+      };
+      const addQ = (question, ans, wrongs, explanation) => {
+        const opts = [String(ans)].concat(wrongs.map(String));
+        for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp; }
+        maths.push({ question: question, options: opts, correctIndex: opts.indexOf(String(ans)), explanation: explanation, category: S('Maths', 'Maths') });
+      };
+      const k1 = pick(['add', 'mul', 'sub']);
+      if (k1 === 'add') { const a = ri(14, 89), b = ri(13, 79); addQ(a + ' + ' + b + ' = ?', a + b, near(a + b), S('Addition : {a} + {b} = {c}.', 'Addition: {a} + {b} = {c}.').replace('{a}', a).replace('{b}', b).replace('{c}', a + b)); }
+      else if (k1 === 'mul') { const a = ri(3, 9), b = ri(4, 12); addQ(a + ' × ' + b + ' = ?', a * b, near(a * b), S('Multiplication : {a} × {b} = {c}.', 'Multiplication: {a} × {b} = {c}.').replace('{a}', a).replace('{b}', b).replace('{c}', a * b)); }
+      else { const a = ri(35, 99), b = ri(12, a - 10); addQ(a + ' − ' + b + ' = ?', a - b, near(a - b), S('Soustraction : {a} − {b} = {c}.', 'Subtraction: {a} − {b} = {c}.').replace('{a}', a).replace('{b}', b).replace('{c}', a - b)); }
+      { const p = pick([10, 20, 25, 50]); const n = ri(2, 10) * 20; const ans = n * p / 100; addQ(S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n), ans, near(ans, Math.max(3, Math.round(ans * 0.4))), S('{p} % de {n} = ({p} ÷ 100) × {n} = {a}.', '{p} % of {n} = ({p} ÷ 100) × {n} = {a}.').replace('{p}', p).replace('{n}', n).replace('{a}', ans)); }
+      { const geo = R() < 0.5; let seq = [], nxt = 0, expl = '', step = 0;
+        if (geo) { const start = pick([1, 2, 3, 4]), ratio = pick([2, 3]); for (let i = 0; i < 4; i++) seq.push(start * Math.pow(ratio, i)); nxt = start * Math.pow(ratio, 4); expl = S('On multiplie par {r} à chaque fois : {a}.', 'Multiply by {r} each time: {a}.').replace('{r}', ratio).replace('{a}', nxt); }
+        else { const start = ri(2, 9); step = ri(3, 9); for (let i = 0; i < 4; i++) seq.push(start + step * i); nxt = start + step * 4; expl = S('On ajoute {s} à chaque fois : {a}.', 'Add {s} each time: {a}.').replace('{s}', step).replace('{a}', nxt); }
+        addQ(seq.join(', ') + ', …', nxt, near(nxt, Math.max(3, step || 4)), expl);
+      }
+      { const gk = pick(['rect', 'carre', 'triangle']);
+        if (gk === 'rect') { const L = ri(5, 15), l = ri(3, 12), ans = L * l; addQ(S('Aire d’un rectangle de {L} cm sur {l} cm (en cm²) ?', 'Area of a {L} cm by {l} cm rectangle (in cm²)?').replace('{L}', L).replace('{l}', l), ans, near(ans, Math.max(4, Math.round(ans * 0.3))), S('Aire = longueur × largeur = {L} × {l} = {a} cm².', 'Area = length × width = {L} × {l} = {a} cm².').replace('{L}', L).replace('{l}', l).replace('{a}', ans)); }
+        else if (gk === 'carre') { const c = ri(3, 12), ans = 4 * c; addQ(S('Périmètre d’un carré de côté {c} cm (en cm) ?', 'Perimeter of a square with side {c} cm (in cm)?').replace('{c}', c), ans, near(ans), S('Périmètre = 4 × côté = 4 × {c} = {a} cm.', 'Perimeter = 4 × side = 4 × {c} = {a} cm.').replace('{c}', c).replace('{a}', ans)); }
+        else { const b = ri(2, 6) * 2, h = ri(3, 12), ans = b * h / 2; addQ(S('Aire d’un triangle de base {b} cm et de hauteur {h} cm (en cm²) ?', 'Area of a triangle with base {b} cm and height {h} cm (in cm²)?').replace('{b}', b).replace('{h}', h), ans, near(ans), S('Aire = (base × hauteur) ÷ 2 = ({b} × {h}) ÷ 2 = {a} cm².', 'Area = (base × height) ÷ 2 = ({b} × {h}) ÷ 2 = {a} cm².').replace('{b}', b).replace('{h}', h).replace('{a}', ans)); }
+      }
+      { if (R() < 0.5) { const a = ri(2, 9), x = ri(2, 12), b = a * x; addQ(S('{a} × x = {b}. Combien vaut x ?', '{a} × x = {b}. What is x?').replace('{a}', a).replace('{b}', b), x, near(x, 3), S('x = {b} ÷ {a} = {x}.', 'x = {b} ÷ {a} = {x}.').replace('{a}', a).replace('{b}', b).replace('{x}', x)); }
+        else { const v = ri(2, 8) * 5, t = ri(2, 5), d = v * t; addQ(S('Un cycliste roule à {v} km/h pendant {t} h. Quelle distance parcourt-il (en km) ?', 'A cyclist rides at {v} km/h for {t} h. What distance (in km)?').replace('{v}', v).replace('{t}', t), d, near(d, Math.max(4, Math.round(d * 0.3))), S('Distance = vitesse × durée = {v} × {t} = {d} km.', 'Distance = speed × time = {v} × {t} = {d} km.').replace('{v}', v).replace('{t}', t).replace('{d}', d)); }
+      }
+      const idxs = DC_BANK.map(function (_, i) { return i; });
+      for (let i = idxs.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp; }
+      const science = idxs.slice(0, 5).map(function (bi) {
+        const it = DC_BANK[bi];
+        const raw = it.of.map(function (x, j) { return S(x, it.oe[j]); });
+        const rot = Math.floor(R() * raw.length);
+        const opts = raw.slice(rot).concat(raw.slice(0, rot));
+        return { question: S(it.fr, it.en), options: opts, correctIndex: (it.a - rot + raw.length) % raw.length, explanation: S(it.ef, it.ee), category: S('Sciences', 'Science') };
+      });
+      const all = [];
+      for (let i = 0; i < 5; i++) { all.push(maths[i]); all.push(science[i]); }
+      return all;
+    }
+    function dcHubBadge() {
+      try {
+        const s = dcLoad();
+        if (s.started && s.done) return '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✓ ' + s.score + '/' + DC_TOTAL + '</span>';
+        if (s.started) return '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">' + S('En cours', 'In progress') + '</span>';
+      } catch (e) {}
+      return '';
+    }
+    function dcOpen() {
+      try { if (typeof sciGameAbort === 'function') sciGameAbort(); } catch (e) {}
+      try { if (typeof l7ModeLeave === 'function') l7ModeLeave(); } catch (e) {}
+      DC = dcLoad();
+      DC.items = dcBuild(DC.date);
+      if (DC.started && !DC.done && DC.index >= DC_TOTAL) { DC.done = true; dcSave(); }
+      SCI_GAME.screen = 'game';
+      SCI_GAME.mode = 'daily';
+      SCI_GAME.active = false;
+      try { sciGamePaintBar(); sciGameShow(true); } catch (e) {}
+      dcRender();
+    }
+    function dcStart() {
+      DC = dcLoad();
+      if (DC.started) return; // un seul essai par jour
+      DC.items = dcBuild(DC.date);
+      DC.started = true; DC.done = false; DC.index = 0; DC.score = 0; DC.answers = [];
+      dcSave();
+      dcRender();
+    }
+    function dcAnswer(idx) {
+      if (!DC.started || DC.done || DC.answers.length > DC.index) return;
+      const q = DC.items[DC.index];
+      if (!q || !(idx >= 0 && idx < q.options.length)) return;
+      const ok = idx === q.correctIndex;
+      DC.answers.push({ picked: idx, ok: ok });
+      if (ok) DC.score += 1;
+      dcSave();
+      dcRender();
+    }
+    function dcNext() {
+      if (!DC.started || DC.done || DC.answers.length <= DC.index) return;
+      if (DC.index + 1 >= DC_TOTAL) { DC.index = DC_TOTAL; DC.done = true; dcSave(); dcRender(); return; }
+      DC.index += 1;
+      dcSave();
+      dcRender();
+    }
+    function dcRender() {
+      const box = document.getElementById('quiz-game');
+      if (!box) return;
+      const esc = escapeHtml;
+      const dateTxt = DC.date;
+      if (!DC.started) {
+        box.innerHTML = '<div class="rounded-3xl bg-gradient-to-br from-cyan-500/15 via-[#131a2a] to-fuchsia-500/10 border border-cyan-500/30 p-4 flex flex-col gap-3 card-glow">' +
+          '<p class="text-[10px] font-black uppercase tracking-widest text-cyan-300">' + esc(S('Défi du jour', 'Daily challenge')) + ' · ' + esc(dateTxt) + '</p>' +
+          '<p class="text-lg font-extrabold text-white leading-snug">' + esc(S('10 questions, le même défi pour tous aujourd’hui', '10 questions, the same challenge for everyone today')) + '</p>' +
+          '<ul class="flex flex-col gap-1.5 text-[12px] text-slate-300 leading-snug">' +
+          '<li>• ' + esc(S('Tirage déterministe à partir de la date : chaque joueur reçoit les mêmes questions.', 'Deterministic draw from the date: every player gets the same questions.')) + '</li>' +
+          '<li>• ' + esc(S('1 seul essai par jour : le verrouillage est enregistré, même si tu fermes l’appli.', 'Only 1 try per day: the lock is saved, even if you close the app.')) + '</li>' +
+          '<li>• ' + esc(S('Score sur 10 et récapitulatif détaillé à la fin.', 'Score out of 10 and a detailed recap at the end.')) + '</li></ul>' +
+          '<button type="button" data-dc="start" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-sm font-extrabold transition active:scale-95">' + esc(S('Commencer le défi (1 essai)', 'Start the challenge (1 try)')) + '</button></div>';
+        return;
+      }
+      if (DC.done) {
+        const pct = Math.round(DC.score / DC_TOTAL * 100);
+        const remark = pct >= 90 ? S('Excellent !', 'Excellent!') : pct >= 70 ? S('Très bien !', 'Very good!') : pct >= 50 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+        const rows = DC.items.map(function (q, idx) {
+          const a = DC.answers[idx];
+          const ok = !!(a && a.ok);
+          const pickedTxt = a && a.picked >= 0 && q.options[a.picked] != null ? q.options[a.picked] : '—';
+          return '<li class="rounded-xl border p-2.5 ' + (ok ? 'border-emerald-700/50 bg-emerald-950/30' : 'border-rose-800/50 bg-rose-950/25') + '">' +
+            '<p class="text-[11.5px] font-bold leading-snug ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + (ok ? '✓' : '✕') + ' ' + esc(q.question) + '</p>' +
+            (ok ? '' : '<p class="text-[10.5px] text-slate-300 leading-snug mt-1">' + esc(S('Ta réponse : ', 'Your answer: ')) + esc(pickedTxt) + '<br>' + esc(S('Bonne réponse : ', 'Right answer: ')) + esc(q.options[q.correctIndex] || '') + '</p>') +
+            '</li>';
+        }).join('');
+        box.innerHTML = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+          '<p class="text-[10px] font-black uppercase tracking-widest text-cyan-300">' + esc(S('Défi du jour', 'Daily challenge')) + ' · ' + esc(dateTxt) + '</p>' +
+          '<p class="text-center text-4xl font-black text-cyan-200 py-1">' + DC.score + '<span class="text-base text-slate-400"> / ' + DC_TOTAL + '</span></p>' +
+          '<p class="text-center text-[12px] font-bold text-emerald-300">' + esc(remark) + '</p>' +
+          '<p class="text-[11px] text-center text-amber-200/90 leading-snug">' + esc(S('Essai du jour utilisé. Reviens demain pour un nouveau défi.', 'Today’s try is used. Come back tomorrow for a new challenge.')) + '</p>' +
+          '<ol class="flex flex-col gap-2">' + rows + '</ol></div>';
+        return;
+      }
+      const i = Math.max(0, Math.min(DC_TOTAL - 1, DC.index));
+      const q = DC.items[i];
+      if (!q) { DC.done = true; dcSave(); dcRender(); return; }
+      const answered = DC.answers.length > i;
+      const ans = answered ? DC.answers[i] : null;
+      const letters = ['A', 'B', 'C', 'D'];
+      const opts = q.options.map(function (opt, idx) {
+        let cls = 'w-full text-left p-3 rounded-2xl border text-[13px] font-semibold flex items-center gap-2.5 transition active:scale-[0.99] ';
+        if (answered) {
+          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          else if (ans && idx === ans.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+          else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
+        } else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
+        return '<button type="button" data-dc="opt" data-dc-idx="' + idx + '" ' + (answered ? 'disabled' : '') + ' class="' + cls + '">' +
+          '<span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center">' + (letters[idx] || (idx + 1)) + '</span>' +
+          '<span class="leading-snug">' + esc(opt) + '</span></button>';
+      }).join('');
+      const fb = answered ? '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80">' +
+        '<p class="text-[12px] font-bold mb-1 ' + (ans.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + esc(ans.ok ? S('✓ Bonne réponse !', '✓ Right answer!') : (S('✕ Mauvaise réponse. La bonne réponse était : ', '✕ Wrong answer. The right answer was: ') + (q.options[q.correctIndex] || ''))) + '</p>' +
+        '<p class="text-[11px] text-slate-300 leading-snug">' + esc(q.explanation || '') + '</p></div>' : '';
+      const next = answered ? '<button type="button" data-dc="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-sm font-extrabold transition active:scale-95">' + esc(i + 1 >= DC_TOTAL ? S('Voir mon score', 'See my score') : S('Question suivante', 'Next question')) + '</button>' : '';
+      box.innerHTML = '<div class="flex items-center justify-between gap-2">' +
+          '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">' + esc(S('Défi du jour', 'Daily challenge')) + ' · ' + esc(dateTxt) + '</span>' +
+          '<span class="text-[11px] font-bold text-slate-300">' + esc(S('Question {i} / {n}', 'Question {i} / {n}').replace('{i}', i + 1).replace('{n}', DC_TOTAL)) + '</span></div>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + Math.round(DC.index / DC_TOTAL * 100) + '%"></div></div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+          '<p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">' + esc(q.category || '') + '</p>' +
+          '<p class="text-[15px] font-extrabold text-white leading-snug select-text">' + esc(q.question) + '</p>' +
+          '<div class="flex flex-col gap-2">' + opts + '</div>' + fb + next + '</div>';
+    }
+    function dcInit() {
+      if (window.__dcInit) return;
+      window.__dcInit = true;
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('[data-games-back]')) return;
+        const el = e.target && e.target.closest ? e.target.closest('[data-dc]') : null;
+        if (!el) return;
+        const a = el.getAttribute('data-dc');
+        if (a === 'start') dcStart();
+        else if (a === 'opt') dcAnswer(Number(el.getAttribute('data-dc-idx')));
+        else if (a === 'next') dcNext();
+      });
+    }
+    dcInit();
 
     /* ===================== v2.44.0 : IA PLUS UTILE (lot 4) =====================
        8 outils IA (texte collé, flashcard inversée, reformulation, niveau, prof virtuel,
