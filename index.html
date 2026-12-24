@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="9452f0a9b0a27595de6e23ea277028ded0dce244865d80804e6ba72a1af2ff61">
+  <meta name="app-build" content="50cf2a6fe59c5aab962fb68acae4870434ddad0388ac12d4aff07f36d3f705c9">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2235,7 +2235,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.56.0';
+    const APP_VERSION = '2.57.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2886,6 +2886,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.57.0', d: '2026-12-24', k: 'clLot22' },
       { v: '2.56.0', d: '2026-12-24', k: 'clLot21' },
       { v: '2.55.0', d: '2026-12-24', k: 'clLot20' },
       { v: '2.54.0', d: '2026-12-24', k: 'clLot19' },
@@ -3173,6 +3174,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot22: 'Fenêtre « Quoi de neuf » : elle ne dépasse plus l’écran. Le titre et la croix restent fixes en haut, la liste des nouveautés défile au milieu, et le bouton « Compris » reste toujours visible en bas. La touche Échap la ferme aussi.',
         clLot21: 'Réglages : l’en-tête avec la croix reste toujours visible quand on fait défiler, l’historique des versions défile dans un cadre limité au lieu d’allonger la page, et un bouton « Fermer » a été ajouté en bas. La touche Échap ferme aussi les réglages.',
         clLot20: 'Génération IA plus rapide : chaque requête est annulée si elle ne répond pas en 12 secondes, et une nouvelle requête repart aussitôt. Si le modèle est surchargé (429 ou 503) ou indisponible, l’appli bascule temporairement (5 minutes) sur un autre modèle du même service. Le temps total d’une question est plafonné (22 secondes par défaut, 30 secondes pour les quiz longs), même quand le modèle propose des doublons.',
         clLot19: 'Mini-jeux plus clairs : chaque jeu des « Nouveaux mini-jeux » affiche un bloc « Comment jouer » avec le but et les étapes, et des exemples. Le circuit à allumer montre maintenant un vrai schéma (série = ET, dérivation = OU), une ampoule allumée ou éteinte, l’état de chaque interrupteur et les interrupteurs encore ouverts.',
@@ -3385,6 +3387,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot22: '“What is new” window: it no longer goes past the screen. The title and the cross stay fixed at the top, the list of news scrolls in the middle, and the “Got it” button stays always visible at the bottom. The Esc key also closes it.',
         clLot21: 'Settings: the header with the cross stays visible while scrolling, the version history scrolls in a limited box instead of making the page very long, and a “Close” button was added at the bottom. The Esc key also closes settings.',
         clLot20: 'Faster AI generation: each request is cancelled if it does not answer within 12 seconds, and a new request starts right away. If the model is overloaded (429 or 503) or unavailable, the app temporarily switches (5 minutes) to another model from the same service. Total time for one question is capped (22 seconds by default, 30 seconds for long quizzes), even when the model returns duplicates.',
         clLot19: 'Clearer mini-games: each game in “New mini-games” shows a “How to play” block with the goal, the steps and examples. The light-the-circuit game now shows a real diagram (series = AND, parallel = OR), a lit or unlit bulb, each switch state and the switches still open.',
@@ -15771,8 +15774,9 @@
       sfxSet(SFX_KEYS.VERSION, { version: APP_VERSION });
       const host = document.createElement('div');
       host.id = 'sfx-whatsnew';
-      host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
+      host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Fenêtre « Quoi de neuf » : titre et croix fixes en haut, liste défilable au milieu, bouton « Compris » toujours visible en bas, touche Échap.', '“What is new” window: title and cross fixed at the top, scrollable list in the middle, “Got it” button always visible at the bottom, Esc key.'),
         S('Réglages : la croix reste visible pendant le défilement, l’historique des versions défile dans un cadre limité, bouton « Fermer » en bas et touche Échap.', 'Settings: the cross stays visible while scrolling, version history scrolls in a limited box, Close button at the bottom and Esc key.'),
         S('Génération IA plus rapide : requête annulée après 12 s sans réponse, nouvelle requête immédiate, et bascule temporaire (5 min) sur un autre modèle si le modèle est surchargé ou indisponible.', 'Faster AI generation: request cancelled after 12 s without an answer, new request right away, and a temporary switch (5 min) to another model if the model is overloaded or unavailable.'),
         S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu. Le circuit à allumer montre un vrai schéma avec série/dérivation, l’ampoule et l’état des interrupteurs.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game. The circuit game shows a real diagram with series/parallel, the bulb and the switch states.'),
@@ -15790,14 +15794,21 @@
         S('Sauvegarde JSON datée, restauration, quiz perso, effacement sélectif.', 'Dated JSON backup, restore, custom quizzes, selective erase.'),
         S('Thème clair, motifs de fond, thème auto jour/nuit, 20 langues, voix par langue.', 'Light theme, background patterns, auto day/night theme, 20 languages, voice per language.')
       ];
-      host.innerHTML = '<div class="w-full max-w-md bg-[#131a2a] border border-slate-700 rounded-3xl p-5">' +
-        '<p class="text-base font-extrabold text-white mb-0.5">' + sfxEscape(t('sfxWhatsNew')) + ' · V ' + sfxEscape(APP_VERSION) + '</p>' +
-        '<ul class="mt-3 space-y-1.5">' + items.map(x => '<li class="text-[11.5px] text-slate-300 leading-snug pl-3 relative"><span class="absolute left-0 text-cyan-400">•</span>' + sfxEscape(x) + '</li>').join('') + '</ul>' +
-        '<button id="sfx-whatsnew-ok" type="button" class="w-full mt-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">' + sfxEscape(t('sfxWhatsNewOk')) + '</button></div>';
+      host.innerHTML = '<div class="w-full max-w-md max-h-[86vh] flex flex-col bg-[#131a2a] border border-slate-700 rounded-3xl overflow-hidden">' +
+        '<div class="shrink-0 flex items-center justify-between gap-2 px-4 pt-4 pb-3 border-b border-slate-800">' +
+        '<p class="text-base font-extrabold text-white leading-tight">' + sfxEscape(t('sfxWhatsNew')) + ' · V ' + sfxEscape(APP_VERSION) + '</p>' +
+        '<button id="sfx-whatsnew-x" type="button" class="shrink-0 p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="' + sfxEscape(S('Fermer', 'Close')) + '">✕</button></div>' +
+        '<div id="sfx-whatsnew-scroll" class="flex-1 min-h-0 overflow-y-auto px-4 py-3"><ul class="space-y-1.5">' + items.map(x => '<li class="text-[11.5px] text-slate-300 leading-snug pl-3 relative"><span class="absolute left-0 text-cyan-400">•</span>' + sfxEscape(x) + '</li>').join('') + '</ul></div>' +
+        '<div class="shrink-0 p-4 pt-3 border-t border-slate-800"><button id="sfx-whatsnew-ok" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">' + sfxEscape(t('sfxWhatsNewOk')) + '</button></div></div>';
       document.body.appendChild(host);
       logAdd('AUTO', 'Fenêtre des nouveautés affichée', APP_VERSION);
-      const close = () => { try { host.remove(); } catch (e) {} };
-      sfxEl('sfx-whatsnew-ok').addEventListener('click', close);
+      const close = () => { try { document.removeEventListener('keydown', onKey); } catch (e) {} try { host.remove(); } catch (e) {} };
+      const onKey = ev => { if (ev.key === 'Escape') close(); };
+      document.addEventListener('keydown', onKey);
+      const okBtn = sfxEl('sfx-whatsnew-ok');
+      if (okBtn) okBtn.addEventListener('click', close);
+      const xBtn = sfxEl('sfx-whatsnew-x');
+      if (xBtn) xBtn.addEventListener('click', close);
       host.addEventListener('click', ev => { if (ev.target === host) close(); });
     }
 
