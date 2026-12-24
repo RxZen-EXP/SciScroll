@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="17b6190e4a5621ea863b11e6b9919599cba62a31976a40cfc2fceaee44228317">
+  <meta name="app-build" content="239364a399315b00b03deffb3e4cf6f2654ac70d3a15e2af82e69968264afc92">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2232,7 +2232,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.51.0';
+    const APP_VERSION = '2.52.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2883,6 +2883,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.52.0', d: '2026-12-24', k: 'clLot17' },
       { v: '2.51.0', d: '2026-12-24', k: 'clLot16' },
       { v: '2.50.0', d: '2026-12-24', k: 'clLot15' },
       { v: '2.49.0', d: '2026-12-24', k: 'clDuelLocal' },
@@ -3165,6 +3166,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot17: 'Anti-répétition par mode : l’appli garde les 50 dernières questions de chaque mode de jeu (Quiz, Marathon, Survie, 60 s, Niveau, Thème, Vrai/Faux, Idées reçues, duel local, lobby et mini-jeux IA). Une question déjà vue est refusée, même reformulée ; elle redevient possible seulement après 50 autres questions. Le modèle reçoit la liste des 50 dernières questions à éviter, et l’effacement de l’historique vide aussi cette liste.',
         clLot16: 'Onglet Jeux : la barre du bas n’a plus que 6 onglets (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tout est regroupé dans l’onglet Jeux : un accueil clair avec des cartes pour l’entraînement, le Marathon 20, la Survie, 60 s, Niveau, Thème, Mes erreurs, le Multijoueur local, Vrai/Faux, Idées reçues, les Mini-jeux et les quiz perso. Plus de menu qui défile caché à gauche : tout se voit d’un coup d’œil. Un bouton « ← Jeux » ramène à l’accueil depuis chaque jeu. Les en-têtes des cartes Quiz, Vrai/Faux et Idées reçues sont réorganisés : le texte n’est plus coupé.',
         clLot15: 'Multijoueur local : un seul onglet dans le Quiz regroupe maintenant le duel sur cet appareil (2 joueurs, chacun son tour) et les lobbies avec code d’invitation pour jouer à distance. Dans le duel sur cet appareil : matière Sciences, Maths ou Sciences + Maths, difficulté Normale, Difficile ou Extrême, 5, 10 ou 15 questions et noms des joueurs. Les lobbies avec code proposent aussi Sciences + Maths et la difficulté Extrême. Écran d’accueil réorganisé : grosses cartes claires, boutons plus grands et plus faciles à trouver, boutons d’export masqués pendant les jeux.',
         clDuelLocal: 'Duel local amélioré : choix de la matière (Sciences, Maths ou Sciences + Maths), difficulté (Normale, Difficile, Extrême), nombre de questions (5, 10 ou 15) et noms des deux joueurs, retenus pour la prochaine fois. Nouvelles statistiques de duel (précision, vitesse, meilleure série, réponse la plus rapide, écart) et bouton Réglages du duel sur le résultat. Difficulté Extrême ajoutée aux questions : niveau concours et olympiades, avec calculs de maths difficiles (fractions, pourcentages, puissances, racines, équations, moyennes).',
@@ -3372,6 +3374,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot17: 'Anti-repetition per mode: the app keeps the last 50 questions of each game mode (Quiz, Marathon, Survival, 60 s, Level, Theme, True/False, Misconceptions, local duel, lobby and AI mini-games). A question already seen is refused, even reworded; it only comes back after 50 other questions. The model receives the list of the last 50 questions to avoid, and clearing history also clears this list.',
         clLot16: 'Games tab: the bottom bar now has only 6 tabs (Feed, Search, Periodic table, Games, Molecules, Tools). Everything is gathered in the Games tab: a clear home screen with cards for Training, Marathon 20, Survival, 60 s, Level, Theme, My mistakes, Local multiplayer, True/False, Misconceptions, Mini-games and own quizzes. No more hidden sideways scrolling menu: everything is visible at a glance. A “← Games” button returns to the home screen from each game. The Quiz, True/False and Misconceptions card headers are reworked: text is no longer cut off.',
         clLot15: 'Local multiplayer: one Quiz tab now gathers the duel on this device (2 players, one after the other) and lobbies with an invitation code to play remotely. In the duel on this device: subject Science, Maths or Science + Maths, difficulty Normal, Hard or Extreme, 5, 10 or 15 questions and player names. Coded lobbies also offer Science + Maths and Extreme difficulty. Reorganised home screen: big clear cards, bigger buttons that are easier to find, export buttons hidden during games.',
         clDuelLocal: 'Local duel improved: pick the subject (Science, Maths or Science + Maths), the difficulty (Normal, Hard, Extreme), the number of questions (5, 10 or 15) and both player names, all remembered for next time. New duel statistics (accuracy, speed, best streak, fastest answer, gap) and a Duel settings button on the result screen. Extreme difficulty added to the questions: competition and olympiad level, with harder maths (fractions, percentages, powers, roots, equations, averages).',
@@ -4050,7 +4053,7 @@
 
     // Le quiz 4 réponses est TOUJOURS créé par l’IA : on multiplie les tentatives avec des
     // angles et des focus imposés pour qu’aucune question ne revienne sur un sujet déjà posé.
-    const QUIZ_MAX_ATTEMPTS = 4;
+    const QUIZ_MAX_ATTEMPTS = 6;
     const QUIZ_ANGLES_SIMPLE = [
       'un mécanisme concret du quotidien',
       'un phénomène observable à l’œil nu',
@@ -4109,6 +4112,67 @@
       return shared / Math.min(a.length, b.length);
     }
 
+    /**
+     * Anti-répétition par mode de jeu (v2.52.0).
+     * Chaque mode garde les 50 dernières questions posées : une question déjà présente
+     * est refusée, même reformulée. Elle redevient possible après 50 autres questions.
+     */
+    const RECENT_Q_KEY = 'sciscroll_recent_q_v1';
+    const RECENT_Q_MAX = 50;
+    let RECENT_Q = (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(RECENT_Q_KEY) || '{}');
+        return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      } catch (e) { return {}; }
+    })();
+    function recentQReload() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(RECENT_Q_KEY) || '{}');
+        RECENT_Q = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+      } catch (e) { RECENT_Q = {}; }
+    }
+    function recentQSave() { try { localStorage.setItem(RECENT_Q_KEY, JSON.stringify(RECENT_Q)); } catch (e) {} }
+    function recentQList(mode) {
+      const m = String(mode || 'quiz');
+      const arr = RECENT_Q[m];
+      return Array.isArray(arr) ? arr : [];
+    }
+    function recentQBrief(mode, limit) {
+      const n = Number(limit) > 0 ? Number(limit) : RECENT_Q_MAX;
+      return recentQList(mode).slice(-n).map(e => (e && e.q ? String(e.q).trim() : '')).filter(Boolean).join(' | ');
+    }
+    function recentQHas(mode, questionText, answerText) {
+      const q = (questionText || '').trim();
+      const a = (answerText || '').trim();
+      if (!q && !a) return false;
+      const qKey = q ? questionTopicKey(q) : '';
+      const aKey = a ? questionTopicKey(a) : '';
+      const normQ = normalizeText(q);
+      const list = recentQList(mode);
+      for (let i = list.length - 1; i >= 0; i--) {
+        const e = list[i] || {};
+        const ek = e.k || questionTopicKey(e.q || '');
+        if (qKey && ek && questionOverlap(qKey, ek) >= 0.6) return true;
+        if (aKey && e.ak && (aKey === e.ak || questionOverlap(aKey, e.ak) >= 0.8)) return true;
+        const eq = normalizeText(e.q || '');
+        if (normQ && eq && (normQ === eq || (normQ.length > 18 && (eq.indexOf(normQ) >= 0 || normQ.indexOf(eq) >= 0)))) return true;
+      }
+      return false;
+    }
+    function recentQAdd(mode, questionText, answerText) {
+      const m = String(mode || 'quiz');
+      const q = (questionText || '').trim();
+      if (!q) return;
+      const list = recentQList(m).slice();
+      list.push({ k: questionTopicKey(q), ak: answerText ? questionTopicKey(answerText) : '', q: q.slice(0, 200), ts: Date.now() });
+      while (list.length > RECENT_Q_MAX) list.shift();
+      RECENT_Q[m] = list;
+      recentQSave();
+    }
+    function recentQClear() {
+      RECENT_Q = {};
+      try { localStorage.removeItem(RECENT_Q_KEY); } catch (e) {}
+    }
     function similarQuestionInLog(questionText, answerText) {
       const qKey = questionTopicKey(questionText);
       const aKey = answerText ? questionTopicKey(answerText) : '';
@@ -4123,32 +4187,31 @@
 
     function isDuplicateQuestion(questionText, answerText) {
       if (!(questionText || '').trim()) return true;
-      if (isDuplicateSignature(`quiz_${questionText}`)) return true;
-      return Boolean(similarQuestionInLog(questionText, answerText));
+      return recentQHas('quiz', questionText, answerText);
     }
 
-    function registerAskedQuestion(questionText, answerText) {
+    function registerAskedQuestion(questionText, answerText, mode) {
       const q = (questionText || '').trim();
       if (!q) return;
-      state.questionLog.push({
-        q: q.slice(0, 220),
-        topic: questionTopicKey(q),
-        answer: answerText ? questionTopicKey(answerText) : '',
-        ts: Date.now()
-      });
-      if (state.questionLog.length > QUESTION_LOG_MAX) {
-        state.questionLog = state.questionLog.slice(-QUESTION_LOG_MAX);
+      const m = mode || 'quiz';
+      if (m === 'quiz') {
+        state.questionLog.push({
+          q: q.slice(0, 220),
+          topic: questionTopicKey(q),
+          answer: answerText ? questionTopicKey(answerText) : '',
+          ts: Date.now()
+        });
+        if (state.questionLog.length > QUESTION_LOG_MAX) {
+          state.questionLog = state.questionLog.slice(-QUESTION_LOG_MAX);
+        }
       }
       registerSeenSignature(`quiz_${q}`);
+      recentQAdd(m, q, answerText);
     }
 
-    // Historique compact des questions déjà posées, envoyé au modèle comme liste d’interdits
-    function recentQuestionBrief(limit = 60) {
-      return state.questionLog
-        .slice(-limit)
-        .map(e => (e.q || '').trim())
-        .filter(Boolean)
-        .join(' | ');
+    // Historique compact des 50 dernières questions du mode, envoyé au modèle comme liste d’interdits
+    function recentQuestionBrief(limit = RECENT_Q_MAX) {
+      return recentQBrief('quiz', limit);
     }
 
     // Bibliothèque locale : les cartes favorites ne comptent pas dans la limite de 150,
@@ -4179,6 +4242,7 @@
         [STORAGE_KEYS.SEEN_IDS]: JSON.stringify([...state.seenIds]),
         [STORAGE_KEYS.SEEN_SIGNATURES]: JSON.stringify([...state.seenSignatures]),
         [STORAGE_KEYS.QUESTION_LOG]: JSON.stringify(state.questionLog.slice(-QUESTION_LOG_MAX)),
+        [RECENT_Q_KEY]: JSON.stringify(RECENT_Q),
         [STORAGE_KEYS.FAVS]: JSON.stringify([...state.favIds]),
         [STORAGE_KEYS.CUSTOM_CARDS]: JSON.stringify(cardsForLibrary(state.customCards)),
         [STORAGE_KEYS.QUIZ_STATS]: JSON.stringify(state.quizStats),
@@ -4213,6 +4277,7 @@
       state.seenIds = loadJsonSet(STORAGE_KEYS.SEEN_IDS);
       state.seenSignatures = loadJsonSet(STORAGE_KEYS.SEEN_SIGNATURES);
       state.questionLog = loadJsonArray(STORAGE_KEYS.QUESTION_LOG);
+      recentQReload();
       state.favIds = loadJsonSet(STORAGE_KEYS.FAVS);
       state.customCards = loadJsonArray(STORAGE_KEYS.CUSTOM_CARDS);
       state.tfLog = loadJsonArray(STORAGE_KEYS.TF_LOG);
@@ -12468,6 +12533,7 @@
     }
 
     async function generateUniqueQuizViaGemini(domain, onStage, opts) {
+      const modeKey = (opts && opts.modeKey) ? String(opts.modeKey) : 'quiz';
       let targetDomain = domain === 'Tout'
         ? ALL_SCIENTIFIC_DOMAINS[Math.floor(Math.random() * ALL_SCIENTIFIC_DOMAINS.length)]
         : domain;
@@ -12502,7 +12568,7 @@
         const angle = angles[attempt % angles.length];
         // Focus tiré au hasard à chaque tentative : deux questions de suite ne parlent pas du même sujet
         const focus = quizFocusFor(difficulty);
-        const knownQuestions = recentQuestionBrief(25);
+        const knownQuestions = recentQBrief(modeKey, RECENT_Q_MAX);
         const avoidList = [knownQuestions, ...rejectedThisRun].filter(Boolean).join(' | ');
 
         const prompt =
@@ -12511,7 +12577,7 @@
           (opts && opts.levelBrief ? `Niveau scolaire imposé : ${opts.levelBrief}\n` : '') +
           (opts && opts.topic ? `Thème imposé : toute la question porte sur ${opts.topic}.\n` : '') +
           `Tentative #${attempt + 1} : angle imposé = ${angle} ; porte la question sur ${focus}.\n` +
-          `Interdiction absolue de reprendre un des sujets déjà posés ci-dessous, même reformulé, même avec une autre réponse : choisis un sujet totalement différent de ${avoidList || 'aucune'}.\n` +
+          `Interdiction absolue de reprendre un des 50 derniers sujets déjà posés dans ce mode ci-dessous, même reformulé, même avec une autre réponse : choisis un sujet totalement différent de ${avoidList || 'aucune'}.\n` +
           `Le sujet doit être précis et vérifiable, et ne doit figurer dans aucune des questions de la liste.\n` +
           `Fournis :\n` +
           `- "category" : "${targetDomain}"\n` +
@@ -12536,7 +12602,7 @@
           : [];
 
         if (!questionText || !trueAns || falseAns.length < 3) continue;
-        if (isDuplicateQuestion(questionText, trueAns)) {
+        if (recentQHas(modeKey, questionText, trueAns)) {
           rejectedThisRun.push(questionText.slice(0, 120));
           continue;
         }
@@ -12574,7 +12640,7 @@
           sources: quizCheck.sources || []
         };
 
-        registerAskedQuestion(questionText, trueAns);
+        registerAskedQuestion(questionText, trueAns, modeKey);
         updateHeaderStatus();
         return quizObj;
       }
@@ -13248,6 +13314,7 @@
       let opts = null;
       if (g.mode === 'level') opts = { levelBrief: sciLevelFor(g.choice).brief };
       else if (g.mode === 'theme') opts = { topic: sciThemeFor(g.choice).focus };
+      opts = Object.assign({}, opts || {}, { modeKey: g.mode === 'duel' ? 'duel' : g.mode });
       const prevDiff = state.difficulty;
       if (dc) state.difficulty = duelScienceDiff(dc.diff);
       let quiz = null, loadErr = null;
@@ -13705,18 +13772,12 @@
     /**
      * 9bis. ONGLET VRAI OU FAUX : affirmation générée par l’IA, jamais reposée
      */
-    const TF_MAX_ATTEMPTS = 5;
+    const TF_MAX_ATTEMPTS = 6;
 
     function isDuplicateStatement(statement) {
-      if (!(statement || '').trim()) return true;
-      if (isDuplicateSignature(`tf_${statement}`)) return true;
-      const key = questionTopicKey(statement);
-      for (let i = state.tfLog.length - 1; i >= 0; i--) {
-        const entry = state.tfLog[i] || {};
-        const topic = entry.topic || questionTopicKey(entry.q || '');
-        if (questionOverlap(key, topic) >= 0.6) return true;
-      }
-      return false;
+      const text = (statement || '').trim();
+      if (!text) return true;
+      return recentQHas('tf', text);
     }
 
     function registerStatement(statement) {
@@ -13725,14 +13786,11 @@
       state.tfLog.push({ q: text.slice(0, 220), topic: questionTopicKey(text), ts: Date.now() });
       if (state.tfLog.length > 250) state.tfLog = state.tfLog.slice(-250);
       registerSeenSignature(`tf_${text}`);
+      recentQAdd('tf', text);
     }
 
-    function recentStatementBrief(limit = 45) {
-      return state.tfLog
-        .slice(-limit)
-        .map(e => (e.q || '').trim())
-        .filter(Boolean)
-        .join(' | ');
+    function recentStatementBrief(limit = RECENT_Q_MAX) {
+      return recentQBrief('tf', limit);
     }
 
     async function generateUniqueTrueFalseViaGemini(domain) {
@@ -13766,7 +13824,7 @@
         const focus = quizFocusFor(difficulty);
         // Une affirmation sur deux doit être fausse : on impose la véracité au hasard.
         const wantTrue = Math.random() < 0.5;
-        const avoidList = [recentStatementBrief(25), ...rejectedThisRun].filter(Boolean).join(' | ');
+        const avoidList = [recentStatementBrief(RECENT_Q_MAX), ...rejectedThisRun].filter(Boolean).join(' | ');
 
         const prompt =
           `Crée une affirmation scientifique inédite à juger VRAIE ou FAUSSE sur le domaine "${targetDomain}".\n` +
@@ -14010,7 +14068,7 @@
     /**
      * 9bis. IDÉES REÇUES : démentis scientifiques générés puis vérifiés par croisement de sources
      */
-    const MYTH_MAX_ATTEMPTS = 5;
+    const MYTH_MAX_ATTEMPTS = 6;
     // Angles imposés : ils évitent que toutes les cartes partent du même genre de croyance.
     const MYTH_ANGLES = [
       'une croyance très répandue dans le grand public',
@@ -14028,14 +14086,7 @@
     function isDuplicateMyth(belief) {
       const text = (belief || '').trim();
       if (!text) return true;
-      if (isDuplicateSignature(`myth_${text}`)) return true;
-      const key = questionTopicKey(text);
-      for (let i = state.mythLog.length - 1; i >= 0; i--) {
-        const entry = state.mythLog[i] || {};
-        const topic = entry.topic || questionTopicKey(entry.q || '');
-        if (questionOverlap(key, topic) >= 0.6) return true;
-      }
-      return false;
+      return recentQHas('myth', text);
     }
 
     function registerMyth(myth) {
@@ -14044,14 +14095,11 @@
       state.mythLog.push({ q: text.slice(0, 220), topic: questionTopicKey(text), ts: Date.now() });
       if (state.mythLog.length > 200) state.mythLog = state.mythLog.slice(-200);
       registerSeenSignature(`myth_${text}`);
+      recentQAdd('myth', text, myth.reality || '');
     }
 
-    function recentMythBrief(limit = 40) {
-      return state.mythLog
-        .slice(-limit)
-        .map(e => (e.q || '').trim())
-        .filter(Boolean)
-        .join(' | ');
+    function recentMythBrief(limit = RECENT_Q_MAX) {
+      return recentQBrief('myth', limit);
     }
 
     async function generateUniqueMythViaGemini(domain) {
@@ -14082,7 +14130,7 @@
         }
 
         const angle = angles[attempt % angles.length];
-        const avoidList = [recentMythBrief(25), ...rejectedThisRun].filter(Boolean).join(' | ');
+        const avoidList = [recentMythBrief(RECENT_Q_MAX), ...rejectedThisRun].filter(Boolean).join(' | ');
 
         const prompt =
           `Écris une idée reçue scientifique et son démenti, sur le domaine « ${targetDomain} ».\n` +
@@ -15434,6 +15482,7 @@
         state.seenSignatures.clear();
         state.questionLog = [];
         state.tfLog = [];
+        try { recentQClear(); } catch (e) {}
         state.sessionHistory = [];
         state.historyIndex = -1;
         saveState();
@@ -15663,6 +15712,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Anti-répétition : chaque mode garde les 50 dernières questions et refuse de les reposer (même reformulées) avant 50 questions d’écart. Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, duel, lobby et mini-jeux IA sont concernés.', 'Anti-repetition: each mode keeps its last 50 questions and refuses to ask them again (even reworded) before 50 other questions. Quiz, Marathon, Survival, True/False, Misconceptions, duel, lobby and AI mini-games are covered.'),
         S('Onglet Jeux : 6 onglets en bas seulement (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tous les jeux (Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, Mini-jeux, Multijoueur local, quiz perso) sont réunis dans un accueil clair, sans menu caché qui défile. Bouton « ← Jeux » pour revenir en arrière.', 'Games tab: only 6 bottom tabs (Feed, Search, Periodic table, Games, Molecules, Tools). All games (Quiz, Marathon, Survival, True/False, Misconceptions, Mini-games, Local multiplayer, own quizzes) are gathered in a clear home screen, with no hidden scrolling menu. “← Games” button to go back.'),
         S('Multijoueur local : un seul onglet pour le duel à deux sur cet appareil et les lobbies avec code, en Sciences, Maths ou les deux, avec la difficulté Extrême.', 'Local multiplayer: one tab for the two-player duel on this device and coded lobbies, in Science, Maths or both, with Extreme difficulty.'),
         S('Thèmes à débloquer : 5 au départ, les autres avec le niveau, les jours actifs, la série, les objectifs et les défis.', 'Themes to unlock: 5 from the start, the others with level, active days, streak, goals and challenges.'),
@@ -21143,15 +21193,18 @@
     ];
     async function l7gAskIntrus() {
       const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'STRING' } }, odd: { type: 'INTEGER' }, explanation: { type: 'STRING' } }, required: ['items', 'odd', 'explanation'] };
-      for (let attempt = 0; attempt < 2; attempt++) {
+      const avoidIntrus = recentQBrief('mg:intrus', RECENT_Q_MAX);
+      for (let attempt = 0; attempt < 4; attempt++) {
         const data = await callGeminiAPI({
-          prompt: 'Donne 4 éléments courts (1 à 5 mots chacun) en sciences : 3 appartiennent à une même famille ou partagent une propriété claire, et 1 est l’intrus. Indique "odd" = l’indice (0 à 3) de l’intrus dans le tableau "items" AVANT tout mélange, et "explanation" = une phrase simple qui dit pourquoi. Les 4 éléments doivent être du même type (par exemple 4 animaux, 4 planètes, 4 organes, 4 unités) pour que l’intrus soit juste. Ne mets pas l’indice dans le texte des éléments.',
+          prompt: 'Donne 4 éléments courts (1 à 5 mots chacun) en sciences : 3 appartiennent à une même famille ou partagent une propriété claire, et 1 est l’intrus. Indique "odd" = l’indice (0 à 3) de l’intrus dans le tableau "items" AVANT tout mélange, et "explanation" = une phrase simple qui dit pourquoi. Les 4 éléments doivent être du même type (par exemple 4 animaux, 4 planètes, 4 organes, 4 unités) pour que l’intrus soit juste. Ne mets pas l’indice dans le texte des éléments. Ne reprends aucun des intrus ou des familles déjà proposés : ' + (avoidIntrus || 'aucun') + '.',
           systemInstruction: 'Tu es un créateur de mini-jeux scientifiques pour le grand public. Réponses courtes, exactes, sans ambiguïté. ' + langLine(),
           responseSchema: schema, temperature: 0.9
         });
         const items = (Array.isArray(data.items) ? data.items : []).map(x => String(x || '').trim().slice(0, 80)).filter(Boolean);
         const odd = Number(data.odd);
         if (items.length !== 4 || !(odd >= 0 && odd <= 3 && Math.floor(odd) === odd)) continue;
+        if (recentQHas('mg:intrus', items.join(', '))) continue;
+        recentQAdd('mg:intrus', items.join(', '), items[odd]);
         const mixed = shuffleArray(items.map((text, i) => ({ text, odd: i === odd })));
         return { question: S('Quel élément est l’intrus ?', 'Which item is the odd one out?'), options: mixed.map(x => x.text), correctIndex: mixed.findIndex(x => x.odd), explanation: String(data.explanation || '').trim().slice(0, 500) };
       }
@@ -21159,15 +21212,18 @@
     }
     async function l7gAskDiscipline() {
       const schema = { type: 'OBJECT', properties: { statement: { type: 'STRING' }, domain: { type: 'STRING' }, explanation: { type: 'STRING' } }, required: ['statement', 'domain', 'explanation'] };
-      for (let attempt = 0; attempt < 2; attempt++) {
+      const avoidDisc = recentQBrief('mg:discipline', RECENT_Q_MAX);
+      for (let attempt = 0; attempt < 4; attempt++) {
         const data = await callGeminiAPI({
-          prompt: 'Écris une question scientifique courte et vraie (une phrase, avec point d’interrogation) qui appartient clairement à UNE seule discipline parmi exactement : physics, chemistry, biology, geology, astronomy, computing. "domain" doit être l’un de ces 6 mots exactement (en anglais, minuscules). "explanation" = une phrase simple qui dit pourquoi cette question appartient à cette discipline. N’écris pas le nom de la discipline dans "statement".',
+          prompt: 'Écris une question scientifique courte et vraie (une phrase, avec point d’interrogation) qui appartient clairement à UNE seule discipline parmi exactement : physics, chemistry, biology, geology, astronomy, computing. "domain" doit être l’un de ces 6 mots exactement (en anglais, minuscules). "explanation" = une phrase simple qui dit pourquoi cette question appartient à cette discipline. N’écris pas le nom de la discipline dans "statement". Ne reprends aucune des questions déjà posées : ' + (avoidDisc || 'aucune') + '.',
           systemInstruction: 'Tu es un créateur de quiz scientifiques. Une seule discipline correcte par question, sans ambiguïté. ' + langLine(),
           responseSchema: schema, temperature: 0.95
         });
         const st = String(data.statement || '').trim().slice(0, 260);
         const dom = L7_DISC.filter(d => d.id === String(data.domain || '').trim().toLowerCase())[0];
         if (!st || !dom) continue;
+        if (recentQHas('mg:discipline', st)) continue;
+        recentQAdd('mg:discipline', st);
         const opts = [dom].concat(shuffleArray(L7_DISC.filter(d => d.id !== dom.id)).slice(0, 3));
         const mixed = shuffleArray(opts);
         return {
@@ -21184,7 +21240,7 @@
       l7gRender();
       let promise;
       if (id === 'chimie') {
-        promise = generateUniqueQuizViaGemini('Chimie', undefined, { topic: 'les transformations chimiques spectaculaires : changement de couleur, dégagement de gaz, précipité, flamme, dissolution, effervescence' }).then(quiz => ({
+        promise = generateUniqueQuizViaGemini('Chimie', undefined, { topic: 'les transformations chimiques spectaculaires : changement de couleur, dégagement de gaz, précipité, flamme, dissolution, effervescence', modeKey: 'mg:chimie' }).then(quiz => ({
           question: String(quiz.question || ''), options: (quiz.options || []).slice(0, 4), correctIndex: Math.max(0, Number(quiz.correctIndex) || 0), explanation: String(quiz.explanation || '')
         }));
       } else if (id === 'intrus') promise = l7gAskIntrus();
@@ -21210,8 +21266,9 @@
       l7gRender();
       const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, year: { type: 'INTEGER' } }, required: ['label', 'year'] } } }, required: ['items'] };
       let attempt = 0;
+      const avoidFrise = recentQBrief('mg:frise', RECENT_Q_MAX);
       const ask = () => callGeminiAPI({
-        prompt: 'Donne 5 découvertes ou inventions scientifiques célèbres et bien datées, très espacées dans le temps (de l’Antiquité à aujourd’hui). Pour chacune : "label" = un libellé court en 4 à 8 mots, et "year" = l’année (nombre entier, négatif pour avant Jésus-Christ si besoin). Les 5 années doivent être différentes et sans ambiguïté. Ne classe pas la liste dans l’ordre.',
+        prompt: 'Donne 5 découvertes ou inventions scientifiques célèbres et bien datées, très espacées dans le temps (de l’Antiquité à aujourd’hui). Pour chacune : "label" = un libellé court en 4 à 8 mots, et "year" = l’année (nombre entier, négatif pour avant Jésus-Christ si besoin). Les 5 années doivent être différentes et sans ambiguïté. Ne classe pas la liste dans l’ordre. Évite les découvertes déjà utilisées : ' + (avoidFrise || 'aucune') + '.',
         systemInstruction: 'Tu es un créateur de frises chronologiques scientifiques. Dates exactes et consensuelles, libellés courts. ' + langLine(),
         responseSchema: schema, temperature: 0.9
       });
@@ -21220,11 +21277,12 @@
         const items = (Array.isArray(data.items) ? data.items : []).map(it => ({ label: String(it && it.label || '').trim().slice(0, 80), year: Math.round(Number(it && it.year)) })).filter(it => it.label && isFinite(it.year)).slice(0, 5);
         const years = items.map(it => it.year);
         const distinct = years.every((y, i) => years.indexOf(y) === i);
-        if (items.length !== 5 || !distinct) {
+        if (items.length !== 5 || !distinct || recentQHas('mg:frise', items.map(it => it.label).join(', '))) {
           attempt++;
-          if (attempt < 3) { run(); return; }
+          if (attempt < 4) { run(); return; }
           g.loading = false; g.error = S('L’IA n’a pas renvoyé une frise valide. Réessaie.', 'The AI did not return a valid timeline. Try again.'); l7gRender(); return;
         }
+        recentQAdd('mg:frise', items.map(it => it.label).join(', '));
         g.items = items; g.friseOrder = shuffleArray([0, 1, 2, 3, 4]); g.loading = false; g.selected = []; l7gRender();
       }).catch(err => {
         if (tk !== g.token || !g.active || g.game !== 'frise') return;
@@ -21875,7 +21933,7 @@
           const diffId = ['debutant', 'intermediaire', 'expert', 'extreme'][b.settings.diff] || 'intermediaire';
           const prev = state.difficulty;
           state.difficulty = diffId;
-          try { quiz = await generateUniqueQuizViaGemini('Tout'); }
+          try { quiz = await generateUniqueQuizViaGemini('Tout', undefined, { modeKey: 'lobby' }); }
           finally { state.difficulty = prev; }
         }
       } catch (err) {
@@ -26776,7 +26834,7 @@
       { id: 'favs', fr: 'Favoris (fiches et molécules)', en: 'Favourites (cards and molecules)',
         keys: ['sciscroll_fav_ids_v1', 'sciscroll_mol_favs_v1', 'sciscroll_v4_lastfav_v1'] },
       { id: 'history', fr: 'Historique (fiches vues, questions, ouvertures)', en: 'History (seen cards, questions, opens)',
-        keys: ['sciscroll_seen_ids_v1', 'sciscroll_seen_signatures_v2', 'sciscroll_question_log_v1', 'sciscroll_tf_log_v1', 'sciscroll_mol_recent_v1', 'sciscroll_offline_cards_v1', 'sciscroll_v4_opens_v1'] },
+        keys: ['sciscroll_seen_ids_v1', 'sciscroll_seen_signatures_v2', 'sciscroll_question_log_v1', 'sciscroll_tf_log_v1', 'sciscroll_mol_recent_v1', 'sciscroll_offline_cards_v1', 'sciscroll_v4_opens_v1', 'sciscroll_recent_q_v1'] },
       { id: 'errors', fr: 'Erreurs et révisions', en: 'Mistakes and reviews',
         keys: ['sciscroll_errors_v1', 'sciscroll_srs_v1'] },
       { id: 'cards', fr: 'Mes cartes, notes et étiquettes', en: 'My cards, notes and tags',
