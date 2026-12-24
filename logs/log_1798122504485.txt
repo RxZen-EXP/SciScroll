@@ -1,0 +1,32 @@
+# SciFlash — journal des actions
+# version 2.65.0 · mise à jour 2026-12-24 · build 0b5dca8ecd1dd3f3fbf53939b6b69c21d24dca3361557f5969e7d511450bc0ff
+# session 2026-12-24 15:26:41.222 · 29 ligne(s)
+2026-12-24 15:26:41.222 | APP | Lancement SciFlash V 2.65.0 | build 0b5dca8ecd1dd3f3 · about:
+2026-12-24 15:26:41.223 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 15:26:41.223 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 15:26:41.223 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 15:26:41.353 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 15:26:41.403 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 15:26:41.422 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 15:26:41.422 | APP | Ajouts v2.11 prêts
+2026-12-24 15:26:41.426 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 15:26:41.427 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 15:26:41.454 | INFO | Voix | voix en ligne
+2026-12-24 15:26:42.054 | AUTO | Recherche d’une mise à jour
+2026-12-24 15:26:42.129 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-24 15:26:44.644 | AUTO | Fenêtre des nouveautés affichée | 2.65.0
+2026-12-24 15:26:45.764 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-24 15:26:55.487 | CLIC | button #nav-tab-games · Jeux
+2026-12-24 15:26:55.607 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 251 ms
+2026-12-24 15:27:00.750 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 15:27:05.842 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-24 15:27:10.949 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-24 15:27:16.042 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 65 ms
+2026-12-24 15:27:21.117 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 34 ms
+2026-12-24 15:27:26.220 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-24 15:27:31.341 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-24 15:27:36.441 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-24 15:27:41.516 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 34 ms
+2026-12-24 15:27:46.585 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 45 ms
+2026-12-24 15:27:51.687 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 15:28:24.437 | AUTO | Application en arrière-plan
