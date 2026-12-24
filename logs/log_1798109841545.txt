@@ -1,0 +1,29 @@
+# SciFlash — journal des actions
+# version 2.56.0 · mise à jour 2026-12-24 · build 9452f0a9b0a27595de6e23ea277028ded0dce244865d80804e6ba72a1af2ff61
+# session 2026-12-24 11:56:13.544 · 26 ligne(s)
+2026-12-24 11:56:13.545 | APP | Lancement SciFlash V 2.56.0 | build 9452f0a9b0a27595 · about:
+2026-12-24 11:56:13.545 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 11:56:13.547 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 11:56:13.547 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 11:56:13.661 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 11:56:13.713 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 11:56:13.729 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 11:56:13.729 | APP | Ajouts v2.11 prêts
+2026-12-24 11:56:13.732 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 11:56:13.733 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 11:56:13.759 | INFO | Voix | voix en ligne
+2026-12-24 11:56:14.361 | AUTO | Recherche d’une mise à jour
+2026-12-24 11:56:14.473 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 111 ms
+2026-12-24 11:56:27.942 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 277 ms
+2026-12-24 11:56:33.054 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-24 11:56:38.149 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-24 11:56:43.257 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-24 11:56:48.339 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 67 ms
+2026-12-24 11:56:53.439 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 11:56:58.547 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 11:57:03.649 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 11:57:08.757 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 71 ms
+2026-12-24 11:57:11.712 | CLIC | button #nav-tab-elements · Tableau périodique
+2026-12-24 11:57:14.045 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 247 ms
+2026-12-24 11:57:20.848 | CLIC | button #upd-banner-install · Installer
+2026-12-24 11:57:20.906 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/index.html → 200 | 51 ms
