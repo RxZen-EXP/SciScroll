@@ -1,0 +1,31 @@
+# SciFlash — journal des actions
+# version 2.48.0 · mise à jour 2026-12-23 · build 71e1af1fc43f257b95182cb34e073029463758def16bedfc4b70780a1b5187be
+# session 2026-12-24 02:45:04.669 · 28 ligne(s)
+2026-12-24 02:45:04.670 | APP | Lancement SciFlash V 2.48.0 | build 71e1af1fc43f257b · about:
+2026-12-24 02:45:04.670 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 02:45:04.670 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 02:45:04.670 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 02:45:04.790 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-24 02:45:04.826 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-24 02:45:04.837 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 02:45:04.838 | APP | Ajouts v2.11 prêts
+2026-12-24 02:45:04.842 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 02:45:04.843 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 02:45:04.874 | INFO | Thèmes débloqués | Minuit, Cyber, Menthe, Aube, Lagon, Ardoise, Carbone, Plan, Nuit étoilée, Désert, Automne, Hiver
+2026-12-24 02:45:04.892 | INFO | Voix | voix en ligne
+2026-12-24 02:45:05.491 | AUTO | Recherche d’une mise à jour
+2026-12-24 02:45:05.551 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-24 02:45:07.915 | CLIC | Page | zone sans bouton
+2026-12-24 02:45:08.041 | AUTO | Fenêtre des nouveautés affichée | 2.48.0
+2026-12-24 02:45:08.416 | CLIC | Page | zone sans bouton
+2026-12-24 02:45:14.370 | CLIC | button #l13-md-card · Exporter en Markdown
+2026-12-24 02:45:14.387 | CLIC | Export Markdown fiche | L'effet tunnel quantique : quand les électrons passent à tra
+2026-12-24 02:45:18.849 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 55 ms
+2026-12-24 02:45:22.967 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-24 02:45:23.422 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 438 ms
+2026-12-24 02:45:23.754 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 322 ms
+2026-12-24 02:45:23.930 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-24 02:45:26.151 | CLIC | Page | zone sans bouton
+2026-12-24 02:45:28.992 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 53 ms
+2026-12-24 02:45:29.990 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 6217 ms
+2026-12-24 02:45:30.705 | AUTO | Application en arrière-plan
