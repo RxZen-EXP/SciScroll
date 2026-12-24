@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="239364a399315b00b03deffb3e4cf6f2654ac70d3a15e2af82e69968264afc92">
+  <meta name="app-build" content="00c32ac10e383473bfbc8ce6193d758d3352a4a6406a2b765c3386815d459fb3">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2232,7 +2232,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.52.0';
+    const APP_VERSION = '2.53.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2883,6 +2883,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.53.0', d: '2026-12-24', k: 'clLot18' },
       { v: '2.52.0', d: '2026-12-24', k: 'clLot17' },
       { v: '2.51.0', d: '2026-12-24', k: 'clLot16' },
       { v: '2.50.0', d: '2026-12-24', k: 'clLot15' },
@@ -3166,6 +3167,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot18: 'Mini-jeux illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences (association, symboles, comparaison, unités, instruments, ordre de grandeur, vrai/faux, memory des symboles) génèrent leur contenu avec ta clé API, avec un secours local si l’IA échoue. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres.',
         clLot17: 'Anti-répétition par mode : l’appli garde les 50 dernières questions de chaque mode de jeu (Quiz, Marathon, Survie, 60 s, Niveau, Thème, Vrai/Faux, Idées reçues, duel local, lobby et mini-jeux IA). Une question déjà vue est refusée, même reformulée ; elle redevient possible seulement après 50 autres questions. Le modèle reçoit la liste des 50 dernières questions à éviter, et l’effacement de l’historique vide aussi cette liste.',
         clLot16: 'Onglet Jeux : la barre du bas n’a plus que 6 onglets (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tout est regroupé dans l’onglet Jeux : un accueil clair avec des cartes pour l’entraînement, le Marathon 20, la Survie, 60 s, Niveau, Thème, Mes erreurs, le Multijoueur local, Vrai/Faux, Idées reçues, les Mini-jeux et les quiz perso. Plus de menu qui défile caché à gauche : tout se voit d’un coup d’œil. Un bouton « ← Jeux » ramène à l’accueil depuis chaque jeu. Les en-têtes des cartes Quiz, Vrai/Faux et Idées reçues sont réorganisés : le texte n’est plus coupé.',
         clLot15: 'Multijoueur local : un seul onglet dans le Quiz regroupe maintenant le duel sur cet appareil (2 joueurs, chacun son tour) et les lobbies avec code d’invitation pour jouer à distance. Dans le duel sur cet appareil : matière Sciences, Maths ou Sciences + Maths, difficulté Normale, Difficile ou Extrême, 5, 10 ou 15 questions et noms des joueurs. Les lobbies avec code proposent aussi Sciences + Maths et la difficulté Extrême. Écran d’accueil réorganisé : grosses cartes claires, boutons plus grands et plus faciles à trouver, boutons d’export masqués pendant les jeux.',
@@ -3374,6 +3376,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot18: 'Unlimited mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games (matching, symbols, comparison, units, instruments, order of magnitude, true/false, symbol memory) generate their content with your API key, with a local fallback if AI fails. Each mini-game keeps its last 50 items and refuses to ask them again before 50 others.',
         clLot17: 'Anti-repetition per mode: the app keeps the last 50 questions of each game mode (Quiz, Marathon, Survival, 60 s, Level, Theme, True/False, Misconceptions, local duel, lobby and AI mini-games). A question already seen is refused, even reworded; it only comes back after 50 other questions. The model receives the list of the last 50 questions to avoid, and clearing history also clears this list.',
         clLot16: 'Games tab: the bottom bar now has only 6 tabs (Feed, Search, Periodic table, Games, Molecules, Tools). Everything is gathered in the Games tab: a clear home screen with cards for Training, Marathon 20, Survival, 60 s, Level, Theme, My mistakes, Local multiplayer, True/False, Misconceptions, Mini-games and own quizzes. No more hidden sideways scrolling menu: everything is visible at a glance. A “← Games” button returns to the home screen from each game. The Quiz, True/False and Misconceptions card headers are reworked: text is no longer cut off.',
         clLot15: 'Local multiplayer: one Quiz tab now gathers the duel on this device (2 players, one after the other) and lobbies with an invitation code to play remotely. In the duel on this device: subject Science, Maths or Science + Maths, difficulty Normal, Hard or Extreme, 5, 10 or 15 questions and player names. Coded lobbies also offer Science + Maths and Extreme difficulty. Reorganised home screen: big clear cards, bigger buttons that are easier to find, export buttons hidden during games.',
@@ -15712,6 +15715,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Mini-jeux IA illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences utilisent ta clé API pour du contenu neuf à chaque partie. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres. Sans clé ou si l’IA échoue, un secours local prend le relais.', 'Unlimited AI mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games use your API key for fresh content in each game. Each mini-game keeps its last 50 items and refuses to repeat them before 50 others. Without a key or if AI fails, a local fallback takes over.'),
         S('Anti-répétition : chaque mode garde les 50 dernières questions et refuse de les reposer (même reformulées) avant 50 questions d’écart. Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, duel, lobby et mini-jeux IA sont concernés.', 'Anti-repetition: each mode keeps its last 50 questions and refuses to ask them again (even reworded) before 50 other questions. Quiz, Marathon, Survival, True/False, Misconceptions, duel, lobby and AI mini-games are covered.'),
         S('Onglet Jeux : 6 onglets en bas seulement (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tous les jeux (Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, Mini-jeux, Multijoueur local, quiz perso) sont réunis dans un accueil clair, sans menu caché qui défile. Bouton « ← Jeux » pour revenir en arrière.', 'Games tab: only 6 bottom tabs (Feed, Search, Periodic table, Games, Molecules, Tools). All games (Quiz, Marathon, Survival, True/False, Misconceptions, Mini-games, Local multiplayer, own quizzes) are gathered in a clear home screen, with no hidden scrolling menu. “← Games” button to go back.'),
         S('Multijoueur local : un seul onglet pour le duel à deux sur cet appareil et les lobbies avec code, en Sciences, Maths ou les deux, avec la difficulté Extrême.', 'Local multiplayer: one tab for the two-player duel on this device and coded lobbies, in Science, Maths or both, with Extreme difficulty.'),
@@ -20760,7 +20764,7 @@
       { id: 'magnitude', icon: '🔢', fr: 'Ordre de grandeur', en: 'Order of magnitude', dfr: 'Choisis la valeur la plus proche, sans calculer.', den: 'Pick the closest value, without calculating.' },
       { id: 'vf', icon: '⚡', fr: 'Vrai/Faux éclair', en: 'True/False flash', dfr: '10 affirmations à juger en 60 secondes.', den: '10 statements to judge in 60 seconds.' },
       { id: 'discipline', icon: '🧪', fr: 'Quelle discipline ?', en: 'Which subject?', dfr: 'Physique, chimie, biologie… devine la discipline de la question.', den: 'Physics, chemistry, biology… guess the subject of the question.', ia: true },
-      { id: 'memory', icon: '🃏', fr: 'Memory des symboles', en: 'Symbol memory', dfr: 'Retrouve les paires symbole ↔ élément.', den: 'Find the symbol ↔ element pairs.' },
+      { id: 'memory', icon: '🃏', fr: 'Memory des symboles', en: 'Symbol memory', dfr: 'Retrouve les paires symbole ↔ élément.', den: 'Find the symbol ↔ element pairs.', ia: true },
       { id: 'chimie', icon: '🌡️', fr: 'Surprise chimique', en: 'Chemical surprise', dfr: 'Prévois ce qu’on voit lors d’une réaction : couleur, gaz, dépôt.', den: 'Predict what you see in a reaction: colour, gas, deposit.', ia: true }
     ];
     const L7G_KEY = 'sciscroll_minigames_best_v1';
@@ -21079,6 +21083,129 @@
       return [];
     }
     /* ---------- Démarrage et fin d’un mini-jeu ---------- */
+    const L7G_AI_LOCAL = ['assoc', 'memory', 'vf', 'symboles', 'compare', 'unites', 'instrument', 'magnitude'];
+    function l7gAiAsk(prompt, schema, temp) {
+      return callGeminiAPI({
+        prompt: prompt,
+        systemInstruction: 'Tu es un créateur de mini-jeux scientifiques pour le grand public. Réponses courtes, exactes, sans ambiguïté, vérifiables. ' + langLine(),
+        responseSchema: schema, temperature: temp || 0.95
+      });
+    }
+    async function l7gAiDeck(id) {
+      if (!isConfigured()) return null;
+      const mode = 'mg7:' + id;
+      const avoid = recentQBrief(mode, RECENT_Q_MAX);
+      const avoidTxt = avoid ? (' Ne reprends AUCUNE de ces questions ou notions déjà vues : ' + avoid + '.') : '';
+      if (id === 'vf') {
+        const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { statement: { type: 'STRING' }, isTrue: { type: 'BOOLEAN' } }, required: ['statement', 'isTrue'] } } }, required: ['items'] };
+        const d = await l7gAiAsk('Donne 14 affirmations courtes de science (physique, chimie, biologie, astronomie, Terre, corps humain, technologie), niveau collège, pour un jeu Vrai/Faux éclair. Environ la moitié sont vraies. Chaque affirmation fait 4 à 14 mots, claire, précise, sans ambiguïté. "isTrue" vaut true si elle est vraie, false sinon. Varie les sujets.' + avoidTxt, schema);
+        const deck = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          const st = String((it && it.statement) || '').trim().slice(0, 180);
+          if (st.length < 10 || typeof (it && it.isTrue) !== 'boolean') return;
+          if (deck.some(function (q) { return normalizeText(q.question) === normalizeText(st); })) return;
+          if (recentQHas(mode, st)) return;
+          deck.push({ question: st, options: [S('VRAI', 'TRUE'), S('FAUX', 'FALSE')], correctIndex: it.isTrue ? 0 : 1, explanation: '' });
+        });
+        return deck.length >= 10 ? deck.slice(0, 12) : null;
+      }
+      if (id === 'assoc') {
+        const schema = { type: 'OBJECT', properties: { pairs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { term: { type: 'STRING' }, definition: { type: 'STRING' } }, required: ['term', 'definition'] } } }, required: ['pairs'] };
+        const d = await l7gAiAsk('Donne 8 paires notion / définition courte en sciences (physique, chimie, biologie, astronomie, géologie, technologie). Le terme est un mot ou une expression de 1 à 3 mots ; la définition est une phrase simple de 6 à 14 mots, sans répéter le terme lui-même. Chaque notion est différente et les définitions ne sont pas interchangeables.' + avoidTxt, schema);
+        const deck = [];
+        (Array.isArray(d.pairs) ? d.pairs : []).forEach(function (p) {
+          const term = String((p && p.term) || '').trim().slice(0, 60);
+          const def = String((p && p.definition) || '').trim().slice(0, 160);
+          if (term.length < 2 || def.length < 10) return;
+          if (deck.some(function (x) { return normalizeText(x.term) === normalizeText(term) || normalizeText(x.def) === normalizeText(def); })) return;
+          if (recentQHas(mode, term + ' : ' + def)) return;
+          deck.push({ term: term, def: def });
+        });
+        return deck.length >= 5 ? deck.slice(0, 5) : null;
+      }
+      if (id === 'memory') {
+        const schema = { type: 'OBJECT', properties: { pairs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { symbol: { type: 'STRING' }, name: { type: 'STRING' } }, required: ['symbol', 'name'] } } }, required: ['pairs'] };
+        const d = await l7gAiAsk('Donne 8 couples symbole chimique / nom d’élément (par exemple Fe / fer, O / oxygène, Na / sodium…). Symboles exacts (1 ou 2 lettres, première lettre majuscule), noms courants en minuscules. Tous différents.' + avoidTxt, schema);
+        const pairs = [];
+        (Array.isArray(d.pairs) ? d.pairs : []).forEach(function (p) {
+          const sym = String((p && p.symbol) || '').trim().slice(0, 3);
+          const name = String((p && p.name) || '').trim().slice(0, 40);
+          if (!/^[A-Z][a-z]?$/.test(sym) || name.length < 3) return;
+          if (pairs.some(function (x) { return x.sym === sym || normalizeText(x.name) === normalizeText(name); })) return;
+          if (recentQHas(mode, sym + ' = ' + name)) return;
+          pairs.push({ sym: sym, name: name });
+        });
+        return pairs.length >= 6 ? pairs.slice(0, 6) : null;
+      }
+      const prompts = {
+        symboles: 'Donne 12 questions de quiz sur les symboles chimiques : alterne « Quel est le symbole chimique de X ? » (4 symboles proposés) et « Quel élément a pour symbole Y ? » (4 noms d’éléments proposés). Les 4 options sont courtes, une seule est exacte, les 3 autres sont plausibles mais fausses.',
+        compare: 'Donne 12 questions de comparaison de grandeurs en sciences : deux animaux, planètes, objets, vitesses, températures, masses ou durées, et on demande lequel est le plus grand / plus petit / plus rapide / plus lourd / plus chaud / plus long. Les 4 options sont des noms courts (les 2 éléments comparés + 2 autres du même domaine). Une seule réponse est exacte et indiscutable.',
+        unites: 'Donne 12 questions « Quelle est l’unité de … ? » : une grandeur physique ou chimique (longueur, masse, température, durée, intensité, tension, énergie, puissance, pression, fréquence, volume, concentration…) et 4 unités proposées. Une seule unité est correcte.',
+        instrument: 'Donne 12 questions « Quel instrument mesure … ? » : une grandeur (température, masse, durée, tension, pression atmosphérique, intensité du courant, pH, volume, longueur…) et 4 instruments proposés. Un seul instrument est correct.',
+        magnitude: 'Donne 12 questions d’ordre de grandeur : « Combien de … environ ? » ou « Quelle valeur est la plus proche de … ? » avec 4 valeurs proposées (dont une seule est le bon ordre de grandeur). Les valeurs sont très différentes pour qu’une seule soit juste.'
+      };
+      const schema = { type: 'OBJECT', properties: { questions: { type: 'ARRAY', items: { type: 'OBJECT', properties: { question: { type: 'STRING' }, options: { type: 'ARRAY', items: { type: 'STRING' } }, correctIndex: { type: 'INTEGER' }, explanation: { type: 'STRING' } }, required: ['question', 'options', 'correctIndex', 'explanation'] } } }, required: ['questions'] };
+      const d = await l7gAiAsk((prompts[id] || prompts.symboles) + ' Rédige en phrases simples, sans indice dans la question. Indique "correctIndex" = position (0 à 3) de la bonne réponse dans "options" et "explanation" = une phrase courte. Varie les notions.' + avoidTxt, schema);
+      const deck = [];
+      (Array.isArray(d.questions) ? d.questions : []).forEach(function (q) {
+        if (!q) return;
+        const question = String(q.question || '').trim().slice(0, 220);
+        const opts = (Array.isArray(q.options) ? q.options : []).map(function (x) { return String(x || '').trim().slice(0, 80); });
+        const ci = Number(q.correctIndex);
+        const ex = String(q.explanation || '').trim().slice(0, 260);
+        if (question.length < 8 || opts.length !== 4 || opts.some(function (x) { return x.length < 1; })) return;
+        const lows = opts.map(function (x) { return normalizeText(x); });
+        if (lows.filter(function (x, i) { return lows.indexOf(x) !== i; }).length) return;
+        if (!(ci >= 0 && ci <= 3 && Math.floor(ci) === ci)) return;
+        if (deck.some(function (x) { return normalizeText(x.question) === normalizeText(question); })) return;
+        if (recentQHas(mode, question)) return;
+        deck.push({ question: question, options: opts, correctIndex: ci, explanation: ex });
+      });
+      if (deck.length < 8) return null;
+      return deck.slice(0, 12);
+    }
+    function l7gApplyDeck(id, deck) {
+      const g = L7G;
+      if (id === 'assoc') {
+        g.total = deck.length; g.score = 0; g.matched = []; g.selTerm = -1;
+        g.deck = deck.map(function (p, i) { return { i: i, term: p.term, def: p.def }; });
+        g.defOrder = shuffleArray(g.deck.map(function (p) { return p.i; }));
+        deck.forEach(function (p) { recentQAdd('mg7:assoc', p.term + ' : ' + p.def); });
+        l7gRender(); return;
+      }
+      if (id === 'memory') {
+        g.total = deck.length; g.score = 0;
+        g.pairs = deck.map(function (p, i) { return { i: i, sym: p.sym, name: p.name }; });
+        const cards = [];
+        g.pairs.forEach(function (p) { cards.push({ pid: p.i, kind: 'sym', text: p.sym }); cards.push({ pid: p.i, kind: 'name', text: p.name }); });
+        g.cards = shuffleArray(cards);
+        deck.forEach(function (p) { recentQAdd('mg7:memory', p.sym + ' = ' + p.name); });
+        l7gRender(); return;
+      }
+      if (id === 'vf') {
+        g.deck = deck.slice(0, 10); g.total = g.deck.length; g.deadline = performance.now() + 60000;
+        g.timerId = setInterval(l7gTick, 200);
+      } else {
+        g.deck = deck; g.total = deck.length; g.deadline = 0;
+      }
+      (id === 'vf' ? g.deck : deck).forEach(function (q) { recentQAdd('mg7:' + id, q.question, q.options[q.correctIndex] || ''); });
+      g.round = 0; g.q = g.deck[0] || null;
+      if (!g.q) g.error = S('Aucune question disponible.', 'No question available.');
+      l7gRender();
+    }
+    async function l7gAiLoad(id, tk) {
+      const g = L7G;
+      let deck = null;
+      try { deck = await l7gAiDeck(id); } catch (e) { deck = null; }
+      if (tk !== g.token || !g.active || g.game !== id) return;
+      g.loading = false;
+      if (!deck) { l7gStartLocal(id); return; }
+      l7gApplyDeck(id, deck);
+    }
+    function l7gFilterDeck(id, deck) {
+      const unseen = (deck || []).filter(function (q) { return q && !recentQHas('mg7:' + id, q.question); });
+      return unseen.length >= 5 ? unseen : (deck || []);
+    }
     function l7gStart(id) {
       const meta = l7gMeta(id); if (!meta) return;
       const g = L7G;
@@ -21091,17 +21218,31 @@
       g.items = []; g.friseOrder = []; g.selected = []; g.lastOrder = null; g.lastOk = false;
       g.startAt = performance.now(); g.deadline = 0; g.elapsed = 0;
       try { logAdd('CLIC', 'Mini-jeu sciences', id); } catch (e) {}
+      if (L7G_AI_LOCAL.indexOf(id) >= 0 && isConfigured()) {
+        g.loading = true; g.error = ''; g.needKey = false;
+        l7gRender();
+        l7gAiLoad(id, g.token);
+        return;
+      }
+      l7gStartLocal(id);
+    }
+    function l7gStartLocal(id) {
+      const g = L7G;
+      const meta = l7gMeta(id) || {};
+      g.loading = false;
       if (id === 'assoc') {
         const set = l7Pick(L7G_ASSOC) || [];
         g.total = 5; g.score = 0; g.matched = []; g.selTerm = -1;
         g.deck = set.map((p, i) => ({ i, term: l7Bi(p.t), def: l7Bi(p.d) }));
         g.defOrder = shuffleArray(g.deck.map(p => p.i));
+        g.deck.forEach(p => recentQAdd('mg7:assoc', p.term + ' : ' + p.def));
         l7gRender(); return;
       }
       if (id === 'memory') {
         const els = shuffleArray(L7G_MEM_POOL).slice(0, 6).map(z => ELEMENTS_BY_Z[z]).filter(Boolean);
         g.total = els.length; g.score = 0;
         g.pairs = els.map((el, i) => ({ i, sym: el.symbol, name: elementName(el) }));
+        g.pairs.forEach(p => recentQAdd('mg7:memory', p.sym + ' = ' + p.name));
         const cards = [];
         g.pairs.forEach(p => { cards.push({ pid: p.i, kind: 'sym', text: p.sym }); cards.push({ pid: p.i, kind: 'name', text: p.name }); });
         g.cards = shuffleArray(cards);
@@ -21109,13 +21250,15 @@
       }
       if (id === 'frise') { g.total = 3; g.round = 0; l7gRender(); l7gLoadFrise(); return; }
       if (id === 'vf') {
-        g.total = 10; g.deck = l7gVfDeck(); g.deadline = performance.now() + 60000;
+        g.deck = l7gFilterDeck(id, l7gVfDeck()); g.total = g.deck.length; g.deadline = performance.now() + 60000;
+        g.deck.forEach(q => recentQAdd('mg7:vf', q.question));
         g.timerId = setInterval(l7gTick, 200);
       } else if (meta.ia) {
         if (!isConfigured()) { g.needKey = true; g.error = t('noKeyTitle'); g.loading = false; l7gRender(); return; }
         g.total = 8; g.round = 0; l7gRender(); l7gLoadAiCurrent(); return;
       } else {
-        g.deck = l7gBuildDeck(id); g.total = g.deck.length; g.deadline = 0;
+        g.deck = l7gFilterDeck(id, l7gBuildDeck(id)); g.total = g.deck.length; g.deadline = 0;
+        g.deck.forEach(q => recentQAdd('mg7:' + id, q.question, q.options && q.options[q.correctIndex] || ''));
       }
       g.round = 0; g.q = g.deck[0] || null;
       if (!g.q) g.error = S('Aucune question disponible.', 'No question available.');
@@ -21379,19 +21522,19 @@
     }
     function l7gLoadingCard() {
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow animate-pulse">' +
-        '<p class="text-[13px] text-slate-300">' + l7Esc(S('Préparation de la question…', 'Preparing the question…')) + '</p></div>';
+        '<p class="text-[13px] text-slate-300">' + l7Esc(S('L’IA prépare les questions…', 'AI is preparing the questions…')) + '</p></div>';
     }
     function l7gRenderHub() {
       const best = l7gBestAll();
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 card-glow">' +
         '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Mini-jeux sciences', 'Science mini-games')) + '</p>' +
-        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('12 petits jeux rapides. Les jeux marqués IA utilisent ta clé API.', '12 quick little games. Games marked AI use your API key.')) + '</p></div>' +
+        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('12 petits jeux rapides. Avec ta clé API, chaque partie est générée par l’IA, sans répétition ; sans clé, les jeux marqués IA sont bloqués et les autres utilisent le contenu local.', '12 quick little games. With your API key, each game is generated by AI, with no repeats; without a key, games marked AI are locked and the others use local content.')) + '</p></div>' +
         '<div class="grid grid-cols-2 gap-2">' + L7_GAMES.map(gm => {
           const b = Number(best[gm.id]) || 0;
           let bestTxt = '';
           if (b) bestTxt = gm.id === 'memory' ? S('Record : {n} coups', 'Best: {n} moves').replace('{n}', b) : gm.id === 'assoc' ? S('Record : {n} erreurs', 'Best: {n} mistakes').replace('{n}', b) : S('Record : {n}', 'Best: {n}').replace('{n}', b);
           return '<button type="button" data-l7g="start" data-l7-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 transition active:scale-[0.98]">' +
-            '<div class="flex items-center justify-between gap-1"><span class="text-lg leading-none">' + gm.icon + '</span>' + (gm.ia ? '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">IA</span>' : '') + '</div>' +
+            '<div class="flex items-center justify-between gap-1"><span class="text-lg leading-none">' + gm.icon + '</span>' + '<span class="text-[8px] font-black px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">IA</span>' + '</div>' +
             '<p class="text-[12px] font-extrabold text-cyan-200 mt-1.5 leading-tight">' + l7Esc(l7Bi({ fr: gm.fr, en: gm.en })) + '</p>' +
             '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(l7Bi({ fr: gm.dfr, en: gm.den })) + '</p>' +
             (bestTxt ? '<p class="text-[9.5px] font-bold text-amber-300/90 mt-1">' + l7Esc(bestTxt) + '</p>' : '') + '</button>';
@@ -21553,6 +21696,7 @@
       if (g.view === 'hub') { box.innerHTML = l7gRenderHub(); return; }
       if (g.ended) { box.innerHTML = l7gRenderEnd(); return; }
       if (g.needKey || (g.error && !g.loading && !g.q)) { box.innerHTML = l7gHeader('') + l7gErrorCard(); return; }
+      if (g.loading && g.game !== 'frise') { box.innerHTML = l7gHeader('') + l7gLoadingCard(); return; }
       if (g.game === 'assoc') { box.innerHTML = l7gRenderAssoc(); return; }
       if (g.game === 'memory') { box.innerHTML = l7gRenderMemory(); return; }
       if (g.game === 'frise') { box.innerHTML = l7gRenderFrise(); return; }
@@ -22973,18 +23117,21 @@
     const L9 = {
       open: false, view: 'hub', game: '', round: 0, total: 0, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false,
       deck: [], ended: false, newBest: false, best: 0, timer: null, pending: null, endId: null, deadline: 0, startAt: 0, msg: '', msgOk: false,
-      circuit: null, mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null
+      circuit: null, mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null,
+      token: 0, loading: false, hangDeck: [], chainDeck: [], molDeck: [], reflexDeck: [], triSet: null, memDeck: []
     };
+    const L9_AI_IDS = ['hang', 'chain', 'combien', 'tri', 'molecule', 'memory', 'reflex'];
+    function l9IsAi(id) { return L9_AI_IDS.indexOf(id) >= 0; }
     const L9_GAMES = [
       { id: 'circuit', icon: '💡', fr: 'Circuit à allumer', en: 'Light the circuit', dfr: 'Série ou dérivation : trouve les bons interrupteurs.', den: 'Series or parallel: find the right switches.' },
-      { id: 'molecule', icon: '⚛', fr: 'Molécule à construire', en: 'Build a molecule', dfr: 'Ajoute les bons atomes pour fabriquer la molécule.', den: 'Add the right atoms to build the molecule.' },
-      { id: 'combien', icon: '🔢', fr: 'Combien de fois ?', en: 'How many?', dfr: 'Estime, puis découvre le vrai ordre de grandeur.', den: 'Estimate, then discover the true scale.' },
-      { id: 'tri', icon: '⚡', fr: 'Tri express', en: 'Speed sort', dfr: 'Range en 60 s : isolant/conducteur, acide/base…', den: 'Sort for 60 s: insulator/conductor, acid/base…' },
+      { id: 'molecule', icon: '⚛', fr: 'Molécule à construire', en: 'Build a molecule', dfr: 'Ajoute les bons atomes pour fabriquer la molécule.', den: 'Add the right atoms to build the molecule.', ia: true },
+      { id: 'combien', icon: '🔢', fr: 'Combien de fois ?', en: 'How many?', dfr: 'Estime, puis découvre le vrai ordre de grandeur.', den: 'Estimate, then discover the true scale.', ia: true },
+      { id: 'tri', icon: '⚡', fr: 'Tri express', en: 'Speed sort', dfr: 'Range en 60 s : isolant/conducteur, acide/base…', den: 'Sort for 60 s: insulator/conductor, acid/base…', ia: true },
       { id: 'balance', icon: '⚖', fr: 'Balance à équilibrer', en: 'Balance the scale', dfr: 'Pose les poids pour équilibrer l’objet.', den: 'Add weights to balance the object.' },
       { id: 'code', icon: '🔐', fr: 'Code secret', en: 'Secret code', dfr: 'Déduis un code à 4 chiffres avec les indices.', den: 'Deduce a 4-digit code from the clues.' },
-      { id: 'hang', icon: '🔤', fr: 'Mot mystère', en: 'Mystery word', dfr: 'Pendu court sur des mots de science et maths.', den: 'Short hangman with science and maths words.' },
-      { id: 'reflex', icon: '⏱', fr: 'Réflexe', en: 'Reflex', dfr: 'Vrai ou faux très vite. 3 erreurs = fin.', den: 'True or false, very fast. 3 errors = end.' },
-      { id: 'chain', icon: '🦊', fr: 'Chaîne alimentaire', en: 'Food chain', dfr: 'Remets dans l’ordre : qui mange qui ?', den: 'Put in order: who eats whom?' },
+      { id: 'hang', icon: '🔤', fr: 'Mot mystère', en: 'Mystery word', dfr: 'Pendu court sur des mots de science et maths.', den: 'Short hangman with science and maths words.', ia: true },
+      { id: 'reflex', icon: '⏱', fr: 'Réflexe', en: 'Reflex', dfr: 'Vrai ou faux très vite. 3 erreurs = fin.', den: 'True or false, very fast. 3 errors = end.', ia: true },
+      { id: 'chain', icon: '🦊', fr: 'Chaîne alimentaire', en: 'Food chain', dfr: 'Remets dans l’ordre : qui mange qui ?', den: 'Put in order: who eats whom?', ia: true },
       { id: 'build', icon: '🧱', fr: 'Défi construction', en: 'Build challenge', dfr: 'Avec 4 nombres, atteins la cible.', den: 'With 4 numbers, reach the target.' },
       { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Associe chaque formule à son nom.', den: 'Match each formula with its name.' },
       { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
@@ -23130,12 +23277,14 @@
     function l9Open() {
       l9StopTimer();
       v4Sheet(S('Nouveaux mini-jeux', 'New mini-games'), function () {
+        L9.token += 1; L9.loading = false;
         L9.open = true; L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null;
         l9Render();
       });
     }
     function l9GoHub() {
       l9StopTimer();
+      L9.token += 1; L9.loading = false;
       L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null; L9.msg = '';
       l9Render();
     }
@@ -23143,27 +23292,40 @@
       const cards = L9_GAMES.map(function (gm) {
         const b = l9Best(gm.id);
         return '<button type="button" data-l9-act="start" data-l9-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
-          '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + '</span>' +
+          '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + (gm.ia ? ' <span class="ml-0.5 text-[8px] font-black px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 align-middle">IA</span>' : '') + '</span>' +
           (b > 0 ? '<span class="text-[9.5px] font-bold text-amber-300">★ ' + l9Esc(l9BestLabel(gm.id, b)) + '</span>' : '') + '</div>' +
           '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S(gm.dfr, gm.den)) + '</p></button>';
       }).join('');
       return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
-        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l9Esc(S('Tout est local et sans IA.', 'Everything is local and offline.')) + '</p>';
+        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l9Esc(S('Jeux IA : contenu généré avec ta clé API, sans répétition (50 questions d’écart). Sans clé, ils utilisent le contenu local.', 'AI games: content generated with your API key, no repeats (50 questions apart). Without a key, they use local content.')) + '</p>';
     }
     function l9Start(id) {
       const m = l9Mini(id);
       if (!m) return;
       l9StopTimer();
+      L9.token += 1; L9.loading = false;
       L9.game = id; L9.ended = false; L9.newBest = false; L9.score = 0; L9.errors = 0; L9.round = 0; L9.total = 0;
       L9.q = null; L9.picked = -1; L9.answered = false; L9.ok = false; L9.msg = ''; L9.msgOk = false;
       L9.startAt = Date.now(); L9.best = l9Best(id); L9.deadline = 0;
       L9.circuit = null; L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
       L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null;
+      L9.deck = []; L9.hangDeck = []; L9.chainDeck = []; L9.molDeck = []; L9.reflexDeck = []; L9.triSet = null; L9.memDeck = [];
+      if (l9IsAi(id) && typeof isConfigured === 'function' && isConfigured()) {
+        L9.loading = true;
+        const tk = L9.token;
+        l9Render();
+        l9AiLoad(id, tk);
+        return;
+      }
+      l9LocalStart(id);
+      l9Render();
+    }
+    function l9LocalStart(id) {
       if (id === 'combien') {
         L9.view = 'combien'; L9.deck = l9CombienDeck(); L9.total = L9.deck.length; L9.q = L9.deck[0] || null;
       } else if (id === 'reflex') {
         L9.view = 'reflex';
-        L9.reflex = { order: l9Shuffle(L9_REFLEX.map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
+        L9.reflex = { order: l9Shuffle((L9.reflexDeck.length ? L9.reflexDeck : L9_REFLEX).map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
         l9ReflexNext();
       } else if (id === 'circuit') {
         L9.view = 'circuit'; L9.total = 6; L9.circuit = l9CircuitNew();
@@ -23186,6 +23348,168 @@
       } else if (id === 'orbit') {
         L9.view = 'orbit'; L9.total = 5; L9.orbit = l9OrbitNew();
       }
+    }
+    const L9_SUB = '₀₁₂₃₄₅₆₇₈₉';
+    function l9SubFormula(v) { return String(v || '').replace(/[0-9]/g, function (d) { return L9_SUB[+d]; }); }
+    async function l9AiAsk(id, prompt, schema, temperature) {
+      const data = await callGeminiAPI({
+        prompt: prompt,
+        systemInstruction: 'Tu es un créateur de mini-jeux scientifiques fiables pour le grand public. Contenu exact, vérifiable, sans ambiguïté, adapté à un jeu rapide. ' + langLine(),
+        responseSchema: schema, temperature: temperature || 0.95
+      });
+      return data || {};
+    }
+    async function l9AiFetch(id) {
+      const mode = 'mg9:' + id;
+      const avoid = recentQBrief(mode, RECENT_Q_MAX);
+      const avoidTxt = avoid ? (' Ne reprends AUCUN de ces éléments déjà vus : ' + avoid + '.') : '';
+      if (id === 'hang') {
+        const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { word: { type: 'STRING' }, hint: { type: 'STRING' } }, required: ['word', 'hint'] } } }, required: ['items'] };
+        const d = await l9AiAsk(id, 'Donne 10 mots de science ou de mathématiques pour un pendu court. Chaque mot : uniquement des lettres MAJUSCULES A-Z, sans accent, sans espace, sans tiret, de 4 à 9 lettres. Chaque indice est une phrase courte (5 à 12 mots) qui décrit le mot sans le contenir ni donner ses lettres. Varie les thèmes (astronomie, biologie, chimie, physique, géologie, maths, informatique).' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          const w = String((it && it.word) || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+          const hint = String((it && it.hint) || '').trim().slice(0, 180);
+          if (w.length < 4 || w.length > 9 || hint.length < 6) return;
+          if (hint.toUpperCase().indexOf(w) >= 0) return;
+          if (out.some(function (x) { return x.w === w; })) return;
+          if (recentQHas(mode, w)) return;
+          out.push({ w: w, h: hint });
+        });
+        return out.length >= 6 ? out.slice(0, 8) : null;
+      }
+      if (id === 'chain') {
+        const schema = { type: 'OBJECT', properties: { chains: { type: 'ARRAY', items: { type: 'ARRAY', items: { type: 'STRING' } } } }, required: ['chains'] };
+        const d = await l9AiAsk(id, 'Donne 8 chaînes alimentaires simples et exactes (milieu terrestre, marin, forêt, savane, rivière…). Chaque chaîne est une liste de EXACTEMENT 4 êtres vivants, du producteur (plante, algue) au super-prédateur, dans l’ordre : qui est mangé par qui. Noms courts (1 à 4 mots), sans explication.' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.chains) ? d.chains : []).forEach(function (ch) {
+          const a = (Array.isArray(ch) ? ch : []).map(function (x) { return String(x || '').trim().slice(0, 50); });
+          if (a.length !== 4 || a.some(function (x) { return x.length < 2; })) return;
+          const low = a.map(function (x) { return normalizeText(x); });
+          if (low.filter(function (x, i) { return low.indexOf(x) !== i; }).length) return;
+          const key = a.join(' → ');
+          if (out.some(function (x) { return x.join(' → ') === key; })) return;
+          if (recentQHas(mode, key)) return;
+          out.push(a);
+        });
+        return out.length >= 6 ? out.slice(0, 8) : null;
+      }
+      if (id === 'combien') {
+        const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { question: { type: 'STRING' }, answer: { type: 'NUMBER' }, explanation: { type: 'STRING' } }, required: ['question', 'answer', 'explanation'] } } }, required: ['items'] };
+        const d = await l9AiAsk(id, 'Donne 14 questions d’ordre de grandeur scientifique pour un quiz « Combien de fois ? ». Chaque question demande une quantité précise et vérifiable (nombre d’os, de pattes, de dents, de planètes, de secondes, d’années, de mètres, de kilomètres, de degrés, d’espèces…). "answer" est la valeur numérique exacte ou l’ordre de grandeur de référence (nombre positif, sans texte) et "explanation" une phrase courte qui donne le repère. Varie les domaines (corps humain, animaux, espace, Terre, chimie, histoire, objets).' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          const q = String((it && it.question) || '').trim().slice(0, 200);
+          const a = Number(it && it.answer);
+          const ex = String((it && it.explanation) || '').trim().slice(0, 220);
+          if (q.length < 8 || !isFinite(a) || a <= 0) return;
+          if (out.some(function (x) { return normalizeText(x.question) === normalizeText(q); })) return;
+          if (recentQHas(mode, q)) return;
+          const correct = l9NumStr(a);
+          const shuffled = l9Shuffle(l9CombienOpts(a));
+          if (shuffled.length < 4 || shuffled.indexOf(correct) < 0) return;
+          out.push({ question: q, options: shuffled, correctIndex: shuffled.indexOf(correct), explanation: ex || S('Ordre de grandeur : {a}.', 'Order of magnitude: {a}.').replace('{a}', correct) });
+        });
+        return out.length >= 10 ? out.slice(0, 12) : null;
+      }
+      if (id === 'tri') {
+        const schema = { type: 'OBJECT', properties: { categoryA: { type: 'STRING' }, categoryB: { type: 'STRING' }, items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { label: { type: 'STRING' }, side: { type: 'INTEGER' } }, required: ['label', 'side'] } } }, required: ['categoryA', 'categoryB', 'items'] };
+        const d = await l9AiAsk(id, 'Choisis deux catégories scientifiques opposées et faciles à distinguer pour un tri express (exemples : isolant / conducteur, acide / base, énergie renouvelable / énergie fossile, mammifère / reptile, planète tellurique / planète gazeuse, métal / non-métal, vivant / non-vivant, solide / gaz, dilatation / contraction). Donne 16 éléments courts (1 à 3 mots), 8 par catégorie, sans ambiguïté. "side" vaut 0 pour categoryA et 1 pour categoryB. Chaque élément appartient clairement à une seule catégorie.' + avoidTxt, schema);
+        const catA = String(d.categoryA || '').trim().slice(0, 40);
+        const catB = String(d.categoryB || '').trim().slice(0, 40);
+        if (catA.length < 3 || catB.length < 3 || normalizeText(catA) === normalizeText(catB)) return null;
+        if (recentQHas(mode, catA + ' / ' + catB)) return null;
+        const items = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          const label = String((it && it.label) || '').trim().slice(0, 60);
+          const side = Number(it && it.side);
+          if (label.length < 2 || (side !== 0 && side !== 1)) return;
+          if (items.some(function (x) { return normalizeText(x.label) === normalizeText(label); })) return;
+          items.push({ label: label, side: side });
+        });
+        const n0 = items.filter(function (x) { return x.side === 0; }).length, n1 = items.length - n0;
+        if (n0 < 4 || n1 < 4) return null;
+        return { pair: { fr: [catA, catB], en: [catA, catB], items: items.map(function (x) { return { fr: x.label, en: x.label, c: x.side }; }) }, key: catA + ' / ' + catB };
+      }
+      if (id === 'molecule') {
+        const props = { formula: { type: 'STRING' }, name: { type: 'STRING' } };
+        L9_ATOMS.forEach(function (el) { props[el] = { type: 'INTEGER' }; });
+        const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: props, required: ['formula', 'name'].concat(L9_ATOMS) } } }, required: ['items'] };
+        const d = await l9AiAsk(id, 'Donne 10 molécules simples et connues fabriquées uniquement avec les atomes H, C, O, N et Cl (exemples : H2O, CO2, CH4, NH3, O2, N2, HCl, C2H6, CO, H2O2, C2H4, C3H8, HNO3…). Pour chaque molécule : "formula" en lettres et chiffres simples sans indice (exemple H2O, pas H₂O), "name" le nom courant en minuscules, et le nombre exact de chaque atome dans les champs H, C, O, N, Cl (0 si absent). Total entre 2 et 8 atomes. N’utilise aucun autre atome.' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          if (!it) return;
+          const name = String(it.name || '').trim().slice(0, 60);
+          const atoms = {}; let total = 0; let bad = false;
+          L9_ATOMS.forEach(function (el) {
+            const v = Number(it[el]);
+            if (!(v >= 0 && v <= 8 && Math.floor(v) === v)) bad = true;
+            else { atoms[el] = v; total += v; }
+          });
+          if (bad || total < 2 || total > 8 || name.length < 3) return;
+          const rawF = String(it.formula || '').trim().slice(0, 24);
+          if (!/^([A-Z][a-z]?\d*)+$/.test(rawF)) return;
+          const parsed = {}; const re = /([A-Z][a-z]?)(\d*)/g; let mm; let okp = true;
+          while ((mm = re.exec(rawF))) {
+            if (L9_ATOMS.indexOf(mm[1]) < 0) { okp = false; break; }
+            parsed[mm[1]] = (parsed[mm[1]] || 0) + (mm[2] ? Number(mm[2]) : 1);
+          }
+          if (!okp) return;
+          for (let i = 0; i < L9_ATOMS.length; i++) { const el = L9_ATOMS[i]; if ((parsed[el] || 0) !== (atoms[el] || 0)) return; }
+          const f = l9SubFormula(rawF);
+          if (out.some(function (x) { return x.f === f; })) return;
+          if (recentQHas(mode, f + ' ' + name)) return;
+          out.push({ f: f, fr: name, en: name, a: atoms });
+        });
+        return out.length >= 8 ? out.slice(0, 8) : null;
+      }
+      if (id === 'memory') {
+        const schema = { type: 'OBJECT', properties: { pairs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { formula: { type: 'STRING' }, name: { type: 'STRING' } }, required: ['formula', 'name'] } } }, required: ['pairs'] };
+        const d = await l9AiAsk(id, 'Donne 9 couples formule chimique / nom courant pour un memory : formules simples (H2O, CO2, NaCl, CH4, NH3, O2, HCl, H2SO4, C6H12O6, CaCO3, NaOH…), écrites en lettres et chiffres simples sans indice, et nom courant court en minuscules (eau, dioxyde de carbone, sel de table, méthane, ammoniaque, dioxygène…). Chaque formule et chaque nom sont uniques et exacts.' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.pairs) ? d.pairs : []).forEach(function (p) {
+          const formula = String((p && p.formula) || '').trim().slice(0, 24);
+          const name = String((p && p.name) || '').trim().slice(0, 50);
+          if (!/^[A-Za-z0-9]+$/.test(formula) || name.length < 3) return;
+          const f = l9SubFormula(formula.charAt(0).toUpperCase() + formula.slice(1));
+          if (out.some(function (x) { return x.f === f || normalizeText(x.fr) === normalizeText(name); })) return;
+          if (recentQHas(mode, f + ' = ' + name)) return;
+          out.push({ f: f, fr: name, en: name });
+        });
+        return out.length >= 8 ? out.slice(0, 8) : null;
+      }
+      if (id === 'reflex') {
+        const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { statement: { type: 'STRING' }, isTrue: { type: 'BOOLEAN' } }, required: ['statement', 'isTrue'] } } }, required: ['items'] };
+        const d = await l9AiAsk(id, 'Donne 30 affirmations courtes de science et de maths, niveau collège, pour un jeu Vrai/Faux rapide. Environ la moitié sont vraies et l’autre moitié fausses. Chaque affirmation fait 4 à 14 mots, claire, précise et sans ambiguïté. "isTrue" vaut true si l’affirmation est vraie, false sinon. Varie les domaines (physique, chimie, biologie, astronomie, Terre, maths, technologie, corps humain).' + avoidTxt, schema);
+        const out = [];
+        (Array.isArray(d.items) ? d.items : []).forEach(function (it) {
+          const st = String((it && it.statement) || '').trim().slice(0, 180);
+          if (st.length < 10 || typeof (it && it.isTrue) !== 'boolean') return;
+          if (out.some(function (x) { return normalizeText(x.fr) === normalizeText(st); })) return;
+          if (recentQHas(mode, st)) return;
+          out.push({ fr: st, en: st, v: it.isTrue });
+        });
+        const nt = out.filter(function (x) { return x.v; }).length, nf = out.length - nt;
+        return (nt >= 8 && nf >= 8) ? out.slice(0, 30) : null;
+      }
+      return null;
+    }
+    async function l9AiLoad(id, tk) {
+      let data = null;
+      try { data = await l9AiFetch(id); } catch (e) { data = null; }
+      if (tk !== L9.token || !L9.open || L9.game !== id || L9.ended) return;
+      L9.loading = false;
+      if (!data) { l9LocalStart(id); l9Render(); return; }
+      if (id === 'hang') { L9.hangDeck = data; l9LocalStart('hang'); }
+      else if (id === 'chain') { L9.chainDeck = data; l9LocalStart('chain'); }
+      else if (id === 'combien') {
+        L9.view = 'combien'; L9.deck = data; L9.total = L9.deck.length; L9.q = L9.deck[0] || null;
+        data.forEach(function (q) { recentQAdd('mg9:combien', q.question, q.options[q.correctIndex]); });
+      }
+      else if (id === 'tri') { L9.triSet = data.pair; recentQAdd('mg9:tri', data.key); l9LocalStart('tri'); }
+      else if (id === 'molecule') { L9.molDeck = data; l9LocalStart('molecule'); }
+      else if (id === 'memory') { L9.memDeck = data; l9LocalStart('memory'); }
+      else if (id === 'reflex') { L9.reflexDeck = data; l9LocalStart('reflex'); }
       l9Render();
     }
     function l9Header(gm, right) {
@@ -23297,9 +23621,11 @@
     function l9ReflexNext() {
       const r = L9.reflex;
       if (!r) return;
-      if (r.pos >= r.order.length) { r.order = l9Shuffle(L9_REFLEX.map(function (_, i) { return i; })); r.pos = 0; }
-      r.q = L9_REFLEX[r.order[r.pos]];
+      const deck = L9.reflexDeck.length ? L9.reflexDeck : L9_REFLEX;
+      if (r.pos >= r.order.length) { r.order = l9Shuffle(deck.map(function (_, i) { return i; })); r.pos = 0; }
+      r.q = deck[r.order[r.pos]];
       r.pos++;
+      if (r.q && r.q.fr && !recentQHas('mg9:reflex', r.q.fr)) recentQAdd('mg9:reflex', r.q.fr, r.q.v ? S('VRAI', 'TRUE') : S('FAUX', 'FALSE'));
       r.deadline = performance.now() + 5000;
       L9.deadline = r.deadline;
       if (!L9.timer) L9.timer = setInterval(l9ReflexTick, 100);
@@ -23420,7 +23746,20 @@
     }
     /* ---------- Molécule à construire ---------- */
     function l9MolNew() {
-      const target = l9Pick(L9_MOLS);
+      let target = null;
+      if (L9.molDeck.length) {
+        target = L9.molDeck[L9.round] || null;
+        if (target && recentQHas('mg9:molecule', target.f + ' ' + target.fr)) {
+          let i = L9.round + 1;
+          while (i < L9.molDeck.length && recentQHas('mg9:molecule', L9.molDeck[i].f + ' ' + L9.molDeck[i].fr)) i++;
+          target = L9.molDeck[i] || null;
+        }
+      }
+      if (!target) {
+        const all = L9_MOLS.filter(function (m) { return !recentQHas('mg9:molecule', m.f + ' ' + m.fr); });
+        target = l9Pick(all.length ? all : L9_MOLS);
+      }
+      if (target) recentQAdd('mg9:molecule', target.f + ' ' + target.fr);
       const built = {};
       L9_ATOMS.forEach(function (el) { built[el] = 0; });
       return { target: target, built: built, ok: false, msg: '' };
@@ -23477,7 +23816,16 @@
     }
     /* ---------- Tri express ---------- */
     function l9TriNew() {
-      const pair = l9Pick(L9_TRIS);
+      let pair = null;
+      if (L9.triSet) pair = L9.triSet;
+      else {
+        const avail = L9_TRIS.filter(function (p) {
+          const key = S(p.fr[0], p.en[0]) + ' / ' + S(p.fr[1], p.en[1]);
+          return !recentQHas('mg9:tri', key);
+        });
+        pair = l9Pick(avail.length ? avail : L9_TRIS);
+        recentQAdd('mg9:tri', S(pair.fr[0], pair.en[0]) + ' / ' + S(pair.fr[1], pair.en[1]));
+      }
       return { pair: pair, item: l9Pick(pair.items), deadline: performance.now() + 60000, msg: '', msgOk: false };
     }
     function l9TriStartTimer() {
@@ -23627,7 +23975,17 @@
     }
     /* ---------- Mot mystère (pendu court) ---------- */
     function l9HangNew() {
-      const p = l9Pick(currentLang === 'en' ? L9_HANG_EN : L9_HANG_FR);
+      let p = null;
+      if (L9.hangDeck.length) {
+        p = L9.hangDeck[L9.round] || null;
+        if (p && recentQHas('mg9:hang', p.w)) p = null;
+      }
+      if (!p) {
+        const pool = currentLang === 'en' ? L9_HANG_EN : L9_HANG_FR;
+        const avail = pool.filter(function (x) { return !recentQHas('mg9:hang', x.w); });
+        p = l9Pick(avail.length ? avail : pool);
+      }
+      if (p) recentQAdd('mg9:hang', p.w);
       return { word: p.w, hint: p.h, found: {}, wrong: {}, lives: 6, ok: false, over: false, msg: '' };
     }
     function l9HangLetter(ch) {
@@ -23674,7 +24032,16 @@
     /* ---------- Chaîne alimentaire ---------- */
     function l9ChainNew() {
       const pool = currentLang === 'en' ? L9_CHAINS_EN : L9_CHAINS_FR;
-      const chain = l9Pick(pool);
+      let chain = null;
+      if (L9.chainDeck.length) {
+        chain = L9.chainDeck[L9.round] || null;
+        if (chain && recentQHas('mg9:chain', chain.join(' → '))) chain = null;
+      }
+      if (!chain) {
+        const avail = pool.filter(function (ch) { return !recentQHas('mg9:chain', ch.join(' → ')); });
+        chain = l9Pick(avail.length ? avail : pool);
+      }
+      recentQAdd('mg9:chain', chain.join(' → '));
       const items = l9Shuffle(chain.map(function (name, i) { return { name: name, rank: i }; }));
       return { chain: chain, items: items, order: [], ok: false, failed: false, msg: '' };
     }
@@ -23819,7 +24186,14 @@
     }
     /* ---------- Memory des formules ---------- */
     function l9MemNew() {
-      const pairs = l9Shuffle(L9_FORMULAS).slice(0, 6);
+      let pairs;
+      if (L9.memDeck.length) {
+        pairs = L9.memDeck.slice(0, 6);
+      } else {
+        const avail = L9_FORMULAS.filter(function (p) { return !recentQHas('mg9:memory', p.f + ' = ' + S(p.fr, p.en)); });
+        pairs = l9Shuffle(avail.length >= 6 ? avail : L9_FORMULAS).slice(0, 6);
+      }
+      pairs.forEach(function (p) { recentQAdd('mg9:memory', p.f + ' = ' + S(p.fr, p.en)); });
       const cards = [];
       pairs.forEach(function (p, i) {
         cards.push({ key: i, kind: 'f', text: p.f });
@@ -23934,6 +24308,13 @@
       if (!L9.open) { L9.open = true; L9.view = 'hub'; }
       if (L9.view === 'hub') { body.innerHTML = l9RenderHub(); return; }
       if (L9.ended) { body.innerHTML = l9RenderEnd(); return; }
+      if (L9.loading) {
+        body.innerHTML = l9Header(l9Mini(L9.game), '') + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 flex flex-col gap-3 items-center card-glow">' +
+          '<div class="w-8 h-8 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 animate-spin"></div>' +
+          '<p class="text-[12px] text-slate-300 text-center">' + l9Esc(S('L’IA prépare le jeu…', 'AI is preparing the game…')) + '</p>' +
+          '<p class="text-[10px] text-slate-500 text-center leading-snug">' + l9Esc(S('Contenu neuf, sans répétition.', 'Fresh content, no repeats.')) + '</p></div>';
+        return;
+      }
       if (L9.view === 'combien') body.innerHTML = l9RenderCombien();
       else if (L9.view === 'reflex') body.innerHTML = l9RenderReflex();
       else if (L9.view === 'circuit') body.innerHTML = l9RenderCircuit();
