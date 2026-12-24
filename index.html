@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="00c32ac10e383473bfbc8ce6193d758d3352a4a6406a2b765c3386815d459fb3">
+  <meta name="app-build" content="2e7bd195d62b8f1ac6f586ca45035d1e950a64b8c78786e0b65216e18694665f">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2232,7 +2232,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.53.0';
+    const APP_VERSION = '2.54.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2883,6 +2883,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.54.0', d: '2026-12-24', k: 'clLot19' },
       { v: '2.53.0', d: '2026-12-24', k: 'clLot18' },
       { v: '2.52.0', d: '2026-12-24', k: 'clLot17' },
       { v: '2.51.0', d: '2026-12-24', k: 'clLot16' },
@@ -3167,6 +3168,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot19: 'Mini-jeux plus clairs : chaque jeu des « Nouveaux mini-jeux » affiche un bloc « Comment jouer » avec le but et les étapes, et des exemples. Le circuit à allumer montre maintenant un vrai schéma (série = ET, dérivation = OU), une ampoule allumée ou éteinte, l’état de chaque interrupteur et les interrupteurs encore ouverts.',
         clLot18: 'Mini-jeux illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences (association, symboles, comparaison, unités, instruments, ordre de grandeur, vrai/faux, memory des symboles) génèrent leur contenu avec ta clé API, avec un secours local si l’IA échoue. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres.',
         clLot17: 'Anti-répétition par mode : l’appli garde les 50 dernières questions de chaque mode de jeu (Quiz, Marathon, Survie, 60 s, Niveau, Thème, Vrai/Faux, Idées reçues, duel local, lobby et mini-jeux IA). Une question déjà vue est refusée, même reformulée ; elle redevient possible seulement après 50 autres questions. Le modèle reçoit la liste des 50 dernières questions à éviter, et l’effacement de l’historique vide aussi cette liste.',
         clLot16: 'Onglet Jeux : la barre du bas n’a plus que 6 onglets (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tout est regroupé dans l’onglet Jeux : un accueil clair avec des cartes pour l’entraînement, le Marathon 20, la Survie, 60 s, Niveau, Thème, Mes erreurs, le Multijoueur local, Vrai/Faux, Idées reçues, les Mini-jeux et les quiz perso. Plus de menu qui défile caché à gauche : tout se voit d’un coup d’œil. Un bouton « ← Jeux » ramène à l’accueil depuis chaque jeu. Les en-têtes des cartes Quiz, Vrai/Faux et Idées reçues sont réorganisés : le texte n’est plus coupé.',
@@ -3376,6 +3378,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot19: 'Clearer mini-games: each game in “New mini-games” shows a “How to play” block with the goal, the steps and examples. The light-the-circuit game now shows a real diagram (series = AND, parallel = OR), a lit or unlit bulb, each switch state and the switches still open.',
         clLot18: 'Unlimited mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games (matching, symbols, comparison, units, instruments, order of magnitude, true/false, symbol memory) generate their content with your API key, with a local fallback if AI fails. Each mini-game keeps its last 50 items and refuses to ask them again before 50 others.',
         clLot17: 'Anti-repetition per mode: the app keeps the last 50 questions of each game mode (Quiz, Marathon, Survival, 60 s, Level, Theme, True/False, Misconceptions, local duel, lobby and AI mini-games). A question already seen is refused, even reworded; it only comes back after 50 other questions. The model receives the list of the last 50 questions to avoid, and clearing history also clears this list.',
         clLot16: 'Games tab: the bottom bar now has only 6 tabs (Feed, Search, Periodic table, Games, Molecules, Tools). Everything is gathered in the Games tab: a clear home screen with cards for Training, Marathon 20, Survival, 60 s, Level, Theme, My mistakes, Local multiplayer, True/False, Misconceptions, Mini-games and own quizzes. No more hidden sideways scrolling menu: everything is visible at a glance. A “← Games” button returns to the home screen from each game. The Quiz, True/False and Misconceptions card headers are reworked: text is no longer cut off.',
@@ -15715,6 +15718,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu. Le circuit à allumer montre un vrai schéma avec série/dérivation, l’ampoule et l’état des interrupteurs.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game. The circuit game shows a real diagram with series/parallel, the bulb and the switch states.'),
         S('Mini-jeux IA illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences utilisent ta clé API pour du contenu neuf à chaque partie. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres. Sans clé ou si l’IA échoue, un secours local prend le relais.', 'Unlimited AI mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games use your API key for fresh content in each game. Each mini-game keeps its last 50 items and refuses to repeat them before 50 others. Without a key or if AI fails, a local fallback takes over.'),
         S('Anti-répétition : chaque mode garde les 50 dernières questions et refuse de les reposer (même reformulées) avant 50 questions d’écart. Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, duel, lobby et mini-jeux IA sont concernés.', 'Anti-repetition: each mode keeps its last 50 questions and refuses to ask them again (even reworded) before 50 other questions. Quiz, Marathon, Survival, True/False, Misconceptions, duel, lobby and AI mini-games are covered.'),
         S('Onglet Jeux : 6 onglets en bas seulement (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tous les jeux (Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, Mini-jeux, Multijoueur local, quiz perso) sont réunis dans un accueil clair, sans menu caché qui défile. Bouton « ← Jeux » pour revenir en arrière.', 'Games tab: only 6 bottom tabs (Feed, Search, Periodic table, Games, Molecules, Tools). All games (Quiz, Marathon, Survival, True/False, Misconceptions, Mini-games, Local multiplayer, own quizzes) are gathered in a clear home screen, with no hidden scrolling menu. “← Games” button to go back.'),
@@ -23296,7 +23300,8 @@
           (b > 0 ? '<span class="text-[9.5px] font-bold text-amber-300">★ ' + l9Esc(l9BestLabel(gm.id, b)) + '</span>' : '') + '</div>' +
           '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S(gm.dfr, gm.den)) + '</p></button>';
       }).join('');
-      return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
+      return '<p class="text-[11px] text-slate-300 leading-snug">' + l9Esc(S('Choisis un jeu. Chaque jeu affiche un but clair et des étapes simples.', 'Pick a game. Each game shows a clear goal and simple steps.')) + '</p>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
         '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l9Esc(S('Jeux IA : contenu généré avec ta clé API, sans répétition (50 questions d’écart). Sans clé, ils utilisent le contenu local.', 'AI games: content generated with your API key, no repeats (50 questions apart). Without a key, they use local content.')) + '</p>';
     }
     function l9Start(id) {
@@ -23512,6 +23517,9 @@
       else if (id === 'reflex') { L9.reflexDeck = data; l9LocalStart('reflex'); }
       l9Render();
     }
+    function l9Help(txt) {
+      return '<p class="text-[11px] leading-snug text-slate-200 rounded-2xl bg-[#0f2130] border border-cyan-500/40 p-2.5"><span class="font-extrabold text-cyan-200">' + l9Esc(S('Comment jouer : ', 'How to play: ')) + '</span>' + l9Esc(txt) + '</p>';
+    }
     function l9Header(gm, right) {
       return '<div class="flex items-center justify-between gap-2">' +
         '<button type="button" data-l9-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l9Esc(S('Tous les jeux', 'All games')) + '</button>' +
@@ -23611,7 +23619,7 @@
           (q.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l9Esc(q.explanation) + '</p>' : '') +
           '<button type="button" data-l9-act="next-round" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
       }
-      return head +
+      return head + l9Help(S('Choisis l’ordre de grandeur le plus proche de la vraie réponse. Lis la question, touche une réponse, puis découvre le repère dans la correction.', 'Pick the order of magnitude closest to the true answer. Read the question, tap an answer, then read the reference value in the correction.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
         '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l9Esc(q.question) + '</p>' +
@@ -23675,7 +23683,7 @@
         return '<button type="button" data-l9-act="reflex-ans" data-l9-val="' + idx + '" class="py-4 rounded-2xl border text-base font-extrabold transition active:scale-95 ' +
           (idx === 0 ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200 hover:border-emerald-500' : 'bg-rose-950/40 border-rose-700/50 text-rose-200 hover:border-rose-500') + '">' + l9Esc(label) + '</button>';
       }).join('');
-      return head +
+      return head + l9Help(S('Lis l’affirmation. Touche Vrai si elle est vraie, Faux sinon. Tu as 5 secondes par affirmation. 3 erreurs = fin du jeu.', 'Read the statement. Tap True if it is true, False otherwise. You have 5 seconds per statement. 3 errors = end of the game.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>✓ <b class="text-cyan-200">' + g.score + '</b></span><span class="text-rose-300 tracking-widest">' + hearts + '</span></div>' +
         '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l9-reflex-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + Math.max(0, Math.min(100, left / 50)) + '%"></div></div>' +
@@ -23724,22 +23732,39 @@
       }
       l9Render();
     }
+    function l9CircuitNodeHtml(node, c) {
+      if (node.t === 'sw') {
+        const n = node.name, on = !!c.state[n];
+        return '<button type="button" data-l9-act="cir-sw" data-l9-name="' + n + '" ' + (c.solved ? 'disabled' : '') + ' class="flex-1 min-w-[70px] py-2.5 px-2 rounded-xl border text-[12px] font-extrabold transition active:scale-95 ' +
+          (on ? 'bg-emerald-950/60 border-emerald-500 text-emerald-100' : 'bg-slate-900/80 border-slate-600 text-slate-300') + '">' +
+          '<span class="block text-[13px]">' + (on ? '● ' : '○ ') + n + '</span>' +
+          '<span class="block text-[9px] font-bold mt-0.5">' + l9Esc(on ? S('fermé → ça passe', 'closed → current flows') : S('ouvert → bloqué', 'open → blocked')) + '</span></button>';
+      }
+      const par = node.t === 'p';
+      const wrap = par ? 'border-amber-500/60 bg-[#261c0c]' : 'border-cyan-500/60 bg-[#0e2230]';
+      const lab = par ? S('DÉRIVATION (OU) : un seul fermé suffit', 'PARALLEL (OR): one closed is enough') : S('SÉRIE (ET) : tous doivent être fermés', 'SERIES (AND): all must be closed');
+      return '<div class="rounded-xl border ' + wrap + ' p-2 flex flex-col gap-1.5">' +
+        '<span class="text-[9px] font-black uppercase tracking-wide ' + (par ? 'text-amber-300' : 'text-cyan-300') + '">' + l9Esc(lab) + '</span>' +
+        '<div class="flex ' + (par ? 'flex-row' : 'flex-col') + ' gap-1.5 items-stretch">' + l9CircuitNodeHtml(node.a, c) + l9CircuitNodeHtml(node.b, c) + '</div></div>';
+    }
     function l9RenderCircuit() {
       const g = L9, c = g.circuit, gm = l9Mini('circuit');
       const head = l9Header(gm, l9Progress());
       if (!c) return head;
       const lit = c.solved || l9CircuitEval(c.root, c.state);
-      const sw = c.names.map(function (n) {
-        const on = !!c.state[n];
-        return '<button type="button" data-l9-act="cir-sw" data-l9-name="' + n + '" ' + (c.solved ? 'disabled' : '') + ' class="py-3 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
-          (on ? 'bg-emerald-950/50 border-emerald-600/60 text-emerald-200' : 'bg-slate-900/70 border-slate-700 text-slate-400') + '">' + n + '<span class="block text-[9px] font-bold mt-0.5">' + l9Esc(on ? S('fermé', 'closed') : S('ouvert', 'open')) + '</span></button>';
-      }).join('');
-      return head +
+      const closed = c.names.filter(function (n) { return c.state[n]; }).length;
+      const open = c.names.filter(function (n) { return !c.state[n]; });
+      const bulb = '<div class="flex items-center gap-3 rounded-2xl bg-[#0d1320] border ' + (lit ? 'border-emerald-500/60' : 'border-slate-700') + ' p-3">' +
+        '<span class="text-4xl leading-none">' + (lit ? '💡' : '⚫') + '</span>' +
+        '<div class="flex-1"><p class="text-[12px] font-extrabold ' + (lit ? 'text-emerald-200' : 'text-slate-200') + '">' + l9Esc(lit ? S('Ampoule ALLUMÉE : le courant passe.', 'Bulb ON: current flows.') : S('Ampoule éteinte : le courant ne passe pas.', 'Bulb OFF: current does not flow.')) + '</p>' +
+        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l9Esc(S('Un interrupteur fermé ● laisse passer le courant. Un interrupteur ouvert ○ le bloque.', 'A closed switch ● lets current flow. An open switch ○ blocks it.')) + '</p></div>' +
+        '<span class="px-2 py-1 rounded-lg bg-slate-800 text-[10px] font-bold text-slate-300 shrink-0">' + closed + '/' + c.names.length + ' ' + l9Esc(S('fermés', 'closed')) + '</span></div>';
+      return head + l9Help(S('Allume l’ampoule. Touche un interrupteur pour le fermer ou l’ouvrir. Série (ET) : ferme TOUS les interrupteurs du groupe. Dérivation (OU) : il suffit d’en fermer UN dans le groupe.', 'Light the bulb. Tap a switch to close or open it. Series (AND): close ALL switches in the group. Parallel (OR): closing ONE switch in the group is enough.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (lit ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        '<div class="flex items-center justify-between gap-2"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Montage', 'Wiring')) + '</span><span class="text-3xl">' + (lit ? '💡' : '⚫') + '</span></div>' +
-        '<p class="text-center text-[14px] font-extrabold text-cyan-100 select-text">' + l9Esc(l9CircuitText(c.root)) + '</p>' +
-        '<p class="text-center text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('En série, tous les interrupteurs doivent être fermés. En dérivation, un seul suffit.', 'In series, all switches must be closed. In parallel, one is enough.')) + '</p>' +
-        '<div class="grid grid-cols-4 gap-2">' + sw + '</div>' +
+        bulb +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Schéma du circuit', 'Circuit diagram')) + '</p>' +
+        l9CircuitNodeHtml(c.root, c) +
+        (!lit && open.length ? '<p class="text-center text-[11px] font-semibold text-amber-200">' + l9Esc(l9Fmt(S('Interrupteurs encore ouverts : {n}.', 'Switches still open: {n}.'), { n: open.join(', ') })) + '</p>' : '') +
         (g.msg ? '<p class="text-center text-[11px] font-bold ' + (g.msgOk ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(g.msg) + '</p>' : '') +
         (c.solved ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Circuit suivant', 'Next circuit')) + '</button>' : '') +
         '</div>';
@@ -23799,7 +23824,7 @@
         return '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0d1320] border border-slate-700 text-[11px] font-bold text-white">' + el + ' × ' + m.built[el] +
           (m.ok ? '' : '<button type="button" data-l9-act="mol-del" data-l9-el="' + el + '" class="ml-1 text-rose-300" aria-label="' + l9Esc(S('Retirer', 'Remove')) + '">−</button>') + '</span>';
       }).join('');
-      return head +
+      return head + l9Help(S('Fabrique la molécule affichée. Touche + H, + O… pour ajouter des atomes, puis Vérifier. Le − retire un atome. Exemple : H₂O veut dire 2 atomes H et 1 atome O.', 'Build the molecule shown. Tap + H, + O… to add atoms, then Check. The − removes an atom. Example: H₂O means 2 H atoms and 1 O atom.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (m.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Fabrique cette molécule', 'Build this molecule')) + '</p>' +
         '<p class="text-center text-3xl font-black text-cyan-200">' + l9Esc(m.target.f) + '</p>' +
@@ -23869,7 +23894,7 @@
         return '<button type="button" data-l9-act="tri-ans" data-l9-val="' + idx + '" class="py-5 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
           (idx === 0 ? 'bg-cyan-950/40 border-cyan-700/50 text-cyan-200 hover:border-cyan-500' : 'bg-fuchsia-950/40 border-fuchsia-700/50 text-fuchsia-200 hover:border-fuchsia-500') + '">' + l9Esc(label) + '</button>';
       }).join('');
-      return head +
+      return head + l9Help(S('Range chaque mot dans la bonne catégorie, le plus vite possible pendant 60 s. Touche le bouton de gauche ou le bouton de droite. Exemple : le cuivre est conducteur.', 'Sort each word into the right category as fast as you can for 60 s. Tap the left button or the right button. Example: copper is a conductor.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Triés', 'Sorted')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
         '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l9-tri-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:' + Math.max(0, Math.min(100, left / 600)) + '%"></div></div>' +
@@ -23906,7 +23931,7 @@
           (on ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500') + ' disabled:opacity-60">' + w + ' kg</button>';
       }).join('');
       const heavy = sum > b.target;
-      return head +
+      return head + l9Help(S('Équilibre l’objet : le total des poids posés doit être égal à la masse de l’objet. Touche des poids pour les poser, touche encore pour les retirer. Exemple : pour 5 kg, pose 4 kg + 1 kg.', 'Balance the object: the total of the weights must equal the mass of the object. Tap weights to add them, tap again to remove them. Example: for 5 kg, add 4 kg + 1 kg.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="grid grid-cols-2 gap-2">' +
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-700 p-3 text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Objet', 'Object')) + '</p><p class="text-2xl font-black text-white mt-1">' + b.target + ' kg</p></div>' +
@@ -23963,7 +23988,7 @@
       const status = c.solved ? S('Code trouvé !', 'Code found!') : c.failed ? l9Fmt(S('Perdu ! Le code était {s}.', 'Lost! The code was {s}.'), { s: c.secret }) : '';
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (c.solved ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        '<p class="text-[11px] text-slate-400 leading-snug">' + l9Esc(S('Trouve le code à 4 chiffres différents. Vert = bien placé, jaune = mal placé.', 'Find the 4-digit code with different digits. Green = right place, amber = wrong place.')) + '</p>' +
+        l9Help(S('Trouve le code secret de 4 chiffres (tous différents) en 6 essais maximum. Touche le champ, tape 4 chiffres, puis Valider. Vert = bon chiffre au bon endroit. Jaune = bon chiffre au mauvais endroit. Gris = chiffre absent du code.', 'Find the secret 4-digit code (all different digits) in at most 6 tries. Tap the field, type 4 digits, then Check. Green = right digit in the right place. Amber = right digit in the wrong place. Grey = digit not in the code.')) +
         '<p class="text-[10.5px] text-slate-400">' + l9Esc(S('Essais restants', 'Attempts left')) + ' : <b class="text-slate-100">' + Math.max(0, 6 - c.tries.length) + '</b></p>' +
         (rows ? '<div class="flex flex-col gap-2">' + rows + '</div>' : '') +
         (c.msg ? '<p class="text-center text-[11px] font-bold text-amber-300">' + l9Esc(c.msg) + '</p>' : '') +
@@ -24020,7 +24045,7 @@
         const cls = hit ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200' : miss ? 'bg-rose-950/50 border-rose-800/60 text-rose-300' : 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-slate-500';
         return '<button type="button" data-l9-act="hang-letter" data-l9-ch="' + ch + '" ' + ((hit || miss || reveal) ? 'disabled' : '') + ' class="py-2 rounded-lg border text-[11px] font-extrabold transition active:scale-95 disabled:opacity-60 ' + cls + '">' + ch + '</button>';
       }).join('');
-      return head +
+      return head + l9Help(S('Trouve le mot caché. Touche les lettres de A à Z. Une lettre juste s’écrit dans le mot. Une lettre fausse coûte une vie : tu as 6 vies. L’indice dit ce que le mot désigne.', 'Find the hidden word. Tap letters from A to Z. A correct letter appears in the word. A wrong letter costs one life: you have 6 lives. The hint tells you what the word means.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (h.ok ? 'border-emerald-700/50' : h.over ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Indice', 'Hint')) + ' : <span class="text-slate-200 font-bold">' + l9Esc(h.hint) + '</span></span><span class="text-rose-300 tracking-widest">' + '❤'.repeat(h.lives) + '♡'.repeat(6 - h.lives) + '</span></div>' +
         '<p class="text-center tracking-wider py-1">' + wordHtml + '</p>' +
@@ -24083,7 +24108,7 @@
       }).join('');
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (c.ok ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        '<p class="text-[11px] text-slate-400 leading-snug">' + l9Esc(S('Touche les êtres vivants du producteur au dernier mangeur.', 'Tap the living things from the producer to the top eater.')) + '</p>' +
+        l9Help(S('Remets la chaîne dans l’ordre, du premier au dernier maillon. Le premier est le producteur (une plante ou une algue). Le dernier est le super-prédateur (celui qui n’est mangé par personne). Touche les maillons dans l’ordre, puis Valider. Exemple : herbe → lapin → renard.', 'Put the chain in order, from the first to the last link. The first is the producer (a plant or an alga). The last is the top predator (eaten by no one). Tap the links in order, then Check. Example: grass → rabbit → fox.')) +
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 min-h-[44px] flex flex-wrap items-center justify-center gap-1.5">' + (placed || '<span class="text-[11px] text-slate-500">' + l9Esc(S('Choisis le premier maillon.', 'Pick the first link.')) + '</span>') + '</div>' +
         '<div class="grid grid-cols-2 gap-2">' + avail + '</div>' +
         (c.msg ? '<p class="text-center text-[11px] font-bold ' + (c.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(c.msg) + '</p>' : '') +
@@ -24174,7 +24199,7 @@
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2"><span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Cible', 'Target')) + '</span><span class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-xl font-black">' + b.target + '</span></div>' +
-        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('Combine les 4 nombres avec +, −, ×, ÷ pour atteindre la cible.', 'Combine the 4 numbers with +, −, ×, ÷ to reach the target.')) + '</p>' +
+        l9Help(S('Atteins la cible avec les 4 nombres de départ. Touche un nombre, puis un signe (+, −, ×, ÷), puis un autre nombre. Un nouveau nombre apparaît : continue jusqu’à la cible. Exemple : 2 + 3 = 5. Tu peux passer un tirage.', 'Reach the target with the 4 starting numbers. Tap a number, then a sign (+, −, ×, ÷), then another number. A new number appears: keep going until the target. Example: 2 + 3 = 5. You can skip a draw.')) +
         '<div class="grid grid-cols-4 gap-2">' + tiles + '</div>' +
         '<div class="grid grid-cols-4 gap-2">' + ops + '</div>' +
         (b.history.length ? '<p class="text-center text-[10.5px] text-slate-500 leading-snug">' + l9Esc(b.history.join(' · ')) + '</p>' : '') +
@@ -24241,7 +24266,7 @@
       }).join('');
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
-        '<p class="text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S('Retourne deux cartes : une formule et son nom.', 'Flip two cards: a formula and its name.')) + '</p>' +
+        l9Help(S('Retrouve les paires : une formule et son nom. Touche 2 cartes. Si elles vont ensemble (même paire), elles restent visibles. Sinon, elles se retournent. Le but est de tout retrouver en un minimum de coups.', 'Find the pairs: a formula and its name. Tap 2 cards. If they match (same pair), they stay visible. If not, they flip back. The goal is to find all pairs in as few moves as possible.')) +
         '<div class="grid grid-cols-3 gap-2">' + cards + '</div></div>';
     }
     /* ---------- Planète en orbite ---------- */
@@ -24289,7 +24314,7 @@
         '</div>';
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (o.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        '<p class="text-[11px] text-slate-300 leading-snug">' + l9Esc(l9Fmt(S('Mission : place la planète à distance {r} et règle la vitesse pour une orbite stable.', 'Mission: place the planet at distance {r} and set the speed for a stable orbit.'), { r: o.r })) + '</p>' +
+        l9Help(l9Fmt(S('Garde la planète en orbite autour de l’étoile, à distance {r}. Règle la vitesse avec − et +, puis touche Lancer la planète. Trop lente, la planète tombe vers l’étoile. Trop rapide, elle s’échappe. Vise la bonne vitesse.', 'Keep the planet in orbit around the star, at distance {r}. Set the speed with − and +, then tap Launch the planet. Too slow and the planet falls toward the star. Too fast and it escapes. Aim for the right speed.'), { r: o.r })) +
         ring +
         '<div class="flex items-center justify-between gap-2">' +
         '<button type="button" data-l9-act="orb-spd" data-l9-dir="-0.5" ' + (o.ok ? 'disabled' : '') + ' class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-base font-extrabold text-slate-200 transition active:scale-95 disabled:opacity-40">−</button>' +
