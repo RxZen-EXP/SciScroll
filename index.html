@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="c8d8d9aa77eaf667b63b223b33f4c9aff160816ce1b225e87870dc0ee65a98c4">
+  <meta name="app-build" content="20e961bb2df82eaffbee72f38305d063083b8145c5c57235b381519fb90cd5d4">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2172,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.62.0';
+    const APP_VERSION = '2.63.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2823,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.63.0', d: '2026-12-24', k: 'clLot28' },
       { v: '2.62.0', d: '2026-12-24', k: 'clLot27' },
       { v: '2.61.0', d: '2026-12-24', k: 'clLot26' },
       { v: '2.60.0', d: '2026-12-24', k: 'clLot25' },
@@ -3116,6 +3117,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot28: 'Mini-jeu Tableau périodique (élément ou composé) : numéro atomique, électronégativité avec tolérance ± 0,2, catégorie et symbole, corrigés champ par champ avec un bilan détaillé. En cas de dernière vie perdue ou de temps écoulé, la bonne réponse reste affichée avec un bouton Continuer avant le bilan. Quiz perso : import d’un code SCI1-… ou de JSON avec messages clairs, et copie du code de partage même sans permission presse-papiers (code affiché à la main).',
         clLot27: 'Révision ciblée : quiz sur les questions ratées le plus souvent (compteur et taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour et score sur 10. Online Maths : problèmes, théorèmes, suites et propriétés selon le niveau. Mini-jeu Texte à trous dans les mini-jeux.',
         clLot26: 'Code secret plus juste : 8 essais (au lieu de 6), 240 secondes (au lieu de 150) et chiffres absents indiqués à chaque essai. Les maths n’ont plus d’onglet séparé : la barre commune reste visible et tous les modes maths (calcul mental, problèmes, défi du jour, compte est bon, formules, recherche, outils, stats, jeux maths) sont dans Mini-jeux. Mini-jeu d’association : toutes les cartes ont la même taille (hauteur fixe, 3 lignes maximum). Questions plus variées : pools élargis, anti-répétition sur la session, dédupe des jeux maths et consigne de variété dans l’IA. Réponses numériques plus tolérantes : virgule ou point, espaces, milliers, fractions, signe moins unicode, unités et %, et message d’erreur jamais identique à la saisie. Clics plus réactifs : délais raccourcis, décompte sautable, touche pour passer la correction, quiz perso sans double abandon. Memory : tous les « ? » ont exactement le même style.',
         clLot25: 'Enjeux pour tous les jeux : Marathon 20, Niveau et Thème (quiz sciences) ont maintenant un chronomètre (15 s par question) et 3 vies (❤), comme la survie. Vrai/Faux (30 s par affirmation), Mes quiz perso (30 s par question) et le Défi du jour maths (180 s) ont aussi un chrono et 3 vies. L’entraînement, Mes erreurs, les problèmes maths et les cartes à lire (Idées reçues) restent sans enjeu.',
@@ -3334,6 +3336,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot28: 'Periodic table mini-game (element or compound): atomic number, electronegativity with ± 0.2 tolerance, category and symbol, checked field by field with a detailed review. When the last life is lost or time runs out, the right answer stays on screen with a Continue button before the result. Custom quizzes: import a SCI1-… code or JSON with clear messages, and copy the share code even without clipboard permission (code shown for manual copy).',
         clLot27: 'Targeted review: quiz on the most frequently missed questions (mistake count and failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day and score out of 10. Online Maths: word problems, theorems, sequences and properties by level. Fill-in-the-blanks mini-game in the mini-games.',
         clLot26: 'Fairer secret code: 8 tries (instead of 6), 240 seconds (instead of 150) and absent digits shown after each try. Maths no longer has a separate tab: the common bar stays visible and all maths modes (mental maths, problems, daily challenge, countdown numbers, formulas, search, tools, stats, maths games) are in Mini-games. Matching mini-game: all cards have the same size (fixed height, 3 lines maximum). More varied questions: larger pools, in-session anti-repetition, maths games dedupe and variety instruction in the AI prompt. More tolerant number answers: comma or dot, spaces, thousands, fractions, Unicode minus sign, units and %, and an error message never identical to the input. Snappier taps: shorter delays, skippable countdown, tap to skip feedback, own quiz without double abort. Memory: all “?” have exactly the same style.',
         clLot25: 'Stakes for every game: Marathon 20, Level and Theme (science quiz) now have a clock (15 s per question) and 3 lives (❤), like survival. True/False (30 s per statement), My quizzes (30 s per question) and the maths Daily challenge (180 s) also have a clock and 3 lives. Training, My mistakes, maths problems and reading cards (Misconceptions) stay without stakes.',
@@ -13392,14 +13395,26 @@
       if (!g.active || g.ended) return;
       if (g.mode === 'sprint' && g.deadline) {
         const left = g.deadline - performance.now();
-        if (left <= 0) { sciGameEnd(); return; }
+        if (left <= 0) {
+          if (!g.answered || performance.now() - (Number(g.answeredAt) || 0) >= 800) { sciGameEnd(); return; }
+        }
+        if (left <= 0) return;
         const timeEl = document.getElementById('sg-time');
         if (timeEl) timeEl.textContent = Math.ceil(left / 1000) + ' s';
         const bar = document.getElementById('sg-bar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
       } else if (sciGameTimed(g.mode) && g.deadline) {
         const left = g.deadline - performance.now();
-        if (left <= 0) { g.endReason = 'time'; sciGameEnd(); return; }
+        if (left <= 0) {
+          if (g.answered) {
+            g.endReason = 'time';
+            g.deadline = 0;
+            const nb = document.querySelector('#quiz-game [data-sg="next"]');
+            if (nb) nb.textContent = t('sciGameSeeResult');
+            return;
+          }
+          g.endReason = 'time'; sciGameEnd(); return;
+        }
         const timeEl = document.getElementById('sg-time');
         if (timeEl) timeEl.textContent = sciGameFmt(Math.ceil(left / 1000));
         const bar = document.getElementById('sg-bar');
@@ -13496,7 +13511,7 @@
         sciGameDuelResolve();
         return;
       }
-      g.answered = true; g.picked = idx;
+      g.answered = true; g.picked = idx; g.answeredAt = performance.now();
       const msAns = Math.max(1, Math.round(performance.now() - (g.qStartAt || performance.now())));
       g.times.push(msAns);
       if (typeof l12RecordTime === 'function') { try { l12RecordTime(g.mode, q.category || 'Tout', msAns); } catch (e) {} }
@@ -13522,6 +13537,7 @@
       if (!g.active || g.loading || g.ended) return;
       if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
       if (g.mode === 'sprint' && g.deadline && performance.now() >= g.deadline) { sciGameEnd(); return; }
+      if (sciGameTimed(g.mode) && g.endReason === 'time' && g.answered) { sciGameEnd(); return; }
       if (g.mode === 'survival' && g.errors >= 3) { sciGameEnd(); return; }
       if (sciGameTimed(g.mode) && g.errors >= 3) { g.endReason = 'lives'; sciGameEnd(); return; }
       g.index += 1;
@@ -15837,6 +15853,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Mini-jeu Tableau périodique : élément ou composé affiché, à toi de trouver numéro atomique, électronégativité (± 0,2), catégorie et symbole, avec correction champ par champ et bilan détaillé. La bonne réponse reste affichée avec un bouton Continuer quand tu perds ou que le temps finit. Quiz perso : Import et Copie du code réparés (code affiché même sans permission presse-papiers).', 'Periodic table mini-game: an element or compound is shown, find its atomic number, electronegativity (± 0.2), category and symbol, with field-by-field correction and a detailed review. The right answer stays on screen with a Continue button when you lose or time runs out. Custom quizzes: Import and Copy code fixed (code shown even without clipboard permission).'),
         S('Révision repensée : quiz ciblé sur les questions ratées le plus souvent (compteur, taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour, score sur 10 et récapitulatif. Online Maths enrichi : problèmes concrets, Pythagore, Thalès, suites et propriétés selon le niveau. Nouveau mini-jeu Texte à trous.', 'Review reworked: targeted quiz on the most frequently missed questions (counter, failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day, score out of 10 and recap. Enriched Online Maths: word problems, Pythagoras, Thales, sequences and properties by level. New Fill-in-the-blanks mini-game.'),
         S('Code secret plus juste (8 essais, 240 s, chiffres absents indiqués), maths réunis dans Mini-jeux sans onglet séparé, cartes d’association de taille égale, « ? » identiques dans le memory, réponses numériques plus tolérantes, questions plus variées et clics plus réactifs.', 'Fairer secret code (8 tries, 240 s, absent digits shown), maths gathered in Mini-games without a separate tab, equal-size matching cards, identical “?” in memory, more tolerant number answers, more varied questions and snappier taps.'),
         S('Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir 5, 10, 15 ou 20 paires.', 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose 5, 10, 15 or 20 pairs.'),
@@ -21314,7 +21331,7 @@
       matched: [], selTerm: -1, wrongDef: -1, lock: false, defOrder: [],
       cards: [], flipped: [], moves: 0, pairs: [],
       items: [], friseOrder: [], selected: [], lastOrder: null, lastOk: false,
-      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimerId: null, endReason: '', memPairs: 5
+      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimerId: null, endReason: '', memPairs: 5, pendingEnd: ''
     };
     function l7Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
     function l7Bi(o) { return S(o && o.fr, o && o.en); }
@@ -21364,20 +21381,65 @@
       if (el) el.textContent = String(Math.ceil(left / 1000));
       const bars = document.querySelectorAll('.l7g-clock-bar');
       for (let i = 0; i < bars.length; i++) bars[i].style.width = Math.max(0, Math.min(100, left / g.clockTotal * 100)) + '%';
-      if (left <= 0) l7gEnd('time');
+      if (left <= 0) {
+        if (g.pendingEnd) { if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; } return; }
+        if (l7gShowingCorrection()) { l7gPendingEnd('time'); l7gRender(); return; }
+        l7gEnd('time');
+      }
+    }
+    function l7gShowingCorrection() {
+      const g = L7G;
+      if (g.game === 'assoc') return !!g.answered || !!g.lock;
+      if (g.game === 'memory') return false;
+      if (g.game === 'frise') return !!g.answered;
+      if (g.game === 'vf') return !!g.answered;
+      return !!g.answered;
+    }
+    /* Même règle que L9 : la perte de la dernière vie garde la correction affichée. */
+    function l7gPendingEnd(reason) {
+      const g = L7G;
+      if (g.ended || g.pendingEnd) return;
+      g.pendingEnd = reason || 'lives';
+      g.clockFrozenLeft = Math.max(0, g.clockDeadline - performance.now());
+      if (g.deadline) g.vfFrozenLeft = Math.max(0, g.deadline - performance.now());
+      l7gStopTimer();
+    }
+    function l7gContinueEnd() {
+      const g = L7G;
+      if (g.ended) return;
+      const reason = g.pendingEnd || 'lives';
+      g.pendingEnd = '';
+      l7gEnd(reason);
+    }
+    function l7gApplyPendingEnd(box) {
+      const g = L7G;
+      if (!box || !g.pendingEnd || g.ended) return;
+      const why = g.pendingEnd === 'time' ? S('Temps écoulé', 'Time is up') : S('Plus de vies', 'No lives left');
+      const hint = g.pendingEnd === 'time'
+        ? S('{r} — lis la correction, puis touche Continuer.', '{r} — read the correction, then tap Continue.')
+        : S('{r} — la bonne réponse reste affichée. Lis la correction, puis touche Continuer.', '{r} — the right answer stays on screen. Read the correction, then tap Continue.');
+      box.insertAdjacentHTML('beforeend',
+        '<div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3 flex flex-col gap-2" data-l7g-pending="1">' +
+        '<p class="text-center text-[11.5px] font-extrabold text-amber-200 leading-snug">' + l7Esc(hint.replace('{r}', why)) + '</p>' +
+        '<button type="button" data-l7g="force-end" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l7Esc(S('Continuer', 'Continue')) + '</button></div>');
+      box.querySelectorAll('[data-l7g]').forEach(function (b) {
+        const act = b.getAttribute('data-l7g');
+        if (act === 'force-end' || act === 'hub') return;
+        b.disabled = true;
+      });
     }
     function l7gLoseLife() {
       const g = L7G;
       if (g.ended) return true;
       g.errors++;
       if (g.maxLives > 0) g.lives = Math.max(0, g.lives - 1);
-      if (g.maxLives > 0 && g.lives <= 0) { l7gEnd('lives'); return true; }
+      if (g.maxLives > 0 && g.lives <= 0) { l7gPendingEnd('lives'); return false; }
       return false;
     }
     function l7gHud() {
       const g = L7G, parts = [];
       if (g.clockTotal > 0) {
-        const left = Math.max(0, g.clockDeadline - performance.now());
+        const left = (g.pendingEnd && typeof g.clockFrozenLeft === 'number') ? g.clockFrozenLeft : Math.max(0, g.clockDeadline - performance.now());
         parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l7g-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
       }
       if (g.maxLives > 0) {
@@ -21391,7 +21453,7 @@
       l7gStopTimer(); g.token += 1;
       g.active = true; g.view = 'hub'; g.game = ''; g.ended = false; g.loading = false; g.error = ''; g.needKey = false; g.q = null;
       g.round = 0; g.total = 0; g.score = 0; g.errors = 0;
-      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = '';
+      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = ''; g.pendingEnd = '';
       SCI_GAME.mode = 'minigames';
       sciGamePaintBar();
       sciGameShow(true);
@@ -21409,7 +21471,7 @@
     function l7gGoHub() {
       const g = L7G; l7gStopTimer(); g.token += 1;
       g.active = true; g.game = ''; g.view = 'hub'; g.ended = false; g.q = null; g.loading = false; g.error = ''; g.needKey = false;
-      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = '';
+      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = ''; g.pendingEnd = '';
       l7gRender();
     }
     /* ---------- Construction des questions locales ---------- */
@@ -21621,7 +21683,7 @@
       g.cards = []; g.flipped = []; g.moves = 0; g.pairs = [];
       g.items = []; g.friseOrder = []; g.selected = []; g.lastOrder = null; g.lastOk = false;
       g.startAt = performance.now(); g.deadline = 0; g.elapsed = 0;
-      g.endReason = ''; g.clockTotal = 0; g.clockDeadline = 0;
+      g.endReason = ''; g.clockTotal = 0; g.clockDeadline = 0; g.pendingEnd = ''; g.clockFrozenLeft = 0; g.vfFrozenLeft = 0;
       if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; }
       g.maxLives = L7G_LIVES[id] || 0; g.lives = g.maxLives;
       if (id === 'memory') { g.view = 'memsetup'; l7gRender(); return; }
@@ -21687,7 +21749,7 @@
       const g = L7G;
       if (!g.active || g.game !== 'vf' || g.ended || g.view !== 'game') return;
       const left = g.deadline - performance.now();
-      if (left <= 0) { l7gEnd('time'); return; }
+      if (left <= 0) { if (g.answered || g.pendingEnd) return; l7gEnd('time'); return; }
       const tEl = document.getElementById('l7g-time'); if (tEl) tEl.textContent = String(Math.max(0, Math.ceil(left / 1000)));
       const bar = document.getElementById('l7g-bar'); if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
     }
@@ -21697,15 +21759,16 @@
       if (!(idx >= 0 && idx < g.q.options.length)) return;
       g.answered = true; g.picked = idx; g.ok = idx === g.q.correctIndex;
       if (g.ok) g.score += 1;
-      else if (l7gLoseLife()) return;
+      else l7gLoseLife();
+      if (g.pendingEnd) { l7gRender(); return; }
       if (g.game === 'vf') {
-        g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended) l7gNext(); }, 350);
+        g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended && !g.pendingEnd) l7gNext(); }, 800);
       }
       l7gRender();
     }
     function l7gNext() {
       const g = L7G;
-      if (!g.active || g.ended || g.loading) return;
+      if (!g.active || g.ended || g.loading || g.pendingEnd) return;
       if (g.game === 'frise') { l7gFriseNext(); return; }
       if (!g.answered) return;
       if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
@@ -21721,6 +21784,7 @@
       const g = L7G;
       if (!g.active || g.ended) return;
       l7gStopTimer();
+      g.pendingEnd = '';
       g.token += 1;
       g.ended = true; g.loading = false;
       g.endReason = reason || '';
@@ -21901,9 +21965,10 @@
         l7gRender(); return;
       }
       g.wrongDef = i; g.selTerm = -1; g.lock = true;
-      if (l7gLoseLife()) return;
+      l7gLoseLife();
       l7gRender();
-      g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended) l7gRender(); }, 350);
+      if (g.pendingEnd) return;
+      g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended && !g.pendingEnd) l7gRender(); }, 350);
     }
     /* ---------- Memory des symboles ---------- */
     function l7gMemChoose(n) {
@@ -22016,7 +22081,7 @@
         '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-cyan-200">∑ ' + l7Esc(S('Jeux maths (12)', 'Maths games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
         '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Fractions, pourcentages, puissances, relatifs, priorités, suites, équations, horloge, monnaie, comparaison, grille des tables…', 'Fractions, percentages, powers, negatives, order of operations, sequences, equations, clock, money, compare, times table grid…')) + '</p></button>' +
         '<button type="button" data-l9-act="open" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-fuchsia-500/40 transition active:scale-[0.98]">' +
-        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (12)', 'New mini-games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (13)', 'New mini-games (13)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
         '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Molécule à construire, combien de fois, tri express, code secret, texte à trous, mot mystère, memory, planète en orbite…', 'Build a molecule, how many, speed sort, secret code, fill in the blanks, mystery word, memory, orbiting planet…')) + '</p></button>';
     }
     function l7gRenderQuestion() {
@@ -22182,17 +22247,19 @@
       if (g.ended) { box.innerHTML = l7gRenderEnd(); return; }
       if (g.needKey || (g.error && !g.loading && !g.q)) { box.innerHTML = l7gHeader('') + l7gErrorCard(); return; }
       if (g.loading && g.game !== 'frise') { box.innerHTML = l7gHeader('') + l7gLoadingCard(); return; }
-      if (g.game === 'assoc') { box.innerHTML = l7gRenderAssoc(); return; }
+      if (g.game === 'assoc') { box.innerHTML = l7gRenderAssoc(); l7gApplyPendingEnd(box); return; }
       if (g.game === 'memory') { box.innerHTML = l7gRenderMemory(); return; }
-      if (g.game === 'frise') { box.innerHTML = l7gRenderFrise(); return; }
+      if (g.game === 'frise') { box.innerHTML = l7gRenderFrise(); l7gApplyPendingEnd(box); return; }
       if (g.loading || !g.q) { box.innerHTML = l7gHeader('') + l7gLoadingCard(); return; }
       box.innerHTML = l7gRenderQuestion();
+      l7gApplyPendingEnd(box);
     }
     function l7Click(e) {
       const el = e.target && e.target.closest ? e.target.closest('[data-l7g]') : null;
       if (el) {
         const a = el.getAttribute('data-l7g');
         if (a === 'start') { l7gStart(el.getAttribute('data-l7-id')); return; }
+        if (a === 'force-end') { l7gContinueEnd(); return; }
         if (a === 'opt') { l7gAnswer(Number(el.getAttribute('data-l7-idx'))); return; }
         if (a === 'next') { l7gNext(); return; }
         if (a === 'replay') { l7gStart(L7G.game); return; }
@@ -23039,7 +23106,7 @@
     /* ===================== v2.42.0 : MINI-JEUX MATHS (lot 2) =====================
        12 mini-jeux locaux sans IA. */
     const L8_KEY = 'sciscroll_mathgames_best_v1';
-    const L8 = { open: false, view: 'hub', game: '', round: 0, total: 10, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false, deck: [], ended: false, newBest: false, best: 0, table: 0, hideAnswers: false, revealed: {}, startAt: 0, lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '' };
+    const L8 = { open: false, view: 'hub', game: '', round: 0, total: 10, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false, deck: [], ended: false, newBest: false, best: 0, table: 0, hideAnswers: false, revealed: {}, startAt: 0, lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '', pendingEnd: '' };
     const L8_GAMES = [
       { id: 'fractions', icon: '🍕', fr: 'Fractions', en: 'Fractions', dfr: 'Additionner, simplifier, comparer.', den: 'Add, simplify, compare.' },
       { id: 'pourcentages', icon: '％', fr: 'Pourcentages de tête', en: 'Mental percentages', dfr: '10 %, 25 %, remises et hausses.', den: '10%, 25%, discounts and increases.' },
@@ -23091,19 +23158,51 @@
       const left = Math.max(0, L8.clockDeadline - performance.now());
       const el = document.getElementById('l8-clock');
       if (el) el.textContent = String(Math.ceil(left / 1000));
-      if (left <= 0) l8Finish('time');
+      if (left <= 0) {
+        if (L8.pendingEnd) { l8StopClock(); return; }
+        if (L8.answered) { l8PendingEnd('time'); l8Render(); return; }
+        l8Finish('time');
+      }
+    }
+    function l8PendingEnd(reason) {
+      if (L8.ended || L8.pendingEnd) return;
+      L8.pendingEnd = reason || 'lives';
+      L8.clockFrozenLeft = Math.max(0, L8.clockDeadline - performance.now());
+      l8StopClock();
+    }
+    function l8ContinueEnd() {
+      if (L8.ended) return;
+      const reason = L8.pendingEnd || 'lives';
+      L8.pendingEnd = '';
+      l8Finish(reason);
+    }
+    function l8ApplyPendingEnd(body) {
+      if (!body || !L8.pendingEnd || L8.ended) return;
+      const why = L8.pendingEnd === 'time' ? S('Temps écoulé', 'Time is up') : S('Plus de vies', 'No lives left');
+      const hint = L8.pendingEnd === 'time'
+        ? S('{r} — lis la correction, puis touche Continuer.', '{r} — read the correction, then tap Continue.')
+        : S('{r} — la bonne réponse reste affichée. Lis la correction, puis touche Continuer.', '{r} — the right answer stays on screen. Read the correction, then tap Continue.');
+      body.insertAdjacentHTML('beforeend',
+        '<div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3 flex flex-col gap-2" data-l8-pending="1">' +
+        '<p class="text-center text-[11.5px] font-extrabold text-amber-200 leading-snug">' + l8Esc(hint.replace('{r}', why)) + '</p>' +
+        '<button type="button" data-l8-act="force-end" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l8Esc(S('Continuer', 'Continue')) + '</button></div>');
+      body.querySelectorAll('[data-l8-act]').forEach(function (b) {
+        const act = b.getAttribute('data-l8-act');
+        if (act === 'force-end' || act === 'hub') return;
+        b.disabled = true;
+      });
     }
     function l8LoseLife() {
       if (L8.ended) return true;
       L8.errors++;
       if (L8.maxLives > 0) L8.lives = Math.max(0, L8.lives - 1);
-      if (L8.maxLives > 0 && L8.lives <= 0) { l8Finish('lives'); return true; }
+      if (L8.maxLives > 0 && L8.lives <= 0) { l8PendingEnd('lives'); return false; }
       return false;
     }
     function l8Hud() {
       const parts = [];
       if (L8.clockTotal > 0) {
-        const left = Math.max(0, L8.clockDeadline - performance.now());
+        const left = (L8.pendingEnd && typeof L8.clockFrozenLeft === 'number') ? L8.clockFrozenLeft : Math.max(0, L8.clockDeadline - performance.now());
         parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l8-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
       }
       if (L8.maxLives > 0) {
@@ -23548,7 +23647,7 @@
       const meta = l8Mini(id);
       if (!meta) return;
       l8StopClock();
-      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0;
+      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.pendingEnd = ''; L8.clockFrozenLeft = 0;
       L8.game = id; L8.ended = false; L8.newBest = false;
       L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
       L8.startAt = Date.now();
@@ -23568,7 +23667,7 @@
     }
     function l8StartTablesQuiz() {
       l8StopClock();
-      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0;
+      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.pendingEnd = ''; L8.clockFrozenLeft = 0;
       L8.view = 'play'; L8.game = 'tables'; L8.ended = false; L8.newBest = false;
       L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
       L8.startAt = Date.now();
@@ -23584,11 +23683,12 @@
       if (L8.answered || L8.ended || !L8.q) return;
       L8.picked = idx; L8.answered = true; L8.ok = idx === L8.q.correctIndex;
       if (L8.ok) L8.score++;
-      else if (l8LoseLife()) return;
+      else l8LoseLife();
       l8Render();
     }
     function l8Finish(reason) {
       l8StopClock();
+      L8.pendingEnd = '';
       L8.ended = true;
       L8.endReason = reason || '';
       const prev = l8Best(L8.game);
@@ -23597,7 +23697,7 @@
       l8Render();
     }
     function l8Next() {
-      if (!L8.answered || L8.ended) return;
+      if (!L8.answered || L8.ended || L8.pendingEnd) return;
       if (L8.round + 1 >= L8.total) { l8Finish(); return; }
       L8.round++;
       L8.q = L8.deck[L8.round];
@@ -23707,15 +23807,17 @@
       if (L8.ended) { body.innerHTML = l8RenderEnd(); return; }
       if (!L8.q) { body.innerHTML = l8RenderHub(); return; }
       body.innerHTML = l8RenderQuestion();
+      l8ApplyPendingEnd(body);
     }
     function l8Handle(a, el) {
       if (a === 'open') { l8Open(); return; }
       if (!L8.open) return;
       if (a === 'start') { l8Start(el.getAttribute('data-l8-id')); return; }
+      if (a === 'force-end') { l8ContinueEnd(); return; }
       if (a === 'opt') { l8Answer(Number(el.getAttribute('data-l8-idx'))); return; }
       if (a === 'next') { l8Next(); return; }
       if (a === 'replay') { l8Start(L8.game); return; }
-      if (a === 'hub') { l8StopClock(); L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = ''; l8Render(); return; }
+      if (a === 'hub') { l8StopClock(); L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = ''; L8.pendingEnd = ''; l8Render(); return; }
       if (a === 'tbl') { L8.table = Math.max(0, Math.min(12, Number(el.getAttribute('data-l8-val')) || 0)); L8.revealed = {}; l8Render(); return; }
       if (a === 'tbl-cell') {
         const r = Number(el.getAttribute('data-l8-r')), c = Number(el.getAttribute('data-l8-c'));
@@ -23728,7 +23830,7 @@
     function l8Open() {
       v4Sheet(S('Mini-jeux maths', 'Maths mini-games'), function () {
         l8StopClock(); L8.open = true; L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false;
-        L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = '';
+        L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = ''; L8.pendingEnd = '';
         l8Render();
       });
     }
@@ -23755,9 +23857,9 @@
     const L9 = {
       open: false, view: 'hub', game: '', round: 0, total: 0, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false,
       deck: [], ended: false, newBest: false, best: 0, timer: null, pending: null, endId: null, deadline: 0, startAt: 0, msg: '', msgOk: false,
-      mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null, trous: null,
+      mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null, trous: null, ptable: null,
       token: 0, loading: false, hangDeck: [], chainDeck: [], molDeck: [], reflexDeck: [], triSet: null, memDeck: [],
-      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '', memPairs: 5
+      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '', memPairs: 5, pendingEnd: ''
     };
     const L9_AI_IDS = ['hang', 'chain', 'combien', 'tri', 'molecule', 'memory', 'reflex'];
     function l9IsAi(id) { return L9_AI_IDS.indexOf(id) >= 0; }
@@ -23773,11 +23875,12 @@
       { id: 'build', icon: '🧱', fr: 'Défi construction', en: 'Build challenge', dfr: 'Avec 4 nombres, atteins la cible.', den: 'With 4 numbers, reach the target.' },
       { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Choisis 5, 10, 15 ou 20 paires. Trouve les paires avant la fin du chrono.', den: 'Choose 5, 10, 15 or 20 pairs. Find the pairs before time runs out.' },
       { id: 'trous', icon: '🧩', fr: 'Texte à trous', en: 'Fill in the blanks', dfr: 'Complète une définition ou une formule avec le bon mot ou la bonne valeur.', den: 'Complete a definition or formula with the right word or value.' },
+      { id: 'ptable', icon: '🧪', fr: 'Élément ou composé', en: 'Element or compound', dfr: 'Numéro atomique, électronégativité, catégorie et symbole.', den: 'Atomic number, electronegativity, category and symbol.' },
       { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
     ];
-    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 240, hang: 90, chain: 90, build: 120, trous: 120, orbit: 90 };
+    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 240, hang: 90, chain: 90, build: 120, trous: 120, ptable: 150, orbit: 90 };
     const L9_CODE_TRIES = 8;
-    const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, trous: 3, orbit: 3 };
+    const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, trous: 3, ptable: 3, orbit: 3 };
     const L9_MEM_SIZES = [5, 10, 15, 20];
     const L9_MOLS = [
       { f: 'H₂O', fr: 'eau', en: 'water', a: { H: 2, O: 1 } },
@@ -23996,19 +24099,68 @@
       if (el) el.textContent = String(Math.ceil(left / 1000));
       const bars = document.querySelectorAll('.l9-clock-bar');
       for (let i = 0; i < bars.length; i++) bars[i].style.width = Math.max(0, Math.min(100, left / L9.clockTotal * 100)) + '%';
-      if (left <= 0) l9Finish('time');
+      if (left <= 0) {
+        if (L9.pendingEnd) { if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; } return; }
+        if (l9ShowingCorrection()) { l9PendingEnd('time'); l9Render(); return; }
+        l9Finish('time');
+      }
+    }
+    function l9ShowingCorrection() {
+      const g = L9;
+      if (g.game === 'combien') return !!g.answered;
+      if (g.game === 'trous') return !!(g.trous && g.trous.answered);
+      if (g.game === 'chain') return !!(g.chain && (g.chain.ok || g.chain.failed));
+      if (g.game === 'code') return !!(g.code && (g.code.solved || g.code.failed));
+      if (g.game === 'build') return !!(g.bld && (g.bld.solved || g.bld.failed));
+      if (g.game === 'orbit') return !!(g.orbit && (g.orbit.ok || g.orbit.failed));
+      if (g.game === 'molecule') return !!(g.mol && g.mol.ok);
+      if (g.game === 'hang') return !!(g.hang && (g.hang.ok || g.hang.over));
+      if (g.game === 'reflex') return !!(g.reflex && g.reflex.locked);
+      if (g.game === 'tri') return !!(g.tri && g.tri.locked);
+      if (g.game === 'ptable') return !!(g.ptable && g.ptable.checked);
+      return false;
+    }
+    /* Perte de la dernière vie : on n'efface pas l'écran. La correction reste affichée,
+       les autres actions sont verrouillées et le bouton Continuer mène au bilan. */
+    function l9PendingEnd(reason) {
+      if (L9.ended || L9.pendingEnd) return;
+      L9.pendingEnd = reason || 'lives';
+      L9.clockFrozenLeft = Math.max(0, L9.clockDeadline - performance.now());
+      l9StopTimer();
+    }
+    function l9ContinueEnd() {
+      if (L9.ended) return;
+      const reason = L9.pendingEnd || 'lives';
+      L9.pendingEnd = '';
+      l9Finish(reason);
+    }
+    function l9ApplyPendingEnd(body) {
+      if (!body || !L9.pendingEnd || L9.ended) return;
+      const why = L9.pendingEnd === 'time' ? S('Temps écoulé', 'Time is up') : S('Plus de vies', 'No lives left');
+      const hint = L9.pendingEnd === 'time'
+        ? S('{r} — lis la correction, puis touche Continuer.', '{r} — read the correction, then tap Continue.')
+        : S('{r} — la bonne réponse reste affichée. Lis la correction, puis touche Continuer.', '{r} — the right answer stays on screen. Read the correction, then tap Continue.');
+      body.insertAdjacentHTML('beforeend',
+        '<div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-3 flex flex-col gap-2" data-l9-pending="1">' +
+        '<p class="text-center text-[11.5px] font-extrabold text-amber-200 leading-snug">' + l9Esc(hint.replace('{r}', why)) + '</p>' +
+        '<button type="button" data-l9-act="force-end" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l9Esc(S('Continuer', 'Continue')) + '</button></div>');
+      body.querySelectorAll('[data-l9-act]').forEach(function (b) {
+        const act = b.getAttribute('data-l9-act');
+        if (act === 'force-end' || act === 'hub') return;
+        b.disabled = true;
+      });
     }
     function l9LoseLife() {
       if (L9.ended) return true;
       L9.errors++;
       if (L9.maxLives > 0) L9.lives = Math.max(0, L9.lives - 1);
-      if (L9.maxLives > 0 && L9.lives <= 0) { l9Finish('lives'); return true; }
+      if (L9.maxLives > 0 && L9.lives <= 0) { l9PendingEnd('lives'); return false; }
       return false;
     }
     function l9Hud() {
       const parts = [];
       if (L9.clockTotal > 0) {
-        const left = Math.max(0, L9.clockDeadline - performance.now());
+        const left = (L9.pendingEnd && typeof L9.clockFrozenLeft === 'number') ? L9.clockFrozenLeft : Math.max(0, L9.clockDeadline - performance.now());
         parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
       }
       if (L9.maxLives > 0) {
@@ -24018,6 +24170,7 @@
     }
     function l9Finish(reason) {
       l9StopTimer();
+      L9.pendingEnd = '';
       L9.ended = true;
       L9.msg = '';
       L9.endReason = reason || '';
@@ -24039,7 +24192,7 @@
       v4Sheet(S('Nouveaux mini-jeux', 'New mini-games'), function () {
         L9.token += 1; L9.loading = false;
         L9.open = true; L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null;
-        L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = '';
+        L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = ''; L9.pendingEnd = '';
         l9Render();
       });
     }
@@ -24047,7 +24200,7 @@
       l9StopTimer();
       L9.token += 1; L9.loading = false;
       L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null; L9.msg = '';
-      L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = '';
+      L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = ''; L9.pendingEnd = '';
       l9Render();
     }
     function l9RenderHub() {
@@ -24070,11 +24223,11 @@
       L9.game = id; L9.ended = false; L9.newBest = false; L9.score = 0; L9.errors = 0; L9.round = 0; L9.total = 0;
       L9.q = null; L9.picked = -1; L9.answered = false; L9.ok = false; L9.msg = ''; L9.msgOk = false;
       L9.startAt = Date.now(); L9.best = l9Best(id); L9.deadline = 0;
-      L9.endReason = ''; L9.clockTotal = 0; L9.clockDeadline = 0;
+      L9.endReason = ''; L9.clockTotal = 0; L9.clockDeadline = 0; L9.pendingEnd = ''; L9.clockFrozenLeft = 0;
       if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; }
       L9.maxLives = L9_LIVES[id] || 0; L9.lives = L9.maxLives;
       L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
-      L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null; L9.trous = null;
+      L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null; L9.trous = null; L9.ptable = null;
       L9.deck = []; L9.hangDeck = []; L9.chainDeck = []; L9.molDeck = []; L9.reflexDeck = []; L9.triSet = null; L9.memDeck = [];
       if (id === 'memory') {
         L9.view = 'memsetup'; L9.msg = '';
@@ -24105,6 +24258,8 @@
         l9ReflexNext();
       } else if (id === 'trous') {
         L9.view = 'trous'; L9.total = 8; L9.round = 0; L9.trous = l9TrousNew(); l9TrousNext(); l9ClockStart(L9_CLOCK.trous);
+      } else if (id === 'ptable') {
+        L9.view = 'ptable'; L9.ptable = l9PtNew(); L9.round = 0; L9.total = L9.ptable.rounds.length * 4; l9ClockStart(L9_CLOCK.ptable);
       } else if (id === 'molecule') {
         L9.view = 'molecule'; L9.total = 8; L9.mol = l9MolNew(); l9ClockStart(L9_CLOCK.molecule);
       } else if (id === 'tri') {
@@ -24298,11 +24453,12 @@
         (right || '') + '</div>';
     }
     function l9Progress() {
+      if (L9.game === 'ptable' && L9.ptable && L9.ptable.rounds && L9.ptable.rounds.length) return '<span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + l9Esc(S('Élément', 'Element')) + ' ' + Math.min(L9.ptable.idx + 1, L9.ptable.rounds.length) + '/' + L9.ptable.rounds.length + '</span>';
       if (!(L9.total > 0)) return '';
       return '<span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + Math.min(L9.round + 1, L9.total) + '/' + L9.total + '</span>';
     }
     function l9NextRound() {
-      if (L9.ended) return;
+      if (L9.ended || L9.pendingEnd) return;
       if (L9.round + 1 >= L9.total) { l9Finish(); return; }
       L9.round++;
       L9.msg = ''; L9.msgOk = false; L9.answered = false; L9.picked = -1; L9.ok = false;
@@ -24341,6 +24497,7 @@
         (why ? '<p class="text-[11px] font-extrabold text-rose-300">' + l9Esc(why) + '</p>' : '') +
         main +
         '<p class="text-[11px] ' + (L9.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l9Esc(bestTxt) + '</p></div>' +
+        (L9.game === 'ptable' ? l9PtReportHtml() : '') +
         '<div class="grid grid-cols-2 gap-2">' +
         '<button type="button" data-l9-act="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l9Esc(S('Rejouer', 'Play again')) + '</button>' +
         '<button type="button" data-l9-act="hub" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200 transition active:scale-95">' + l9Esc(S('Tous les jeux', 'All games')) + '</button></div>';
@@ -24414,14 +24571,15 @@
       r.q = deck[r.order[r.pos]];
       r.pos++;
       if (r.q && r.q.fr && !recentQHasExact('mg9:reflex', [r.q.fr, r.q.en])) recentQAdd('mg9:reflex', r.q.fr, r.q.v ? S('VRAI', 'TRUE') : S('FAUX', 'FALSE'));
+      r.locked = false; r.picked = -1; r.msg = ''; r.msgOk = false;
       r.deadline = performance.now() + 5000;
       L9.deadline = r.deadline;
-      if (!L9.timer) L9.timer = setInterval(l9ReflexTick, 100);
+      if (!L9.timer && !L9.pendingEnd) L9.timer = setInterval(l9ReflexTick, 100);
     }
     function l9ReflexTick() {
       if (!L9.open || L9.game !== 'reflex' || L9.ended || L9.view !== 'reflex') { l9StopTimer(); return; }
       const r = L9.reflex;
-      if (!r || !r.q) return;
+      if (!r || !r.q || r.locked || L9.pendingEnd) return;
       const left = Math.max(0, r.deadline - performance.now());
       const t = document.getElementById('l9-reflex-time');
       if (t) t.textContent = Math.ceil(left / 1000) + ' s';
@@ -24429,27 +24587,42 @@
       if (bar) bar.style.width = Math.max(0, Math.min(100, left / 50)) + '%';
       if (left <= 0) l9ReflexTimeout();
     }
+    function l9ReflexAfter(r) {
+      if (L9.pendingEnd || L9.ended) return;
+      L9.pending = setTimeout(function () {
+        if (!L9.open || L9.game !== 'reflex' || L9.ended || L9.pendingEnd) return;
+        const rr = L9.reflex;
+        if (!rr || rr !== r) return;
+        l9ReflexNext();
+        l9Render();
+      }, 1100);
+    }
     function l9ReflexTimeout() {
       const r = L9.reflex;
-      if (!r || !r.q || L9.ended) return;
+      if (!r || !r.q || L9.ended || r.locked || L9.pendingEnd) return;
+      if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
+      r.locked = true; r.picked = -1;
       L9.errors++;
-      r.msg = S('Trop lent !', 'Too slow!'); r.msgOk = false;
-      if (L9.errors >= 3) { l9Finish(); return; }
-      l9ReflexNext();
+      r.msg = S('Trop lent ! La bonne réponse était : {r}.', 'Too slow! The right answer was: {r}.').replace('{r}', r.q.v ? S('vrai', 'true') : S('faux', 'false'));
+      r.msgOk = false;
+      if (L9.errors >= 3) { l9PendingEnd('lives'); l9Render(); return; }
+      l9ReflexAfter(r);
       l9Render();
     }
     function l9ReflexAnswer(val) {
       const r = L9.reflex;
-      if (!r || !r.q || L9.ended) return;
+      if (!r || !r.q || L9.ended || r.locked || L9.pendingEnd) return;
+      if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
       const correct = r.q.v ? 1 : 0;
-      if (val === correct) { L9.score++; r.msg = S('Bien !', 'Right!'); r.msgOk = true; }
+      r.locked = true; r.picked = val;
+      if (val === correct) { L9.score++; r.msg = S('Bien ! La réponse était : {r}.', 'Right! The answer was: {r}.').replace('{r}', r.q.v ? S('vrai', 'true') : S('faux', 'false')); r.msgOk = true; }
       else {
         L9.errors++;
-        r.msg = S('Raté ! C’était {r}.', 'Wrong! It was {r}.').replace('{r}', r.q.v ? S('vrai', 'true') : S('faux', 'false'));
+        r.msg = S('Raté ! La bonne réponse était : {r}.', 'Wrong! The right answer was: {r}.').replace('{r}', r.q.v ? S('vrai', 'true') : S('faux', 'false'));
         r.msgOk = false;
       }
-      if (L9.errors >= 3) { l9Finish(); return; }
-      l9ReflexNext();
+      if (L9.errors >= 3) { l9PendingEnd('lives'); l9Render(); return; }
+      l9ReflexAfter(r);
       l9Render();
     }
     function l9RenderReflex() {
@@ -24459,9 +24632,15 @@
       const hearts = '❤'.repeat(Math.max(0, 3 - g.errors)) + '♡'.repeat(Math.max(0, Math.min(3, g.errors)));
       const head = l9Header(gm, '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-reflex-time">' + Math.ceil(left / 1000) + '</b> s</span>');
       const labels = [S('Vrai', 'True'), S('Faux', 'False')];
+      const correctVal = r.q.v ? 0 : 1;
       const opts = labels.map(function (label, idx) {
-        return '<button type="button" data-l9-act="reflex-ans" data-l9-val="' + idx + '" class="py-4 rounded-2xl border text-base font-extrabold transition active:scale-95 ' +
-          (idx === 0 ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200 hover:border-emerald-500' : 'bg-rose-950/40 border-rose-700/50 text-rose-200 hover:border-rose-500') + '">' + l9Esc(label) + '</button>';
+        let cls = 'py-4 rounded-2xl border text-base font-extrabold transition active:scale-95 ';
+        if (r.locked || L9.pendingEnd) {
+          if (idx === correctVal) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          else if (idx === r.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+          else cls += 'bg-[#0d1320] border-slate-800 text-slate-500 opacity-60';
+        } else cls += idx === 0 ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-200 hover:border-emerald-500' : 'bg-rose-950/40 border-rose-700/50 text-rose-200 hover:border-rose-500';
+        return '<button type="button" data-l9-act="reflex-ans" data-l9-val="' + idx + '" ' + ((r.locked || L9.pendingEnd) ? 'disabled' : '') + ' class="' + cls + '">' + l9Esc(label) + '</button>';
       }).join('');
       return head + l9Help(S('Lis l’affirmation. Touche Vrai si elle est vraie, Faux sinon. Tu as 5 secondes par affirmation. 3 erreurs = fin du jeu.', 'Read the statement. Tap True if it is true, False otherwise. You have 5 seconds per statement. 3 errors = end of the game.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
@@ -24470,6 +24649,7 @@
         '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l9Esc(S(r.q.fr, r.q.en)) + '</p>' +
         '<div class="grid grid-cols-2 gap-2">' + opts + '</div>' +
         (r.msg ? '<p class="text-center text-[11px] font-bold ' + (r.msgOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(r.msg) + '</p>' : '') +
+        ((r.locked && !L9.pendingEnd) ? '<p class="text-center text-[10px] text-slate-400">' + l9Esc(S('Question suivante dans un instant…', 'Next question in a moment…')) + '</p>' : '') +
         '</div>';
     }
     /* ---------- Molécule à construire ---------- */
@@ -24554,23 +24734,43 @@
         pair = l9Pick(avail.length ? avail : L9_TRIS);
         recentQAdd('mg9:tri', S(pair.fr[0], pair.en[0]) + ' / ' + S(pair.fr[1], pair.en[1]));
       }
-      return { pair: pair, item: l9Pick(pair.items), msg: '', msgOk: false };
+      return { pair: pair, item: l9Pick(pair.items), msg: '', msgOk: false, locked: false, picked: -1 };
     }
-    function l9TriAnswer(val) {
+    function l9TriNextItem(item) {
       const t = L9.tri;
-      if (!t || L9.ended) return;
-      const item = t.item;
-      if (val === item.c) { L9.score++; t.msg = S('Bien !', 'Right!'); t.msgOk = true; }
-      else {
-        const cat = item.c === 0 ? S(t.pair.fr[0], t.pair.en[0]) : S(t.pair.fr[1], t.pair.en[1]);
-        t.msg = S('Raté : {i} → {c}.', 'Wrong: {i} → {c}.').replace('{i}', S(item.fr, item.en)).replace('{c}', cat);
-        t.msgOk = false;
-        if (l9LoseLife()) return;
-      }
+      if (!t) return;
       let next = l9Pick(t.pair.items), guard = 0;
       while (next === item && guard < 12) { next = l9Pick(t.pair.items); guard++; }
       t.item = next;
+      t.locked = false; t.picked = -1; t.msg = ''; t.msgOk = false;
+    }
+    function l9TriAnswer(val) {
+      const t = L9.tri;
+      if (!t || L9.ended || t.locked || L9.pendingEnd) return;
+      const item = t.item;
+      const cat = item.c === 0 ? S(t.pair.fr[0], t.pair.en[0]) : S(t.pair.fr[1], t.pair.en[1]);
+      t.picked = val;
+      if (val === item.c) {
+        L9.score++;
+        t.msg = S('Bien ! {i} → {c}.', 'Right! {i} → {c}.').replace('{i}', S(item.fr, item.en)).replace('{c}', cat);
+        t.msgOk = true;
+        l9TriNextItem(item);
+        l9Render();
+        return;
+      }
+      t.msg = S('Raté : {i} → {c}.', 'Wrong: {i} → {c}.').replace('{i}', S(item.fr, item.en)).replace('{c}', cat);
+      t.msgOk = false;
+      t.locked = true;
+      l9LoseLife();
       l9Render();
+      if (L9.pendingEnd) return;
+      L9.pending = setTimeout(function () {
+        if (!L9.open || L9.game !== 'tri' || L9.ended || L9.pendingEnd) return;
+        const tt = L9.tri;
+        if (!tt || !tt.locked) return;
+        l9TriNextItem(item);
+        l9Render();
+      }, 900);
     }
     function l9RenderTri() {
       const g = L9, t = g.tri, gm = l9Mini('tri');
@@ -24578,9 +24778,15 @@
       const left = Math.max(0, L9.clockDeadline - performance.now());
       const head = l9Header(gm, l9Hud());
       const cats = [S(t.pair.fr[0], t.pair.en[0]), S(t.pair.fr[1], t.pair.en[1])];
+      const frozen = t.locked || !!L9.pendingEnd;
       const btns = cats.map(function (label, idx) {
-        return '<button type="button" data-l9-act="tri-ans" data-l9-val="' + idx + '" class="py-5 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
-          (idx === 0 ? 'bg-cyan-950/40 border-cyan-700/50 text-cyan-200 hover:border-cyan-500' : 'bg-fuchsia-950/40 border-fuchsia-700/50 text-fuchsia-200 hover:border-fuchsia-500') + '">' + l9Esc(label) + '</button>';
+        let cls = 'py-5 rounded-2xl border text-sm font-extrabold transition active:scale-95 ';
+        if (frozen && !t.msgOk) {
+          if (idx === t.item.c) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          else if (idx === t.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
+          else cls += 'bg-[#0d1320] border-slate-800 text-slate-500 opacity-60';
+        } else cls += idx === 0 ? 'bg-cyan-950/40 border-cyan-700/50 text-cyan-200 hover:border-cyan-500' : 'bg-fuchsia-950/40 border-fuchsia-700/50 text-fuchsia-200 hover:border-fuchsia-500';
+        return '<button type="button" data-l9-act="tri-ans" data-l9-val="' + idx + '" ' + (frozen ? 'disabled' : '') + ' class="' + cls + '">' + l9Esc(label) + '</button>';
       }).join('');
       return head + l9Help(S('Range chaque mot dans la bonne catégorie, le plus vite possible pendant 60 s. Touche le bouton de gauche ou le bouton de droite. Exemple : le cuivre est conducteur. Tu as 60 secondes et 3 vies : 3 erreurs = fin.', 'Sort each word into the right category as fast as you can for 60 s. Tap the left button or the right button. Example: copper is a conductor. You have 60 seconds and 3 lives: 3 errors = end.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
@@ -24877,7 +25083,7 @@
       if (val === b.target || keep.some(function (n) { return n.val === b.target; })) {
         b.solved = true; L9.score++; b.msg = S('Cible atteinte !', 'Target reached!');
       } else if (keep.length === 1) {
-        b.failed = true; b.msg = S('Cible non atteinte cette fois.', 'Target not reached this time.');
+        b.failed = true; b.msg = S('Cible non atteinte cette fois. La cible était {t}.', 'Target not reached this time. The target was {t}.').replace('{t}', b.target);
         if (l9LoseLife()) return;
       }
       l9Render();
@@ -25062,6 +25268,179 @@
         '<p class="text-[14px] font-extrabold text-white leading-relaxed select-text">' + sentence + '</p>' +
         '<div class="grid grid-cols-1 gap-2">' + opts + '</div>' + fb + next + '</div>';
     }
+    /* ---------- Élément ou composé (tableau périodique) ---------- */
+    const L9_PT_ELEMENT_SYMBOLS = ['H', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'K', 'Ca', 'Fe', 'Cu', 'Zn', 'Br', 'Ag', 'I', 'Au', 'Hg', 'Pb', 'U'];
+    const L9_PT_COMPOUNDS = [
+      { f: 'H₂O', fr: 'eau', en: 'water', el: 'O' },
+      { f: 'CO₂', fr: 'dioxyde de carbone', en: 'carbon dioxide', el: 'C' },
+      { f: 'CH₄', fr: 'méthane', en: 'methane', el: 'C' },
+      { f: 'NH₃', fr: 'ammoniac', en: 'ammonia', el: 'N' },
+      { f: 'HCl', fr: 'chlorure d’hydrogène', en: 'hydrogen chloride', el: 'Cl' },
+      { f: 'NaCl', fr: 'sel de table', en: 'table salt', el: 'Na' },
+      { f: 'CaCO₃', fr: 'calcaire', en: 'limestone', el: 'Ca' },
+      { f: 'Fe₂O₃', fr: 'rouille', en: 'rust', el: 'Fe' },
+      { f: 'H₂SO₄', fr: 'acide sulfurique', en: 'sulfuric acid', el: 'S' },
+      { f: 'NaOH', fr: 'soude', en: 'caustic soda', el: 'Na' }
+    ];
+    const L9_PT_FAMS = {
+      alkali: { fr: 'Métal alcalin', en: 'Alkali metal' },
+      alkaline: { fr: 'Métal alcalino-terreux', en: 'Alkaline earth metal' },
+      transition: { fr: 'Métal de transition', en: 'Transition metal' },
+      metalloid: { fr: 'Métalloïde', en: 'Metalloid' },
+      nonmetal: { fr: 'Non-métal', en: 'Non-metal' },
+      halogen: { fr: 'Halogène', en: 'Halogen' },
+      noble: { fr: 'Gaz noble', en: 'Noble gas' },
+      lanthanide: { fr: 'Lanthanide', en: 'Lanthanide' },
+      actinide: { fr: 'Actinide', en: 'Actinide' }
+    };
+    function l9PtElName(el) {
+      try { const n = elementName(el); if (n && n !== el.symbol) return n; } catch (e) {}
+      return el.symbol;
+    }
+    function l9PtFamilyLabel(f) {
+      const x = L9_PT_FAMS[f];
+      return x ? S(x.fr, x.en) : String(f || '');
+    }
+    function l9PtNum(v) {
+      const n = Number(v);
+      if (!isFinite(n)) return '';
+      return currentLang === 'en' ? n.toFixed(2) : n.toFixed(2).replace('.', ',');
+    }
+    function l9PtTolerance() { return 0.2; }
+    function l9PtNew() {
+      const bySym = {};
+      L9_PT_ELEMENT_SYMBOLS.forEach(function (sym) {
+        const el = ELEMENTS.filter(function (e) { return e.symbol === sym; })[0];
+        if (el && typeof el.en === 'number' && isFinite(el.en)) bySym[sym] = el;
+      });
+      const els = Object.keys(bySym).map(function (k) { return bySym[k]; });
+      const comps = L9_PT_COMPOUNDS.filter(function (c) { return !!bySym[c.el]; });
+      const elPick = l9Shuffle(els).slice(0, 3).map(function (e) { return { kind: 'element', el: e }; });
+      const coPick = l9Shuffle(comps).slice(0, 3).map(function (c) { return { kind: 'compound', formula: c.f, name: S(c.fr, c.en), el: bySym[c.el] }; });
+      return { rounds: l9Shuffle(elPick.concat(coPick)), idx: 0, checked: false, result: null, report: [], input: { z: '', en: '', cat: '', sym: '' } };
+    }
+    function l9PtPromptLabel(r) {
+      if (!r) return '';
+      if (r.kind === 'compound') return r.formula + ' (' + r.name + ')';
+      return l9PtElName(r.el);
+    }
+    function l9PtCheck() {
+      const g = L9, p = g.ptable;
+      if (!p || p.checked || g.ended || g.pendingEnd) return;
+      const r = p.rounds[p.idx];
+      if (!r) return;
+      const el = r.el;
+      const read = function (field, id) {
+        const node = document.getElementById(id);
+        return String(node ? node.value : ((p.input && p.input[field]) || '')).trim();
+      };
+      const rawZ = read('z', 'l9-pt-z');
+      const rawEn = read('en', 'l9-pt-en');
+      const rawCat = read('cat', 'l9-pt-cat');
+      const rawSym = read('sym', 'l9-pt-sym');
+      const zClean = rawZ.replace(/\s+/g, '');
+      const zOk = /^\d+$/.test(zClean) && Number(zClean) === el.z;
+      const enClean = rawEn.replace(/\s+/g, '').replace(',', '.');
+      const enNum = Number(enClean);
+      const enValid = rawEn !== '' && /^\d+(\.\d+)?$/.test(enClean) && isFinite(enNum);
+      const enOk = enValid && Math.abs(enNum - el.en) <= l9PtTolerance() + 1e-9;
+      const catOk = rawCat === el.family;
+      const symOk = rawSym.trim().toUpperCase() === el.symbol.toUpperCase();
+      const tol = l9PtTolerance();
+      const enExpected = l9PtNum(el.en) + ' ± ' + (currentLang === 'en' ? tol.toFixed(1) : tol.toFixed(1).replace('.', ','));
+      const results = {
+        z: { ok: zOk, raw: rawZ, expected: String(el.z), label: S('Numéro atomique', 'Atomic number') },
+        en: { ok: enOk, raw: rawEn, expected: enExpected, label: S('Électronégativité', 'Electronegativity'), hint: enValid ? '' : S('Entre un nombre (ex. 3,44).', 'Enter a number (e.g. 3.44).') },
+        cat: { ok: catOk, raw: rawCat, expected: l9PtFamilyLabel(el.family), label: S('Catégorie', 'Category') },
+        sym: { ok: symOk, raw: rawSym, expected: el.symbol, label: S('Symbole', 'Symbol') }
+      };
+      const keys = ['z', 'en', 'cat', 'sym'];
+      let good = 0;
+      keys.forEach(function (k) { if (results[k].ok) good++; });
+      p.checked = true;
+      p.result = { results: results, good: good };
+      p.input = { z: rawZ, en: rawEn, cat: rawCat, sym: rawSym };
+      g.score += good;
+      p.report.push({ prompt: l9PtPromptLabel(r), name: l9PtElName(el), results: results, good: good });
+      if (good < 4) l9LoseLife();
+      l9Render();
+    }
+    function l9PtNext() {
+      const g = L9, p = g.ptable;
+      if (!p || !p.checked || g.ended) return;
+      if (L9.pendingEnd) { l9ContinueEnd(); return; }
+      if (p.idx + 1 >= p.rounds.length) { l9Finish(); return; }
+      p.idx += 1;
+      p.checked = false;
+      p.result = null;
+      p.input = { z: '', en: '', cat: '', sym: '' };
+      l9Render();
+    }
+    function l9PtReportHtml() {
+      const p = L9.ptable;
+      if (!p || !Array.isArray(p.report) || !p.report.length) return '';
+      const rows = p.report.map(function (row) {
+        const r = row.results;
+        const line = function (k) {
+          const x = r[k];
+          if (!x) return '';
+          return '<li class="text-[10.5px] leading-snug ' + (x.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + (x.ok ? '✓ ' : '✗ ') + l9Esc(x.label) + ' : ' +
+            (x.ok ? l9Esc(x.expected || x.raw) : l9Esc(S('ta réponse : ', 'your answer: ')) + l9Esc(x.raw || '—') + ' · ' + l9Esc(S('attendu : ', 'expected: ')) + l9Esc(x.expected)) + '</li>';
+        };
+        const title = row.prompt && row.prompt !== row.name ? row.name + ' (' + row.prompt + ')' : row.name;
+        return '<div class="rounded-xl border border-slate-800 bg-[#0d1320] p-2.5 text-left">' +
+          '<p class="text-[11px] font-bold text-cyan-200 leading-snug">' + l9Esc(title) + ' · ' + row.good + '/4</p>' +
+          '<ul class="mt-1 flex flex-col gap-0.5">' + line('z') + line('en') + line('cat') + line('sym') + '</ul></div>';
+      }).join('');
+      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2"><p class="text-[12px] font-extrabold text-white">' + l9Esc(S('Bilan détaillé', 'Detailed review')) + '</p>' + rows + '</div>';
+    }
+    function l9RenderPtable() {
+      const g = L9, p = g.ptable, gm = l9Mini('ptable');
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
+      if (!p || !p.rounds[p.idx]) return head;
+      const r = p.rounds[p.idx], el = r.el;
+      const res = p.checked && p.result ? p.result.results : null;
+      const inp = p.checked && p.result ? { z: p.result.results.z.raw, en: p.result.results.en.raw, cat: p.result.results.cat.raw, sym: p.result.results.sym.raw } : (p.input || { z: '', en: '', cat: '', sym: '' });
+      const dis = p.checked ? ' disabled' : '';
+      const clsFor = function (k) {
+        let cls = 'w-full px-3 py-2.5 rounded-xl bg-[#0d1320] border text-[13px] font-bold text-white outline-none ';
+        if (!res) return cls + 'border-slate-700 focus:border-cyan-400';
+        return cls + (res[k].ok ? 'border-emerald-500 bg-emerald-950/30 text-emerald-100' : 'border-rose-500 bg-rose-950/30 text-rose-100');
+      };
+      const fbFor = function (k) {
+        if (!res) return '';
+        const x = res[k];
+        if (x.ok) return '<p class="text-[10px] font-bold text-emerald-300">' + l9Esc(S('✓ Correct', '✓ Correct')) + (k === 'en' ? ' (' + l9Esc(x.expected) + ')' : '') + '</p>';
+        return '<p class="text-[10px] font-bold text-rose-300 leading-snug">' + l9Esc('✗ ' + (x.hint ? x.hint + ' ' : '') + S('Attendu : ', 'Expected: ') + x.expected) + (k === 'en' && x.raw ? ' · ' + l9Esc(S('ta réponse : ', 'your answer: ') + x.raw) : '') + '</p>';
+      };
+      const prompt = r.kind === 'compound'
+        ? '<p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">' + l9Esc(S('Composé', 'Compound')) + '</p>' +
+          '<p class="text-center text-3xl font-black text-cyan-200">' + l9Esc(r.formula) + '</p>' +
+          '<p class="text-center text-[12px] text-slate-300">' + l9Esc(r.name) + '</p>' +
+          '<p class="text-center text-[11px] text-slate-400">' + l9Esc(S('Élément ciblé : ', 'Target element: ')) + '<b class="text-white">' + l9Esc(l9PtElName(el)) + '</b></p>'
+        : '<p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">' + l9Esc(S('Élément', 'Element')) + '</p>' +
+          '<p class="text-center text-2xl font-black text-cyan-200">' + l9Esc(l9PtElName(el)) + '</p>' +
+          '<p class="text-center text-[11px] text-slate-400">' + l9Esc(S('Renseigne ses 4 propriétés.', 'Give its 4 properties.')) + '</p>';
+      const famOpts = '<option value="">' + l9Esc(S('Choisis une catégorie…', 'Pick a category…')) + '</option>' + Object.keys(L9_PT_FAMS).map(function (f) {
+        return '<option value="' + f + '"' + (inp.cat === f ? ' selected' : '') + '>' + l9Esc(l9PtFamilyLabel(f)) + '</option>';
+      }).join('');
+      const fields = '<div class="grid grid-cols-1 gap-2.5">' +
+        '<div><label class="block text-[11px] font-bold text-slate-300 mb-1" for="l9-pt-z">' + l9Esc(S('Numéro atomique (Z)', 'Atomic number (Z)')) + '</label>' +
+        '<input id="l9-pt-z" data-l9-pt="z" type="text" inputmode="numeric" autocomplete="off" value="' + l9Esc(inp.z) + '"' + dis + ' class="' + clsFor('z') + '" placeholder="' + l9Esc(S('ex. 8', 'e.g. 8')) + '" />' + fbFor('z') + '</div>' +
+        '<div><label class="block text-[11px] font-bold text-slate-300 mb-1" for="l9-pt-en">' + l9Esc(S('Électronégativité (Pauling)', 'Electronegativity (Pauling)')) + '</label>' +
+        '<input id="l9-pt-en" data-l9-pt="en" type="text" inputmode="decimal" autocomplete="off" value="' + l9Esc(inp.en) + '"' + dis + ' class="' + clsFor('en') + '" placeholder="' + l9Esc(S('ex. 3,44 (tolérance ± 0,2)', 'e.g. 3.44 (tolerance ± 0.2)')) + '" />' + fbFor('en') + '</div>' +
+        '<div><label class="block text-[11px] font-bold text-slate-300 mb-1" for="l9-pt-cat">' + l9Esc(S('Catégorie', 'Category')) + '</label>' +
+        '<select id="l9-pt-cat" data-l9-pt="cat"' + dis + ' class="' + clsFor('cat') + '">' + famOpts + '</select>' + fbFor('cat') + '</div>' +
+        '<div><label class="block text-[11px] font-bold text-slate-300 mb-1" for="l9-pt-sym">' + l9Esc(S('Symbole chimique', 'Chemical symbol')) + '</label>' +
+        '<input id="l9-pt-sym" data-l9-pt="sym" type="text" autocomplete="off" maxlength="3" value="' + l9Esc(inp.sym) + '"' + dis + ' class="' + clsFor('sym') + '" placeholder="' + l9Esc(S('ex. O', 'e.g. O')) + '" />' + fbFor('sym') + '</div>' +
+        '</div>';
+      const summary = res ? '<p class="text-center text-[12px] font-extrabold ' + (p.result.good === 4 ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(S('{g} / 4 champs corrects pour cet élément.', '{g} / 4 fields correct for this element.').replace('{g}', p.result.good)) + '</p>' : '';
+      const action = p.checked
+        ? '<button type="button" data-l9-act="pt-next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(p.idx + 1 >= p.rounds.length ? S('Voir le bilan', 'See review') : S('Élément suivant', 'Next element')) + '</button>'
+        : '<button type="button" data-l9-act="pt-check" class="w-full py-3 rounded-2xl bg-cyan-500 text-slate-950 text-[12px] font-extrabold transition active:scale-95">' + l9Esc(S('Valider mes 4 réponses', 'Check my 4 answers')) + '</button>';
+      return head + l9Help(S('Élément ou composé affiché : renseigne le numéro atomique, l’électronégativité (tolérance ± 0,2), la catégorie et le symbole de l’élément ciblé. Valide : chaque champ est corrigé (vert = juste, rouge = faux) avec la bonne valeur. Tu as 150 secondes et 3 vies : un élément avec au moins un champ faux coûte une vie.', 'Element or compound shown: give the atomic number, electronegativity (tolerance ± 0.2), category and symbol of the target element. Check: each field is marked (green = right, red = wrong) with the right value. You have 150 seconds and 3 lives: an element with at least one wrong field costs one life.')) +
+        '<div class="rounded-3xl bg-[#131a2a] border ' + (p.checked ? (p.result.good === 4 ? 'border-emerald-700/50' : 'border-rose-700/50') : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' + prompt + fields + summary + action + '</div>';
+    }
     /* ---------- Planète en orbite ---------- */
     function l9OrbitNew() {
       const rs = [2, 4, 5, 7, 9];
@@ -25086,11 +25465,11 @@
         o.msg = S('Orbite stable ! La planète tourne autour de l’étoile.', 'Stable orbit! The planet circles the star.');
       } else if (o.speed < o.vNeed) {
         o.failed = true;
-        o.msg = S('Trop lent : la planète tombe vers l’étoile.', 'Too slow: the planet falls toward the star.');
+        o.msg = S('Trop lent : la planète tombe vers l’étoile. Vitesse idéale : {v}.', 'Too slow: the planet falls toward the star. Right speed: {v}.').replace('{v}', l9SpeedStr(o.vNeed));
         if (l9LoseLife()) return;
       } else {
         o.failed = true;
-        o.msg = S('Trop rapide : la planète s’échappe.', 'Too fast: the planet escapes.');
+        o.msg = S('Trop rapide : la planète s’échappe. Vitesse idéale : {v}.', 'Too fast: the planet escapes. Right speed: {v}.').replace('{v}', l9SpeedStr(o.vNeed));
         if (l9LoseLife()) return;
       }
       l9Render();
@@ -25147,13 +25526,16 @@
       else if (L9.view === 'build') body.innerHTML = l9RenderBuild();
       else if (L9.view === 'memory') body.innerHTML = l9RenderMemory();
       else if (L9.view === 'trous') body.innerHTML = l9RenderTrous();
+      else if (L9.view === 'ptable') body.innerHTML = l9RenderPtable();
       else if (L9.view === 'orbit') body.innerHTML = l9RenderOrbit();
+      l9ApplyPendingEnd(body);
     }
     function l9Handle(a, el) {
       if (a === 'open') { l9Open(); return; }
       if (!L9.open) return;
       if (a === 'start') { l9Start(el.getAttribute('data-l9-id')); return; }
       if (a === 'hub') { l9GoHub(); return; }
+      if (a === 'force-end') { l9ContinueEnd(); return; }
       if (a === 'replay') { l9Start(L9.game); return; }
       if (a === 'next-round' || a === 'skip-round') { l9NextRound(); return; }
       const v = el.getAttribute('data-l9-val');
@@ -25180,6 +25562,8 @@
       if (a === 'bld-op') { l9BldSetOp(el.getAttribute('data-l9-op') || ''); return; }
       if (a === 'mem-size') { l9MemChoose(Number(el.getAttribute('data-l9-n'))); return; }
       if (a === 'mem') { l9MemFlip(idx); return; }
+      if (a === 'pt-check') { l9PtCheck(); return; }
+      if (a === 'pt-next') { l9PtNext(); return; }
       if (a === 'orb-spd') { l9OrbitSet(Number(el.getAttribute('data-l9-dir'))); return; }
       if (a === 'orb-go') { l9OrbitLaunch(); return; }
     }
@@ -25199,9 +25583,18 @@
       });
       document.addEventListener('input', function (e) {
         if (e.target && e.target.id === 'l9-code-input' && L9.code) L9.code.input = e.target.value;
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-l9-pt') && L9.ptable && !L9.ptable.checked) {
+          L9.ptable.input[e.target.getAttribute('data-l9-pt')] = e.target.value;
+        }
+      });
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-l9-pt') && L9.ptable && !L9.ptable.checked) {
+          L9.ptable.input[e.target.getAttribute('data-l9-pt')] = e.target.value;
+        }
       });
       document.addEventListener('keydown', function (e) {
         if (e.target && e.target.id === 'l9-code-input' && e.key === 'Enter') { e.preventDefault(); l9CodeGo(); }
+        if (e.target && e.target.getAttribute && e.target.getAttribute('data-l9-pt') && e.key === 'Enter') { e.preventDefault(); l9PtCheck(); }
       });
     }
 
@@ -27885,45 +28278,141 @@
       logAdd('CLIC', 'Impression', kind);
       return true;
     }
-    function l13QuizShareCode(list) {
+    /* Copie robuste : API presse-papiers puis fallback textarea + execCommand. */
+    function l13CopyText(text) {
+      return new Promise(function (resolve) {
+        let done = false;
+        const finish = function (ok) { if (!done) { done = true; resolve(!!ok); } };
+        const fallback = function () {
+          let ta = null;
+          try {
+            ta = document.createElement('textarea');
+            ta.value = String(text == null ? '' : text);
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus(); ta.select();
+            try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+            let ok = false;
+            try { ok = document.execCommand('copy') === true; } catch (e) { ok = false; }
+            if (ta.parentNode) ta.parentNode.removeChild(ta);
+            finish(ok);
+          } catch (e) {
+            if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+            finish(false);
+          }
+        };
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(String(text == null ? '' : text)).then(function () { finish(true); }, function () { fallback(); });
+            return;
+          }
+        } catch (e) {}
+        fallback();
+      });
+    }
+    function l13QuizShareCode(list, cb) {
+      const done = function (res) { if (typeof cb === 'function') { try { cb(res); } catch (e) {} } };
       try {
         const data = (list || []).map(q => ({ q: q.question, o: q.options, k: q.ok, e: q.explanation || '' }));
         const json = JSON.stringify(data);
         const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         const code = 'SCI1-' + b64;
-        if (typeof copyTextToClipboard === 'function') copyTextToClipboard(code);
-        showToast(S('Code de partage copié (' + code.length + ' caractères).', 'Share code copied (' + code.length + ' characters).'));
         logAdd('CLIC', 'Partage quiz perso', 'code ' + code.length);
+        l13CopyText(code).then(function (copied) {
+          if (copied) showToast(S('Code de partage copié (' + code.length + ' caractères).', 'Share code copied (' + code.length + ' characters).'));
+          else showToast(S('Copie refusée : le code reste affiché pour une copie manuelle.', 'Copy blocked: the code stays shown for manual copy.'));
+          done({ ok: true, copied: copied, code: code });
+        });
         return code;
-      } catch (e) { showToast(S('Partage impossible.', 'Sharing failed.')); return ''; }
+      } catch (e) {
+        showToast(S('Partage impossible.', 'Sharing failed.'));
+        done({ ok: false, copied: false, code: '' });
+        return '';
+      }
+    }
+    /* Décodage détaillé : accepte SCI1-<base64url> ou du JSON brut (tableau ou {items:[...]}). */
+    function l13QuizDecodeDetailed(code) {
+      const fail = function (reason) { return { ok: false, items: [], reason: reason }; };
+      const raw = String(code == null ? '' : code).trim();
+      if (!raw) return fail('empty');
+      let data = null;
+      if (/^SCI1-/i.test(raw)) {
+        const body = raw.slice(5).trim();
+        if (!body || !/^[A-Za-z0-9_\-+/=]+$/.test(body)) return fail('base64');
+        let json = '';
+        try {
+          let b64 = body.replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          json = decodeURIComponent(escape(atob(b64)));
+        } catch (e) { return fail('base64'); }
+        try { data = JSON.parse(json); } catch (e) { return fail('json'); }
+      } else if (raw[0] === '[' || raw[0] === '{') {
+        try { data = JSON.parse(raw); } catch (e) { return fail('json'); }
+      } else {
+        return fail('format');
+      }
+      if (data && !Array.isArray(data) && typeof data === 'object' && Array.isArray(data.items)) data = data.items;
+      if (!Array.isArray(data)) return fail('format');
+      if (!data.length) return fail('empty-list');
+      const items = [];
+      for (let i = 0; i < data.length; i++) {
+        const x = data[i];
+        if (!x || typeof x !== 'object') return fail('items');
+        const q = x.question != null ? x.question : x.q;
+        const opts = x.options != null ? x.options : x.o;
+        const okRaw = x.ok != null ? x.ok : (x.correctIndex != null ? x.correctIndex : x.k);
+        const ex = x.explanation != null ? x.explanation : x.e;
+        if (typeof q !== 'string' || !q.trim() || !Array.isArray(opts) || opts.length !== 4) return fail('items');
+        const norm = opts.map(function (o) { return String(o == null ? '' : o).trim(); });
+        if (norm.some(function (o) { return !o; })) return fail('items');
+        const k = Number(okRaw);
+        if (!(k >= 0 && k <= 3 && Math.floor(k) === k)) return fail('items');
+        items.push({ question: q.trim(), options: norm, ok: k, explanation: String(ex == null ? '' : ex).trim() });
+      }
+      return { ok: true, items: items, reason: '' };
     }
     function l13QuizDecode(code) {
-      try {
-        const raw = String(code || '').trim();
-        const m = /^SCI1-([A-Za-z0-9_-]+)$/.exec(raw);
-        if (!m) return null;
-        let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        const json = decodeURIComponent(escape(atob(b64)));
-        const data = JSON.parse(json);
-        if (!Array.isArray(data)) return null;
-        return data.filter(x => x && typeof x.q === 'string' && Array.isArray(x.o) && x.o.length === 4).map(x => ({ question: String(x.q), options: x.o.map(String).slice(0, 4), ok: Math.max(0, Math.min(3, Number(x.k) || 0)), explanation: String(x.e || '') }));
-      } catch (e) { return null; }
+      const d = l13QuizDecodeDetailed(code);
+      return d.ok ? d.items : null;
     }
-    function l13ImportQuizCode(code) {
-      const items = l13QuizDecode(code);
-      if (!items || !items.length) return 0;
-      if (typeof l6CqList !== 'function' || typeof l6CqSave !== 'function') return 0;
+    function l13ImportQuizCodeResult(code) {
+      const dec = l13QuizDecodeDetailed(code);
+      if (!dec.ok) return { ok: false, added: 0, skipped: 0, total: 0, reason: dec.reason };
+      if (typeof l6CqList !== 'function' || typeof l6CqSave !== 'function') return { ok: false, added: 0, skipped: 0, total: dec.items.length, reason: 'storage' };
       const list = l6CqList();
       let added = 0;
-      items.forEach(function (it) {
-        if (list.some(q => q.question === it.question)) return;
-        list.push({ id: 'cq' + Date.now() + Math.floor(Math.random() * 100000), question: it.question, options: it.options, ok: it.ok, explanation: it.explanation });
+      dec.items.forEach(function (it, idx) {
+        if (list.some(q => q && q.question === it.question)) return;
+        list.push({ id: 'cq' + Date.now() + idx + Math.floor(Math.random() * 100000), question: it.question, options: it.options, ok: it.ok, explanation: it.explanation });
         added++;
       });
-      if (added) l6CqSave(list);
-      if (added) logAdd('CLIC', 'Quiz perso importé', added + ' question(s)');
-      return added;
+      const skipped = dec.items.length - added;
+      if (added) {
+        try { l6CqSave(list); } catch (e) { return { ok: false, added: 0, skipped: skipped, total: dec.items.length, reason: 'storage' }; }
+        logAdd('CLIC', 'Quiz perso importé', added + ' question(s)');
+      }
+      return { ok: true, added: added, skipped: skipped, total: dec.items.length, reason: added ? '' : 'duplicate' };
+    }
+    function l13ImportQuizCode(code) {
+      const r = l13ImportQuizCodeResult(code);
+      return r.ok ? r.added : 0;
+    }
+    function l13ImportQuizMessage(r) {
+      if (!r) return S('Import impossible.', 'Import failed.');
+      if (r.ok) {
+        if (r.added > 0 && r.skipped > 0) return S(r.added + ' question(s) importée(s), ' + r.skipped + ' déjà présente(s).', r.added + ' question(s) imported, ' + r.skipped + ' already present.');
+        if (r.added > 0) return S(r.added + ' question(s) importée(s).', r.added + ' question(s) imported.');
+        return S('Toutes ces questions sont déjà dans ton quiz perso.', 'All these questions are already in your own quiz.');
+      }
+      if (r.reason === 'empty') return S('Colle un code de partage ou du JSON avant d’importer.', 'Paste a share code or JSON before importing.');
+      if (r.reason === 'format') return S('Format non reconnu : utilise un code SCI1-… ou du JSON.', 'Unrecognised format: use a SCI1-… code or JSON.');
+      if (r.reason === 'base64') return S('Code abîmé : la partie Base64 est invalide.', 'Damaged code: the Base64 part is invalid.');
+      if (r.reason === 'json') return S('JSON invalide : vérifie les guillemets et les virgules.', 'Invalid JSON: check quotes and commas.');
+      if (r.reason === 'empty-list') return S('Le code ne contient aucune question.', 'The code contains no question.');
+      if (r.reason === 'items') return S('Chaque question doit avoir un texte, 4 réponses non vides et une bonne réponse de 0 à 3.', 'Each question needs a text, 4 non-empty answers and a correct answer from 0 to 3.');
+      if (r.reason === 'storage') return S('Impossible d’enregistrer le quiz perso (stockage indisponible).', 'Could not save the custom quiz (storage unavailable).');
+      return S('Import impossible.', 'Import failed.');
     }
     function l13ShareQuizFile(list) {
       try {
@@ -28467,12 +28956,31 @@
               v4Button(S('Exporter en fichier', 'Export to file'), 'l6-cq-sharefile', 'ghost') +
               '</div>' +
               '<div class="flex gap-1.5 mt-1.5"><input id="l6-cq-import" type="text" autocomplete="off" placeholder="' + sfxEscape(S('Code reçu…', 'Code received…')) + '" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white placeholder-slate-500" />' +
-              v4Button(S('Importer', 'Import'), 'l6-cq-importgo', 'ok') + '</div>');
+              v4Button(S('Importer', 'Import'), 'l6-cq-importgo', 'ok') + '</div>' +
+              '<p id="l6-cq-msg" class="mt-1.5 text-[11px] font-semibold leading-snug" role="status" aria-live="polite"></p>' +
+              '<textarea id="l6-cq-codeout" readonly class="hidden mt-1.5 w-full min-h-[64px] px-2.5 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[10px] text-cyan-200 break-all"></textarea>');
+          const setMsg = (txt, good) => {
+            const el = document.getElementById('l6-cq-msg');
+            if (!el) return;
+            el.textContent = txt || '';
+            el.className = 'mt-1.5 text-[11px] font-semibold leading-snug ' + (good ? 'text-emerald-300' : 'text-rose-300');
+          };
           const shareBtn = document.getElementById('l6-cq-share');
           if (shareBtn) shareBtn.addEventListener('click', () => {
             const list2 = l6CqList();
-            if (!list2.length) { showToast(S('Aucune question à partager.', 'No question to share.')); return; }
-            if (typeof l13ShareQuizCode === 'function') l13ShareQuizCode(list2);
+            if (!list2.length) { showToast(S('Aucune question à partager.', 'No question to share.')); setMsg(S('Aucune question à partager.', 'No question to share.'), false); return; }
+            if (typeof l13QuizShareCode !== 'function') { setMsg(S('Partage indisponible.', 'Sharing unavailable.'), false); return; }
+            l13QuizShareCode(list2, (res) => {
+              if (!res || !res.code) { setMsg(S('Partage impossible.', 'Sharing failed.'), false); return; }
+              const out = document.getElementById('l6-cq-codeout');
+              if (out) {
+                out.value = res.code;
+                out.classList.remove('hidden');
+                if (!res.copied) { try { out.focus(); out.select(); } catch (e) {} }
+              }
+              if (res.copied) setMsg(S('Code copié (' + res.code.length + ' caractères). Colle-le à ton ami.', 'Code copied (' + res.code.length + ' characters). Paste it to your friend.'), true);
+              else setMsg(S('Copie refusée par le navigateur : sélectionne le code affiché ci-dessous et copie-le à la main (Ctrl+C).', 'Browser blocked the copy: select the code shown below and copy it manually (Ctrl+C).'), false);
+            });
           });
           const shareFile = document.getElementById('l6-cq-sharefile');
           if (shareFile) shareFile.addEventListener('click', () => {
@@ -28482,11 +28990,25 @@
           });
           const importGo = document.getElementById('l6-cq-importgo');
           if (importGo) importGo.addEventListener('click', () => {
-            const code = String((document.getElementById('l6-cq-import') || {}).value || '').trim();
-            if (typeof l13ImportQuizCode !== 'function') return;
-            const added = l13ImportQuizCode(code);
-            if (added > 0) { showToast(S(added + ' question(s) importée(s).', added + ' question(s) imported.')); render(); }
-            else showToast(S('Code invalide ou déjà importé.', 'Invalid code or already imported.'));
+            try {
+              const input = document.getElementById('l6-cq-import');
+              const code = String((input || {}).value || '').trim();
+              if (typeof l13ImportQuizCodeResult !== 'function') { setMsg(S('Import indisponible.', 'Import unavailable.'), false); return; }
+              const res = l13ImportQuizCodeResult(code);
+              const msg = l13ImportQuizMessage(res);
+              if (res.ok && res.added > 0) {
+                showToast(msg);
+                render();
+                const msgEl = document.getElementById('l6-cq-msg');
+                if (msgEl) { msgEl.textContent = msg; msgEl.className = 'mt-1.5 text-[11px] font-semibold leading-snug text-emerald-300'; }
+              } else {
+                setMsg(msg, !!(res && res.ok));
+                showToast(msg);
+              }
+            } catch (e) {
+              setMsg(S('Import impossible : code illisible.', 'Import failed: unreadable code.'), false);
+              showToast(S('Import impossible : code illisible.', 'Import failed: unreadable code.'));
+            }
           });
           document.getElementById('l6-cq-add').addEventListener('click', () => {
             const question = String((document.getElementById('l6-cq-q') || {}).value || '').trim();
