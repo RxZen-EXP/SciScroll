@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="131e97571586086aa6a7395e722b7e9c10e05ea20e5c96e4b65f6c2ba2196c2d">
+  <meta name="app-build" content="0b5dca8ecd1dd3f3fbf53939b6b69c21d24dca3361557f5969e7d511450bc0ff">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2172,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.64.0';
+    const APP_VERSION = '2.65.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2823,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.65.0', d: '2026-12-24', k: 'clLot30' },
       { v: '2.64.0', d: '2026-12-24', k: 'clLot29' },
       { v: '2.63.0', d: '2026-12-24', k: 'clLot28' },
       { v: '2.62.0', d: '2026-12-24', k: 'clLot27' },
@@ -3118,6 +3119,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot30: 'Réponses mathématiquement justes acceptées partout : 12/12 vaut 1, 2/4 vaut 1/2, 0,5 vaut 50 %. Mini-jeux, quiz, duels, défi du jour, examens et révisions acceptent une réponse de même valeur même non simplifiée, et la correction l’affiche en vert.',
         clLot29: 'Appels IA corrigés : plus de requêtes refusées (HTTP 400) avant chaque génération avec le modèle rapide. La génération commence par la bonne requête, avec le schéma JSON attendu par l’API.',
         clLot28: 'Mini-jeu Tableau périodique (élément ou composé) : numéro atomique, électronégativité avec tolérance ± 0,2, catégorie et symbole, corrigés champ par champ avec un bilan détaillé. En cas de dernière vie perdue ou de temps écoulé, la bonne réponse reste affichée avec un bouton Continuer avant le bilan. Quiz perso : import d’un code SCI1-… ou de JSON avec messages clairs, et copie du code de partage même sans permission presse-papiers (code affiché à la main).',
         clLot27: 'Révision ciblée : quiz sur les questions ratées le plus souvent (compteur et taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour et score sur 10. Online Maths : problèmes, théorèmes, suites et propriétés selon le niveau. Mini-jeu Texte à trous dans les mini-jeux.',
@@ -3338,6 +3340,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot30: 'Mathematically correct answers accepted everywhere: 12/12 is 1, 2/4 is 1/2, 0.5 is 50%. Mini-games, quizzes, duels, daily challenge, exams and reviews accept an equal-value answer even when not simplified, and the correction shows it in green.',
         clLot29: 'AI calls fixed: no more rejected requests (HTTP 400) before each generation with the fast model. Generation starts with the correct request, with the JSON schema expected by the API.',
         clLot28: 'Periodic table mini-game (element or compound): atomic number, electronegativity with ± 0.2 tolerance, category and symbol, checked field by field with a detailed review. When the last life is lost or time runs out, the right answer stays on screen with a Continue button before the result. Custom quizzes: import a SCI1-… code or JSON with clear messages, and copy the share code even without clipboard permission (code shown for manual copy).',
         clLot27: 'Targeted review: quiz on the most frequently missed questions (mistake count and failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day and score out of 10. Online Maths: word problems, theorems, sequences and properties by level. Fill-in-the-blanks mini-game in the mini-games.',
@@ -7387,6 +7390,63 @@
       return (str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    // Valeur numérique d'une réponse courte (entier, décimal, fraction, pourcentage, carré, racine).
+    // Sert uniquement à accepter une réponse mathématiquement égale, même écrite autrement
+    // (ex. 12/12 pour 1, 0,5 pour 1/2, 50 % pour 0,5).
+    function answerNumber(str) {
+      let t = String(str == null ? '' : str).trim()
+        .replace(/[\u2212\u2013\u2014]/g, '-')
+        .replace(/[\u00a0\u202f\u2009\u2007\u200b]/g, '')
+        .replace(/\s+/g, '');
+      if (!t) return NaN;
+      let scale = 1;
+      if (/%$/.test(t)) { t = t.slice(0, -1); scale = 1 / 100; }
+      const parse = function (x) {
+        return /^[-+]?(?:\d+(?:[.,]\d+)?|\.\d+)$/.test(x) ? Number(x.replace(',', '.')) : NaN;
+      };
+      if (t === '½') return 0.5 * scale;
+      if (t === '¼') return 0.25 * scale;
+      if (t === '¾') return 0.75 * scale;
+      if (t === '⅓') return Math.pow(1 / 3, 1) * scale;
+      if (t === '⅔') return Math.pow(2 / 3, 1) * scale;
+      if (/^√/.test(t)) {
+        const v = parse(t.slice(1));
+        return v >= 0 ? Math.sqrt(v) * scale : NaN;
+      }
+      const sup = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+      const mSup = /^(.+?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/.exec(t);
+      if (mSup) {
+        const base = parse(mSup[1]);
+        const e = Number(mSup[2].split('').map(function (c) { return sup[c]; }).join(''));
+        return isFinite(base) && isFinite(e) ? Math.pow(base, e) * scale : NaN;
+      }
+      const mFrac = /^([^\/]+)\/([^\/]+)$/.exec(t);
+      if (mFrac) {
+        const a = parse(mFrac[1]), b = parse(mFrac[2]);
+        return (isFinite(a) && isFinite(b) && b !== 0) ? (a / b) * scale : NaN;
+      }
+      const v = parse(t);
+      return isFinite(v) ? v * scale : NaN;
+    }
+    function answersEquivalent(a, b) {
+      const x = answerNumber(a), y = answerNumber(b);
+      if (isFinite(x) && isFinite(y)) return Math.abs(x - y) <= Math.max(1e-9, Math.abs(y) * 1e-9);
+      const na = String(a == null ? '' : a).trim().toLowerCase().replace(/\s+/g, ' ');
+      const nb = String(b == null ? '' : b).trim().toLowerCase().replace(/\s+/g, ' ');
+      return !!na && na === nb;
+    }
+    function optionMatches(options, correctIndex, idx) {
+      if (!Array.isArray(options)) return Number(idx) === Number(correctIndex);
+      const ci = Number(correctIndex), i = Number(idx);
+      if (!(ci >= 0 && ci < options.length)) return false;
+      if (i === ci) return true;
+      if (!(i >= 0 && i < options.length)) return false;
+      return answersEquivalent(options[i], options[ci]);
+    }
+    function optIsCorrect(q, idx) {
+      return !!q && optionMatches(q.options, q.correctIndex, idx);
     }
 
     // Seules les adresses http(s) sont rendues cliquables : une URL générée ne peut pas
@@ -12870,9 +12930,8 @@
         if (CQ_ENJEU.timerId) CQ_ENJEU.left = Math.max(0, CQ_ENJEU.deadline - performance.now());
         cqEnjeuStop();
       }
-      if (typeof v3NoteQuizAnswer === 'function') v3NoteQuizAnswer(state.currentQuiz, selectedIndex === state.currentQuiz.correctIndex);
-
-      const isCorrect = !timedOut && selectedIndex === state.currentQuiz.correctIndex;
+      const isCorrect = !timedOut && optIsCorrect(state.currentQuiz, selectedIndex);
+      if (typeof v3NoteQuizAnswer === 'function') v3NoteQuizAnswer(state.currentQuiz, isCorrect);
       if (customQuiz) {
         if (!isCorrect) CQ_ENJEU.lives = Math.max(0, CQ_ENJEU.lives - 1);
         cqPaintEnjeu();
@@ -12894,7 +12953,7 @@
       const buttons = document.querySelectorAll('#quiz-options button');
       buttons.forEach((btn, idx) => {
         btn.disabled = true;
-        if (idx === state.currentQuiz.correctIndex) {
+        if (optIsCorrect(state.currentQuiz, idx)) {
           btn.className = 'w-full text-left p-3.5 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-sm text-emerald-100 font-semibold flex items-start gap-3';
         } else if (idx === selectedIndex && !isCorrect) {
           btn.className = 'w-full text-left p-3.5 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-sm text-rose-100 font-medium flex items-start gap-3';
@@ -13452,8 +13511,8 @@
       if (!q) return;
       g.answered = true;
       const safe = fn => { try { fn(); } catch (e) {} };
-      const ok1 = g.picks[0] === q.correctIndex;
-      const ok2 = g.picks[1] === q.correctIndex;
+      const ok1 = optIsCorrect(q, g.picks[0]);
+      const ok2 = optIsCorrect(q, g.picks[1]);
       const fast = ms => ms > 0 && ms <= 5000;
       const b1 = ok1 && fast(g.duelTimes[0]);
       const b2 = ok2 && fast(g.duelTimes[1]);
@@ -13533,7 +13592,7 @@
       const msAns = Math.max(1, Math.round(performance.now() - (g.qStartAt || performance.now())));
       g.times.push(msAns);
       if (typeof l12RecordTime === 'function') { try { l12RecordTime(g.mode, q.category || 'Tout', msAns); } catch (e) {} }
-      const ok = idx === q.correctIndex;
+      const ok = optIsCorrect(q, idx);
       if (ok) g.score += 1; else { g.errors += 1; g.wrong.push(q); }
       safe(() => v3NoteQuizAnswer(q, ok));
       state.quizStats.total += 1;
@@ -13722,7 +13781,7 @@
       const opts = q.options.slice(0, 4).map((opt, idx) => {
         let cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 text-[13px] text-slate-200 font-medium flex items-start gap-3 transition active:scale-[0.99]';
         if (g.answered) {
-          const isGood = idx === q.correctIndex;
+          const isGood = optIsCorrect(q, idx);
           const picked = mode === 'duel' ? (g.picks[0] === idx || g.picks[1] === idx) : g.picked === idx;
           if (isGood) cls = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold flex items-start gap-3';
           else if (picked) cls = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 font-medium flex items-start gap-3';
@@ -13736,10 +13795,10 @@
       let fb = '';
       if (g.answered) {
         const goodLetter = letters[q.correctIndex] || 'A';
-        const okMain = mode === 'duel' ? g.picks[1] === q.correctIndex : g.picked === q.correctIndex;
+        const okMain = mode === 'duel' ? optIsCorrect(q, g.picks[1]) : optIsCorrect(q, g.picked);
         let verdict = '';
         if (mode === 'duel') {
-          const ok1 = g.picks[0] === q.correctIndex;
+          const ok1 = optIsCorrect(q, g.picks[0]);
           const nm = duelNames(g);
           const fmtT = ms => ms > 0 ? Math.round(ms / 100) / 10 + ' s' : '—';
           const pts = g.duelPts || [0, 0];
@@ -15871,6 +15930,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Réponses de même valeur acceptées : 12/12 vaut 1, 2/4 vaut 1/2, 0,5 vaut 50 %. Plus de réponse juste comptée fausse parce qu’elle n’est pas simplifiée, dans tous les mini-jeux, quiz, duels et révisions.', 'Equal-value answers accepted: 12/12 is 1, 2/4 is 1/2, 0.5 is 50%. A right answer is no longer marked wrong because it is not simplified, across all mini-games, quizzes, duels and reviews.'),
         S('Appels IA réparés : le modèle rapide ne gaspille plus deux requêtes refusées avant chaque génération. Les parties et les fiches se lancent plus vite.', 'AI calls fixed: the fast model no longer wastes two rejected requests before each generation. Games and cards start faster.'),
         S('Mini-jeu Tableau périodique : élément ou composé affiché, à toi de trouver numéro atomique, électronégativité (± 0,2), catégorie et symbole, avec correction champ par champ et bilan détaillé. La bonne réponse reste affichée avec un bouton Continuer quand tu perds ou que le temps finit. Quiz perso : Import et Copie du code réparés (code affiché même sans permission presse-papiers).', 'Periodic table mini-game: an element or compound is shown, find its atomic number, electronegativity (± 0.2), category and symbol, with field-by-field correction and a detailed review. The right answer stays on screen with a Continue button when you lose or time runs out. Custom quizzes: Import and Copy code fixed (code shown even without clipboard permission).'),
         S('Révision repensée : quiz ciblé sur les questions ratées le plus souvent (compteur, taux d’échec, tri, secours). Défi du jour : 10 questions identiques pour tous, 1 essai par jour, score sur 10 et récapitulatif. Online Maths enrichi : problèmes concrets, Pythagore, Thalès, suites et propriétés selon le niveau. Nouveau mini-jeu Texte à trous.', 'Review reworked: targeted quiz on the most frequently missed questions (counter, failure rate, sorting, fallback). Daily challenge: 10 questions identical for everyone, 1 try a day, score out of 10 and recap. Enriched Online Maths: word problems, Pythagoras, Thales, sequences and properties by level. New Fill-in-the-blanks mini-game.'),
@@ -15986,7 +16046,7 @@
       if (sfxExam.timer) { clearInterval(sfxExam.timer); sfxExam.timer = null; }
       const quiz = sfxExam.quiz;
       if (!quiz) return;
-      const right = choice === quiz.correctIndex;
+      const right = choice >= 0 && optIsCorrect(quiz, choice);
       if (right) sfxExam.score += 1;
       sfxExam.answers.push({ question: quiz.question, right: right, answer: quiz.options[quiz.correctIndex], note: quiz.explanation || '' });
       logAdd('SAISIE', 'Examen : réponse', (choice < 0 ? 'temps écoulé' : (right ? 'juste' : 'fausse')) + ' · ' + quiz.question.slice(0, 80));
@@ -15995,7 +16055,7 @@
       buttons.forEach(btn => {
         btn.disabled = true;
         const i = Number(btn.dataset.opt);
-        if (i === quiz.correctIndex) btn.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] text-emerald-200 font-semibold';
+        if (optIsCorrect(quiz, i)) btn.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] text-emerald-200 font-semibold';
         else if (i === choice) btn.className = 'text-left px-3 py-2 rounded-xl bg-rose-600/20 border border-rose-500/50 text-[11.5px] text-rose-200 font-semibold';
       });
       const clock = sfxEl('sfx-exam-clock');
@@ -16741,7 +16801,7 @@
       const q = it.quiz;
       if (!(idx >= 0 && idx < q.options.length)) return;
       s.picked = idx; s.answered = true;
-      const ok = idx === q.correctIndex;
+      const ok = optIsCorrect(q, idx);
       if (ok) s.correct += 1;
       s.results.push({ quiz: q, picked: idx, ok: ok, targeted: !!it.stat });
       v3NoteQuizAnswer(q, ok);
@@ -16812,7 +16872,7 @@
       const opts = q.options.slice(0, 4).map(function (opt, idx) {
         let cls = 'w-full text-left p-3 rounded-2xl border text-[13px] font-semibold flex items-center gap-2.5 transition active:scale-[0.99] ';
         if (s.answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
           else if (idx === s.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
           else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
         } else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
@@ -16820,7 +16880,7 @@
           '<span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 font-extrabold text-xs flex items-center justify-center">' + (letters[idx] || (idx + 1)) + '</span>' +
           '<span class="leading-snug">' + esc(opt) + '</span></button>';
       }).join('');
-      const ok = s.answered && s.picked === q.correctIndex;
+      const ok = s.answered && optIsCorrect(q, s.picked);
       const fb = s.answered ? '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80">' +
         '<p class="text-[12px] font-bold mb-1 ' + (ok ? 'text-emerald-300' : 'text-rose-300') + '">' + esc(ok ? S('✓ Bonne réponse !', '✓ Right answer!') : (S('✕ Mauvaise réponse. La bonne réponse était : ', '✕ Wrong answer. The right answer was: ') + (q.options[q.correctIndex] || ''))) + '</p>' +
         (q.explanation ? '<p class="text-[11px] text-slate-300 leading-snug">' + esc(q.explanation) + '</p>' : '') + '</div>' : '';
@@ -19876,10 +19936,10 @@
         const answer = choice => {
           const btns = body.querySelectorAll('[data-opt]');
           btns.forEach(b => { b.disabled = true; const i = Number(b.getAttribute('data-opt'));
-            if (i === q.correct) b.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] font-semibold text-emerald-200';
+            if (optionMatches(q.options, q.correct, i)) b.className = 'text-left px-3 py-2 rounded-xl bg-emerald-600/25 border border-emerald-500/60 text-[11.5px] font-semibold text-emerald-200';
             else if (i === choice) b.className = 'text-left px-3 py-2 rounded-xl bg-rose-600/20 border border-rose-500/50 text-[11.5px] font-semibold text-rose-200'; });
           const fb = document.getElementById('v5-qz-fb');
-          const right = choice === q.correct;
+          const right = optionMatches(q.options, q.correct, choice);
           if (fb) fb.textContent = right ? S('Juste : ' + q.title, 'Right: ' + q.title) : S('La bonne réponse : ' + q.title, 'Correct answer: ' + q.title);
           if (right) { st.score += 1; if (duel) st.p[st.turn] += 1; }
           else if (survival) st.lives -= 1;
@@ -20796,12 +20856,12 @@
               '<div id="v5-fq-fb" class="hidden p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12px] leading-relaxed"></div>' +
               '<div id="v5-fq-next-box"></div>';
             const pick = j => {
-              const ok = j === it.answer;
+              const ok = optionMatches(it.options, it.answer, j);
               if (ok) score += 1;
               body.querySelectorAll('[data-fq-opt]').forEach(b => {
                 b.disabled = true;
                 const k = Number(b.getAttribute('data-fq-opt'));
-                if (k === it.answer) b.className = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[12.5px] text-emerald-100 font-semibold flex items-start gap-2.5';
+                if (optionMatches(it.options, it.answer, k)) b.className = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[12.5px] text-emerald-100 font-semibold flex items-start gap-2.5';
                 else if (k === j) b.className = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[12.5px] text-rose-100 font-medium flex items-start gap-2.5';
                 else b.className = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] border border-slate-800 text-[12.5px] text-slate-500 font-medium flex items-start gap-2.5 opacity-60';
               });
@@ -21776,7 +21836,7 @@
       const g = L7G;
       if (!g.active || g.loading || g.answered || g.ended || g.view !== 'game' || !g.q) return;
       if (!(idx >= 0 && idx < g.q.options.length)) return;
-      g.answered = true; g.picked = idx; g.ok = idx === g.q.correctIndex;
+      g.answered = true; g.picked = idx; g.ok = optIsCorrect(g.q, idx);
       if (g.ok) g.score += 1;
       else l7gLoseLife();
       if (g.pendingEnd) { l7gRender(); return; }
@@ -22115,7 +22175,7 @@
         const opts = q.options.map((opt, idx) => {
           let cls = 'flex-1 py-5 rounded-2xl text-sm font-extrabold transition active:scale-95 border-2 ';
           if (g.answered) {
-            if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+            if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
             else if (idx === g.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
             else cls += 'bg-[#0d1320] border-slate-800 text-slate-500 opacity-60';
           } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:bg-slate-800';
@@ -22130,7 +22190,7 @@
       const opts = q.options.map((opt, idx) => {
         let cls = 'w-full text-left p-3 rounded-2xl border flex items-start gap-3 transition active:scale-[0.99] ';
         if (g.answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold';
           else if (idx === g.picked) cls += 'bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 font-medium';
           else cls += 'bg-[#0d1320] border-slate-800 text-[13px] text-slate-500 font-medium opacity-60';
         } else cls += 'bg-[#0d1320] hover:bg-slate-800 border-slate-700/80 text-[13px] text-slate-200 font-medium';
@@ -22810,7 +22870,7 @@
       if (b.role !== 'host' || !b.q || b.showResult) return;
       l7bStopTimer();
       const good = b.correct;
-      const myOk = b.myPick === good, oppOk = b.oppPick === good;
+      const myOk = optionMatches(b.q.options, good, b.myPick), oppOk = optionMatches(b.q.options, good, b.oppPick);
       if (myOk) b.myScore += 1; else b.myLives = Math.max(0, b.myLives - 1);
       if (oppOk) b.oppScore += 1; else b.oppLives = Math.max(0, b.oppLives - 1);
       const res = {
@@ -23061,7 +23121,7 @@
         const oppPick = b.role === 'host' ? guestPick : hostPick;
         const opts = q.options.map((opt, idx) => {
           let cls = 'w-full text-left p-3 rounded-2xl bg-[#0d1320] border border-slate-800 text-[13px] text-slate-400 flex items-start gap-3';
-          if (idx === correct) cls = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold flex items-start gap-3';
+          if (optionMatches(q.options, correct, idx)) cls = 'w-full text-left p-3 rounded-2xl bg-emerald-950/70 border-2 border-emerald-500 text-[13px] text-emerald-100 font-semibold flex items-start gap-3';
           else if (idx === myPick) cls = 'w-full text-left p-3 rounded-2xl bg-rose-950/70 border-2 border-rose-500 text-[13px] text-rose-100 flex items-start gap-3';
           const tags = [];
           if (idx === myPick) tags.push(S('Toi', 'You'));
@@ -23069,7 +23129,7 @@
           const tagHtml = tags.length ? '<span class="text-[9.5px] font-bold text-slate-200 self-center shrink-0">' + l7Esc(tags.join(' · ')) + '</span>' : (idx === correct ? '<span class="text-[9.5px] font-black text-emerald-300 self-center shrink-0">✓</span>' : '');
           return '<div class="' + cls + '"><span class="w-6 h-6 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-cyan-300 font-extrabold text-xs flex items-center justify-center mt-0.5">' + (letters[idx] || '') + '</span><span class="leading-snug flex-1">' + l7Esc(opt || '') + '</span>' + tagHtml + '</div>';
         }).join('');
-        const myOk = myPick === correct, oppOk = oppPick === correct;
+        const myOk = optionMatches(q.options, correct, myPick), oppOk = optionMatches(q.options, correct, oppPick);
         const verdict = '<p class="text-[12.5px] font-bold ' + (myOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(myOk ? t('sciGameCorrect') : t('sciGameWrong', { letter: letters[correct] || 'A' })) + '</p>' +
           '<p class="text-[11.5px] font-semibold ' + (oppOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l7Esc(S('Ton ami : {v}', 'Your friend: {v}').replace('{v}', oppOk ? '✓' : '✕')) + '</p>';
         const last = b.myLives <= 0 || b.oppLives <= 0 || b.round >= b.maxRounds;
@@ -23700,7 +23760,7 @@
     }
     function l8Answer(idx) {
       if (L8.answered || L8.ended || !L8.q) return;
-      L8.picked = idx; L8.answered = true; L8.ok = idx === L8.q.correctIndex;
+      L8.picked = idx; L8.answered = true; L8.ok = optIsCorrect(L8.q, idx);
       if (L8.ok) L8.score++;
       else l8LoseLife();
       l8Render();
@@ -23744,7 +23804,7 @@
       const opts = (q.options || []).map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
         if (g.answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
           else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
           else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
         } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
@@ -24549,7 +24609,7 @@
     function l9CombienAnswer(idx) {
       const g = L9;
       if (g.answered || g.ended || !g.q) return;
-      g.picked = idx; g.answered = true; g.ok = idx === g.q.correctIndex;
+      g.picked = idx; g.answered = true; g.ok = optIsCorrect(g.q, idx);
       if (g.ok) g.score++;
       else if (l9LoseLife()) return;
       l9Render();
@@ -24561,7 +24621,7 @@
       const opts = q.options.map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
         if (g.answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
           else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
           else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
         } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
@@ -25250,7 +25310,7 @@
       if (!tr || !tr.item || tr.answered || g.ended) return;
       if (!(idx >= 0 && idx < tr.options.length)) return;
       tr.picked = idx; tr.answered = true;
-      tr.ok = idx === tr.correctIndex;
+      tr.ok = idx === tr.correctIndex || answersEquivalent(tr.options[idx], tr.options[tr.correctIndex]);
       if (tr.ok) g.score++;
       else { if (l9LoseLife()) return; }
       l9Render();
@@ -25273,7 +25333,7 @@
       const opts = tr.options.map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
         if (tr.answered) {
-          if (idx === tr.correctIndex) cls += 'bg-emerald-950/60 border-emerald-500 text-emerald-100';
+          if (idx === tr.correctIndex || answersEquivalent(opt, tr.options[tr.correctIndex])) cls += 'bg-emerald-950/60 border-emerald-500 text-emerald-100';
           else if (idx === tr.picked) cls += 'bg-rose-950/60 border-rose-500 text-rose-100';
           else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
         } else cls += 'bg-[#0d1320] border-slate-700 text-slate-200 hover:bg-slate-800';
@@ -25759,7 +25819,7 @@
       if (!DC.started || DC.done || DC.answers.length > DC.index) return;
       const q = DC.items[DC.index];
       if (!q || !(idx >= 0 && idx < q.options.length)) return;
-      const ok = idx === q.correctIndex;
+      const ok = optIsCorrect(q, idx);
       DC.answers.push({ picked: idx, ok: ok });
       if (ok) DC.score += 1;
       dcSave();
@@ -25817,7 +25877,7 @@
       const opts = q.options.map(function (opt, idx) {
         let cls = 'w-full text-left p-3 rounded-2xl border text-[13px] font-semibold flex items-center gap-2.5 transition active:scale-[0.99] ';
         if (answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/70 border-emerald-500 text-emerald-100';
           else if (ans && idx === ans.picked) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
           else cls += 'bg-[#0d1320] border-slate-800 text-slate-500';
         } else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
@@ -26034,7 +26094,7 @@
       const opts = q.options.map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[12.5px] font-bold transition active:scale-[0.99] ';
         if (g.answered) {
-          if (idx === q.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          if (optIsCorrect(q, idx)) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
           else if (idx === g.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
           else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
         } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
@@ -26042,7 +26102,7 @@
       }).join('');
       let fb = '';
       if (g.answered) {
-        const ok = g.picked === q.correctIndex;
+        const ok = optIsCorrect(q, g.picked);
         const headTxt = ok ? S('Bravo !', 'Well done!') : (S('Presque ! Réponse : ', 'Not quite! Answer: ') + q.options[q.correctIndex]);
         fb = '<div class="rounded-2xl ' + (ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
           '<p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l10Esc(headTxt) + '</p>' +
@@ -26059,7 +26119,7 @@
       if (g.answered || !g.qs.length || g.idx >= g.qs.length) return;
       const q = g.qs[g.idx];
       g.picked = idx; g.answered = true;
-      if (idx === q.correctIndex) g.score++;
+      if (optIsCorrect(q, idx)) g.score++;
       l10Paint();
     }
     function l10QuizNext() {
@@ -26879,7 +26939,7 @@
       const opts = item.options.map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[12.5px] font-bold transition active:scale-[0.99] ';
         if (q.answered) {
-          if (idx === item.correctIndex) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
+          if (optIsCorrect(item, idx)) cls += 'bg-emerald-950/50 border-emerald-600/60 text-emerald-100';
           else if (idx === q.picked) cls += 'bg-rose-950/50 border-rose-600/60 text-rose-100';
           else cls += 'bg-slate-900/60 border-slate-800 text-slate-400';
         } else cls += 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-fuchsia-400/60';
@@ -26887,7 +26947,7 @@
       }).join('');
       let fb = '';
       if (q.answered) {
-        const ok = q.picked === item.correctIndex;
+        const ok = optIsCorrect(item, q.picked);
         const headTxt = ok ? S('Bravo !', 'Well done!') : (S('Presque ! Réponse : ', 'Not quite! Answer: ') + item.options[item.correctIndex]);
         fb = '<div class="rounded-2xl ' + (ok ? 'bg-emerald-950/40 border-emerald-700/50' : 'bg-rose-950/40 border-rose-700/50') + ' border p-3">' +
           '<p class="text-[12px] font-extrabold ' + (ok ? 'text-emerald-200' : 'text-rose-200') + '">' + l11Esc(headTxt) + '</p>' +
@@ -26903,7 +26963,7 @@
       const q = L11.quiz;
       if (q.answered || !q.list.length || q.idx >= q.list.length) return;
       q.picked = idx; q.answered = true;
-      if (idx === q.list[q.idx].correctIndex) q.score++;
+      if (optIsCorrect(q.list[q.idx], idx)) q.score++;
       l11Paint();
     }
     function l11QuizNext() {
@@ -32018,7 +32078,7 @@
         if (!item || !Array.isArray(qz.picked) || qz.picked[qi] >= 0) return;
         if (!Number.isInteger(oi) || oi < 0 || oi >= item.options.length) return;
         qz.picked[qi] = oi;
-        statsTrack('quiz', oi === item.answer);
+        statsTrack('quiz', optionMatches(item.options, item.answer, oi));
         renderFeed();
       }
       function feedQuizHtml(cur) {
@@ -32045,7 +32105,7 @@
           const items = qz.items;
           const picked = Array.isArray(qz.picked) ? qz.picked : [];
           const answered = picked.filter(i => i >= 0).length;
-          const good = items.reduce((a, it, i) => a + (picked[i] === it.answer ? 1 : 0), 0);
+          const good = items.reduce((a, it, i) => a + (optionMatches(it.options, it.answer, picked[i]) ? 1 : 0), 0);
           let list = '';
           items.forEach((it, i) => {
             const p = picked[i] == null ? -1 : picked[i];
@@ -32053,13 +32113,14 @@
             const opts = it.options.map((o, j) => {
               let cls = 'bg-[#0d1320] border-slate-700 text-slate-200 hover:border-cyan-500/50';
               if (done) {
-                if (j === it.answer) cls = 'bg-emerald-950/40 border-emerald-600/60 text-emerald-100';
+                if (optionMatches(it.options, it.answer, j)) cls = 'bg-emerald-950/40 border-emerald-600/60 text-emerald-100';
                 else if (j === p) cls = 'bg-rose-950/40 border-rose-600/60 text-rose-100';
                 else cls = 'bg-[#0d1320] border-slate-800 text-slate-500';
               }
               return `<button type="button" data-feed-quiz-opt="${i}:${j}" ${done ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-xl border text-[12px] font-semibold leading-snug transition active:scale-95 ${cls}">${esc(o)}</button>`;
             }).join('');
-            const fb = done ? `<p class="text-[11px] font-semibold leading-snug ${p === it.answer ? 'text-emerald-300' : 'text-rose-300'}">${esc(t(p === it.answer ? 'mathQuizCorrect' : 'mathQuizWrong'))}${it.why ? ' ' + esc(it.why) : ''}</p>` : '';
+            const okP = optionMatches(it.options, it.answer, p);
+            const fb = done ? `<p class="text-[11px] font-semibold leading-snug ${okP ? 'text-emerald-300' : 'text-rose-300'}">${esc(t(okP ? 'mathQuizCorrect' : 'mathQuizWrong'))}${it.why ? ' ' + esc(it.why) : ''}</p>` : '';
             list += `<div class="flex flex-col gap-1.5">
                 <p class="text-[12.5px] font-bold text-white leading-snug">${i + 1}. ${esc(it.q)}</p>
                 <div class="flex flex-col gap-1.5">${opts}</div>
