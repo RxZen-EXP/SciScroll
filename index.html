@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="01ad3717b22c7a7e633c9b8e85c97f2c74bfacef6758b68ee0918cabb553ff81">
+  <meta name="app-build" content="7baa772626fa36e55a0eb18f8e79a4525ec6309a4bcce005774ab3189f4508f2">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -970,13 +970,12 @@
         <button type="button" data-qmode="marathon" data-i18n="sciGameMarathon" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Marathon 20</button>
         <button type="button" data-qmode="survival" data-i18n="sciGameSurvival" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Survie</button>
         <button type="button" data-qmode="sprint" data-i18n="sciGameSprint" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">60 s</button>
-        <button type="button" data-qmode="duel" data-i18n="sciGameDuel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Duel 2 joueurs</button>
         <button type="button" data-qmode="level" data-i18n="sciGameLevel" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Niveau</button>
         <button type="button" data-qmode="theme" data-i18n="sciGameTheme" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Thème</button>
         <button type="button" data-qmode="errors" data-i18n="sciGameErrors" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mes erreurs</button>
         <button type="button" id="l6-myquiz" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500" data-i18n="l6MyQuiz">Mes quiz perso</button>
         <button type="button" data-qmode="minigames" data-i18n="l7MiniGames" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Mini-jeux</button>
-        <button type="button" data-qmode="lobby" data-i18n="l7Lobby" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Lobby</button>
+        <button type="button" data-qmode="lobby" data-i18n="l7Lobby" class="shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95">Multijoueur local</button>
       </div>
       <div id="quiz-game" class="hidden flex-1 flex flex-col gap-3"></div>
       <!-- Bandeau Score & Série -->
@@ -2240,7 +2239,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.49.0';
+    const APP_VERSION = '2.50.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2891,6 +2890,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.50.0', d: '2026-12-24', k: 'clLot15' },
       { v: '2.49.0', d: '2026-12-24', k: 'clDuelLocal' },
       { v: '2.48.0', d: '2026-12-23', k: 'clLot14' },
       { v: '2.47.0', d: '2026-12-23', k: 'clLot13' },
@@ -3170,6 +3170,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot15: 'Multijoueur local : un seul onglet dans le Quiz regroupe maintenant le duel sur cet appareil (2 joueurs, chacun son tour) et les lobbies avec code d’invitation pour jouer à distance. Dans le duel sur cet appareil : matière Sciences, Maths ou Sciences + Maths, difficulté Normale, Difficile ou Extrême, 5, 10 ou 15 questions et noms des joueurs. Les lobbies avec code proposent aussi Sciences + Maths et la difficulté Extrême. Écran d’accueil réorganisé : grosses cartes claires, boutons plus grands et plus faciles à trouver, boutons d’export masqués pendant les jeux.',
         clDuelLocal: 'Duel local amélioré : choix de la matière (Sciences, Maths ou Sciences + Maths), difficulté (Normale, Difficile, Extrême), nombre de questions (5, 10 ou 15) et noms des deux joueurs, retenus pour la prochaine fois. Nouvelles statistiques de duel (précision, vitesse, meilleure série, réponse la plus rapide, écart) et bouton Réglages du duel sur le résultat. Difficulté Extrême ajoutée aux questions : niveau concours et olympiades, avec calculs de maths difficiles (fractions, pourcentages, puissances, racines, équations, moyennes).',
         sciGameDuelWin: '{p} gagne !', sciGameDuelDraw: 'Égalité !', sciGameCorrect: '✓ Bonne réponse !', sciGameWrong: '✕ La bonne réponse était {letter}.',
         sciGameNextQ: 'Question suivante →', sciGameSeeResult: 'Voir le résultat →', sciGameReplay: 'Rejouer', sciGameQuit: 'Quitter',
@@ -3189,7 +3190,7 @@
         l6ReportTitle: 'Signaler une erreur', l6MyQuiz: 'Mes quiz perso',
         l6DataTitle: 'Données et sauvegarde', l6BackupExport: 'Sauvegarde JSON datée', l6BackupRestore: 'Restaurer', l6EraseOpen: 'Effacer des données…',
         l6DataHint: 'La sauvegarde contient toutes tes données, sans les clés API. La restauration remet tes données d’avant.',
-        l7MiniGames: 'Mini-jeux', l7Lobby: 'Lobby',
+        l7MiniGames: 'Mini-jeux', l7Lobby: 'Multijoueur local',
         clLot14: 'Thèmes à débloquer progressivement : 5 thèmes disponibles au départ (Océan, Clair, Nébuleuse, Supernova, Forêt). Les autres se débloquent avec le niveau, les jours actifs, la série, les questions répondues, les objectifs du jour et les défis (semaine et défi du jour). Chaque thème débloqué reste acquis. Réglages : liste des thèmes verrouillés avec la condition et la progression. En-tête mobile réorganisé : boutons compacts, titre et statut API sans chevauchement.',
         clLot13: 'Lot 7 des idées : paramètres, confort et données. Raccourcis clavier (1–4, Entrée, Échap), lecture automatique des corrections, barre de temps visible, gros boutons, mode sans distraction, réduction des animations partout, confirmation avant de quitter, reprise automatique des sessions (jeux quiz et calcul mental), volume des sons séparé de la voix, heures calmes, voix par langue, vitesse de lecture par mode, playlist de fiches, export Markdown d’une fiche ou d’un quiz, partage et import des quiz perso par code ou fichier, impression propre des fiches et des quiz, santé du stockage, journal local des données avec retour arrière, rappel local de calcul mental et raccourcis PWA (Calcul mental, Défi du jour).',
         clLot12: 'Lot 6 des idées : progression et équilibrage. Gel de série (un jour manqué couvert par semaine), objectifs hebdomadaires (50 questions ou 15 minutes), bilan hebdomadaire enrichi (temps, réussite, points forts et points faibles), précision et vitesse séparées, records personnels par mode, difficulté adaptative du calcul mental sur les 5 dernières réponses, rejouer le même tirage en survie, sprint, marathon et duel, duel plus juste (même chrono et bonus de rapidité), médailles recalibrées par mode et par difficulté, rejouer les questions manquées, analyse par thème avec les 3 points faibles et temps moyen par question.',
@@ -3374,6 +3375,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot15: 'Local multiplayer: one Quiz tab now gathers the duel on this device (2 players, one after the other) and lobbies with an invitation code to play remotely. In the duel on this device: subject Science, Maths or Science + Maths, difficulty Normal, Hard or Extreme, 5, 10 or 15 questions and player names. Coded lobbies also offer Science + Maths and Extreme difficulty. Reorganised home screen: big clear cards, bigger buttons that are easier to find, export buttons hidden during games.',
         clDuelLocal: 'Local duel improved: pick the subject (Science, Maths or Science + Maths), the difficulty (Normal, Hard, Extreme), the number of questions (5, 10 or 15) and both player names, all remembered for next time. New duel statistics (accuracy, speed, best streak, fastest answer, gap) and a Duel settings button on the result screen. Extreme difficulty added to the questions: competition and olympiad level, with harder maths (fractions, percentages, powers, roots, equations, averages).',
         sciGameDuelWin: '{p} wins!', sciGameDuelDraw: 'Draw!', sciGameCorrect: '✓ Right answer!', sciGameWrong: '✕ The right answer was {letter}.',
         sciGameNextQ: 'Next question →', sciGameSeeResult: 'See result →', sciGameReplay: 'Play again', sciGameQuit: 'Quit',
@@ -3393,7 +3395,7 @@
         l6ReportTitle: 'Report an error', l6MyQuiz: 'My quizzes',
         l6DataTitle: 'Data and backup', l6BackupExport: 'Dated JSON backup', l6BackupRestore: 'Restore', l6EraseOpen: 'Erase data…',
         l6DataHint: 'The backup holds all your data, without API keys. Restoring brings your data back.',
-        l7MiniGames: 'Mini-games', l7Lobby: 'Lobby',
+        l7MiniGames: 'Mini-games', l7Lobby: 'Local multiplayer',
         clLot14: 'Themes unlocked progressively: 5 themes available from the start (Ocean, Light, Nebula, Supernova, Forest). The others unlock with level, active days, streak, answered questions, daily goals and challenges (weekly and daily challenge). Each unlocked theme stays unlocked. Settings: list of locked themes with condition and progress. Mobile header reorganised: compact buttons, title and API status no longer overlap.',
         clLot13: 'Batch 7 of the ideas: settings, comfort and data. Keyboard shortcuts (1–4, Enter, Esc), automatic reading of corrections, visible time bar, big buttons, distraction-free mode, reduced animations everywhere, confirm before leaving, automatic resume of sessions (quiz games and mental maths), sound volume separate from voice, quiet hours, voice per language, reading speed per mode, card playlist, Markdown export of a card or quiz, sharing and import of own quizzes by code or file, clean printing of cards and quizzes, storage health, local data journal with undo, local mental maths reminder and PWA shortcuts (Mental maths, Daily challenge).',
         clLot12: 'Batch 6 of the ideas: progression and balance. Streak freeze (one missed day covered per week), weekly goals (50 questions or 15 minutes), richer weekly report (time, success rate, strengths and weak points), separate accuracy and speed, personal records per mode, adaptive mental maths difficulty over the last 5 answers, replay the same draw in survival, sprint, marathon and duel, fairer duel (same timer and speed bonus), recalibrated medals per mode and difficulty, replay missed questions, theme analysis with the 3 weak points and average time per question.',
@@ -12925,7 +12927,7 @@
       const inputCls = 'w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white outline-none focus:border-fuchsia-500/60 select-text';
       return `<div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel('duel'))}</span>
-          ${quitBtn}
+          <button type="button" data-sg="duel-back" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">${sciEsc(S('← Multijoueur local', '← Local multiplayer'))}</button>
         </div>
         <div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">
           <p class="text-[11px] text-slate-400 leading-snug">${sciEsc(S('Même question pour les deux joueurs, chacun son tour. Bonne réponse : 1 point, +1 bonus si la réponse arrive en 5 s ou moins. 15 s par joueur.', 'Same question for both players, one after the other. Right answer: 1 point, +1 bonus if answered in 5 s or less. 15 s per player.'))}</p>
@@ -13008,17 +13010,20 @@
       const bar = document.getElementById('quiz-std-bar');
       const card = document.getElementById('quiz-card');
       const next = document.getElementById('btn-quiz-next');
+      const exp = document.getElementById('l13-quiz-export');
       const game = document.getElementById('quiz-game');
       if (bar) bar.classList.toggle('hidden', active);
       if (card) card.classList.toggle('hidden', active);
       if (next) next.classList.toggle('hidden', active);
+      if (exp) exp.classList.toggle('hidden', active);
       if (game) game.classList.toggle('hidden', !active);
       if (typeof l13SyncFocus === 'function') { try { l13SyncFocus(); } catch (e) {} }
       if (typeof l13RefreshResumeBar === 'function') { try { l13RefreshResumeBar(); } catch (e) {} }
     }
     function sciGamePaintBar() {
+      const barMode = SCI_GAME.mode === 'duel' ? 'lobby' : SCI_GAME.mode;
       document.querySelectorAll('#quiz-mode-bar [data-qmode]').forEach(b => {
-        const on = b.getAttribute('data-qmode') === SCI_GAME.mode;
+        const on = b.getAttribute('data-qmode') === barMode;
         b.className = 'shrink-0 px-3 py-2 rounded-xl border text-[11px] font-bold transition active:scale-95 ' +
           (on ? 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700 hover:border-slate-500');
       });
@@ -13390,7 +13395,7 @@
           ${mode === 'duel' ? `<button type="button" data-sg="duel-setup" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-extrabold transition active:scale-95">${sciEsc(S('⚙ Réglages du duel', '⚙ Duel settings'))}</button>` : ''}
           <div class="grid grid-cols-2 gap-2">
             <button type="button" data-sg="replay" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold transition active:scale-95">${sciEsc(t('sciGameReplay'))}</button>
-            ${quitBtn}
+            ${mode === 'duel' ? `<button type="button" data-sg="duel-back" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200 transition active:scale-95">${sciEsc(S('← Multijoueur local', '← Local multiplayer'))}</button>` : quitBtn}
           </div>`;
         return;
       }
@@ -13541,7 +13546,7 @@
           if (!state.currentQuiz && !state.quizNotice) loadNextQuizQuestion();
           return;
         }
-        if (['marathon', 'survival', 'sprint', 'duel', 'level', 'theme', 'errors'].indexOf(m) < 0) return;
+        if (['marathon', 'survival', 'sprint', 'level', 'theme', 'errors'].indexOf(m) < 0) return;
         SCI_GAME.mode = m;
         SCI_GAME.choice = '';
         SCI_GAME.duelChoice = '';
@@ -13577,6 +13582,7 @@
         const a = act.getAttribute('data-sg');
         if (a === 'duel-start') { SCI_GAME.duelCfg = duelSaveCfg(duelFormPatch()); SCI_GAME.duelChoice = '1'; sciGameStart(); }
         else if (a === 'duel-setup') { SCI_GAME.duelCfg = duelLoadCfg(); SCI_GAME.duelChoice = ''; sciGameStart(); }
+        else if (a === 'duel-back') { if (typeof l7LobbyOpen === 'function') l7LobbyOpen(); else sciGameAbort(); }
         else if (a === 'next') sciGameNext();
         else if (a === 'replay') sciGameStart();
         else if (a === 'replay-draw') { SCI_GAME.replayList = SCI_GAME.sequence.slice(); sciGameStart(); }
@@ -15569,6 +15575,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Multijoueur local : un seul onglet pour le duel à deux sur cet appareil et les lobbies avec code, en Sciences, Maths ou les deux, avec la difficulté Extrême.', 'Local multiplayer: one tab for the two-player duel on this device and coded lobbies, in Science, Maths or both, with Extreme difficulty.'),
         S('Thèmes à débloquer : 5 au départ, les autres avec le niveau, les jours actifs, la série, les objectifs et les défis.', 'Themes to unlock: 5 from the start, the others with level, active days, streak, goals and challenges.'),
         S('Raccourcis clavier (1–4, Entrée, Échap), lecture auto des corrections, heures calmes, gros boutons, mode sans distraction.', 'Keyboard shortcuts (1–4, Enter, Esc), automatic reading of corrections, quiet hours, big buttons, distraction-free mode.'),
         S('Reprise automatique des jeux et du calcul mental, playlist de fiches, export Markdown, impression, partage de quiz.', 'Automatic resume of games and mental maths, card playlist, Markdown export, printing, quiz sharing.'),
@@ -21443,11 +21450,29 @@
     }
     function l7bCleanSettings(s) {
       const x = s || {};
-      const subject = x.subject === 'maths' ? 'maths' : 'sciences';
-      const diff = [0, 1, 2].indexOf(Number(x.diff)) >= 0 ? Number(x.diff) : 1;
+      const subject = ['sciences', 'maths', 'mixte'].indexOf(x.subject) >= 0 ? x.subject : 'sciences';
+      const diff = [0, 1, 2, 3].indexOf(Number(x.diff)) >= 0 ? Number(x.diff) : 1;
       const time = [10, 15, 20, 30, 60].indexOf(Number(x.time)) >= 0 ? Number(x.time) : 20;
       const lives = [1, 2, 3, 5].indexOf(Number(x.lives)) >= 0 ? Number(x.lives) : 3;
       return { subject: subject, diff: diff, time: time, lives: lives };
+    }
+    function l7bDiffLabel(d) {
+      const n = Number(d);
+      return n === 3 ? S('Extrême', 'Extreme') : n === 2 ? S('Difficile', 'Hard') : n === 1 ? S('Moyen', 'Medium') : S('Facile', 'Easy');
+    }
+    // Duel sur cet appareil, lancé depuis l’accueil Multijoueur local.
+    function l7bStartLocalDuel() {
+      const b = L7B;
+      if (b.conn) l7bSend({ t: 'bye' });
+      b.token += 1;
+      b.active = false; b.view = 'home'; b.role = ''; b.code = ''; b.error = ''; b.q = null; b.showResult = false; b.result = null; b.end = null; b.busy = false; b.status = 'idle';
+      l7bCloseNet();
+      SCI_GAME.mode = 'duel';
+      SCI_GAME.choice = '';
+      SCI_GAME.duelChoice = '';
+      SCI_GAME.duelCfg = duelLoadCfg();
+      sciGamePaintBar();
+      sciGameStart();
     }
     function l7bStopTimer() {
       const b = L7B;
@@ -21720,7 +21745,7 @@
       const b = L7B;
       if (b.role !== 'host' || !b.connected || !b.guestReady || b.busy || !b.active) return;
       const s = l7bCleanSettings(b.settings); b.settings = s;
-      if (s.subject === 'sciences' && !isConfigured()) { b.error = t('noKeyTitle'); l7bRender(); return; }
+      if (s.subject !== 'maths' && !isConfigured()) { b.error = t('noKeyTitle'); l7bRender(); return; }
       l7bStopTimer(); b.token += 1;
       b.view = 'play'; b.round = 0; b.maxRounds = 20;
       b.myLives = s.lives; b.oppLives = s.lives; b.myScore = 0; b.oppScore = 0;
@@ -21752,9 +21777,12 @@
       l7bRender();
       let quiz = null;
       try {
-        if (b.settings.subject === 'maths') quiz = l7bMathQuestion(b.settings.diff);
-        else {
-          const diffId = ['debutant', 'intermediaire', 'expert'][b.settings.diff] || 'intermediaire';
+        const mathsRound = b.settings.subject === 'maths' || (b.settings.subject === 'mixte' && b.round % 2 === 1);
+        if (mathsRound) {
+          quiz = l7bMathQuestion(b.settings.diff);
+          if (quiz) quiz.category = S('Maths', 'Maths');
+        } else {
+          const diffId = ['debutant', 'intermediaire', 'expert', 'extreme'][b.settings.diff] || 'intermediaire';
           const prev = state.difficulty;
           state.difficulty = diffId;
           try { quiz = await generateUniqueQuizViaGemini('Tout'); }
@@ -21777,8 +21805,9 @@
       }
       const correct = Math.max(0, Math.min(opts.length - 1, Number(quiz.correctIndex) || 0));
       b.busy = false; b.needKey = false; b.correct = correct; b.explanation = String(quiz.explanation || '').slice(0, 600);
-      b.q = { round: b.round, question: String(quiz.question || '').slice(0, 600), options: opts, time: b.settings.time };
-      l7bSend({ t: 'q', round: b.round, question: b.q.question, options: b.q.options, time: b.q.time });
+      const cat = String(quiz.category || '').slice(0, 40);
+      b.q = { round: b.round, question: String(quiz.question || '').slice(0, 600), options: opts, time: b.settings.time, cat: cat };
+      l7bSend({ t: 'q', round: b.round, question: b.q.question, options: b.q.options, time: b.q.time, cat: cat });
       l7bBeginQuestion();
     }
     function l7bBeginQuestion() {
@@ -21901,7 +21930,7 @@
       const question = String(d.question == null ? '' : d.question).slice(0, 600);
       if (!question.trim() || opts.length < 2) return;
       b.round = round;
-      b.q = { round: round, question: question, options: opts, time: Math.max(5, Math.min(120, Number(d.time) || 20)) };
+      b.q = { round: round, question: question, options: opts, time: Math.max(5, Math.min(120, Number(d.time) || 20)), cat: String(d.cat == null ? '' : d.cat).slice(0, 40) };
       l7bBeginQuestion();
     }
     function l7bLeaveBtn() {
@@ -21923,6 +21952,7 @@
       const act = e.target && e.target.closest ? e.target.closest('[data-l7b]') : null;
       if (!act) return;
       const a = act.getAttribute('data-l7b');
+      if (a === 'duel') { l7bStartLocalDuel(); return; }
       if (a === 'create') { l7bCreate(); return; }
       if (a === 'join') { l7bJoin(); return; }
       if (a === 'copy') { try { if (typeof v4Copy === 'function') v4Copy(L7B.code); } catch (err) {} return; }
@@ -21973,30 +22003,44 @@
     }
     function l7bHomeHtml() {
       const b = L7B;
-      return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">' +
-        '<div><p class="text-sm font-extrabold text-white">' + l7Esc(S('Lobby multijoueur', 'Multiplayer lobby')) + '</p>' +
-        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Crée un lobby, donne le code à ton ami, puis jouez chacun sur votre appareil. L’hôte choisit les règles : sciences ou maths, difficulté, temps par question et nombre de vies.', 'Create a lobby, give the code to your friend, then play each on your own device. The host picks the rules: science or maths, difficulty, time per question and number of lives.')) + '</p></div>' +
-        (b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '') +
-        '<button type="button" data-l7b="create" class="py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition active:scale-95">' + l7Esc(S('Créer un lobby', 'Create a lobby')) + '</button>' +
-        '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 flex flex-col gap-2">' +
-        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(S('Rejoindre un lobby', 'Join a lobby')) + '</p>' +
-        '<input id="l7b-code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="' + l7Esc(S('Code à 6 caractères', '6-character code')) + '" class="w-full px-3 py-2.5 rounded-xl bg-[#131a2a] border border-slate-700 text-sm text-white tracking-[0.3em] font-mono uppercase placeholder:tracking-normal placeholder:text-slate-600 outline-none focus:border-cyan-500/60" />' +
-        '<button type="button" data-l7b="join" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-cyan-200 transition active:scale-95">' + l7Esc(S('Rejoindre', 'Join')) + '</button></div>' +
-        '<p class="text-[10px] text-slate-500 leading-snug">' + l7Esc(S('Connexion directe entre appareils (WebRTC). Internet nécessaire pour le lobby. En sciences, l’hôte doit avoir une clé API.', 'Direct connection between devices (WebRTC). Internet is needed for the lobby. In science, the host needs an API key.')) + '</p></div>';
+      const dc = duelLoadCfg();
+      const nm = duelNames({ duelCfg: dc });
+      const summary = duelSubjLabel(dc.subject) + ' · ' + duelDiffLabel(dc.diff) + ' · ' + dc.count + ' ' + S('questions', 'questions') + ' · ' + nm[0] + ' / ' + nm[1];
+      const title = '<div class="rounded-3xl bg-gradient-to-br from-cyan-500/15 via-[#131a2a] to-fuchsia-500/10 border border-cyan-500/25 p-4 card-glow">' +
+        '<p class="text-[10px] font-black uppercase tracking-widest text-cyan-300">' + l7Esc(S('Jouer à plusieurs', 'Play with others')) + '</p>' +
+        '<p class="text-lg font-extrabold text-white mt-0.5">' + l7Esc(S('Multijoueur local', 'Local multiplayer')) + '</p>' +
+        '<p class="text-[11.5px] text-slate-300 leading-snug mt-1">' + l7Esc(S('Deux joueurs, deux façons de jouer : sur cet appareil, ou chacun sur son appareil avec un code.', 'Two players, two ways to play: on this device, or each on their own device with a code.')) + '</p></div>';
+      const localCard = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2.5 card-glow">' +
+        '<div class="flex items-center gap-2.5"><span class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-300 text-base">👥</span>' +
+        '<div class="min-w-0"><p class="text-[13px] font-extrabold text-white">' + l7Esc(S('Sur cet appareil', 'On this device')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l7Esc(S('2 joueurs, 1 appareil : même question, chacun son tour.', '2 players, 1 device: same question, one after the other.')) + '</p></div></div>' +
+        '<p class="text-[11px] font-semibold text-cyan-200 bg-[#0d1320] border border-slate-800 rounded-xl px-3 py-2 leading-snug">' + l7Esc(summary) + '</p>' +
+        '<button type="button" data-l7b="duel" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-sm font-extrabold transition active:scale-95">' + l7Esc(S('Lancer le duel à deux', 'Start the two-player duel')) + '</button></div>';
+      const onlineCard = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-2.5 card-glow">' +
+        '<div class="flex items-center gap-2.5"><span class="w-9 h-9 shrink-0 rounded-xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-300 text-base">🔗</span>' +
+        '<div class="min-w-0"><p class="text-[13px] font-extrabold text-white">' + l7Esc(S('Avec un code', 'With a code')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug">' + l7Esc(S('Chacun sur son appareil : l’un crée le lobby, l’autre rejoint avec le code.', 'Each on their own device: one creates the lobby, the other joins with the code.')) + '</p></div></div>' +
+        '<button type="button" data-l7b="create" class="w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-extrabold transition active:scale-95">' + l7Esc(S('Créer un lobby', 'Create a lobby')) + '</button>' +
+        '<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500"><span class="h-px flex-1 bg-slate-800"></span>' + l7Esc(S('ou', 'or')) + '<span class="h-px flex-1 bg-slate-800"></span></div>' +
+        '<input id="l7b-code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="' + l7Esc(S('Code à 6 caractères', '6-character code')) + '" aria-label="' + l7Esc(S('Code du lobby', 'Lobby code')) + '" class="w-full px-3 py-3 rounded-2xl bg-[#0d1320] border border-slate-700 text-base text-center text-white tracking-[0.3em] font-mono uppercase placeholder:tracking-normal placeholder:text-slate-600 outline-none focus:border-cyan-500/60" />' +
+        '<button type="button" data-l7b="join" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-extrabold text-cyan-200 transition active:scale-95">' + l7Esc(S('Rejoindre avec le code', 'Join with the code')) + '</button></div>';
+      const note = '<p class="text-[10px] text-slate-500 leading-snug px-1">' + l7Esc(S('Connexion directe entre appareils (WebRTC) : Internet nécessaire pour un lobby. En maths, aucune clé API n’est demandée ; en sciences, l’hôte a besoin de sa clé.', 'Direct connection between devices (WebRTC): Internet needed for a lobby. In maths, no API key is asked; in science, the host needs their key.')) + '</p>';
+      return title + (b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '') + localCard + onlineCard + note;
     }
     function l7bRoomHtml() {
       const b = L7B, isHost = b.role === 'host', s = b.settings;
       const pill = (set, val, label) => {
         const on = String(s[set]) === String(val);
-        const cls = 'px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition active:scale-95 ' + (on ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/50' : 'bg-[#0d1320] text-slate-300 border-slate-700');
-        return '<button type="button" data-l7b-set="' + set + '" data-l7b-val="' + val + '" ' + (isHost ? '' : 'disabled') + ' class="' + cls + '">' + l7Esc(label) + '</button>';
+        const cls = 'px-2 py-2.5 rounded-xl border text-[11.5px] font-bold transition active:scale-95 text-center leading-tight ' +
+          (on ? 'bg-cyan-500/20 text-cyan-100 border-cyan-400/60' : 'bg-[#0d1320] text-slate-300 border-slate-700 ' + (isHost ? 'hover:border-slate-500' : 'opacity-70'));
+        return '<button type="button" data-l7b-set="' + set + '" data-l7b-val="' + val + '" ' + (isHost ? '' : 'disabled') + ' aria-pressed="' + (on ? 'true' : 'false') + '" class="' + cls + '">' + l7Esc(label) + '</button>';
       };
-      const row = (title, pills) => '<div class="flex flex-col gap-1.5"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(title) + '</p><div class="flex flex-wrap gap-1.5">' + pills + '</div></div>';
-      const codeBox = '<div class="rounded-2xl bg-[#0d1320] border border-cyan-900/60 p-4 text-center flex flex-col gap-2">' +
-        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(S('Code d’invitation', 'Invitation code')) + '</p>' +
-        '<p id="l7b-code-show" class="text-3xl font-black tracking-[0.3em] text-cyan-300 font-mono">' + l7Esc(b.code) + '</p>' +
-        '<div class="flex justify-center gap-2"><button type="button" data-l7b="copy" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">' + l7Esc(S('Copier le code', 'Copy the code')) + '</button></div>' +
-        '<p class="text-[11px] text-slate-400 leading-snug">' + l7Esc(isHost ? S('Donne ce code à ton ami. Il le tape dans « Rejoindre un lobby ».', 'Give this code to your friend. They type it in “Join a lobby”.') : S('Tu as rejoint le lobby de ton ami.', 'You joined your friend’s lobby.')) + '</p></div>';
+      const row = (title, pills, cols) => '<div class="flex flex-col gap-1.5"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + l7Esc(title) + '</p><div class="grid gap-1.5 ' + (cols || 'grid-cols-3') + '">' + pills + '</div></div>';
+      const codeBox = '<div class="rounded-3xl bg-gradient-to-br from-cyan-500/15 via-[#131a2a] to-fuchsia-500/10 border border-cyan-500/30 p-4 text-center flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-cyan-200">' + l7Esc(S('Code d’invitation', 'Invitation code')) + '</p>' +
+        '<p id="l7b-code-show" class="text-4xl font-black tracking-[0.3em] text-cyan-200 font-mono">' + l7Esc(b.code) + '</p>' +
+        '<button type="button" data-l7b="copy" class="mx-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11.5px] font-bold text-slate-100 transition active:scale-95">' + l7Esc(S('Copier le code', 'Copy the code')) + '</button>' +
+        '<p class="text-[11.5px] text-slate-300 leading-snug">' + l7Esc(isHost ? S('Donne ce code à ton ami : il le tape dans « Rejoindre avec le code » sur Multijoueur local.', 'Give this code to your friend: they type it in “Join with the code” on Local multiplayer.') : S('Tu as rejoint le lobby de ton ami.', 'You joined your friend’s lobby.')) + '</p></div>';
       let statusTxt;
       if (b.connected) {
         if (isHost) statusTxt = b.guestReady ? S('Ton ami est prêt ! Tu peux lancer la partie.', 'Your friend is ready! You can start the game.') : S('Ton ami est connecté. Attends qu’il appuie sur « Je suis prêt ».', 'Your friend is connected. Wait for them to tap “I am ready”.');
@@ -22004,35 +22048,37 @@
       } else statusTxt = isHost ? S('En attente de ton ami…', 'Waiting for your friend…') : S('Connexion au lobby…', 'Connecting to the lobby…');
       const status = '<div class="rounded-2xl p-3 text-center text-[12px] font-bold ' + (b.connected ? 'bg-emerald-950/40 border border-emerald-800/50 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200') + '">' + l7Esc(statusTxt) + '</div>';
       const err = b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '';
-      const needKey = isHost && s.subject === 'sciences' && !isConfigured();
+      const needKey = isHost && s.subject !== 'maths' && !isConfigured();
       const settingsBlock = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
-        row(S('Discipline', 'Subject'), pill('subject', 'sciences', S('Sciences', 'Science')) + pill('subject', 'maths', S('Maths', 'Maths'))) +
-        row(S('Difficulté', 'Difficulty'), pill('diff', 0, S('Facile', 'Easy')) + pill('diff', 1, S('Moyen', 'Medium')) + pill('diff', 2, S('Difficile', 'Hard'))) +
-        row(S('Temps par question', 'Time per question'), [10, 15, 20, 30, 60].map(n => pill('time', n, n + ' s')).join('')) +
-        row(S('Vies', 'Lives'), [1, 2, 3, 5].map(n => pill('lives', n, n + ' ❤')).join('')) +
+        '<p class="text-[12px] font-extrabold text-white">' + l7Esc(S('Règles de la partie', 'Game rules')) + '</p>' +
+        row(S('Matière', 'Subject'), pill('subject', 'sciences', S('Sciences', 'Science')) + pill('subject', 'maths', S('Maths', 'Maths')) + pill('subject', 'mixte', S('Sciences + Maths', 'Science + Maths')), 'grid-cols-3') +
+        row(S('Difficulté', 'Difficulty'), [0, 1, 2, 3].map(n => pill('diff', n, l7bDiffLabel(n))).join(''), 'grid-cols-4') +
+        row(S('Temps par question', 'Time per question'), [10, 15, 20, 30, 60].map(n => pill('time', n, n + ' s')).join(''), 'grid-cols-5') +
+        row(S('Vies', 'Lives'), [1, 2, 3, 5].map(n => pill('lives', n, n + ' ❤')).join(''), 'grid-cols-4') +
+        (s.subject === 'mixte' ? '<p class="text-[10.5px] text-slate-400 leading-snug">' + l7Esc(S('Sciences + Maths : une question de maths, puis une de sciences, en alternance.', 'Science + Maths: one maths question, then one science question, alternating.')) + '</p>' : '') +
         '<p class="text-[10px] text-slate-500 leading-snug">' + l7Esc(isHost ? S('Les réglages sont envoyés à ton ami à chaque changement.', 'Settings are sent to your friend at each change.') : S('C’est l’hôte qui choisit les règles.', 'The host picks the rules.')) + '</p></div>';
       const actions = [];
       if (isHost) {
         if (needKey) {
-          actions.push('<p class="p-3 rounded-2xl bg-amber-950/30 border border-amber-800/40 text-[11.5px] text-amber-200 leading-snug">' + l7Esc(S('En sciences, l’hôte a besoin d’une clé API pour créer les questions.', 'In science, the host needs an API key to create the questions.')) + '</p>');
-          actions.push('<button type="button" data-l7b="settings" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-200">' + l7Esc(t('noKeyCta')) + '</button>');
+          actions.push('<p class="p-3 rounded-2xl bg-amber-950/30 border border-amber-800/40 text-[11.5px] text-amber-200 leading-snug">' + l7Esc(S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.')) + '</p>');
+          actions.push('<button type="button" data-l7b="settings" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">' + l7Esc(t('noKeyCta')) + '</button>');
         }
         const canStart = b.connected && b.guestReady && !needKey && !b.busy;
-        actions.push('<button type="button" data-l7b="start" ' + (canStart ? '' : 'disabled') + ' class="py-3 rounded-2xl text-xs font-extrabold transition active:scale-95 ' + (canStart ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-500 border border-slate-700') + '">' + l7Esc(S('Lancer la partie', 'Start the game')) + '</button>');
+        actions.push('<button type="button" data-l7b="start" ' + (canStart ? '' : 'disabled') + ' class="py-3.5 rounded-2xl text-sm font-extrabold transition active:scale-95 ' + (canStart ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-500 border border-slate-700') + '">' + l7Esc(S('Lancer la partie', 'Start the game')) + '</button>');
       } else {
         const canReady = b.connected;
         const cls = !canReady ? 'bg-slate-800 text-slate-500 border border-slate-700' : (b.guestReady ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950');
-        actions.push('<button type="button" data-l7b="ready" ' + (canReady ? '' : 'disabled') + ' class="py-3 rounded-2xl text-xs font-extrabold transition active:scale-95 ' + cls + '">' + l7Esc(b.guestReady ? S('Je ne suis plus prêt', 'Not ready any more') : S('Je suis prêt', 'I am ready')) + '</button>');
+        actions.push('<button type="button" data-l7b="ready" ' + (canReady ? '' : 'disabled') + ' class="py-3.5 rounded-2xl text-sm font-extrabold transition active:scale-95 ' + cls + '">' + l7Esc(b.guestReady ? S('Je ne suis plus prêt', 'Not ready any more') : S('Je suis prêt', 'I am ready')) + '</button>');
       }
-      actions.push('<button type="button" data-l7b="leave" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-rose-300">' + l7Esc(S('Quitter le lobby', 'Leave the lobby')) + '</button>');
+      actions.push('<button type="button" data-l7b="leave" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-rose-300 transition active:scale-95">' + l7Esc(S('Quitter le lobby', 'Leave the lobby')) + '</button>');
       return codeBox + status + err + settingsBlock + '<div class="flex flex-col gap-2">' + actions.join('') + '</div>';
     }
     function l7bPlayHtml() {
       const b = L7B, s = b.settings;
-      const subj = s.subject === 'maths' ? S('Maths', 'Maths') : S('Sciences', 'Science');
+      const subj = duelSubjLabel(s.subject) + ' · ' + l7bDiffLabel(s.diff);
       const head = '<div class="flex items-center justify-between gap-2">' +
         '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-500/30">' + l7Esc(S('Duel en ligne', 'Online duel')) + ' · ' + l7Esc(subj) + '</span>' +
-        '<button type="button" data-l7b="leave" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
+        '<button type="button" data-l7b="leave" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
       if (!b.q) {
         if (b.error) {
           return head + '<div class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">' +
@@ -22073,6 +22119,7 @@
         const last = b.myLives <= 0 || b.oppLives <= 0 || b.round >= b.maxRounds;
         const footer = '<p class="text-[11px] text-slate-400 text-center">' + l7Esc(last ? S('Fin de la partie…', 'Game over…') : S('Question suivante dans un instant…', 'Next question in a moment…')) + '</p>';
         return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' + livesLine +
+          (q.cat ? '<p class="text-[11px] text-slate-500 text-center">' + l7Esc(q.cat) + '</p>' : '') +
           '<p class="text-[14px] font-extrabold text-white leading-snug">' + l7Esc(q.question || '') + '</p>' + opts +
           '<div class="p-3 rounded-2xl bg-[#0d1320] border border-slate-700/80 text-[12px] leading-relaxed">' + verdict +
           (r.explanation ? '<p class="text-slate-300 mt-1.5">' + l7Esc(r.explanation) + '</p>' : '') + '</div>' + footer + '</div>';
@@ -22089,7 +22136,7 @@
       }).join('');
       const waitLine = b.myAnswered ? '<p class="text-[11px] text-slate-400 text-center">' + l7Esc(S('Réponse envoyée. En attente de ton ami…', 'Answer sent. Waiting for your friend…')) + '</p>' : '';
       return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' + livesLine + timeLine +
-        '<p class="text-[11px] text-slate-500 text-center">' + l7Esc(S('Question {i} sur {n}', 'Question {i} of {n}').replace('{i}', b.round).replace('{n}', b.maxRounds)) + '</p>' +
+        '<p class="text-[11px] text-slate-500 text-center">' + l7Esc(S('Question {i} sur {n}', 'Question {i} of {n}').replace('{i}', b.round).replace('{n}', b.maxRounds)) + (q.cat ? ' · ' + l7Esc(q.cat) : '') + '</p>' +
         '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l7Esc(q.question || '') + '</p>' +
         '<div class="flex flex-col gap-2">' + opts + '</div>' + waitLine + '</div>';
     }
@@ -22104,8 +22151,8 @@
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 text-center"><p class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">' + l7Esc(S('Toi', 'You')) + '</p><p class="text-2xl font-black text-white">' + b.myScore + '</p><p class="text-[11px] text-slate-400">' + l7bHearts(b.myLives, b.settings.lives) + '</p></div>' +
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 text-center"><p class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">' + l7Esc(S('Ami', 'Friend')) + '</p><p class="text-2xl font-black text-white">' + b.oppScore + '</p><p class="text-[11px] text-slate-400">' + l7bHearts(b.oppLives, b.settings.lives) + '</p></div></div>';
       const buttons = b.role === 'host'
-        ? '<div class="grid grid-cols-2 gap-2"><button type="button" data-l7b="rematch" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold">' + l7Esc(S('Rejouer', 'Play again')) + '</button><button type="button" data-l7b="leave" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>'
-        : '<div class="flex flex-col gap-2"><p class="text-[11px] text-slate-400 text-center">' + l7Esc(S('Attends que l’hôte relance la partie.', 'Wait for the host to start a new game.')) + '</p><button type="button" data-l7b="leave" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
+        ? '<div class="grid grid-cols-2 gap-2"><button type="button" data-l7b="rematch" class="py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-extrabold transition active:scale-95">' + l7Esc(S('Rejouer', 'Play again')) + '</button><button type="button" data-l7b="leave" class="py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-sm font-extrabold text-slate-200 transition active:scale-95">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>'
+        : '<div class="flex flex-col gap-2"><p class="text-[11px] text-slate-400 text-center">' + l7Esc(S('Attends que l’hôte relance la partie.', 'Wait for the host to start a new game.')) + '</p><button type="button" data-l7b="leave" class="py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-sm font-extrabold text-slate-200 transition active:scale-95">' + l7Esc(S('Quitter', 'Quit')) + '</button></div>';
       const rounds = b.end && b.end.rounds ? b.end.rounds : b.round;
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 text-center flex flex-col gap-2 card-glow">' +
         '<p class="text-[10px] font-bold uppercase tracking-widest text-cyan-300">' + l7Esc(S('Duel en ligne', 'Online duel')) + ' · ' + l7Esc(S('{n} questions', '{n} questions').replace('{n}', rounds)) + '</p>' +
@@ -22115,7 +22162,7 @@
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-5 flex flex-col gap-3 card-glow">' +
         '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Partie interrompue', 'Game interrupted')) + '</p>' +
         '<p class="text-[12px] text-rose-200 leading-snug">' + l7Esc(L7B.error || S('La connexion s’est arrêtée.', 'The connection stopped.')) + '</p>' +
-        '<button type="button" data-l7b="home" class="py-3 rounded-2xl bg-cyan-500 text-slate-950 text-xs font-extrabold">' + l7Esc(S('Retour au lobby', 'Back to the lobby')) + '</button></div>';
+        '<button type="button" data-l7b="home" class="py-3.5 rounded-2xl bg-cyan-500 text-slate-950 text-sm font-extrabold transition active:scale-95">' + l7Esc(S('Retour à Multijoueur local', 'Back to Local multiplayer')) + '</button></div>';
     }
     // __L7_LOBBY_RENDER_END__
 
@@ -25937,13 +25984,17 @@
           body.querySelector('[data-l13="quit-confirm"]').addEventListener('click', function () {
             try { close(); } catch (e) { v4CloseSheet(); }
             l13ClearGameResume();
+            const wasDuel = g.mode === 'duel';
             if (typeof sciGameAbort === 'function') sciGameAbort();
+            if (wasDuel && typeof l7LobbyOpen === 'function') { try { l7LobbyOpen(); } catch (e) {} }
           });
         });
         return;
       }
       l13ClearGameResume();
+      const wasDuel2 = g.mode === 'duel';
       if (typeof sciGameAbort === 'function') sciGameAbort();
+      if (wasDuel2 && typeof l7LobbyOpen === 'function') { try { l7LobbyOpen(); } catch (e) {} }
     }
     function l13GuardCalcQuit() {
       const isRunning = () => { try { return window.SciMath && SciMath.isRunning && SciMath.isRunning(); } catch (e) { return false; } };
