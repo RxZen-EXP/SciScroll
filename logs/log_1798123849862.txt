@@ -1,0 +1,67 @@
+# SciFlash — journal des actions
+# version 2.66.0 · mise à jour 2026-12-24 · build a93c2c1c0ffa7ff929b7f0f74492c77f95070211a029b2ea186fc7b8afe3297a
+# session 2026-12-24 15:48:18.797 · 64 ligne(s)
+2026-12-24 15:48:18.797 | APP | Lancement SciFlash V 2.66.0 | build a93c2c1c0ffa7ff9 · about:
+2026-12-24 15:48:18.797 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 15:48:18.797 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 15:48:18.797 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 15:48:18.930 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 15:48:18.978 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 15:48:19.002 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 15:48:19.003 | APP | Ajouts v2.11 prêts
+2026-12-24 15:48:19.007 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 15:48:19.008 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 15:48:19.034 | INFO | Voix | voix en ligne
+2026-12-24 15:48:19.632 | AUTO | Recherche d’une mise à jour
+2026-12-24 15:48:19.685 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 50 ms
+2026-12-24 15:48:22.057 | CLIC | button #nav-tab-games · Jeux
+2026-12-24 15:48:22.208 | AUTO | Fenêtre des nouveautés affichée | 2.66.0
+2026-12-24 15:48:23.280 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-24 15:48:26.495 | CLIC | button 🗓️ Défi du jour 10 questions, 1 seul essai par jour.
+2026-12-24 15:48:28.110 | CLIC | button Commencer le défi (1 essai)
+2026-12-24 15:48:31.150 | CLIC | button B 81
+2026-12-24 15:48:32.176 | CLIC | button Question suivante
+2026-12-24 15:48:33.118 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 186 ms
+2026-12-24 15:48:37.300 | CLIC | button A Le dioxyde de carbone
+2026-12-24 15:48:38.185 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 45 ms
+2026-12-24 15:48:38.437 | CLIC | button Question suivante
+2026-12-24 15:48:40.567 | CLIC | button A 36
+2026-12-24 15:48:41.185 | CLIC | button Question suivante
+2026-12-24 15:48:43.259 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-24 15:48:43.509 | CLIC | button A 206
+2026-12-24 15:48:44.050 | CLIC | button Question suivante
+2026-12-24 15:48:47.875 | CLIC | button C 81
+2026-12-24 15:48:48.332 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 35 ms
+2026-12-24 15:48:48.450 | CLIC | button Question suivante
+2026-12-24 15:48:52.120 | CLIC | button A L’ampère
+2026-12-24 15:48:52.744 | CLIC | button Question suivante
+2026-12-24 15:48:53.425 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-24 15:48:57.527 | CLIC | button C 120
+2026-12-24 15:48:58.051 | CLIC | button Question suivante
+2026-12-24 15:48:58.480 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 33 ms
+2026-12-24 15:49:00.318 | CLIC | button A Le cœur
+2026-12-24 15:49:00.819 | CLIC | button Question suivante
+2026-12-24 15:49:03.195 | CLIC | button A 8
+2026-12-24 15:49:03.668 | CLIC | button Question suivante
+2026-12-24 15:49:03.814 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 320 ms
+2026-12-24 15:49:06.345 | CLIC | button D 366 jours
+2026-12-24 15:49:06.819 | CLIC | button Voir mon score
+2026-12-24 15:49:09.407 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 574 ms
+2026-12-24 15:49:14.485 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 15:49:19.520 | CLIC | button backGames · ← Jeux
+2026-12-24 15:49:19.649 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 42 ms
+2026-12-24 15:49:21.414 | CLIC | button 🎮 Mini-jeux Jeux rapides : sciences, maths, mémoire, réflexes.
+2026-12-24 15:49:23.389 | CLIC | button ∑ Jeux maths (12) Ouvrir → Fractions, pourcentages, puissances, relati
+2026-12-24 15:49:24.717 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 15:49:26.749 | CLIC | button 🍕 Fractions Additionner, simplifier, comparer.
+2026-12-24 15:49:29.824 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2026-12-24 15:49:31.621 | CLIC | button 1/2
+2026-12-24 15:49:46.400 | CLIC | button Question suivante
+2026-12-24 15:49:53.223 | CLIC | button 9/9
+2026-12-24 15:49:54.557 | CLIC | button Question suivante
+2026-12-24 15:50:10.709 | CLIC | button 4/9
+2026-12-24 15:50:30.062 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 221 ms
+2026-12-24 15:50:41.773 | CLIC | button Question suivante
+2026-12-24 15:50:47.454 | CLIC | button 4/4
+2026-12-24 15:50:48.295 | CLIC | button Question suivante
+2026-12-24 15:50:49.814 | AUTO | Application en arrière-plan
