@@ -1,0 +1,19 @@
+# SciFlash — journal des actions
+# version 2.64.0 · mise à jour 2026-12-24 · build 131e97571586086aa6a7395e722b7e9c10e05ea20e5c96e4b65f6c2ba2196c2d
+# session 2026-12-24 15:26:29.409 · 16 ligne(s)
+2026-12-24 15:26:29.410 | APP | Lancement SciFlash V 2.64.0 | build 131e97571586086a · about:
+2026-12-24 15:26:29.410 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 15:26:29.412 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 15:26:29.412 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 15:26:29.629 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 15:26:29.701 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 15:26:29.724 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 15:26:29.725 | APP | Ajouts v2.11 prêts
+2026-12-24 15:26:29.730 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 15:26:29.732 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 15:26:29.769 | INFO | Voix | voix en ligne
+2026-12-24 15:26:30.329 | AUTO | Recherche d’une mise à jour
+2026-12-24 15:26:30.503 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 173 ms
+2026-12-24 15:26:30.514 | AUTO | Mise à jour proposée | 2.65.0
+2026-12-24 15:26:38.944 | CLIC | button #upd-banner-install · Installer
+2026-12-24 15:26:39.006 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/index.html → 200 | 49 ms
