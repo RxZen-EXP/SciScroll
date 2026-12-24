@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="50cf2a6fe59c5aab962fb68acae4870434ddad0388ac12d4aff07f36d3f705c9">
+  <meta name="app-build" content="b86c3a208558e2dda55199fd5acc148b7673ac0df98a47f9aa04511fa92f026a">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2235,7 +2235,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.57.0';
+    const APP_VERSION = '2.58.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2886,6 +2886,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.58.0', d: '2026-12-24', k: 'clLot23' },
       { v: '2.57.0', d: '2026-12-24', k: 'clLot22' },
       { v: '2.56.0', d: '2026-12-24', k: 'clLot21' },
       { v: '2.55.0', d: '2026-12-24', k: 'clLot20' },
@@ -3174,6 +3175,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot23: 'Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot22: 'Fenêtre « Quoi de neuf » : elle ne dépasse plus l’écran. Le titre et la croix restent fixes en haut, la liste des nouveautés défile au milieu, et le bouton « Compris » reste toujours visible en bas. La touche Échap la ferme aussi.',
         clLot21: 'Réglages : l’en-tête avec la croix reste toujours visible quand on fait défiler, l’historique des versions défile dans un cadre limité au lieu d’allonger la page, et un bouton « Fermer » a été ajouté en bas. La touche Échap ferme aussi les réglages.',
         clLot20: 'Génération IA plus rapide : chaque requête est annulée si elle ne répond pas en 12 secondes, et une nouvelle requête repart aussitôt. Si le modèle est surchargé (429 ou 503) ou indisponible, l’appli bascule temporairement (5 minutes) sur un autre modèle du même service. Le temps total d’une question est plafonné (22 secondes par défaut, 30 secondes pour les quiz longs), même quand le modèle propose des doublons.',
@@ -3387,6 +3389,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot23: 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot22: '“What is new” window: it no longer goes past the screen. The title and the cross stay fixed at the top, the list of news scrolls in the middle, and the “Got it” button stays always visible at the bottom. The Esc key also closes it.',
         clLot21: 'Settings: the header with the cross stays visible while scrolling, the version history scrolls in a limited box instead of making the page very long, and a “Close” button was added at the bottom. The Esc key also closes settings.',
         clLot20: 'Faster AI generation: each request is cancelled if it does not answer within 12 seconds, and a new request starts right away. If the model is overloaded (429 or 503) or unavailable, the app temporarily switches (5 minutes) to another model from the same service. Total time for one question is capped (22 seconds by default, 30 seconds for long quizzes), even when the model returns duplicates.',
@@ -15776,10 +15779,11 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.', 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.'),
         S('Fenêtre « Quoi de neuf » : titre et croix fixes en haut, liste défilable au milieu, bouton « Compris » toujours visible en bas, touche Échap.', '“What is new” window: title and cross fixed at the top, scrollable list in the middle, “Got it” button always visible at the bottom, Esc key.'),
         S('Réglages : la croix reste visible pendant le défilement, l’historique des versions défile dans un cadre limité, bouton « Fermer » en bas et touche Échap.', 'Settings: the cross stays visible while scrolling, version history scrolls in a limited box, Close button at the bottom and Esc key.'),
         S('Génération IA plus rapide : requête annulée après 12 s sans réponse, nouvelle requête immédiate, et bascule temporaire (5 min) sur un autre modèle si le modèle est surchargé ou indisponible.', 'Faster AI generation: request cancelled after 12 s without an answer, new request right away, and a temporary switch (5 min) to another model if the model is overloaded or unavailable.'),
-        S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu. Le circuit à allumer montre un vrai schéma avec série/dérivation, l’ampoule et l’état des interrupteurs.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game. The circuit game shows a real diagram with series/parallel, the bulb and the switch states.'),
+        S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game.'),
         S('Mini-jeux IA illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences utilisent ta clé API pour du contenu neuf à chaque partie. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres. Sans clé ou si l’IA échoue, un secours local prend le relais.', 'Unlimited AI mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games use your API key for fresh content in each game. Each mini-game keeps its last 50 items and refuses to repeat them before 50 others. Without a key or if AI fails, a local fallback takes over.'),
         S('Anti-répétition : chaque mode garde les 50 dernières questions et refuse de les reposer (même reformulées) avant 50 questions d’écart. Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, duel, lobby et mini-jeux IA sont concernés.', 'Anti-repetition: each mode keeps its last 50 questions and refuses to ask them again (even reworded) before 50 other questions. Quiz, Marathon, Survival, True/False, Misconceptions, duel, lobby and AI mini-games are covered.'),
         S('Onglet Jeux : 6 onglets en bas seulement (Feed, Recherche, Tableau périodique, Jeux, Molécules, Outils). Tous les jeux (Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, Mini-jeux, Multijoueur local, quiz perso) sont réunis dans un accueil clair, sans menu caché qui défile. Bouton « ← Jeux » pour revenir en arrière.', 'Games tab: only 6 bottom tabs (Feed, Search, Periodic table, Games, Molecules, Tools). All games (Quiz, Marathon, Survival, True/False, Misconceptions, Mini-games, Local multiplayer, own quizzes) are gathered in a clear home screen, with no hidden scrolling menu. “← Games” button to go back.'),
@@ -21618,8 +21622,8 @@
             (bestTxt ? '<p class="text-[9.5px] font-bold text-amber-300/90 mt-1">' + l7Esc(bestTxt) + '</p>' : '') + '</button>';
         }).join('') + '</div>' +
         '<button type="button" data-l9-act="open" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-fuchsia-500/40 transition active:scale-[0.98]">' +
-        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (12)', 'New mini-games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
-        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Circuit à allumer, molécule à construire, code secret, mot mystère, planète en orbite…', 'Light the circuit, build a molecule, secret code, mystery word, orbiting planet…')) + '</p></button>';
+        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (11)', 'New mini-games (11)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Molécule à construire, combien de fois, tri express, code secret, mot mystère, memory, planète en orbite…', 'Build a molecule, how many, speed sort, secret code, mystery word, memory, orbiting planet…')) + '</p></button>';
     }
     function l7gRenderQuestion() {
       const g = L7G, q = g.q, letters = ['A', 'B', 'C', 'D'];
@@ -23189,19 +23193,19 @@
     }
 
     /* ===================== v2.43.0 : NOUVEAUX MINI-JEUX ORIGINAUX (lot 3) =====================
-       12 jeux locaux sans IA : circuit, molécule, estimation, tri, balance, code, pendu,
+       11 jeux locaux sans IA : molécule, estimation, tri, balance, code, pendu,
        réflexe, chaîne alimentaire, construction, memory des formules, orbite. */
     const L9_KEY = 'sciscroll_newgames_best_v1';
     const L9 = {
       open: false, view: 'hub', game: '', round: 0, total: 0, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false,
       deck: [], ended: false, newBest: false, best: 0, timer: null, pending: null, endId: null, deadline: 0, startAt: 0, msg: '', msgOk: false,
-      circuit: null, mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null,
-      token: 0, loading: false, hangDeck: [], chainDeck: [], molDeck: [], reflexDeck: [], triSet: null, memDeck: []
+      mol: null, tri: null, bal: null, code: null, hang: null, chain: null, reflex: null, bld: null, mem: null, orbit: null,
+      token: 0, loading: false, hangDeck: [], chainDeck: [], molDeck: [], reflexDeck: [], triSet: null, memDeck: [],
+      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '', memPairs: 5
     };
     const L9_AI_IDS = ['hang', 'chain', 'combien', 'tri', 'molecule', 'memory', 'reflex'];
     function l9IsAi(id) { return L9_AI_IDS.indexOf(id) >= 0; }
     const L9_GAMES = [
-      { id: 'circuit', icon: '💡', fr: 'Circuit à allumer', en: 'Light the circuit', dfr: 'Série ou dérivation : trouve les bons interrupteurs.', den: 'Series or parallel: find the right switches.' },
       { id: 'molecule', icon: '⚛', fr: 'Molécule à construire', en: 'Build a molecule', dfr: 'Ajoute les bons atomes pour fabriquer la molécule.', den: 'Add the right atoms to build the molecule.', ia: true },
       { id: 'combien', icon: '🔢', fr: 'Combien de fois ?', en: 'How many?', dfr: 'Estime, puis découvre le vrai ordre de grandeur.', den: 'Estimate, then discover the true scale.', ia: true },
       { id: 'tri', icon: '⚡', fr: 'Tri express', en: 'Speed sort', dfr: 'Range en 60 s : isolant/conducteur, acide/base…', den: 'Sort for 60 s: insulator/conductor, acid/base…', ia: true },
@@ -23211,9 +23215,12 @@
       { id: 'reflex', icon: '⏱', fr: 'Réflexe', en: 'Reflex', dfr: 'Vrai ou faux très vite. 3 erreurs = fin.', den: 'True or false, very fast. 3 errors = end.', ia: true },
       { id: 'chain', icon: '🦊', fr: 'Chaîne alimentaire', en: 'Food chain', dfr: 'Remets dans l’ordre : qui mange qui ?', den: 'Put in order: who eats whom?', ia: true },
       { id: 'build', icon: '🧱', fr: 'Défi construction', en: 'Build challenge', dfr: 'Avec 4 nombres, atteins la cible.', den: 'With 4 numbers, reach the target.' },
-      { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Associe chaque formule à son nom.', den: 'Match each formula with its name.' },
+      { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Choisis 5, 10, 15 ou 20 paires. Trouve les paires avant la fin du chrono.', den: 'Choose 5, 10, 15 or 20 pairs. Find the pairs before time runs out.' },
       { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
     ];
+    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 150, hang: 90, chain: 90, build: 120, orbit: 90 };
+    const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, orbit: 3 };
+    const L9_MEM_SIZES = [5, 10, 15, 20];
     const L9_MOLS = [
       { f: 'H₂O', fr: 'eau', en: 'water', a: { H: 2, O: 1 } },
       { f: 'CO₂', fr: 'dioxyde de carbone', en: 'carbon dioxide', a: { C: 1, O: 2 } },
@@ -23301,7 +23308,25 @@
       { f: 'A = b × h ÷ 2', fr: 'Aire du triangle', en: 'Triangle area' },
       { f: 'ρ = m ÷ V', fr: 'Masse volumique', en: 'Density' },
       { f: 'E = m × c²', fr: 'Énergie de masse', en: 'Mass–energy' },
-      { f: 'P = U × I', fr: 'Puissance électrique', en: 'Electric power' }
+      { f: 'P = U × I', fr: 'Puissance électrique', en: 'Electric power' },
+      { f: 'A = π × r²', fr: 'Aire du disque', en: 'Disk area' },
+      { f: 'V = L × l × h', fr: 'Volume du pavé droit', en: 'Cuboid volume' },
+      { f: 'V = π × r² × h', fr: 'Volume du cylindre', en: 'Cylinder volume' },
+      { f: 'F = m × a', fr: 'Deuxième loi de Newton', en: 'Newton’s second law' },
+      { f: 'P = m × g', fr: 'Poids', en: 'Weight' },
+      { f: 'f = 1 ÷ T', fr: 'Fréquence', en: 'Frequency' },
+      { f: 'Ec = ½ × m × v²', fr: 'Énergie cinétique', en: 'Kinetic energy' },
+      { f: 'Ep = m × g × h', fr: 'Énergie potentielle', en: 'Potential energy' },
+      { f: 'pH = −log([H⁺])', fr: 'pH d’une solution', en: 'pH of a solution' },
+      { f: 'C = m ÷ V', fr: 'Concentration en masse', en: 'Mass concentration' },
+      { f: 'n = m ÷ M', fr: 'Quantité de matière', en: 'Amount of substance' },
+      { f: 'I = Q ÷ t', fr: 'Intensité du courant', en: 'Electric current' },
+      { f: 'R = U ÷ I', fr: 'Résistance', en: 'Resistance' },
+      { f: 'd = v × t', fr: 'Distance parcourue', en: 'Distance travelled' },
+      { f: 'A = L × l', fr: 'Aire du rectangle', en: 'Rectangle area' },
+      { f: 'm = ρ × V', fr: 'Masse', en: 'Mass' },
+      { f: 't = d ÷ v', fr: 'Durée du trajet', en: 'Travel time' },
+      { f: 'T = 1 ÷ f', fr: 'Période', en: 'Period' }
     ];
     function l9Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
     function l9Rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -23333,21 +23358,63 @@
     function l9BestLabel(id, b) { return id === 'memory' ? S('{n} coups', '{n} moves').replace('{n}', b) : String(b); }
     function l9StopTimer() {
       if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
+      if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; }
       if (L9.pending) { clearTimeout(L9.pending); L9.pending = null; }
       if (L9.endId) { clearTimeout(L9.endId); L9.endId = null; }
     }
-    function l9Finish() {
+    function l9RecId() { return L9.game === 'memory' ? 'memory' + (L9.memPairs || 5) : L9.game; }
+    function l9MemBestAny() {
+      const all = l9BestAll(); let b = 0;
+      L9_MEM_SIZES.forEach(function (n) { const v = Number(all['memory' + n]) || 0; if (v > 0 && (b === 0 || v < b)) b = v; });
+      return b;
+    }
+    function l9ClockStart(sec) {
+      if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; }
+      L9.clockTotal = Math.max(1, Number(sec) || 0) * 1000;
+      L9.clockDeadline = performance.now() + L9.clockTotal;
+      L9.clockTimer = setInterval(l9ClockTick, 200);
+    }
+    function l9ClockTick() {
+      if (!L9.open || L9.ended || L9.view === 'hub' || !(L9.clockTotal > 0)) { if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; } return; }
+      const left = Math.max(0, L9.clockDeadline - performance.now());
+      const el = document.getElementById('l9-clock');
+      if (el) el.textContent = String(Math.ceil(left / 1000));
+      const bars = document.querySelectorAll('.l9-clock-bar');
+      for (let i = 0; i < bars.length; i++) bars[i].style.width = Math.max(0, Math.min(100, left / L9.clockTotal * 100)) + '%';
+      if (left <= 0) l9Finish('time');
+    }
+    function l9LoseLife() {
+      if (L9.ended) return true;
+      L9.errors++;
+      if (L9.maxLives > 0) L9.lives = Math.max(0, L9.lives - 1);
+      if (L9.maxLives > 0 && L9.lives <= 0) { l9Finish('lives'); return true; }
+      return false;
+    }
+    function l9Hud() {
+      const parts = [];
+      if (L9.clockTotal > 0) {
+        const left = Math.max(0, L9.clockDeadline - performance.now());
+        parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
+      }
+      if (L9.maxLives > 0) {
+        parts.push('<span class="text-[11px] text-rose-300 tracking-widest" aria-label="' + l9Esc(S('Vies', 'Lives')) + '">' + '❤'.repeat(Math.max(0, L9.lives)) + '♡'.repeat(Math.max(0, L9.maxLives - L9.lives)) + '</span>');
+      }
+      return parts.length ? '<span class="flex items-center gap-1.5">' + parts.join('') + '</span>' : '';
+    }
+    function l9Finish(reason) {
       l9StopTimer();
       L9.ended = true;
       L9.msg = '';
-      const prev = l9Best(L9.game);
+      L9.endReason = reason || '';
+      const rid = l9RecId();
+      const prev = l9Best(rid);
       if (L9.game === 'memory') {
         L9.newBest = prev === 0 || L9.score < prev;
-        if (L9.newBest) l9SaveRaw(L9.game, L9.score);
+        if (L9.newBest) l9SaveRaw(rid, L9.score);
         L9.best = L9.newBest ? L9.score : prev;
       } else {
         L9.newBest = L9.score > prev;
-        if (L9.newBest) l9SaveRaw(L9.game, L9.score);
+        if (L9.newBest) l9SaveRaw(rid, L9.score);
         L9.best = Math.max(prev, L9.score);
       }
       l9Render();
@@ -23357,6 +23424,7 @@
       v4Sheet(S('Nouveaux mini-jeux', 'New mini-games'), function () {
         L9.token += 1; L9.loading = false;
         L9.open = true; L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null;
+        L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = '';
         l9Render();
       });
     }
@@ -23364,17 +23432,18 @@
       l9StopTimer();
       L9.token += 1; L9.loading = false;
       L9.view = 'hub'; L9.game = ''; L9.ended = false; L9.q = null; L9.msg = '';
+      L9.clockTotal = 0; L9.clockDeadline = 0; L9.maxLives = 0; L9.lives = 0; L9.endReason = '';
       l9Render();
     }
     function l9RenderHub() {
       const cards = L9_GAMES.map(function (gm) {
-        const b = l9Best(gm.id);
+        const b = gm.id === 'memory' ? l9MemBestAny() : l9Best(gm.id);
         return '<button type="button" data-l9-act="start" data-l9-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-800 transition active:scale-[0.98]">' +
           '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-white">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + (gm.ia ? ' <span class="ml-0.5 text-[8px] font-black px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 align-middle">IA</span>' : '') + '</span>' +
           (b > 0 ? '<span class="text-[9.5px] font-bold text-amber-300">★ ' + l9Esc(l9BestLabel(gm.id, b)) + '</span>' : '') + '</div>' +
           '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l9Esc(S(gm.dfr, gm.den)) + '</p></button>';
       }).join('');
-      return '<p class="text-[11px] text-slate-300 leading-snug">' + l9Esc(S('Choisis un jeu. Chaque jeu affiche un but clair et des étapes simples.', 'Pick a game. Each game shows a clear goal and simple steps.')) + '</p>' +
+      return '<p class="text-[11px] text-slate-300 leading-snug">' + l9Esc(S('Choisis un jeu. Chaque jeu a un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie.', 'Pick a game. Each game has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game.')) + '</p>' +
         '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
         '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l9Esc(S('Jeux IA : contenu généré avec ta clé API, sans répétition (50 questions d’écart). Sans clé, ils utilisent le contenu local.', 'AI games: content generated with your API key, no repeats (50 questions apart). Without a key, they use local content.')) + '</p>';
     }
@@ -23386,9 +23455,17 @@
       L9.game = id; L9.ended = false; L9.newBest = false; L9.score = 0; L9.errors = 0; L9.round = 0; L9.total = 0;
       L9.q = null; L9.picked = -1; L9.answered = false; L9.ok = false; L9.msg = ''; L9.msgOk = false;
       L9.startAt = Date.now(); L9.best = l9Best(id); L9.deadline = 0;
-      L9.circuit = null; L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
+      L9.endReason = ''; L9.clockTotal = 0; L9.clockDeadline = 0;
+      if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; }
+      L9.maxLives = L9_LIVES[id] || 0; L9.lives = L9.maxLives;
+      L9.mol = null; L9.tri = null; L9.bal = null; L9.code = null; L9.hang = null;
       L9.chain = null; L9.reflex = null; L9.bld = null; L9.mem = null; L9.orbit = null;
       L9.deck = []; L9.hangDeck = []; L9.chainDeck = []; L9.molDeck = []; L9.reflexDeck = []; L9.triSet = null; L9.memDeck = [];
+      if (id === 'memory') {
+        L9.view = 'memsetup'; L9.msg = '';
+        l9Render();
+        return;
+      }
       if (l9IsAi(id) && typeof isConfigured === 'function' && isConfigured()) {
         L9.loading = true;
         const tk = L9.token;
@@ -23401,31 +23478,29 @@
     }
     function l9LocalStart(id) {
       if (id === 'combien') {
-        L9.view = 'combien'; L9.deck = l9CombienDeck(); L9.total = L9.deck.length; L9.q = L9.deck[0] || null;
+        L9.view = 'combien'; L9.deck = l9CombienDeck(); L9.total = L9.deck.length; L9.q = L9.deck[0] || null; l9ClockStart(L9_CLOCK.combien);
       } else if (id === 'reflex') {
         L9.view = 'reflex';
         L9.reflex = { order: l9Shuffle((L9.reflexDeck.length ? L9.reflexDeck : L9_REFLEX).map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
         l9ReflexNext();
-      } else if (id === 'circuit') {
-        L9.view = 'circuit'; L9.total = 6; L9.circuit = l9CircuitNew();
       } else if (id === 'molecule') {
-        L9.view = 'molecule'; L9.total = 8; L9.mol = l9MolNew();
+        L9.view = 'molecule'; L9.total = 8; L9.mol = l9MolNew(); l9ClockStart(L9_CLOCK.molecule);
       } else if (id === 'tri') {
-        L9.view = 'tri'; L9.tri = l9TriNew(); l9TriStartTimer();
+        L9.view = 'tri'; L9.tri = l9TriNew(); l9ClockStart(L9_CLOCK.tri);
       } else if (id === 'balance') {
-        L9.view = 'balance'; L9.total = 8; L9.bal = l9BalNew();
+        L9.view = 'balance'; L9.total = 8; L9.bal = l9BalNew(); l9ClockStart(L9_CLOCK.balance);
       } else if (id === 'code') {
-        L9.view = 'code'; L9.total = 5; L9.code = l9CodeNew();
+        L9.view = 'code'; L9.total = 5; L9.code = l9CodeNew(); l9ClockStart(L9_CLOCK.code);
       } else if (id === 'hang') {
-        L9.view = 'hang'; L9.total = 6; L9.hang = l9HangNew();
+        L9.view = 'hang'; L9.total = 6; L9.hang = l9HangNew(); l9ClockStart(L9_CLOCK.hang);
       } else if (id === 'chain') {
-        L9.view = 'chain'; L9.total = 6; L9.chain = l9ChainNew();
+        L9.view = 'chain'; L9.total = 6; L9.chain = l9ChainNew(); l9ClockStart(L9_CLOCK.chain);
       } else if (id === 'build') {
-        L9.view = 'build'; L9.total = 6; L9.bld = l9BldNew();
+        L9.view = 'build'; L9.total = 6; L9.bld = l9BldNew(); l9ClockStart(L9_CLOCK.build);
       } else if (id === 'memory') {
-        L9.view = 'memory'; L9.total = 0; L9.mem = l9MemNew();
+        L9.view = 'memory'; L9.total = 0; L9.mem = l9MemNew(); l9ClockStart((L9.memPairs || 5) * 8);
       } else if (id === 'orbit') {
-        L9.view = 'orbit'; L9.total = 5; L9.orbit = l9OrbitNew();
+        L9.view = 'orbit'; L9.total = 5; L9.orbit = l9OrbitNew(); l9ClockStart(L9_CLOCK.orbit);
       }
     }
     const L9_SUB = '₀₁₂₃₄₅₆₇₈₉';
@@ -23544,7 +23619,7 @@
       }
       if (id === 'memory') {
         const schema = { type: 'OBJECT', properties: { pairs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { formula: { type: 'STRING' }, name: { type: 'STRING' } }, required: ['formula', 'name'] } } }, required: ['pairs'] };
-        const d = await l9AiAsk(id, 'Donne 9 couples formule chimique / nom courant pour un memory : formules simples (H2O, CO2, NaCl, CH4, NH3, O2, HCl, H2SO4, C6H12O6, CaCO3, NaOH…), écrites en lettres et chiffres simples sans indice, et nom courant court en minuscules (eau, dioxyde de carbone, sel de table, méthane, ammoniaque, dioxygène…). Chaque formule et chaque nom sont uniques et exacts.' + avoidTxt, schema);
+        const d = await l9AiAsk(id, 'Donne 24 couples formule chimique / nom courant pour un memory : formules simples (H2O, CO2, NaCl, CH4, NH3, O2, HCl, H2SO4, C6H12O6, CaCO3, NaOH…), écrites en lettres et chiffres simples sans indice, et nom courant court en minuscules (eau, dioxyde de carbone, sel de table, méthane, ammoniaque, dioxygène…). Chaque formule et chaque nom sont uniques et exacts.' + avoidTxt, schema);
         const out = [];
         (Array.isArray(d.pairs) ? d.pairs : []).forEach(function (p) {
           const formula = String((p && p.formula) || '').trim().slice(0, 24);
@@ -23555,7 +23630,7 @@
           if (recentQHas(mode, f + ' = ' + name)) return;
           out.push({ f: f, fr: name, en: name });
         });
-        return out.length >= 8 ? out.slice(0, 8) : null;
+        return out.length >= 20 ? out.slice(0, 24) : null;
       }
       if (id === 'reflex') {
         const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: { statement: { type: 'STRING' }, isTrue: { type: 'BOOLEAN' } }, required: ['statement', 'isTrue'] } } }, required: ['items'] };
@@ -23582,7 +23657,7 @@
       if (id === 'hang') { L9.hangDeck = data; l9LocalStart('hang'); }
       else if (id === 'chain') { L9.chainDeck = data; l9LocalStart('chain'); }
       else if (id === 'combien') {
-        L9.view = 'combien'; L9.deck = data; L9.total = L9.deck.length; L9.q = L9.deck[0] || null;
+        L9.view = 'combien'; L9.deck = data; L9.total = L9.deck.length; L9.q = L9.deck[0] || null; l9ClockStart(L9_CLOCK.combien);
         data.forEach(function (q) { recentQAdd('mg9:combien', q.question, q.options[q.correctIndex]); });
       }
       else if (id === 'tri') { L9.triSet = data.pair; recentQAdd('mg9:tri', data.key); l9LocalStart('tri'); }
@@ -23595,7 +23670,7 @@
       return '<p class="text-[11px] leading-snug text-slate-200 rounded-2xl bg-[#0f2130] border border-cyan-500/40 p-2.5"><span class="font-extrabold text-cyan-200">' + l9Esc(S('Comment jouer : ', 'How to play: ')) + '</span>' + l9Esc(txt) + '</p>';
     }
     function l9Header(gm, right) {
-      return '<div class="flex items-center justify-between gap-2">' +
+      return '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<button type="button" data-l9-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l9Esc(S('Tous les jeux', 'All games')) + '</button>' +
         (gm ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + gm.icon + ' ' + l9Esc(S(gm.fr, gm.en)) + '</span>' : '') +
         (right || '') + '</div>';
@@ -23610,7 +23685,6 @@
       L9.round++;
       L9.msg = ''; L9.msgOk = false; L9.answered = false; L9.picked = -1; L9.ok = false;
       if (L9.game === 'combien') { L9.q = L9.deck[L9.round] || null; L9.answered = false; L9.picked = -1; L9.ok = false; }
-      else if (L9.game === 'circuit') L9.circuit = l9CircuitNew();
       else if (L9.game === 'molecule') L9.mol = l9MolNew();
       else if (L9.game === 'balance') L9.bal = l9BalNew();
       else if (L9.game === 'code') L9.code = l9CodeNew();
@@ -23623,10 +23697,11 @@
     function l9RenderEnd() {
       const gm = l9Mini(L9.game);
       const name = gm ? gm.icon + ' ' + S(gm.fr, gm.en) : '';
+      const pairs = L9.memPairs || 5;
       let main = '', remark = '';
       if (L9.game === 'memory') {
         main = '<p class="text-4xl font-black text-cyan-200 py-1">' + L9.score + '<span class="text-sm text-slate-400"> ' + l9Esc(S('coups', 'moves')) + '</span></p>';
-        remark = L9.score <= 8 ? S('Excellent !', 'Excellent!') : L9.score <= 12 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
+        remark = L9.score <= pairs * 1.5 ? S('Excellent !', 'Excellent!') : L9.score <= pairs * 2.2 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
       } else if (L9.total > 0) {
         main = '<p class="text-4xl font-black text-cyan-200 py-1">' + L9.score + '<span class="text-base text-slate-400"> / ' + L9.total + '</span></p>';
         const pct = Math.round(L9.score / L9.total * 100);
@@ -23635,10 +23710,12 @@
         main = '<p class="text-5xl font-black text-cyan-200 py-1">' + L9.score + '</p>';
         remark = L9.score >= 25 ? S('Excellent !', 'Excellent!') : L9.score >= 12 ? S('Bien joué.', 'Good job.') : S('Continue à t’entraîner.', 'Keep practising.');
       }
-      const bestTxt = (L9.newBest ? '★ ' : '') + S('Record', 'Best') + ' : ' + l9BestLabel(L9.game, L9.best) + (L9.total > 0 ? '/' + L9.total : '');
+      const bestTxt = (L9.newBest ? '★ ' : '') + S('Record', 'Best') + ' : ' + l9BestLabel(L9.game, L9.best) + (L9.game === 'memory' ? ' (' + pairs + ' ' + S('paires', 'pairs') + ')' : (L9.total > 0 ? '/' + L9.total : ''));
+      const why = L9.endReason === 'time' ? S('Temps écoulé !', 'Time is up!') : L9.endReason === 'lives' ? S('Plus de vies !', 'No lives left!') : '';
       return '<div class="rounded-3xl bg-[#131a2a] border ' + (L9.newBest ? 'border-amber-500/50' : 'border-slate-800') + ' p-6 text-center flex flex-col gap-2 card-glow">' +
         '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + l9Esc(name) + '</p>' +
         '<p class="text-xl font-extrabold text-white">' + l9Esc(remark) + '</p>' +
+        (why ? '<p class="text-[11px] font-extrabold text-rose-300">' + l9Esc(why) + '</p>' : '') +
         main +
         '<p class="text-[11px] ' + (L9.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l9Esc(bestTxt) + '</p></div>' +
         '<div class="grid grid-cols-2 gap-2">' +
@@ -23669,12 +23746,13 @@
       const g = L9;
       if (g.answered || g.ended || !g.q) return;
       g.picked = idx; g.answered = true; g.ok = idx === g.q.correctIndex;
-      if (g.ok) g.score++; else g.errors++;
+      if (g.ok) g.score++;
+      else if (l9LoseLife()) return;
       l9Render();
     }
     function l9RenderCombien() {
       const g = L9, q = g.q, gm = l9Mini('combien');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!q) return head + '<p class="text-center text-[12px] text-slate-400">' + l9Esc(S('Aucune question.', 'No question.')) + '</p>';
       const opts = q.options.map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
@@ -23693,7 +23771,7 @@
           (q.explanation ? '<p class="mt-1 text-[11px] text-slate-300 leading-snug">' + l9Esc(q.explanation) + '</p>' : '') +
           '<button type="button" data-l9-act="next-round" class="mt-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Question suivante', 'Next question')) + '</button></div>';
       }
-      return head + l9Help(S('Choisis l’ordre de grandeur le plus proche de la vraie réponse. Lis la question, touche une réponse, puis découvre le repère dans la correction.', 'Pick the order of magnitude closest to the true answer. Read the question, tap an answer, then read the reference value in the correction.')) +
+      return head + l9Help(S('Choisis l’ordre de grandeur le plus proche de la vraie réponse. Lis la question, touche une réponse, puis découvre le repère dans la correction. Tu as 75 secondes et 3 vies : une erreur coûte une vie.', 'Pick the order of magnitude closest to the true answer. Read the question, tap an answer, then read the reference value in the correction. You have 75 seconds and 3 lives: a mistake costs one life.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Score', 'Score')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
         '<p class="text-[15px] sm:text-base font-extrabold text-white leading-snug select-text">' + l9Esc(q.question) + '</p>' +
@@ -23766,83 +23844,6 @@
         (r.msg ? '<p class="text-center text-[11px] font-bold ' + (r.msgOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(r.msg) + '</p>' : '') +
         '</div>';
     }
-    /* ---------- Circuit à allumer ---------- */
-    function l9CircuitNew() {
-      const count = 2 + Math.min(2, Math.floor((L9.round || 0) / 2));
-      const names = ['A', 'B', 'C', 'D'].slice(0, count);
-      let list = names.map(function (n) { return { t: 'sw', name: n }; });
-      while (list.length > 1) {
-        const i = l9Rnd(0, list.length - 1);
-        let j = l9Rnd(0, list.length - 2);
-        if (j >= i) j++;
-        const node = { t: l9Pick(['s', 'p']), a: list[i], b: list[j] };
-        list = list.filter(function (_, k) { return k !== i && k !== j; });
-        list.push(node);
-      }
-      const state = {};
-      names.forEach(function (n) { state[n] = false; });
-      return { root: list[0], names: names, state: state, solved: false };
-    }
-    function l9CircuitEval(node, state) {
-      if (node.t === 'sw') return !!state[node.name];
-      if (node.t === 's') return l9CircuitEval(node.a, state) && l9CircuitEval(node.b, state);
-      return l9CircuitEval(node.a, state) || l9CircuitEval(node.b, state);
-    }
-    function l9CircuitText(node) {
-      if (node.t === 'sw') return node.name;
-      if (node.t === 's') return '(' + l9CircuitText(node.a) + ' ' + S('série', 'series') + ' ' + l9CircuitText(node.b) + ')';
-      return '(' + l9CircuitText(node.a) + ' ' + S('dérivation', 'parallel') + ' ' + l9CircuitText(node.b) + ')';
-    }
-    function l9CircuitToggle(name) {
-      const c = L9.circuit;
-      if (!c || c.solved || L9.ended) return;
-      c.state[name] = !c.state[name];
-      if (l9CircuitEval(c.root, c.state)) {
-        c.solved = true;
-        L9.score++;
-        L9.msg = S('Ampoule allumée !', 'Bulb lit!'); L9.msgOk = true;
-      } else {
-        L9.msg = S('Le circuit est encore ouvert.', 'The circuit is still open.'); L9.msgOk = false;
-      }
-      l9Render();
-    }
-    function l9CircuitNodeHtml(node, c) {
-      if (node.t === 'sw') {
-        const n = node.name, on = !!c.state[n];
-        return '<button type="button" data-l9-act="cir-sw" data-l9-name="' + n + '" ' + (c.solved ? 'disabled' : '') + ' class="flex-1 min-w-[70px] py-2.5 px-2 rounded-xl border text-[12px] font-extrabold transition active:scale-95 ' +
-          (on ? 'bg-emerald-950/60 border-emerald-500 text-emerald-100' : 'bg-slate-900/80 border-slate-600 text-slate-300') + '">' +
-          '<span class="block text-[13px]">' + (on ? '● ' : '○ ') + n + '</span>' +
-          '<span class="block text-[9px] font-bold mt-0.5">' + l9Esc(on ? S('fermé → ça passe', 'closed → current flows') : S('ouvert → bloqué', 'open → blocked')) + '</span></button>';
-      }
-      const par = node.t === 'p';
-      const wrap = par ? 'border-amber-500/60 bg-[#261c0c]' : 'border-cyan-500/60 bg-[#0e2230]';
-      const lab = par ? S('DÉRIVATION (OU) : un seul fermé suffit', 'PARALLEL (OR): one closed is enough') : S('SÉRIE (ET) : tous doivent être fermés', 'SERIES (AND): all must be closed');
-      return '<div class="rounded-xl border ' + wrap + ' p-2 flex flex-col gap-1.5">' +
-        '<span class="text-[9px] font-black uppercase tracking-wide ' + (par ? 'text-amber-300' : 'text-cyan-300') + '">' + l9Esc(lab) + '</span>' +
-        '<div class="flex ' + (par ? 'flex-row' : 'flex-col') + ' gap-1.5 items-stretch">' + l9CircuitNodeHtml(node.a, c) + l9CircuitNodeHtml(node.b, c) + '</div></div>';
-    }
-    function l9RenderCircuit() {
-      const g = L9, c = g.circuit, gm = l9Mini('circuit');
-      const head = l9Header(gm, l9Progress());
-      if (!c) return head;
-      const lit = c.solved || l9CircuitEval(c.root, c.state);
-      const closed = c.names.filter(function (n) { return c.state[n]; }).length;
-      const open = c.names.filter(function (n) { return !c.state[n]; });
-      const bulb = '<div class="flex items-center gap-3 rounded-2xl bg-[#0d1320] border ' + (lit ? 'border-emerald-500/60' : 'border-slate-700') + ' p-3">' +
-        '<span class="text-4xl leading-none">' + (lit ? '💡' : '⚫') + '</span>' +
-        '<div class="flex-1"><p class="text-[12px] font-extrabold ' + (lit ? 'text-emerald-200' : 'text-slate-200') + '">' + l9Esc(lit ? S('Ampoule ALLUMÉE : le courant passe.', 'Bulb ON: current flows.') : S('Ampoule éteinte : le courant ne passe pas.', 'Bulb OFF: current does not flow.')) + '</p>' +
-        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l9Esc(S('Un interrupteur fermé ● laisse passer le courant. Un interrupteur ouvert ○ le bloque.', 'A closed switch ● lets current flow. An open switch ○ blocks it.')) + '</p></div>' +
-        '<span class="px-2 py-1 rounded-lg bg-slate-800 text-[10px] font-bold text-slate-300 shrink-0">' + closed + '/' + c.names.length + ' ' + l9Esc(S('fermés', 'closed')) + '</span></div>';
-      return head + l9Help(S('Allume l’ampoule. Touche un interrupteur pour le fermer ou l’ouvrir. Série (ET) : ferme TOUS les interrupteurs du groupe. Dérivation (OU) : il suffit d’en fermer UN dans le groupe.', 'Light the bulb. Tap a switch to close or open it. Series (AND): close ALL switches in the group. Parallel (OR): closing ONE switch in the group is enough.')) +
-        '<div class="rounded-3xl bg-[#131a2a] border ' + (lit ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        bulb +
-        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Schéma du circuit', 'Circuit diagram')) + '</p>' +
-        l9CircuitNodeHtml(c.root, c) +
-        (!lit && open.length ? '<p class="text-center text-[11px] font-semibold text-amber-200">' + l9Esc(l9Fmt(S('Interrupteurs encore ouverts : {n}.', 'Switches still open: {n}.'), { n: open.join(', ') })) + '</p>' : '') +
-        (g.msg ? '<p class="text-center text-[11px] font-bold ' + (g.msgOk ? 'text-emerald-300' : 'text-amber-300') + '">' + l9Esc(g.msg) + '</p>' : '') +
-        (c.solved ? '<button type="button" data-l9-act="next-round" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[12px] font-extrabold transition active:scale-95">' + l9Esc(g.round + 1 >= g.total ? S('Voir le score', 'See score') : S('Circuit suivant', 'Next circuit')) + '</button>' : '') +
-        '</div>';
-    }
     /* ---------- Molécule à construire ---------- */
     function l9MolNew() {
       let target = null;
@@ -23882,14 +23883,14 @@
         L9_ATOMS.forEach(function (el) { if (m.target.a[el]) parts.push(m.target.a[el] + ' × ' + el); });
         m.msg = S('Molécule réussie ! {f} = {p}.', 'Molecule built! {f} = {p}.').replace('{f}', m.target.f).replace('{p}', parts.join(' + '));
       } else {
-        L9.errors++;
         m.msg = S('Ce n’est pas encore la bonne formule.', 'That is not the right formula yet.');
+        if (l9LoseLife()) return;
       }
       l9Render();
     }
     function l9RenderMolecule() {
       const g = L9, m = g.mol, gm = l9Mini('molecule');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!m) return head;
       const addBtns = L9_ATOMS.map(function (el) {
         return '<button type="button" data-l9-act="mol-add" data-l9-el="' + el + '" ' + (m.ok ? 'disabled' : '') + ' class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm font-extrabold text-cyan-200 transition active:scale-95 disabled:opacity-50">+ ' + el + '</button>';
@@ -23898,7 +23899,7 @@
         return '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#0d1320] border border-slate-700 text-[11px] font-bold text-white">' + el + ' × ' + m.built[el] +
           (m.ok ? '' : '<button type="button" data-l9-act="mol-del" data-l9-el="' + el + '" class="ml-1 text-rose-300" aria-label="' + l9Esc(S('Retirer', 'Remove')) + '">−</button>') + '</span>';
       }).join('');
-      return head + l9Help(S('Fabrique la molécule affichée. Touche + H, + O… pour ajouter des atomes, puis Vérifier. Le − retire un atome. Exemple : H₂O veut dire 2 atomes H et 1 atome O.', 'Build the molecule shown. Tap + H, + O… to add atoms, then Check. The − removes an atom. Example: H₂O means 2 H atoms and 1 O atom.')) +
+      return head + l9Help(S('Fabrique la molécule affichée. Touche + H, + O… pour ajouter des atomes, puis Vérifier. Le − retire un atome. Exemple : H₂O veut dire 2 atomes H et 1 atome O. Tu as 90 secondes et 3 vies : 3 erreurs = fin.', 'Build the molecule shown. Tap + H, + O… to add atoms, then Check. The − removes an atom. Example: H₂O means 2 H atoms and 1 O atom. You have 90 seconds and 3 lives: 3 errors = end.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (m.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Fabrique cette molécule', 'Build this molecule')) + '</p>' +
         '<p class="text-center text-3xl font-black text-cyan-200">' + l9Esc(m.target.f) + '</p>' +
@@ -23925,22 +23926,7 @@
         pair = l9Pick(avail.length ? avail : L9_TRIS);
         recentQAdd('mg9:tri', S(pair.fr[0], pair.en[0]) + ' / ' + S(pair.fr[1], pair.en[1]));
       }
-      return { pair: pair, item: l9Pick(pair.items), deadline: performance.now() + 60000, msg: '', msgOk: false };
-    }
-    function l9TriStartTimer() {
-      if (L9.timer) { clearInterval(L9.timer); L9.timer = null; }
-      L9.timer = setInterval(l9TriTick, 200);
-    }
-    function l9TriTick() {
-      if (!L9.open || L9.game !== 'tri' || L9.ended || L9.view !== 'tri') { l9StopTimer(); return; }
-      const t = L9.tri;
-      if (!t) return;
-      const left = Math.max(0, t.deadline - performance.now());
-      const el = document.getElementById('l9-tri-time');
-      if (el) el.textContent = Math.ceil(left / 1000) + ' s';
-      const bar = document.getElementById('l9-tri-bar');
-      if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
-      if (left <= 0) l9Finish();
+      return { pair: pair, item: l9Pick(pair.items), msg: '', msgOk: false };
     }
     function l9TriAnswer(val) {
       const t = L9.tri;
@@ -23948,10 +23934,10 @@
       const item = t.item;
       if (val === item.c) { L9.score++; t.msg = S('Bien !', 'Right!'); t.msgOk = true; }
       else {
-        L9.errors++;
         const cat = item.c === 0 ? S(t.pair.fr[0], t.pair.en[0]) : S(t.pair.fr[1], t.pair.en[1]);
         t.msg = S('Raté : {i} → {c}.', 'Wrong: {i} → {c}.').replace('{i}', S(item.fr, item.en)).replace('{c}', cat);
         t.msgOk = false;
+        if (l9LoseLife()) return;
       }
       let next = l9Pick(t.pair.items), guard = 0;
       while (next === item && guard < 12) { next = l9Pick(t.pair.items); guard++; }
@@ -23961,17 +23947,17 @@
     function l9RenderTri() {
       const g = L9, t = g.tri, gm = l9Mini('tri');
       if (!t) return l9Header(gm, '');
-      const left = Math.max(0, t.deadline - performance.now());
-      const head = l9Header(gm, '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l9-tri-time">' + Math.ceil(left / 1000) + '</b> s</span>');
+      const left = Math.max(0, L9.clockDeadline - performance.now());
+      const head = l9Header(gm, l9Hud());
       const cats = [S(t.pair.fr[0], t.pair.en[0]), S(t.pair.fr[1], t.pair.en[1])];
       const btns = cats.map(function (label, idx) {
         return '<button type="button" data-l9-act="tri-ans" data-l9-val="' + idx + '" class="py-5 rounded-2xl border text-sm font-extrabold transition active:scale-95 ' +
           (idx === 0 ? 'bg-cyan-950/40 border-cyan-700/50 text-cyan-200 hover:border-cyan-500' : 'bg-fuchsia-950/40 border-fuchsia-700/50 text-fuchsia-200 hover:border-fuchsia-500') + '">' + l9Esc(label) + '</button>';
       }).join('');
-      return head + l9Help(S('Range chaque mot dans la bonne catégorie, le plus vite possible pendant 60 s. Touche le bouton de gauche ou le bouton de droite. Exemple : le cuivre est conducteur.', 'Sort each word into the right category as fast as you can for 60 s. Tap the left button or the right button. Example: copper is a conductor.')) +
+      return head + l9Help(S('Range chaque mot dans la bonne catégorie, le plus vite possible pendant 60 s. Touche le bouton de gauche ou le bouton de droite. Exemple : le cuivre est conducteur. Tu as 60 secondes et 3 vies : 3 erreurs = fin.', 'Sort each word into the right category as fast as you can for 60 s. Tap the left button or the right button. Example: copper is a conductor. You have 60 seconds and 3 lives: 3 errors = end.')) +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Triés', 'Sorted')) + ' : <b class="text-cyan-200">' + g.score + '</b></span><span>' + l9Esc(S('Erreurs', 'Errors')) + ' : <b class="text-rose-300">' + g.errors + '</b></span></div>' +
-        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l9-tri-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:' + Math.max(0, Math.min(100, left / 600)) + '%"></div></div>' +
+        '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div class="l9-clock-bar h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:' + Math.max(0, Math.min(100, left / L9.clockTotal * 100)) + '%"></div></div>' +
         '<p class="text-center text-[15px] font-extrabold text-white py-2">' + l9Esc(S(t.item.fr, t.item.en)) + '</p>' +
         '<div class="grid grid-cols-2 gap-2">' + btns + '</div>' +
         (t.msg ? '<p class="text-center text-[11px] font-bold ' + (t.msgOk ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(t.msg) + '</p>' : '') +
@@ -23996,7 +23982,7 @@
     }
     function l9RenderBalance() {
       const g = L9, b = g.bal, gm = l9Mini('balance');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!b) return head;
       const sum = l9BalSum(b);
       const wBtns = L9_WEIGHTS.map(function (w) {
@@ -24005,7 +23991,7 @@
           (on ? 'bg-amber-500/25 border-amber-400 text-amber-100' : 'bg-[#0d1320] border-slate-700 text-cyan-200 hover:border-slate-500') + ' disabled:opacity-60">' + w + ' kg</button>';
       }).join('');
       const heavy = sum > b.target;
-      return head + l9Help(S('Équilibre l’objet : le total des poids posés doit être égal à la masse de l’objet. Touche des poids pour les poser, touche encore pour les retirer. Exemple : pour 5 kg, pose 4 kg + 1 kg.', 'Balance the object: the total of the weights must equal the mass of the object. Tap weights to add them, tap again to remove them. Example: for 5 kg, add 4 kg + 1 kg.')) +
+      return head + l9Help(S('Équilibre l’objet : le total des poids posés doit être égal à la masse de l’objet. Touche des poids pour les poser, touche encore pour les retirer. Exemple : pour 5 kg, pose 4 kg + 1 kg. Tu as 90 secondes pour les 8 objets.', 'Balance the object: the total of the weights must equal the mass of the object. Tap weights to add them, tap again to remove them. Example: for 5 kg, add 4 kg + 1 kg. You have 90 seconds for all 8 objects.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="grid grid-cols-2 gap-2">' +
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-700 p-3 text-center"><p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Objet', 'Object')) + '</p><p class="text-2xl font-black text-white mt-1">' + b.target + ' kg</p></div>' +
@@ -24041,12 +24027,12 @@
       c.tries.push({ g: raw, good: clue.good, bad: clue.bad });
       c.input = ''; c.msg = '';
       if (raw === c.secret) { c.solved = true; L9.score++; }
-      else if (c.tries.length >= 6) { c.failed = true; }
+      else if (c.tries.length >= 6) { c.failed = true; if (l9LoseLife()) return; }
       l9Render();
     }
     function l9RenderCode() {
       const g = L9, c = g.code, gm = l9Mini('code');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!c) return head;
       const rows = c.tries.map(function (t) {
         const digits = t.g.split('').map(function (d, i) {
@@ -24062,7 +24048,7 @@
       const status = c.solved ? S('Code trouvé !', 'Code found!') : c.failed ? l9Fmt(S('Perdu ! Le code était {s}.', 'Lost! The code was {s}.'), { s: c.secret }) : '';
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (c.solved ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        l9Help(S('Trouve le code secret de 4 chiffres (tous différents) en 6 essais maximum. Touche le champ, tape 4 chiffres, puis Valider. Vert = bon chiffre au bon endroit. Jaune = bon chiffre au mauvais endroit. Gris = chiffre absent du code.', 'Find the secret 4-digit code (all different digits) in at most 6 tries. Tap the field, type 4 digits, then Check. Green = right digit in the right place. Amber = right digit in the wrong place. Grey = digit not in the code.')) +
+        l9Help(S('Trouve le code secret de 4 chiffres (tous différents) en 6 essais maximum. Touche le champ, tape 4 chiffres, puis Valider. Vert = bon chiffre au bon endroit. Jaune = bon chiffre au mauvais endroit. Gris = chiffre absent du code. Tu as 150 secondes et 3 vies : un code perdu coûte une vie.', 'Find the secret 4-digit code (all different digits) in at most 6 tries. Tap the field, type 4 digits, then Check. Green = right digit in the right place. Amber = right digit in the wrong place. Grey = digit not in the code. You have 150 seconds and 3 lives: a lost code costs one life.')) +
         '<p class="text-[10.5px] text-slate-400">' + l9Esc(S('Essais restants', 'Attempts left')) + ' : <b class="text-slate-100">' + Math.max(0, 6 - c.tries.length) + '</b></p>' +
         (rows ? '<div class="flex flex-col gap-2">' + rows + '</div>' : '') +
         (c.msg ? '<p class="text-center text-[11px] font-bold text-amber-300">' + l9Esc(c.msg) + '</p>' : '') +
@@ -24107,7 +24093,7 @@
     }
     function l9RenderHang() {
       const g = L9, h = g.hang, gm = l9Mini('hang');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!h) return head;
       const reveal = h.ok || h.over;
       const wordHtml = h.word.split('').map(function (ch) {
@@ -24119,7 +24105,7 @@
         const cls = hit ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-200' : miss ? 'bg-rose-950/50 border-rose-800/60 text-rose-300' : 'bg-[#0d1320] border-slate-700 text-cyan-100 hover:border-slate-500';
         return '<button type="button" data-l9-act="hang-letter" data-l9-ch="' + ch + '" ' + ((hit || miss || reveal) ? 'disabled' : '') + ' class="py-2 rounded-lg border text-[11px] font-extrabold transition active:scale-95 disabled:opacity-60 ' + cls + '">' + ch + '</button>';
       }).join('');
-      return head + l9Help(S('Trouve le mot caché. Touche les lettres de A à Z. Une lettre juste s’écrit dans le mot. Une lettre fausse coûte une vie : tu as 6 vies. L’indice dit ce que le mot désigne.', 'Find the hidden word. Tap letters from A to Z. A correct letter appears in the word. A wrong letter costs one life: you have 6 lives. The hint tells you what the word means.')) +
+      return head + l9Help(S('Trouve le mot caché. Touche les lettres de A à Z. Une lettre juste s’écrit dans le mot. Une lettre fausse coûte une vie : tu as 6 vies. L’indice dit ce que le mot désigne. Tu as 90 secondes pour toute la partie.', 'Find the hidden word. Tap letters from A to Z. A correct letter appears in the word. A wrong letter costs one life: you have 6 lives. The hint tells you what the word means. You have 90 seconds for the whole game.')) +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (h.ok ? 'border-emerald-700/50' : h.over ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-400"><span>' + l9Esc(S('Indice', 'Hint')) + ' : <span class="text-slate-200 font-bold">' + l9Esc(h.hint) + '</span></span><span class="text-rose-300 tracking-widest">' + '❤'.repeat(h.lives) + '♡'.repeat(6 - h.lives) + '</span></div>' +
         '<p class="text-center tracking-wider py-1">' + wordHtml + '</p>' +
@@ -24164,12 +24150,12 @@
       let ok = true;
       for (let i = 0; i < c.order.length; i++) if (c.items[c.order[i]].rank !== i) ok = false;
       if (ok) { c.ok = true; L9.score++; c.msg = S('Chaîne correcte !', 'Correct chain!'); }
-      else { c.failed = true; L9.errors++; c.msg = S('Ordre incorrect. Bonne chaîne : ', 'Wrong order. Correct chain: ') + c.chain.join(' → '); }
+      else { c.failed = true; c.msg = S('Ordre incorrect. Bonne chaîne : ', 'Wrong order. Correct chain: ') + c.chain.join(' → '); if (l9LoseLife()) return; }
       l9Render();
     }
     function l9RenderChain() {
       const g = L9, c = g.chain, gm = l9Mini('chain');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!c) return head;
       const over = c.ok || c.failed;
       const placed = c.order.map(function (idx, pos) {
@@ -24182,7 +24168,7 @@
       }).join('');
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (c.ok ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        l9Help(S('Remets la chaîne dans l’ordre, du premier au dernier maillon. Le premier est le producteur (une plante ou une algue). Le dernier est le super-prédateur (celui qui n’est mangé par personne). Touche les maillons dans l’ordre, puis Valider. Exemple : herbe → lapin → renard.', 'Put the chain in order, from the first to the last link. The first is the producer (a plant or an alga). The last is the top predator (eaten by no one). Tap the links in order, then Check. Example: grass → rabbit → fox.')) +
+        l9Help(S('Remets la chaîne dans l’ordre, du premier au dernier maillon. Le premier est le producteur (une plante ou une algue). Le dernier est le super-prédateur (celui qui n’est mangé par personne). Touche les maillons dans l’ordre, puis Valider. Exemple : herbe → lapin → renard. Tu as 90 secondes et 3 vies : un ordre faux coûte une vie.', 'Put the chain in order, from the first to the last link. The first is the producer (a plant or an alga). The last is the top predator (eaten by no one). Tap the links in order, then Check. Example: grass → rabbit → fox. You have 90 seconds and 3 lives: a wrong order costs one life.')) +
         '<div class="rounded-2xl bg-[#0d1320] border border-slate-800 p-3 min-h-[44px] flex flex-wrap items-center justify-center gap-1.5">' + (placed || '<span class="text-[11px] text-slate-500">' + l9Esc(S('Choisis le premier maillon.', 'Pick the first link.')) + '</span>') + '</div>' +
         '<div class="grid grid-cols-2 gap-2">' + avail + '</div>' +
         (c.msg ? '<p class="text-center text-[11px] font-bold ' + (c.ok ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(c.msg) + '</p>' : '') +
@@ -24253,12 +24239,13 @@
         b.solved = true; L9.score++; b.msg = S('Cible atteinte !', 'Target reached!');
       } else if (keep.length === 1) {
         b.failed = true; b.msg = S('Cible non atteinte cette fois.', 'Target not reached this time.');
+        if (l9LoseLife()) return;
       }
       l9Render();
     }
     function l9RenderBuild() {
       const g = L9, b = g.bld, gm = l9Mini('build');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!b) return head;
       const over = b.solved || b.failed;
       const tiles = b.numbers.map(function (n) {
@@ -24273,7 +24260,7 @@
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (b.solved ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
         '<div class="flex items-center justify-between gap-2"><span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Cible', 'Target')) + '</span><span class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-xl font-black">' + b.target + '</span></div>' +
-        l9Help(S('Atteins la cible avec les 4 nombres de départ. Touche un nombre, puis un signe (+, −, ×, ÷), puis un autre nombre. Un nouveau nombre apparaît : continue jusqu’à la cible. Exemple : 2 + 3 = 5. Tu peux passer un tirage.', 'Reach the target with the 4 starting numbers. Tap a number, then a sign (+, −, ×, ÷), then another number. A new number appears: keep going until the target. Example: 2 + 3 = 5. You can skip a draw.')) +
+        l9Help(S('Atteins la cible avec les 4 nombres de départ. Touche un nombre, puis un signe (+, −, ×, ÷), puis un autre nombre. Un nouveau nombre apparaît : continue jusqu’à la cible. Exemple : 2 + 3 = 5. Tu peux passer un tirage. Tu as 120 secondes et 3 vies : un tirage non atteint coûte une vie.', 'Reach the target with the 4 starting numbers. Tap a number, then a sign (+, −, ×, ÷), then another number. A new number appears: keep going until the target. Example: 2 + 3 = 5. You can skip a draw. You have 120 seconds and 3 lives: an unreached draw costs one life.')) +
         '<div class="grid grid-cols-4 gap-2">' + tiles + '</div>' +
         '<div class="grid grid-cols-4 gap-2">' + ops + '</div>' +
         (b.history.length ? '<p class="text-center text-[10.5px] text-slate-500 leading-snug">' + l9Esc(b.history.join(' · ')) + '</p>' : '') +
@@ -24284,13 +24271,48 @@
         '</div>';
     }
     /* ---------- Memory des formules ---------- */
+    function l9MemChoose(n) {
+      n = Number(n);
+      if (L9_MEM_SIZES.indexOf(n) < 0 || L9.game !== 'memory') return;
+      l9StopTimer();
+      L9.token += 1; L9.loading = false;
+      L9.memPairs = n; L9.ended = false; L9.newBest = false; L9.score = 0; L9.errors = 0; L9.round = 0; L9.total = 0;
+      L9.msg = ''; L9.msgOk = false; L9.endReason = ''; L9.mem = null; L9.memDeck = [];
+      L9.maxLives = 0; L9.lives = 0; L9.clockTotal = 0; L9.clockDeadline = 0;
+      L9.best = l9Best(l9RecId()); L9.startAt = Date.now();
+      if (l9IsAi('memory') && typeof isConfigured === 'function' && isConfigured()) {
+        L9.loading = true;
+        const tk = L9.token;
+        l9Render();
+        l9AiLoad('memory', tk);
+        return;
+      }
+      l9LocalStart('memory');
+      l9Render();
+    }
+    function l9RenderMemsetup() {
+      const gm = l9Mini('memory');
+      const head = l9Header(gm, '');
+      const btns = L9_MEM_SIZES.map(function (n) {
+        const b = l9Best('memory' + n);
+        return '<button type="button" data-l9-act="mem-size" data-l9-n="' + n + '" class="w-full text-left flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700 transition active:scale-[0.98]">' +
+          '<span><span class="block text-[13px] font-extrabold text-white">' + n + ' ' + l9Esc(S('paires', 'pairs')) + '</span>' +
+          '<span class="block text-[10px] text-slate-400">' + (n * 2) + ' ' + l9Esc(S('cartes', 'cards')) + ' · ' + l9Esc(l9Fmt(S('{s} s au chrono', '{s} s on the clock'), { s: n * 8 })) + '</span></span>' +
+          (b > 0 ? '<span class="text-[10px] font-bold text-amber-300 shrink-0">★ ' + l9Esc(l9BestLabel('memory', b)) + '</span>' : '<span class="text-[10px] font-bold text-cyan-300 shrink-0">' + l9Esc(S('Jouer', 'Play')) + ' →</span>') +
+          '</button>';
+      }).join('');
+      return head + l9Help(S('Choisis la taille de la grille : 5, 10, 15 ou 20 paires. Plus il y a de paires, plus le chrono est long. Retrouve toutes les paires avant la fin du temps.', 'Choose the grid size: 5, 10, 15 or 20 pairs. The more pairs, the longer the clock. Find all the pairs before time runs out.')) +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
+        '<p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">' + l9Esc(S('Taille de la grille', 'Grid size')) + '</p>' + btns + '</div>';
+    }
     function l9MemNew() {
+      const want = L9.memPairs || 5;
       let pairs;
-      if (L9.memDeck.length) {
-        pairs = L9.memDeck.slice(0, 6);
+      if (L9.memDeck.length >= want) {
+        pairs = L9.memDeck.slice(0, want);
       } else {
         const avail = L9_FORMULAS.filter(function (p) { return !recentQHas('mg9:memory', p.f + ' = ' + S(p.fr, p.en)); });
-        pairs = l9Shuffle(avail.length >= 6 ? avail : L9_FORMULAS).slice(0, 6);
+        pairs = l9Shuffle(avail.length >= want ? avail : L9_FORMULAS).slice(0, want);
       }
       pairs.forEach(function (p) { recentQAdd('mg9:memory', p.f + ' = ' + S(p.fr, p.en)); });
       const cards = [];
@@ -24328,20 +24350,20 @@
     }
     function l9RenderMemory() {
       const g = L9, m = g.mem, gm = l9Mini('memory');
-      const head = l9Header(gm, '<span class="text-[11px] font-bold text-slate-300">' + l9Esc(S('Coups', 'Moves')) + ' : <b>' + (m ? m.moves : 0) + '</b></span>');
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5"><span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + l9Esc(S('Coups', 'Moves')) + ' : <b>' + (m ? m.moves : 0) + '</b></span>' + l9Hud() + '</span>');
       if (!m) return head;
       const cards = m.cards.map(function (c, idx) {
         const matched = m.matched.indexOf(idx) >= 0;
         const flipped = m.flipped.indexOf(idx) >= 0;
         const show = matched || flipped;
         const cls = matched ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-100' : flipped ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-white' : 'bg-[#0d1320] border-slate-700 text-slate-500 hover:border-slate-500';
-        const txt = show ? (c.kind === 'f' ? '<span class="text-[12px] font-black leading-tight">' + l9Esc(c.text) + '</span>' : '<span class="text-[10.5px] font-bold leading-tight">' + l9Esc(c.text) + '</span>') : '<span class="text-lg">?</span>';
-        return '<button type="button" data-l9-act="mem" data-l9-idx="' + idx + '" ' + (matched || m.lock ? 'disabled' : '') + ' class="min-h-[64px] p-2 rounded-2xl border flex items-center justify-center text-center transition active:scale-95 ' + cls + '">' + txt + '</button>';
+        const txt = show ? (c.kind === 'f' ? '<span class="text-[10.5px] font-black leading-tight">' + l9Esc(c.text) + '</span>' : '<span class="text-[9.5px] font-bold leading-tight">' + l9Esc(c.text) + '</span>') : '<span class="text-base">?</span>';
+        return '<button type="button" data-l9-act="mem" data-l9-idx="' + idx + '" ' + (matched || m.lock ? 'disabled' : '') + ' class="min-h-[58px] p-1.5 rounded-2xl border flex items-center justify-center text-center transition active:scale-95 ' + cls + '">' + txt + '</button>';
       }).join('');
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-3 flex flex-col gap-2 card-glow">' +
-        l9Help(S('Retrouve les paires : une formule et son nom. Touche 2 cartes. Si elles vont ensemble (même paire), elles restent visibles. Sinon, elles se retournent. Le but est de tout retrouver en un minimum de coups.', 'Find the pairs: a formula and its name. Tap 2 cards. If they match (same pair), they stay visible. If not, they flip back. The goal is to find all pairs in as few moves as possible.')) +
-        '<div class="grid grid-cols-3 gap-2">' + cards + '</div></div>';
+        l9Help(S('Retrouve les paires : une formule et son nom. Touche 2 cartes. Si elles vont ensemble (même paire), elles restent visibles. Sinon, elles se retournent. Le but est de tout retrouver avant la fin du chrono (5 paires : 40 s, 10 paires : 80 s, 15 paires : 120 s, 20 paires : 160 s).', 'Find the pairs: a formula and its name. Tap 2 cards. If they match (same pair), they stay visible. If not, they flip back. The goal is to find all pairs before the clock runs out (5 pairs: 40 s, 10 pairs: 80 s, 15 pairs: 120 s, 20 pairs: 160 s).')) +
+        '<div class="grid ' + (m.cards.length <= 10 ? 'grid-cols-5' : 'grid-cols-4 sm:grid-cols-5') + ' gap-1.5 sm:gap-2">' + cards + '</div></div>';
     }
     /* ---------- Planète en orbite ---------- */
     function l9OrbitNew() {
@@ -24368,15 +24390,17 @@
       } else if (o.speed < o.vNeed) {
         o.failed = true;
         o.msg = S('Trop lent : la planète tombe vers l’étoile.', 'Too slow: the planet falls toward the star.');
+        if (l9LoseLife()) return;
       } else {
         o.failed = true;
         o.msg = S('Trop rapide : la planète s’échappe.', 'Too fast: the planet escapes.');
+        if (l9LoseLife()) return;
       }
       l9Render();
     }
     function l9RenderOrbit() {
       const g = L9, o = g.orbit, gm = l9Mini('orbit');
-      const head = l9Header(gm, l9Progress());
+      const head = l9Header(gm, '<span class="flex items-center gap-1.5">' + l9Progress() + l9Hud() + '</span>');
       if (!o) return head;
       const dur = Math.max(1.5, 14 / Math.max(0.5, o.speed));
       const topPct = 50 - o.r * 4;
@@ -24388,7 +24412,7 @@
         '</div>';
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (o.ok ? 'border-emerald-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        l9Help(l9Fmt(S('Garde la planète en orbite autour de l’étoile, à distance {r}. Règle la vitesse avec − et +, puis touche Lancer la planète. Trop lente, la planète tombe vers l’étoile. Trop rapide, elle s’échappe. Vise la bonne vitesse.', 'Keep the planet in orbit around the star, at distance {r}. Set the speed with − and +, then tap Launch the planet. Too slow and the planet falls toward the star. Too fast and it escapes. Aim for the right speed.'), { r: o.r })) +
+        l9Help(l9Fmt(S('Garde la planète en orbite autour de l’étoile, à distance {r}. Règle la vitesse avec − et +, puis touche Lancer la planète. Trop lente, la planète tombe vers l’étoile. Trop rapide, elle s’échappe. Vise la bonne vitesse. Tu as 90 secondes et 3 vies : un lancement raté coûte une vie.', 'Keep the planet in orbit around the star, at distance {r}. Set the speed with − and +, then tap Launch the planet. Too slow and the planet falls toward the star. Too fast and it escapes. Aim for the right speed. You have 90 seconds and 3 lives: a failed launch costs one life.'), { r: o.r })) +
         ring +
         '<div class="flex items-center justify-between gap-2">' +
         '<button type="button" data-l9-act="orb-spd" data-l9-dir="-0.5" ' + (o.ok ? 'disabled' : '') + ' class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-base font-extrabold text-slate-200 transition active:scale-95 disabled:opacity-40">−</button>' +
@@ -24416,7 +24440,7 @@
       }
       if (L9.view === 'combien') body.innerHTML = l9RenderCombien();
       else if (L9.view === 'reflex') body.innerHTML = l9RenderReflex();
-      else if (L9.view === 'circuit') body.innerHTML = l9RenderCircuit();
+      else if (L9.view === 'memsetup') body.innerHTML = l9RenderMemsetup();
       else if (L9.view === 'molecule') body.innerHTML = l9RenderMolecule();
       else if (L9.view === 'tri') body.innerHTML = l9RenderTri();
       else if (L9.view === 'balance') body.innerHTML = l9RenderBalance();
@@ -24438,7 +24462,6 @@
       const idx = Number(el.getAttribute('data-l9-idx'));
       if (a === 'combien-opt') { l9CombienAnswer(idx); return; }
       if (a === 'reflex-ans') { l9ReflexAnswer(Number(v)); return; }
-      if (a === 'cir-sw') { l9CircuitToggle(el.getAttribute('data-l9-name') || ''); return; }
       if (a === 'mol-add') { l9MolAdd(el.getAttribute('data-l9-el') || '', 1); return; }
       if (a === 'mol-del') { l9MolAdd(el.getAttribute('data-l9-el') || '', -1); return; }
       if (a === 'mol-reset') {
@@ -24455,6 +24478,7 @@
       if (a === 'chain-check') { l9ChainCheck(); return; }
       if (a === 'bld-tile') { l9BldTile(Number(el.getAttribute('data-l9-id'))); return; }
       if (a === 'bld-op') { l9BldSetOp(el.getAttribute('data-l9-op') || ''); return; }
+      if (a === 'mem-size') { l9MemChoose(Number(el.getAttribute('data-l9-n'))); return; }
       if (a === 'mem') { l9MemFlip(idx); return; }
       if (a === 'orb-spd') { l9OrbitSet(Number(el.getAttribute('data-l9-dir'))); return; }
       if (a === 'orb-go') { l9OrbitLaunch(); return; }
