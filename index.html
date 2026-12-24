@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="407925356ae64e0c051e6aa3713f8b4b9bc2f546d8c9ce09faa708649aea64d5">
+  <meta name="app-build" content="9452f0a9b0a27595de6e23ea277028ded0dce244865d80804e6ba72a1af2ff61">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1855,7 +1855,7 @@
   <!-- ==================== MODALE CLÉ API GOOGLE AI STUDIO & RÉGLAGES ==================== -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div id="settings-scroll" class="w-full max-w-lg bg-[#131a2a] border border-slate-700/90 rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 mb-4">
+      <div class="sticky -top-5 z-10 bg-[#131a2a] -mx-5 px-5 pt-5 pb-3 mb-3 border-b border-slate-800 flex items-center justify-between gap-2">
         <div>
           <h2 class="text-lg font-extrabold text-white" data-i18n="settingsTitle">Réglages</h2>
           <p class="text-xs text-slate-400" data-i18n="settingsSub">Ta clé reste uniquement dans le localStorage de ton navigateur.</p>
@@ -2096,7 +2096,7 @@
         <div id="about-stats" class="grid grid-cols-2 gap-1.5"></div>
         <details class="mt-2">
           <summary class="text-[11px] font-semibold text-slate-400 cursor-pointer select-none" data-i18n="history">Historique des versions</summary>
-          <ul id="about-changelog" class="mt-1.5 space-y-1 text-[11px] text-slate-400 leading-snug"></ul>
+          <ul id="about-changelog" class="mt-1.5 space-y-1 text-[11px] text-slate-400 leading-snug max-h-56 overflow-y-auto pr-1"></ul>
         </details>
       </div>
 
@@ -2130,6 +2130,9 @@
 
       <button id="btn-clear-history-modal" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 border border-slate-700 transition" data-i18n="clearHistory">
         Effacer l’historique des sujets déjà vus
+      </button>
+      <button id="btn-close-settings-bottom" type="button" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-xs font-extrabold text-slate-950 transition" data-i18n="close">
+        Fermer
       </button>
     </div>
   </div>
@@ -2232,7 +2235,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.55.0';
+    const APP_VERSION = '2.56.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2883,6 +2886,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.56.0', d: '2026-12-24', k: 'clLot21' },
       { v: '2.55.0', d: '2026-12-24', k: 'clLot20' },
       { v: '2.54.0', d: '2026-12-24', k: 'clLot19' },
       { v: '2.53.0', d: '2026-12-24', k: 'clLot18' },
@@ -3169,6 +3173,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot21: 'Réglages : l’en-tête avec la croix reste toujours visible quand on fait défiler, l’historique des versions défile dans un cadre limité au lieu d’allonger la page, et un bouton « Fermer » a été ajouté en bas. La touche Échap ferme aussi les réglages.',
         clLot20: 'Génération IA plus rapide : chaque requête est annulée si elle ne répond pas en 12 secondes, et une nouvelle requête repart aussitôt. Si le modèle est surchargé (429 ou 503) ou indisponible, l’appli bascule temporairement (5 minutes) sur un autre modèle du même service. Le temps total d’une question est plafonné (22 secondes par défaut, 30 secondes pour les quiz longs), même quand le modèle propose des doublons.',
         clLot19: 'Mini-jeux plus clairs : chaque jeu des « Nouveaux mini-jeux » affiche un bloc « Comment jouer » avec le but et les étapes, et des exemples. Le circuit à allumer montre maintenant un vrai schéma (série = ET, dérivation = OU), une ampoule allumée ou éteinte, l’état de chaque interrupteur et les interrupteurs encore ouverts.',
         clLot18: 'Mini-jeux illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences (association, symboles, comparaison, unités, instruments, ordre de grandeur, vrai/faux, memory des symboles) génèrent leur contenu avec ta clé API, avec un secours local si l’IA échoue. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres.',
@@ -3380,6 +3385,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot21: 'Settings: the header with the cross stays visible while scrolling, the version history scrolls in a limited box instead of making the page very long, and a “Close” button was added at the bottom. The Esc key also closes settings.',
         clLot20: 'Faster AI generation: each request is cancelled if it does not answer within 12 seconds, and a new request starts right away. If the model is overloaded (429 or 503) or unavailable, the app temporarily switches (5 minutes) to another model from the same service. Total time for one question is capped (22 seconds by default, 30 seconds for long quizzes), even when the model returns duplicates.',
         clLot19: 'Clearer mini-games: each game in “New mini-games” shows a “How to play” block with the goal, the steps and examples. The light-the-circuit game now shows a real diagram (series = AND, parallel = OR), a lit or unlit bulb, each switch state and the switches still open.',
         clLot18: 'Unlimited mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games (matching, symbols, comparison, units, instruments, order of magnitude, true/false, symbol memory) generate their content with your API key, with a local fallback if AI fails. Each mini-game keeps its last 50 items and refuses to ask them again before 50 others.',
@@ -15385,8 +15391,16 @@
       document.getElementById('btn-demo-setup').addEventListener('click', openApiSettings);
       document.getElementById('btn-feed-setup').addEventListener('click', openApiSettings);
       document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+      const closeSettingsBottom = document.getElementById('btn-close-settings-bottom');
+      if (closeSettingsBottom) closeSettingsBottom.addEventListener('click', closeSettingsModal);
       document.getElementById('settings-modal').addEventListener('click', (e) => {
         if (e.target.id === 'settings-modal') closeSettingsModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('v4-sheet')) return;
+        const sm = document.getElementById('settings-modal');
+        if (sm && !sm.classList.contains('hidden')) closeSettingsModal();
       });
 
       document.getElementById('provider-select').addEventListener('change', (e) => {
@@ -15759,6 +15773,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Réglages : la croix reste visible pendant le défilement, l’historique des versions défile dans un cadre limité, bouton « Fermer » en bas et touche Échap.', 'Settings: the cross stays visible while scrolling, version history scrolls in a limited box, Close button at the bottom and Esc key.'),
         S('Génération IA plus rapide : requête annulée après 12 s sans réponse, nouvelle requête immédiate, et bascule temporaire (5 min) sur un autre modèle si le modèle est surchargé ou indisponible.', 'Faster AI generation: request cancelled after 12 s without an answer, new request right away, and a temporary switch (5 min) to another model if the model is overloaded or unavailable.'),
         S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu. Le circuit à allumer montre un vrai schéma avec série/dérivation, l’ampoule et l’état des interrupteurs.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game. The circuit game shows a real diagram with series/parallel, the bulb and the switch states.'),
         S('Mini-jeux IA illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences utilisent ta clé API pour du contenu neuf à chaque partie. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres. Sans clé ou si l’IA échoue, un secours local prend le relais.', 'Unlimited AI mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games use your API key for fresh content in each game. Each mini-game keeps its last 50 items and refuses to repeat them before 50 others. Without a key or if AI fails, a local fallback takes over.'),
