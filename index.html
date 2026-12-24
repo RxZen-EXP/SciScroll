@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="b86c3a208558e2dda55199fd5acc148b7673ac0df98a47f9aa04511fa92f026a">
+  <meta name="app-build" content="231a97e6d61d78d6091c45298d36ca1afc48ac2e8c17ec87a4ea98999820c223">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2235,7 +2235,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.58.0';
+    const APP_VERSION = '2.59.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2886,6 +2886,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.59.0', d: '2026-12-24', k: 'clLot24' },
       { v: '2.58.0', d: '2026-12-24', k: 'clLot23' },
       { v: '2.57.0', d: '2026-12-24', k: 'clLot22' },
       { v: '2.56.0', d: '2026-12-24', k: 'clLot21' },
@@ -3175,6 +3176,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot24: 'Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot23: 'Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot22: 'Fenêtre « Quoi de neuf » : elle ne dépasse plus l’écran. Le titre et la croix restent fixes en haut, la liste des nouveautés défile au milieu, et le bouton « Compris » reste toujours visible en bas. La touche Échap la ferme aussi.',
         clLot21: 'Réglages : l’en-tête avec la croix reste toujours visible quand on fait défiler, l’historique des versions défile dans un cadre limité au lieu d’allonger la page, et un bouton « Fermer » a été ajouté en bas. La touche Échap ferme aussi les réglages.',
@@ -3389,6 +3391,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot24: 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot23: 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot22: '“What is new” window: it no longer goes past the screen. The title and the cross stay fixed at the top, the list of news scrolls in the middle, and the “Got it” button stays always visible at the bottom. The Esc key also closes it.',
         clLot21: 'Settings: the header with the cross stays visible while scrolling, the version history scrolls in a limited box instead of making the page very long, and a “Close” button was added at the bottom. The Esc key also closes settings.',
@@ -15779,6 +15782,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir 5, 10, 15 ou 20 paires.', 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose 5, 10, 15 or 20 pairs.'),
         S('Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.', 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.'),
         S('Fenêtre « Quoi de neuf » : titre et croix fixes en haut, liste défilable au milieu, bouton « Compris » toujours visible en bas, touche Échap.', '“What is new” window: title and cross fixed at the top, scrollable list in the middle, “Got it” button always visible at the bottom, Esc key.'),
         S('Réglages : la croix reste visible pendant le défilement, l’historique des versions défile dans un cadre limité, bouton « Fermer » en bas et touche Échap.', 'Settings: the cross stays visible while scrolling, version history scrolls in a limited box, Close button at the bottom and Esc key.'),
@@ -20840,12 +20844,15 @@
       { id: 'magnitude', icon: '🔢', fr: 'Ordre de grandeur', en: 'Order of magnitude', dfr: 'Choisis la valeur la plus proche, sans calculer.', den: 'Pick the closest value, without calculating.' },
       { id: 'vf', icon: '⚡', fr: 'Vrai/Faux éclair', en: 'True/False flash', dfr: '10 affirmations à juger en 60 secondes.', den: '10 statements to judge in 60 seconds.' },
       { id: 'discipline', icon: '🧪', fr: 'Quelle discipline ?', en: 'Which subject?', dfr: 'Physique, chimie, biologie… devine la discipline de la question.', den: 'Physics, chemistry, biology… guess the subject of the question.', ia: true },
-      { id: 'memory', icon: '🃏', fr: 'Memory des symboles', en: 'Symbol memory', dfr: 'Retrouve les paires symbole ↔ élément.', den: 'Find the symbol ↔ element pairs.', ia: true },
+      { id: 'memory', icon: '🃏', fr: 'Memory des symboles', en: 'Symbol memory', dfr: 'Choisis 5, 10, 15 ou 20 paires. Retrouve les paires avant la fin du chrono.', den: 'Choose 5, 10, 15 or 20 pairs. Find the pairs before time runs out.', ia: true },
       { id: 'chimie', icon: '🌡️', fr: 'Surprise chimique', en: 'Chemical surprise', dfr: 'Prévois ce qu’on voit lors d’une réaction : couleur, gaz, dépôt.', den: 'Predict what you see in a reaction: colour, gas, deposit.', ia: true }
     ];
     const L7G_KEY = 'sciscroll_minigames_best_v1';
     const L7G_ELEM_POOL = [1, 2, 3, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 24, 25, 26, 27, 28, 29, 30, 35, 47, 50, 53, 79, 80, 82, 92];
     const L7G_MEM_POOL = [1, 6, 7, 8, 11, 13, 14, 15, 16, 17, 19, 20, 26, 29, 30, 47, 79, 80, 82, 92];
+    const L7G_CLOCK = { intrus: 120, assoc: 75, frise: 90, symboles: 120, compare: 120, unites: 120, instrument: 120, magnitude: 120, discipline: 120, chimie: 120 };
+    const L7G_LIVES = { intrus: 3, assoc: 3, frise: 3, symboles: 3, compare: 3, unites: 3, instrument: 3, magnitude: 3, vf: 3, discipline: 3, chimie: 3 };
+    const L7G_MEM_SIZES = [5, 10, 15, 20];
     const L7G_UNITS = [
       { fr: 'Quelle est l’unité de la masse ?', en: 'What is the unit of mass?', good: 'kg', bad: ['m', 's', 'N'] },
       { fr: 'Quelle est l’unité de la longueur ?', en: 'What is the unit of length?', good: 'm', bad: ['kg', 'L', 's'] },
@@ -21040,7 +21047,8 @@
       deck: [], timerId: null, nextId: null, flipTimer: null, deadline: 0, startAt: 0, elapsed: 0,
       matched: [], selTerm: -1, wrongDef: -1, lock: false, defOrder: [],
       cards: [], flipped: [], moves: 0, pairs: [],
-      items: [], friseOrder: [], selected: [], lastOrder: null, lastOk: false
+      items: [], friseOrder: [], selected: [], lastOrder: null, lastOk: false,
+      lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimerId: null, endReason: '', memPairs: 5
     };
     function l7Esc(v) { return escapeHtml(String(v == null ? '' : v)); }
     function l7Bi(o) { return S(o && o.fr, o && o.en); }
@@ -21061,8 +21069,55 @@
     function l7gStopTimer() {
       const g = L7G;
       if (g.timerId) { clearInterval(g.timerId); g.timerId = null; }
+      if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; }
       if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
       if (g.flipTimer) { clearTimeout(g.flipTimer); g.flipTimer = null; }
+    }
+    function l7gRecId() { return L7G.game === 'memory' ? 'memory' + (L7G.memPairs || 5) : L7G.game; }
+    function l7gMemBestAny() {
+      const all = l7gBestAll(); let b = 0;
+      L7G_MEM_SIZES.forEach(function (n) { const v = Number(all['memory' + n]) || 0; if (v > 0 && (b === 0 || v < b)) b = v; });
+      return b;
+    }
+    function l7gClockStart(sec) {
+      const g = L7G;
+      if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; }
+      g.clockTotal = Math.max(1, Number(sec) || 0) * 1000;
+      g.clockDeadline = performance.now() + g.clockTotal;
+      g.clockTimerId = setInterval(l7gClockTick, 200);
+    }
+    function l7gClockEnsure(id) {
+      const g = L7G;
+      if (!(g.clockTotal > 0) && L7G_CLOCK[id]) l7gClockStart(L7G_CLOCK[id]);
+    }
+    function l7gClockTick() {
+      const g = L7G;
+      if (!g.active || g.game === 'vf' || g.ended || g.view !== 'game' || !(g.clockTotal > 0)) { if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; } return; }
+      const left = Math.max(0, g.clockDeadline - performance.now());
+      const el = document.getElementById('l7g-clock');
+      if (el) el.textContent = String(Math.ceil(left / 1000));
+      const bars = document.querySelectorAll('.l7g-clock-bar');
+      for (let i = 0; i < bars.length; i++) bars[i].style.width = Math.max(0, Math.min(100, left / g.clockTotal * 100)) + '%';
+      if (left <= 0) l7gEnd('time');
+    }
+    function l7gLoseLife() {
+      const g = L7G;
+      if (g.ended) return true;
+      g.errors++;
+      if (g.maxLives > 0) g.lives = Math.max(0, g.lives - 1);
+      if (g.maxLives > 0 && g.lives <= 0) { l7gEnd('lives'); return true; }
+      return false;
+    }
+    function l7gHud() {
+      const g = L7G, parts = [];
+      if (g.clockTotal > 0) {
+        const left = Math.max(0, g.clockDeadline - performance.now());
+        parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l7g-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
+      }
+      if (g.maxLives > 0) {
+        parts.push('<span class="text-[11px] text-rose-300 tracking-widest" aria-label="' + l7Esc(S('Vies', 'Lives')) + '">' + '❤'.repeat(Math.max(0, g.lives)) + '♡'.repeat(Math.max(0, g.maxLives - g.lives)) + '</span>');
+      }
+      return parts.length ? '<span class="flex items-center gap-1.5">' + parts.join('') + '</span>' : '';
     }
     function l7MiniOpen() {
       sciGameAbort();
@@ -21070,6 +21125,7 @@
       l7gStopTimer(); g.token += 1;
       g.active = true; g.view = 'hub'; g.game = ''; g.ended = false; g.loading = false; g.error = ''; g.needKey = false; g.q = null;
       g.round = 0; g.total = 0; g.score = 0; g.errors = 0;
+      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = '';
       SCI_GAME.mode = 'minigames';
       sciGamePaintBar();
       sciGameShow(true);
@@ -21087,6 +21143,7 @@
     function l7gGoHub() {
       const g = L7G; l7gStopTimer(); g.token += 1;
       g.active = true; g.game = ''; g.view = 'hub'; g.ended = false; g.q = null; g.loading = false; g.error = ''; g.needKey = false;
+      g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0; g.endReason = '';
       l7gRender();
     }
     /* ---------- Construction des questions locales ---------- */
@@ -21201,7 +21258,7 @@
       }
       if (id === 'memory') {
         const schema = { type: 'OBJECT', properties: { pairs: { type: 'ARRAY', items: { type: 'OBJECT', properties: { symbol: { type: 'STRING' }, name: { type: 'STRING' } }, required: ['symbol', 'name'] } } }, required: ['pairs'] };
-        const d = await l7gAiAsk('Donne 8 couples symbole chimique / nom d’élément (par exemple Fe / fer, O / oxygène, Na / sodium…). Symboles exacts (1 ou 2 lettres, première lettre majuscule), noms courants en minuscules. Tous différents.' + avoidTxt, schema);
+        const d = await l7gAiAsk('Donne 24 couples symbole chimique / nom d’élément (par exemple Fe / fer, O / oxygène, Na / sodium…). Symboles exacts (1 ou 2 lettres, première lettre majuscule), noms courants en minuscules. Tous différents.' + avoidTxt, schema);
         const pairs = [];
         (Array.isArray(d.pairs) ? d.pairs : []).forEach(function (p) {
           const sym = String((p && p.symbol) || '').trim().slice(0, 3);
@@ -21211,7 +21268,7 @@
           if (recentQHas(mode, sym + ' = ' + name)) return;
           pairs.push({ sym: sym, name: name });
         });
-        return pairs.length >= 6 ? pairs.slice(0, 6) : null;
+        return pairs.length >= 20 ? pairs.slice(0, 24) : null;
       }
       const prompts = {
         symboles: 'Donne 12 questions de quiz sur les symboles chimiques : alterne « Quel est le symbole chimique de X ? » (4 symboles proposés) et « Quel élément a pour symbole Y ? » (4 noms d’éléments proposés). Les 4 options sont courtes, une seule est exacte, les 3 autres sont plausibles mais fausses.',
@@ -21247,15 +21304,19 @@
         g.deck = deck.map(function (p, i) { return { i: i, term: p.term, def: p.def }; });
         g.defOrder = shuffleArray(g.deck.map(function (p) { return p.i; }));
         deck.forEach(function (p) { recentQAdd('mg7:assoc', p.term + ' : ' + p.def); });
+        l7gClockEnsure('assoc');
         l7gRender(); return;
       }
       if (id === 'memory') {
-        g.total = deck.length; g.score = 0;
-        g.pairs = deck.map(function (p, i) { return { i: i, sym: p.sym, name: p.name }; });
+        const want = g.memPairs || 5;
+        const use = deck.slice(0, want);
+        g.total = use.length; g.score = 0; g.matched = []; g.flipped = []; g.moves = 0;
+        g.pairs = use.map(function (p, i) { return { i: i, sym: p.sym, name: p.name }; });
         const cards = [];
         g.pairs.forEach(function (p) { cards.push({ pid: p.i, kind: 'sym', text: p.sym }); cards.push({ pid: p.i, kind: 'name', text: p.name }); });
         g.cards = shuffleArray(cards);
-        deck.forEach(function (p) { recentQAdd('mg7:memory', p.sym + ' = ' + p.name); });
+        use.forEach(function (p) { recentQAdd('mg7:memory', p.sym + ' = ' + p.name); });
+        l7gClockStart(want * 8);
         l7gRender(); return;
       }
       if (id === 'vf') {
@@ -21267,13 +21328,14 @@
       (id === 'vf' ? g.deck : deck).forEach(function (q) { recentQAdd('mg7:' + id, q.question, q.options[q.correctIndex] || ''); });
       g.round = 0; g.q = g.deck[0] || null;
       if (!g.q) g.error = S('Aucune question disponible.', 'No question available.');
+      l7gClockEnsure(id);
       l7gRender();
     }
     async function l7gAiLoad(id, tk) {
       const g = L7G;
       let deck = null;
       try { deck = await l7gAiDeck(id); } catch (e) { deck = null; }
-      if (tk !== g.token || !g.active || g.game !== id) return;
+      if (tk !== g.token || !g.active || g.game !== id || g.ended) return;
       g.loading = false;
       if (!deck) { l7gStartLocal(id); return; }
       l7gApplyDeck(id, deck);
@@ -21293,6 +21355,10 @@
       g.cards = []; g.flipped = []; g.moves = 0; g.pairs = [];
       g.items = []; g.friseOrder = []; g.selected = []; g.lastOrder = null; g.lastOk = false;
       g.startAt = performance.now(); g.deadline = 0; g.elapsed = 0;
+      g.endReason = ''; g.clockTotal = 0; g.clockDeadline = 0;
+      if (g.clockTimerId) { clearInterval(g.clockTimerId); g.clockTimerId = null; }
+      g.maxLives = L7G_LIVES[id] || 0; g.lives = g.maxLives;
+      if (id === 'memory') { g.view = 'memsetup'; l7gRender(); return; }
       try { logAdd('CLIC', 'Mini-jeu sciences', id); } catch (e) {}
       if (L7G_AI_LOCAL.indexOf(id) >= 0 && isConfigured()) {
         g.loading = true; g.error = ''; g.needKey = false;
@@ -21312,16 +21378,19 @@
         g.deck = set.map((p, i) => ({ i, term: l7Bi(p.t), def: l7Bi(p.d) }));
         g.defOrder = shuffleArray(g.deck.map(p => p.i));
         g.deck.forEach(p => recentQAdd('mg7:assoc', p.term + ' : ' + p.def));
+        l7gClockEnsure('assoc');
         l7gRender(); return;
       }
       if (id === 'memory') {
-        const els = shuffleArray(L7G_MEM_POOL).slice(0, 6).map(z => ELEMENTS_BY_Z[z]).filter(Boolean);
-        g.total = els.length; g.score = 0;
+        const want = g.memPairs || 5;
+        const els = shuffleArray(L7G_MEM_POOL).slice(0, want).map(z => ELEMENTS_BY_Z[z]).filter(Boolean);
+        g.total = els.length; g.score = 0; g.matched = []; g.flipped = []; g.moves = 0;
         g.pairs = els.map((el, i) => ({ i, sym: el.symbol, name: elementName(el) }));
         g.pairs.forEach(p => recentQAdd('mg7:memory', p.sym + ' = ' + p.name));
         const cards = [];
         g.pairs.forEach(p => { cards.push({ pid: p.i, kind: 'sym', text: p.sym }); cards.push({ pid: p.i, kind: 'name', text: p.name }); });
         g.cards = shuffleArray(cards);
+        l7gClockStart(want * 8);
         l7gRender(); return;
       }
       if (id === 'frise') { g.total = 3; g.round = 0; l7gRender(); l7gLoadFrise(); return; }
@@ -21335,6 +21404,7 @@
       } else {
         g.deck = l7gFilterDeck(id, l7gBuildDeck(id)); g.total = g.deck.length; g.deadline = 0;
         g.deck.forEach(q => recentQAdd('mg7:' + id, q.question, q.options && q.options[q.correctIndex] || ''));
+        l7gClockEnsure(id);
       }
       g.round = 0; g.q = g.deck[0] || null;
       if (!g.q) g.error = S('Aucune question disponible.', 'No question available.');
@@ -21351,7 +21421,7 @@
       const g = L7G;
       if (!g.active || g.game !== 'vf' || g.ended || g.view !== 'game') return;
       const left = g.deadline - performance.now();
-      if (left <= 0) { l7gEnd(); return; }
+      if (left <= 0) { l7gEnd('time'); return; }
       const tEl = document.getElementById('l7g-time'); if (tEl) tEl.textContent = String(Math.max(0, Math.ceil(left / 1000)));
       const bar = document.getElementById('l7g-bar'); if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
     }
@@ -21360,7 +21430,8 @@
       if (!g.active || g.loading || g.answered || g.ended || g.view !== 'game' || !g.q) return;
       if (!(idx >= 0 && idx < g.q.options.length)) return;
       g.answered = true; g.picked = idx; g.ok = idx === g.q.correctIndex;
-      if (g.ok) g.score += 1; else g.errors += 1;
+      if (g.ok) g.score += 1;
+      else if (l7gLoseLife()) return;
       if (g.game === 'vf') {
         g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended) l7gNext(); }, 600);
       }
@@ -21372,7 +21443,7 @@
       if (g.game === 'frise') { l7gFriseNext(); return; }
       if (!g.answered) return;
       if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
-      if (g.game === 'vf' && g.deadline && performance.now() >= g.deadline) { l7gEnd(); return; }
+      if (g.game === 'vf' && g.deadline && performance.now() >= g.deadline) { l7gEnd('time'); return; }
       g.round += 1;
       if (g.round >= g.total) { l7gEnd(); return; }
       g.picked = -1; g.answered = false; g.ok = false;
@@ -21380,22 +21451,25 @@
       g.q = g.deck[g.round] || null;
       l7gRender();
     }
-    function l7gEnd() {
+    function l7gEnd(reason) {
       const g = L7G;
       if (!g.active || g.ended) return;
       l7gStopTimer();
+      g.token += 1;
       g.ended = true; g.loading = false;
+      g.endReason = reason || '';
       g.elapsed = Math.max(0, Math.round((performance.now() - g.startAt) / 1000));
       const best = l7gBestAll();
+      const key = l7gRecId();
       if (g.game === 'memory' || g.game === 'assoc') {
         const val = g.game === 'memory' ? g.moves : g.errors;
-        const prev = Number(best[g.game]) || 0;
-        if (!prev || val < prev) { best[g.game] = val; g.newBest = true; } else g.newBest = false;
-        g.best = Number(best[g.game]) || val;
+        const prev = Number(best[key]) || 0;
+        if (!prev || val < prev) { best[key] = val; g.newBest = true; } else g.newBest = false;
+        g.best = Number(best[key]) || val;
       } else {
-        const prev = Number(best[g.game]) || 0;
-        if (g.score > prev) { best[g.game] = g.score; g.newBest = true; } else g.newBest = false;
-        g.best = Number(best[g.game]) || g.score;
+        const prev = Number(best[key]) || 0;
+        if (g.score > prev) { best[key] = g.score; g.newBest = true; } else g.newBest = false;
+        g.best = Number(best[key]) || g.score;
       }
       try { localStorage.setItem(L7G_KEY, JSON.stringify(best)); } catch (e) {}
       try { logAdd('INFO', 'Mini-jeu sciences', g.game + ' · ' + g.score + (g.total ? '/' + g.total : '')); } catch (e) {}
@@ -21474,9 +21548,9 @@
       promise.then(q => {
         if (tk !== g.token || !g.active || g.game !== id) return;
         if (!q || !q.question || !Array.isArray(q.options) || q.options.length < 2) throw new Error('BAD_AI');
-        g.loading = false; g.q = q; g.error = ''; l7gRender();
+        g.loading = false; g.q = q; g.error = ''; l7gClockEnsure(id); l7gRender();
       }).catch(err => {
-        if (tk !== g.token || !g.active || g.game !== id) return;
+        if (tk !== g.token || !g.active || g.game !== id || g.ended) return;
         g.loading = false; g.q = null;
         g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
         g.error = formatGeminiError(err);
@@ -21498,7 +21572,7 @@
         responseSchema: schema, temperature: 0.9
       });
       const run = () => ask().then(data => {
-        if (tk !== g.token || !g.active || g.game !== 'frise') return;
+        if (tk !== g.token || !g.active || g.game !== 'frise' || g.ended) return;
         const items = (Array.isArray(data.items) ? data.items : []).map(it => ({ label: String(it && it.label || '').trim().slice(0, 80), year: Math.round(Number(it && it.year)) })).filter(it => it.label && isFinite(it.year)).slice(0, 5);
         const years = items.map(it => it.year);
         const distinct = years.every((y, i) => years.indexOf(y) === i);
@@ -21508,9 +21582,9 @@
           g.loading = false; g.error = S('L’IA n’a pas renvoyé une frise valide. Réessaie.', 'The AI did not return a valid timeline. Try again.'); l7gRender(); return;
         }
         recentQAdd('mg:frise', items.map(it => it.label).join(', '));
-        g.items = items; g.friseOrder = shuffleArray([0, 1, 2, 3, 4]); g.loading = false; g.selected = []; l7gRender();
+        g.items = items; g.friseOrder = shuffleArray([0, 1, 2, 3, 4]); g.loading = false; g.selected = []; l7gClockEnsure('frise'); l7gRender();
       }).catch(err => {
-        if (tk !== g.token || !g.active || g.game !== 'frise') return;
+        if (tk !== g.token || !g.active || g.game !== 'frise' || g.ended) return;
         g.loading = false;
         g.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
         g.error = formatGeminiError(err);
@@ -21536,7 +21610,9 @@
       if (!g.active || g.game !== 'frise' || g.loading || g.answered || g.ended || g.selected.length !== 5 || g.items.length !== 5) return;
       const correct = g.items.map((it, i) => i).sort((a, b) => g.items[a].year - g.items[b].year);
       g.lastOrder = correct; g.lastOk = g.selected.every((v, i) => v === correct[i]);
-      g.answered = true; if (g.lastOk) g.score += 1; else g.errors += 1;
+      g.answered = true;
+      if (g.lastOk) g.score += 1;
+      else if (l7gLoseLife()) return;
       l7gRender();
     }
     function l7gFriseNext() {
@@ -21558,11 +21634,44 @@
         if (g.matched.length >= g.deck.length) { l7gEnd(); return; }
         l7gRender(); return;
       }
-      g.errors += 1; g.wrongDef = i; g.selTerm = -1; g.lock = true;
+      g.wrongDef = i; g.selTerm = -1; g.lock = true;
+      if (l7gLoseLife()) return;
       l7gRender();
       g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended) l7gRender(); }, 550);
     }
     /* ---------- Memory des symboles ---------- */
+    function l7gMemChoose(n) {
+      const g = L7G;
+      n = Number(n);
+      if (L7G_MEM_SIZES.indexOf(n) < 0 || g.game !== 'memory') return;
+      l7gStopTimer();
+      g.token += 1; g.loading = false; g.ended = false; g.newBest = false;
+      g.memPairs = n; g.score = 0; g.errors = 0; g.round = 0; g.total = 0; g.moves = 0; g.matched = []; g.flipped = []; g.cards = []; g.pairs = [];
+      g.endReason = ''; g.clockTotal = 0; g.clockDeadline = 0; g.maxLives = 0; g.lives = 0;
+      g.best = Number(l7gBestAll()[l7gRecId()]) || 0; g.startAt = performance.now();
+      g.view = 'game';
+      if (L7G_AI_LOCAL.indexOf('memory') >= 0 && isConfigured()) {
+        g.loading = true; g.error = ''; g.needKey = false;
+        l7gRender();
+        l7gAiLoad('memory', g.token);
+        return;
+      }
+      l7gStartLocal('memory');
+    }
+    function l7gRenderMemsetup() {
+      const head = l7gHeader('');
+      const btns = L7G_MEM_SIZES.map(function (n) {
+        const b = Number(l7gBestAll()['memory' + n]) || 0;
+        return '<button type="button" data-l7g="mem-size" data-l7-n="' + n + '" class="w-full text-left flex items-center justify-between gap-2 p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700 transition active:scale-[0.98]">' +
+          '<span><span class="block text-[13px] font-extrabold text-white">' + n + ' ' + l7Esc(S('paires', 'pairs')) + '</span>' +
+          '<span class="block text-[10px] text-slate-400">' + (n * 2) + ' ' + l7Esc(S('cartes', 'cards')) + ' · ' + (n * 8) + ' s ' + l7Esc(S('au chrono', 'on the clock')) + '</span></span>' +
+          (b > 0 ? '<span class="text-[10px] font-bold text-amber-300 shrink-0">★ ' + l7Esc(S('{n} coups', '{n} moves').replace('{n}', b)) + '</span>' : '<span class="text-[10px] font-bold text-cyan-300 shrink-0">' + l7Esc(S('Jouer', 'Play')) + ' →</span>') +
+          '</button>';
+      }).join('');
+      return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
+        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Choisis la taille de la grille : 5, 10, 15 ou 20 paires. Plus il y a de paires, plus le chrono est long. Retrouve toutes les paires avant la fin du temps.', 'Choose the grid size: 5, 10, 15 or 20 pairs. The more pairs, the longer the clock. Find all the pairs before time runs out.')) + '</p>' +
+        '<div class="flex flex-col gap-2">' + btns + '</div></div>';
+    }
     function l7gMemFlip(idx) {
       const g = L7G;
       if (!g.active || g.game !== 'memory' || g.ended || g.lock) return;
@@ -21574,7 +21683,7 @@
         const a = g.flipped[0], b = g.flipped[1];
         if (g.cards[a].pid === g.cards[b].pid) {
           g.matched.push([a, b]); g.flipped = []; g.score = g.matched.length;
-          if (g.matched.length >= 6) { l7gEnd(); return; }
+          if (g.matched.length >= g.total) { l7gEnd(); return; }
           l7gRender(); return;
         }
         g.errors += 1; g.lock = true;
@@ -21587,7 +21696,7 @@
     // __L7_MINI2_END__
     function l7gHeader(right) {
       const g = L7G, meta = l7gMeta(g.game);
-      return '<div class="flex items-center justify-between gap-2">' +
+      return '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<button type="button" data-l7g="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l7Esc(S('Tous les jeux', 'All games')) + '</button>' +
         (meta ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + meta.icon + ' ' + l7Esc(l7Bi({ fr: meta.fr, en: meta.en })) + '</span>' : '') +
         (right || '') + '</div>';
@@ -21610,9 +21719,9 @@
       const best = l7gBestAll();
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 card-glow">' +
         '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Mini-jeux sciences', 'Science mini-games')) + '</p>' +
-        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('12 petits jeux rapides. Avec ta clé API, chaque partie est générée par l’IA, sans répétition ; sans clé, les jeux marqués IA sont bloqués et les autres utilisent le contenu local.', '12 quick little games. With your API key, each game is generated by AI, with no repeats; without a key, games marked AI are locked and the others use local content.')) + '</p></div>' +
+        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('12 petits jeux rapides, avec un chrono et parfois 3 vies (❤) : 3 erreurs ou 0 s = fin. Avec ta clé API, chaque partie est générée par l’IA, sans répétition ; sans clé, les jeux marqués IA sont bloqués et les autres utilisent le contenu local.', '12 quick little games, with a clock and sometimes 3 lives (❤): 3 errors or 0 s = end. With your API key, each game is generated by AI, with no repeats; without a key, games marked AI are locked and the others use local content.')) + '</p></div>' +
         '<div class="grid grid-cols-2 gap-2">' + L7_GAMES.map(gm => {
-          const b = Number(best[gm.id]) || 0;
+          const b = gm.id === 'memory' ? l7gMemBestAny() : (Number(best[gm.id]) || 0);
           let bestTxt = '';
           if (b) bestTxt = gm.id === 'memory' ? S('Record : {n} coups', 'Best: {n} moves').replace('{n}', b) : gm.id === 'assoc' ? S('Record : {n} erreurs', 'Best: {n} mistakes').replace('{n}', b) : S('Record : {n}', 'Best: {n}').replace('{n}', b);
           return '<button type="button" data-l7g="start" data-l7-id="' + gm.id + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 transition active:scale-[0.98]">' +
@@ -21629,8 +21738,8 @@
       const g = L7G, q = g.q, letters = ['A', 'B', 'C', 'D'];
       const isVf = g.game === 'vf';
       const status = isVf
-        ? '<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l7g-time">' + Math.max(0, Math.ceil((g.deadline - performance.now()) / 1000)) + '</b> s</span>'
-        : '<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Question {i} / {n}', 'Question {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>';
+        ? '<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-amber-300">⏱ <b id="l7g-time">' + Math.max(0, Math.ceil((g.deadline - performance.now()) / 1000)) + '</b> s</span>' + l7gHud() + '</span>'
+        : '<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Question {i} / {n}', 'Question {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>' + l7gHud() + '</span>';
       const bar = isVf ? '<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="l7g-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:' + (g.deadline ? Math.max(0, Math.min(100, (g.deadline - performance.now()) / 600)) : 100) + '%"></div></div>' : '';
       const head = l7gHeader(status);
       if (isVf) {
@@ -21685,7 +21794,7 @@
         else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
         return '<button type="button" data-l7g="' + kind + '" data-l7-idx="' + i + '" ' + (done ? 'disabled' : '') + ' class="' + cls + '">' + l7Esc(kind === 'term' ? p.term : p.def) + (done ? ' ✓' : '') + '</button>';
       };
-      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Paires : {a} / {b}', 'Pairs: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.deck.length)) + '</span>');
+      const head = l7gHeader('<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Paires : {a} / {b}', 'Pairs: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.deck.length)) + '</span>' + l7gHud() + '</span>');
       return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Relie chaque mot à sa définition. Touche un mot, puis sa définition.', 'Match each word with its definition. Tap a word, then its definition.')) + '</p>' +
         '<div class="grid grid-cols-2 gap-2"><div class="flex flex-col gap-2">' + g.deck.map(p => btn('term', p.i)).join('') + '</div>' +
@@ -21695,7 +21804,7 @@
     function l7gRenderFrise() {
       const g = L7G;
       if (g.needKey || (g.error && !g.loading)) return l7gHeader('') + l7gErrorCard();
-      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Manche {i} / {n}', 'Round {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>');
+      const head = l7gHeader('<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Manche {i} / {n}', 'Round {i} / {n}').replace('{i}', g.round + 1).replace('{n}', g.total)) + '</span>' + l7gHud() + '</span>');
       if (g.loading || !g.items.length) return head + l7gLoadingCard();
       const rankOf = i => g.selected.indexOf(i);
       if (g.answered) {
@@ -21728,28 +21837,30 @@
     }
     function l7gRenderMemory() {
       const g = L7G;
-      const head = l7gHeader('<span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Coups : {n}', 'Moves: {n}').replace('{n}', g.moves)) + '</span>');
+      const head = l7gHeader('<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Coups : {n}', 'Moves: {n}').replace('{n}', g.moves)) + '</span>' + l7gHud() + '</span>');
+      const big = g.cards.length > 20;
       const cards = g.cards.map((c, idx) => {
         const matched = g.matched.some(m => m.indexOf(idx) >= 0);
         const open = matched || g.flipped.indexOf(idx) >= 0;
-        let cls = 'h-16 rounded-2xl border flex items-center justify-center text-center px-1.5 transition active:scale-[0.97] ';
+        let cls = (big ? 'h-14 ' : 'h-16 ') + 'rounded-2xl border flex items-center justify-center text-center px-1.5 transition active:scale-[0.97] ';
         if (matched) cls += 'bg-emerald-950/60 border-emerald-600/60 text-emerald-200';
         else if (open) cls += 'bg-cyan-950/60 border-cyan-500 text-cyan-100';
         else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-500 hover:bg-slate-800';
-        const size = c.kind === 'sym' ? 'text-lg font-black' : 'text-[10px] font-bold leading-tight';
+        const size = c.kind === 'sym' ? (big ? 'text-base font-black' : 'text-lg font-black') : (big ? 'text-[9px] font-bold leading-tight' : 'text-[10px] font-bold leading-tight');
         return '<button type="button" data-l7g="mem" data-l7-idx="' + idx + '" ' + (matched ? 'disabled' : '') + ' class="' + cls + '"><span class="' + size + '">' + l7Esc(open ? c.text : '?') + '</span></button>';
       }).join('');
       return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
-        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Retrouve les 6 paires : un symbole et son élément.', 'Find the 6 pairs: a symbol and its element.')) + '</p>' +
-        '<div class="grid grid-cols-3 sm:grid-cols-4 gap-2">' + cards + '</div>' +
+        '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Retrouve les {n} paires : un symbole et son élément. Trouve toutes les paires avant la fin du chrono.', 'Find the {n} pairs: a symbol and its element. Find all pairs before the clock runs out.').replace('{n}', g.total)) + '</p>' +
+        '<div class="grid ' + (g.cards.length <= 10 ? 'grid-cols-5' : 'grid-cols-4 sm:grid-cols-5') + ' gap-1.5 sm:gap-2">' + cards + '</div>' +
         '<p class="text-[10.5px] text-slate-500">' + l7Esc(S('Paires trouvées : {a} / {b}', 'Pairs found: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.total)) + '</p></div>';
     }
     function l7gRenderEnd() {
       const g = L7G, meta = l7gMeta(g.game) || { icon: '', fr: '', en: '' };
       let sub = '', bestTxt = '';
+      const why = g.endReason === 'time' ? S('Temps écoulé !', 'Time is up!') : g.endReason === 'lives' ? S('Plus de vies !', 'No lives left!') : '';
       if (g.game === 'memory') {
         sub = S('{n} coups · {t} s', '{n} moves · {t} s').replace('{n}', g.moves).replace('{t}', g.elapsed);
-        bestTxt = S('Record : {n} coups', 'Best: {n} moves').replace('{n}', g.best);
+        bestTxt = S('Record : {n} coups', 'Best: {n} moves').replace('{n}', g.best) + ' (' + (g.memPairs || 5) + ' ' + S('paires', 'pairs') + ')';
       } else if (g.game === 'assoc') {
         sub = S('{n} erreurs · {t} s', '{n} mistakes · {t} s').replace('{n}', g.errors).replace('{t}', g.elapsed);
         bestTxt = S('Record : {n} erreurs', 'Best: {n} mistakes').replace('{n}', g.best);
@@ -21764,6 +21875,7 @@
       return '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-6 text-center flex flex-col gap-2 card-glow">' +
         '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + meta.icon + ' ' + l7Esc(l7Bi({ fr: meta.fr, en: meta.en })) + '</p>' +
         '<p class="text-xl font-extrabold text-white">' + l7Esc(S('Jeu terminé', 'Game over')) + '</p>' +
+        (why ? '<p class="text-[11px] font-extrabold text-rose-300">' + l7Esc(why) + '</p>' : '') +
         '<p class="text-3xl font-black text-cyan-200 py-1">' + g.score + (showTotal ? '<span class="text-base text-slate-400"> / ' + g.total + '</span>' : '') + '</p>' +
         '<p class="text-[12px] text-slate-300 font-semibold">' + l7Esc(sub) + '</p>' +
         '<p class="text-[11px] ' + (g.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l7Esc((g.newBest ? '★ ' : '') + bestTxt) + '</p></div>' +
@@ -21776,6 +21888,7 @@
       if (!box || !L7G.active) return;
       const g = L7G;
       if (g.view === 'hub') { box.innerHTML = l7gRenderHub(); return; }
+      if (g.view === 'memsetup') { box.innerHTML = l7gRenderMemsetup(); return; }
       if (g.ended) { box.innerHTML = l7gRenderEnd(); return; }
       if (g.needKey || (g.error && !g.loading && !g.q)) { box.innerHTML = l7gHeader('') + l7gErrorCard(); return; }
       if (g.loading && g.game !== 'frise') { box.innerHTML = l7gHeader('') + l7gLoadingCard(); return; }
@@ -21800,6 +21913,7 @@
         if (a === 'frise') { l7gFrisePick(Number(el.getAttribute('data-l7-idx'))); return; }
         if (a === 'frise-undo') { l7gFriseUndo(); return; }
         if (a === 'frise-check') { l7gFriseCheck(); return; }
+        if (a === 'mem-size') { l7gMemChoose(Number(el.getAttribute('data-l7-n'))); return; }
         if (a === 'mem') { l7gMemFlip(Number(el.getAttribute('data-l7-idx'))); return; }
         return;
       }
@@ -22551,7 +22665,7 @@
     /* ===================== v2.42.0 : MINI-JEUX MATHS (lot 2) =====================
        12 mini-jeux locaux sans IA. */
     const L8_KEY = 'sciscroll_mathgames_best_v1';
-    const L8 = { open: false, view: 'hub', game: '', round: 0, total: 10, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false, deck: [], ended: false, newBest: false, best: 0, table: 0, hideAnswers: false, revealed: {}, startAt: 0 };
+    const L8 = { open: false, view: 'hub', game: '', round: 0, total: 10, score: 0, errors: 0, q: null, picked: -1, answered: false, ok: false, deck: [], ended: false, newBest: false, best: 0, table: 0, hideAnswers: false, revealed: {}, startAt: 0, lives: 0, maxLives: 0, clockTotal: 0, clockDeadline: 0, clockTimer: null, endReason: '' };
     const L8_GAMES = [
       { id: 'fractions', icon: '🍕', fr: 'Fractions', en: 'Fractions', dfr: 'Additionner, simplifier, comparer.', den: 'Add, simplify, compare.' },
       { id: 'pourcentages', icon: '％', fr: 'Pourcentages de tête', en: 'Mental percentages', dfr: '10 %, 25 %, remises et hausses.', den: '10%, 25%, discounts and increases.' },
@@ -22590,6 +22704,38 @@
       const all = l8BestAll(); const old = Number(all[id]) || 0;
       if (score > old) { all[id] = score; try { localStorage.setItem(L8_KEY, JSON.stringify(all)); } catch (e) {} return true; }
       return false;
+    }
+    function l8StopClock() { if (L8.clockTimer) { clearInterval(L8.clockTimer); L8.clockTimer = null; } }
+    function l8ClockStart(sec) {
+      l8StopClock();
+      L8.clockTotal = Math.max(1, Number(sec) || 0) * 1000;
+      L8.clockDeadline = performance.now() + L8.clockTotal;
+      L8.clockTimer = setInterval(l8ClockTick, 200);
+    }
+    function l8ClockTick() {
+      if (!L8.open || L8.ended || L8.view !== 'play' || !(L8.clockTotal > 0) || !document.getElementById('v4-sheet-body')) { l8StopClock(); return; }
+      const left = Math.max(0, L8.clockDeadline - performance.now());
+      const el = document.getElementById('l8-clock');
+      if (el) el.textContent = String(Math.ceil(left / 1000));
+      if (left <= 0) l8Finish('time');
+    }
+    function l8LoseLife() {
+      if (L8.ended) return true;
+      L8.errors++;
+      if (L8.maxLives > 0) L8.lives = Math.max(0, L8.lives - 1);
+      if (L8.maxLives > 0 && L8.lives <= 0) { l8Finish('lives'); return true; }
+      return false;
+    }
+    function l8Hud() {
+      const parts = [];
+      if (L8.clockTotal > 0) {
+        const left = Math.max(0, L8.clockDeadline - performance.now());
+        parts.push('<span class="text-[11px] font-bold text-amber-300">⏱ <b id="l8-clock">' + Math.ceil(left / 1000) + '</b> s</span>');
+      }
+      if (L8.maxLives > 0) {
+        parts.push('<span class="text-[11px] text-rose-300 tracking-widest" aria-label="' + l8Esc(S('Vies', 'Lives')) + '">' + '❤'.repeat(Math.max(0, L8.lives)) + '♡'.repeat(Math.max(0, L8.maxLives - L8.lives)) + '</span>');
+      }
+      return parts.length ? '<span class="flex items-center gap-1.5">' + parts.join('') + '</span>' : '';
     }
     function l8MakeQ(question, correctText, wrongs, explanation, need) {
       const want = need || 4;
@@ -23002,6 +23148,8 @@
     function l8Start(id) {
       const meta = l8Mini(id);
       if (!meta) return;
+      l8StopClock();
+      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0;
       L8.game = id; L8.ended = false; L8.newBest = false;
       L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
       L8.startAt = Date.now();
@@ -23016,9 +23164,12 @@
       L8.best = l8Best(id);
       L8.q = L8.deck[0] || null;
       if (!L8.q) L8.ended = true;
+      else { L8.maxLives = 3; L8.lives = 3; l8ClockStart(90); }
       l8Render();
     }
     function l8StartTablesQuiz() {
+      l8StopClock();
+      L8.endReason = ''; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0;
       L8.view = 'play'; L8.game = 'tables'; L8.ended = false; L8.newBest = false;
       L8.score = 0; L8.errors = 0; L8.round = 0; L8.picked = -1; L8.answered = false; L8.ok = false;
       L8.startAt = Date.now();
@@ -23027,16 +23178,20 @@
       L8.best = l8Best('tables');
       L8.q = L8.deck[0] || null;
       if (!L8.q) L8.ended = true;
+      else { L8.maxLives = 3; L8.lives = 3; l8ClockStart(90); }
       l8Render();
     }
     function l8Answer(idx) {
       if (L8.answered || L8.ended || !L8.q) return;
       L8.picked = idx; L8.answered = true; L8.ok = idx === L8.q.correctIndex;
-      if (L8.ok) L8.score++; else L8.errors++;
+      if (L8.ok) L8.score++;
+      else if (l8LoseLife()) return;
       l8Render();
     }
-    function l8Finish() {
+    function l8Finish(reason) {
+      l8StopClock();
       L8.ended = true;
+      L8.endReason = reason || '';
       const prev = l8Best(L8.game);
       L8.newBest = l8SaveBest(L8.game, L8.score);
       L8.best = Math.max(prev, L8.score);
@@ -23059,15 +23214,15 @@
           '<p class="mt-1 text-[10.5px] text-slate-400 leading-snug">' + l8Esc(S(gm.dfr, gm.den)) + '</p></button>';
       }).join('');
       return '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + cards + '</div>' +
-        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l8Esc(S('Tout est local et sans IA : 10 questions par partie.', 'Everything is local and offline: 10 questions per game.')) + '</p>';
+        '<p class="text-center text-[10px] text-slate-500 leading-snug mt-1">' + l8Esc(S('Tout est local et sans IA : 10 questions par partie, 90 s et 3 vies (❤) : 3 erreurs ou 0 s = fin. La grille des tables reste libre.', 'Everything is local and offline: 10 questions per game, 90 s and 3 lives (❤): 3 errors or 0 s = end. The times-table grid is free.')) + '</p>';
     }
     function l8RenderQuestion() {
       const g = L8, q = g.q;
       const meta = l8Mini(g.game) || { icon: '🎮', fr: 'Mini-jeux maths', en: 'Maths mini-games' };
-      const header = '<div class="flex items-center justify-between gap-2">' +
+      const header = '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<button type="button" data-l8-act="hub" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10.5px] font-bold text-slate-300 transition active:scale-95">← ' + l8Esc(S('Tous les jeux', 'All games')) + '</button>' +
         '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">' + meta.icon + ' ' + l8Esc(S(meta.fr, meta.en)) + '</span>' +
-        '<span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + Math.min(g.round + 1, g.total) + '/' + g.total + '</span></div>';
+        '<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="px-2 py-1 rounded-lg bg-slate-800/80 text-[10px] font-bold text-slate-300">' + Math.min(g.round + 1, g.total) + '/' + g.total + '</span>' + l8Hud() + '</span></div>';
       const opts = (q.options || []).map(function (opt, idx) {
         let cls = 'w-full text-left px-3.5 py-3 rounded-2xl border text-[13px] font-bold transition active:scale-[0.99] ';
         if (g.answered) {
@@ -23099,6 +23254,7 @@
       return '<div class="rounded-3xl bg-[#131a2a] border ' + (L8.newBest ? 'border-amber-500/50' : 'border-slate-800') + ' p-6 text-center flex flex-col gap-2 card-glow">' +
         '<p class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">' + l8Esc(name) + '</p>' +
         '<p class="text-xl font-extrabold text-white">' + l8Esc(remark) + '</p>' +
+        ((L8.endReason === 'time' ? S('Temps écoulé !', 'Time is up!') : L8.endReason === 'lives' ? S('Plus de vies !', 'No lives left!') : '') ? '<p class="text-[11px] font-extrabold text-rose-300">' + l8Esc(L8.endReason === 'time' ? S('Temps écoulé !', 'Time is up!') : S('Plus de vies !', 'No lives left!')) + '</p>' : '') +
         '<p class="text-3xl font-black text-cyan-200 py-1">' + L8.score + '<span class="text-base text-slate-400"> / ' + L8.total + '</span></p>' +
         '<p class="text-[11px] ' + (L8.newBest ? 'text-amber-300 font-bold' : 'text-slate-500') + '">' + l8Esc((L8.newBest ? '★ ' : '') + S('Record', 'Best') + ' : ' + L8.best + '/' + L8.total) + '</p></div>' +
         '<div class="grid grid-cols-2 gap-2">' +
@@ -23145,7 +23301,7 @@
     }
     function l8Render() {
       const body = document.getElementById('v4-sheet-body');
-      if (!body) { L8.open = false; L8.ended = false; L8.q = null; return; }
+      if (!body) { l8StopClock(); L8.open = false; L8.ended = false; L8.q = null; return; }
       if (!L8.open) { L8.open = true; L8.view = 'hub'; }
       if (L8.view === 'hub') { body.innerHTML = l8RenderHub(); return; }
       if (L8.view === 'tables') { body.innerHTML = l8RenderTables(); return; }
@@ -23160,7 +23316,7 @@
       if (a === 'opt') { l8Answer(Number(el.getAttribute('data-l8-idx'))); return; }
       if (a === 'next') { l8Next(); return; }
       if (a === 'replay') { l8Start(L8.game); return; }
-      if (a === 'hub') { L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false; l8Render(); return; }
+      if (a === 'hub') { l8StopClock(); L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false; L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = ''; l8Render(); return; }
       if (a === 'tbl') { L8.table = Math.max(0, Math.min(12, Number(el.getAttribute('data-l8-val')) || 0)); L8.revealed = {}; l8Render(); return; }
       if (a === 'tbl-cell') {
         const r = Number(el.getAttribute('data-l8-r')), c = Number(el.getAttribute('data-l8-c'));
@@ -23172,7 +23328,8 @@
     }
     function l8Open() {
       v4Sheet(S('Mini-jeux maths', 'Maths mini-games'), function () {
-        L8.open = true; L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false;
+        l8StopClock(); L8.open = true; L8.view = 'hub'; L8.game = ''; L8.ended = false; L8.q = null; L8.answered = false;
+        L8.clockTotal = 0; L8.clockDeadline = 0; L8.maxLives = 0; L8.lives = 0; L8.endReason = '';
         l8Render();
       });
     }
@@ -23375,7 +23532,7 @@
       L9.clockTimer = setInterval(l9ClockTick, 200);
     }
     function l9ClockTick() {
-      if (!L9.open || L9.ended || L9.view === 'hub' || !(L9.clockTotal > 0)) { if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; } return; }
+      if (!L9.open || L9.ended || L9.view === 'hub' || !(L9.clockTotal > 0) || !document.getElementById('v4-sheet-body')) { if (L9.clockTimer) { clearInterval(L9.clockTimer); L9.clockTimer = null; } return; }
       const left = Math.max(0, L9.clockDeadline - performance.now());
       const el = document.getElementById('l9-clock');
       if (el) el.textContent = String(Math.ceil(left / 1000));
