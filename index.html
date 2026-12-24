@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="2e7bd195d62b8f1ac6f586ca45035d1e950a64b8c78786e0b65216e18694665f">
+  <meta name="app-build" content="407925356ae64e0c051e6aa3713f8b4b9bc2f546d8c9ce09faa708649aea64d5">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -2232,7 +2232,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.54.0';
+    const APP_VERSION = '2.55.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2883,6 +2883,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.55.0', d: '2026-12-24', k: 'clLot20' },
       { v: '2.54.0', d: '2026-12-24', k: 'clLot19' },
       { v: '2.53.0', d: '2026-12-24', k: 'clLot18' },
       { v: '2.52.0', d: '2026-12-24', k: 'clLot17' },
@@ -3168,6 +3169,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot20: 'Génération IA plus rapide : chaque requête est annulée si elle ne répond pas en 12 secondes, et une nouvelle requête repart aussitôt. Si le modèle est surchargé (429 ou 503) ou indisponible, l’appli bascule temporairement (5 minutes) sur un autre modèle du même service. Le temps total d’une question est plafonné (22 secondes par défaut, 30 secondes pour les quiz longs), même quand le modèle propose des doublons.',
         clLot19: 'Mini-jeux plus clairs : chaque jeu des « Nouveaux mini-jeux » affiche un bloc « Comment jouer » avec le but et les étapes, et des exemples. Le circuit à allumer montre maintenant un vrai schéma (série = ET, dérivation = OU), une ampoule allumée ou éteinte, l’état de chaque interrupteur et les interrupteurs encore ouverts.',
         clLot18: 'Mini-jeux illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences (association, symboles, comparaison, unités, instruments, ordre de grandeur, vrai/faux, memory des symboles) génèrent leur contenu avec ta clé API, avec un secours local si l’IA échoue. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres.',
         clLot17: 'Anti-répétition par mode : l’appli garde les 50 dernières questions de chaque mode de jeu (Quiz, Marathon, Survie, 60 s, Niveau, Thème, Vrai/Faux, Idées reçues, duel local, lobby et mini-jeux IA). Une question déjà vue est refusée, même reformulée ; elle redevient possible seulement après 50 autres questions. Le modèle reçoit la liste des 50 dernières questions à éviter, et l’effacement de l’historique vide aussi cette liste.',
@@ -3378,6 +3380,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot20: 'Faster AI generation: each request is cancelled if it does not answer within 12 seconds, and a new request starts right away. If the model is overloaded (429 or 503) or unavailable, the app temporarily switches (5 minutes) to another model from the same service. Total time for one question is capped (22 seconds by default, 30 seconds for long quizzes), even when the model returns duplicates.',
         clLot19: 'Clearer mini-games: each game in “New mini-games” shows a “How to play” block with the goal, the steps and examples. The light-the-circuit game now shows a real diagram (series = AND, parallel = OR), a lit or unlit bulb, each switch state and the switches still open.',
         clLot18: 'Unlimited mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games (matching, symbols, comparison, units, instruments, order of magnitude, true/false, symbol memory) generate their content with your API key, with a local fallback if AI fails. Each mini-game keeps its last 50 items and refuses to ask them again before 50 others.',
         clLot17: 'Anti-repetition per mode: the app keeps the last 50 questions of each game mode (Quiz, Marathon, Survival, 60 s, Level, Theme, True/False, Misconceptions, local duel, lobby and AI mini-games). A question already seen is refused, even reworded; it only comes back after 50 other questions. The model receives the list of the last 50 questions to avoid, and clearing history also clears this list.',
@@ -7926,23 +7929,30 @@
       messages.push({ role: 'user', content: fullPrompt });
       const url = provider.kind === 'anthropic' ? `${provider.base}/messages` : `${provider.base}/chat/completions`;
 
+      const list = aiCandidateList(provider, model);
+      const plan = aiTimeoutPlan(timeoutMs);
+      const startedAt = Date.now();
       let lastError;
       let stripped = false;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let index = 0; index < list.length; index++) {
+        const candidate = list[index];
+        const left = plan.total - (Date.now() - startedAt);
+        if (left < 1200) break;
+        const waitMs = Math.min(plan.perTry, Math.max(1200, left));
         const body = provider.kind === 'anthropic'
-          ? { model, max_tokens: 5000, temperature, messages: [{ role: 'user', content: fullPrompt }], ...(systemInstruction ? { system: systemInstruction } : {}) }
-          : { model, messages, temperature, stream: false };
+          ? { model: candidate, max_tokens: 5000, temperature, messages: [{ role: 'user', content: fullPrompt }], ...(systemInstruction ? { system: systemInstruction } : {}) }
+          : { model: candidate, messages, temperature, stream: false };
         if (provider.kind === 'openai') body.max_completion_tokens = 6000;
         else if (provider.kind !== 'anthropic') body.max_tokens = 5000;
         if (stripped) { delete body.temperature; delete body.max_tokens; delete body.max_completion_tokens; }
 
         let r;
         try {
-          r = await apiRequest(url, { method: 'POST', headers: providerHeaders(provider, apiKey), body: JSON.stringify(body) }, Number(timeoutMs) > 0 ? Number(timeoutMs) : 35000);
+          r = await apiRequest(url, { method: 'POST', headers: providerHeaders(provider, apiKey), body: JSON.stringify(body) }, waitMs);
         } catch (err) {
+          // Délai dépassé (requête annulée) ou réseau : nouvelle requête immédiate sur le modèle suivant.
           lastError = err;
-          if (attempt < 2) { await sleep(300 * (attempt + 1)); continue; }
-          throw err;
+          continue;
         }
 
         const message = providerErrorText(r.res.status, r.data);
@@ -7954,26 +7964,54 @@
           }
           if (r.res.status === 400 && !stripped && /temperature|max_tokens|max_completion_tokens|unsupported/i.test(message)) {
             stripped = true;
+            index -= 1;
             continue;
           }
-          if (r.res.status === 429 || r.res.status >= 500) {
+          if (r.res.status === 429 || r.res.status >= 500 || isModelUnavailableError(r.res.status, message)) {
             lastError = new Error(message);
-            if (attempt < 2) { await sleep(300 * (attempt + 1)); continue; }
-            throw lastError;
+            // Surcharge, quota ou modèle indisponible : on bascule tout de suite sur un autre modèle.
+            continue;
           }
           throw new Error(`${message} (HTTP ${r.res.status})`);
         }
 
         const text = extractAiText(provider, r.data);
-        if (!text) throw new Error(t('errEmptyReply'));
+        if (!text) { lastError = new Error(t('errEmptyReply')); continue; }
+        aiRememberAlt(provider, model, candidate);
         if (!responseSchema) return text;
         return parseJsonLoose(text);
       }
       throw lastError || new Error(t('errConnection'));
     }
 
-    // Dernier modèle de repli qui a répondu : évite de retenter un modèle surchargé (503).
-    let aiAltModel = '';
+    // v2.55.0 : génération plus rapide.
+    // - Une requête qui ne répond pas en 12 s est annulée (AbortController) et une nouvelle requête part tout de suite.
+    // - Si le modèle est surchargé (429 / 503) ou indisponible, on bascule temporairement sur un autre modèle (5 min).
+    // - Budget total d'une génération : 22 s par défaut (30 s maximum).
+    const AI_TRY_TIMEOUT = 12000;
+    const AI_TOTAL_BUDGET = 22000;
+    const AI_ALT_TTL = 300000;
+    const aiAltModels = {};
+    function aiTimeoutPlan(timeoutMs) {
+      const asked = Number(timeoutMs) > 0 ? Number(timeoutMs) : 0;
+      const perTry = asked ? Math.max(6000, Math.min(asked, 15000)) : AI_TRY_TIMEOUT;
+      const total = asked ? Math.max(perTry, Math.min(asked, 30000)) : AI_TOTAL_BUDGET;
+      return { perTry: perTry, total: total };
+    }
+    function aiCandidateList(provider, model) {
+      const out = [];
+      const push = name => { const id = String(name || '').trim(); if (id && out.indexOf(id) < 0) out.push(id); };
+      const alt = provider ? aiAltModels[provider.id] : null;
+      if (alt && alt.until > Date.now()) push(alt.id);
+      push(model);
+      ((provider && provider.fallback) || []).forEach(push);
+      return out.slice(0, 5);
+    }
+    function aiRememberAlt(provider, primary, used) {
+      if (!provider) return;
+      if (used && used !== primary) aiAltModels[provider.id] = { id: used, until: Date.now() + AI_ALT_TTL };
+      else if (used === primary) delete aiAltModels[provider.id];
+    }
 
     async function callGeminiModel({ apiKey, model, prompt, systemInstruction, responseSchema, temperature, maxOutputTokens, timeoutMs, thinking }) {
       const generationConfig = { temperature };
@@ -7987,73 +8025,67 @@
       if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
 
       const provider = PROVIDERS[0];
-      const candidates = [];
-      const pushModel = name => { const id = String(name || '').trim(); if (id && !candidates.includes(id)) candidates.push(id); };
-      if (aiAltModel && aiAltModel !== model) pushModel(aiAltModel);
-      pushModel(model);
-      (provider.fallback || []).forEach(pushModel);
-      const list = candidates.slice(0, 4);
-      const perCallTimeout = Number(timeoutMs) > 0 ? Number(timeoutMs) : 25000;
+      const list = aiCandidateList(provider, model);
+      const plan = aiTimeoutPlan(timeoutMs);
+      const startedAt = Date.now();
       let lastError;
 
       for (let index = 0; index < list.length; index++) {
         const candidate = list[index];
+        const left = plan.total - (Date.now() - startedAt);
+        if (left < 1200) break;
+        const waitMs = Math.min(plan.perTry, Math.max(1200, left));
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(candidate)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          let r;
-          try {
-            r = await apiRequest(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, perCallTimeout);
-          } catch (err) {
-            lastError = err;
-            // Modèle trop lent : on passe tout de suite au suivant.
-            if (err.code === 'TIMEOUT') break;
-            if (attempt === 0) { await sleep(250); continue; }
-            break;
-          }
-
-          if (r.res.ok) {
-            const text = extractAiText(provider, r.data);
-            if (!text) { lastError = new Error(t('errEmptyReply')); break; }
-            if (candidate !== model) aiAltModel = candidate;
-            if (!responseSchema) return text;
-            return parseJsonLoose(text);
-          }
-
-          const status = r.res.status;
-          const message = providerErrorText(status, r.data);
-          if (isAuthError(status, message)) {
-            const err = new Error(message);
-            err.code = 'INVALID_KEY';
-            throw err;
-          }
-          if (status === 400) {
-            let fixed = false;
-            if (generationConfig.responseFormat && !isAuthError(400, message)) {
-              delete generationConfig.responseFormat;
-              generationConfig.responseMimeType = 'application/json';
-              generationConfig.responseSchema = responseSchema;
-              fixed = true;
-            } else if (generationConfig.thinkingConfig) {
-              delete generationConfig.thinkingConfig;
-              fixed = true;
-            }
-            payload.generationConfig = generationConfig;
-            lastError = new Error(message);
-            if (fixed) continue;
-            break;
-          }
-          if (isModelUnavailableError(status, message)) {
-            lastError = new Error(`${message} (HTTP ${status})`);
-            break;
-          }
-          if (status === 429 || status >= 500) {
-            lastError = new Error(message);
-            // Surcharge (503) : on bascule vite sur un autre modèle au lieu d’attendre.
-            if (attempt === 0 && index === 0 && status !== 503) { await sleep(250); continue; }
-            break;
-          }
-          throw new Error(`${message} (HTTP ${status})`);
+        let r;
+        try {
+          r = await apiRequest(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, waitMs);
+        } catch (err) {
+          // Délai dépassé : la requête est annulée, on envoie une nouvelle requête sur le modèle suivant.
+          lastError = err;
+          continue;
         }
+
+        if (r.res.ok) {
+          const text = extractAiText(provider, r.data);
+          if (!text) { lastError = new Error(t('errEmptyReply')); continue; }
+          aiRememberAlt(provider, model, candidate);
+          if (!responseSchema) return text;
+          return parseJsonLoose(text);
+        }
+
+        const status = r.res.status;
+        const message = providerErrorText(status, r.data);
+        if (isAuthError(status, message)) {
+          const err = new Error(message);
+          err.code = 'INVALID_KEY';
+          throw err;
+        }
+        if (status === 400) {
+          let fixed = false;
+          if (generationConfig.responseFormat && !isAuthError(400, message)) {
+            delete generationConfig.responseFormat;
+            generationConfig.responseMimeType = 'application/json';
+            generationConfig.responseSchema = responseSchema;
+            fixed = true;
+          } else if (generationConfig.thinkingConfig) {
+            delete generationConfig.thinkingConfig;
+            fixed = true;
+          }
+          payload.generationConfig = generationConfig;
+          lastError = new Error(message);
+          if (fixed) { index -= 1; continue; }
+          continue;
+        }
+        if (isModelUnavailableError(status, message)) {
+          lastError = new Error(`${message} (HTTP ${status})`);
+          continue;
+        }
+        if (status === 429 || status >= 500) {
+          lastError = new Error(message);
+          // Surcharge ou quota : on change tout de suite de modèle, sans attente.
+          continue;
+        }
+        throw new Error(`${message} (HTTP ${status})`);
       }
       throw lastError || new Error(t('errConnection'));
     }
@@ -12565,7 +12597,9 @@
         propertyOrdering: ['category', 'question', 'trueAnswer', 'falseAnswers', 'explanation', 'glossary']
       };
 
+      const genStart = Date.now();
       for (let attempt = 0; attempt < QUIZ_MAX_ATTEMPTS; attempt++) {
+        if (Date.now() - genStart > 30000) break;
         // Sur « Tout », chaque essai change de domaine : on casse la boucle des redites
         if (attempt > 0 && domain === 'Tout') {
           targetDomain = ALL_SCIENTIFIC_DOMAINS[Math.floor(Math.random() * ALL_SCIENTIFIC_DOMAINS.length)];
@@ -12598,6 +12632,7 @@
           systemInstruction: 'Tu es un créateur de quiz scientifique exigeant. Produis exactement 1 vraie réponse et 3 fausses réponses plausibles, calibrées exactement sur la difficulté demandée. Chaque question, la bonne réponse et les 3 distracteurs doivent être vérifiables dans au moins deux sources fiables et concordantes ; aucun distracteur ne doit pouvoir être défendu comme vrai, et en cas de doute choisis un autre sujet. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. ' + langLine(),
           responseSchema: schema,
           temperature: 0.9 + attempt * 0.05,
+          timeoutMs: Math.max(6000, 32000 - (Date.now() - genStart)),
           usage: 'quiz'
         });
 
@@ -13821,7 +13856,9 @@
         propertyOrdering: ['category', 'statement', 'isTrue', 'explanation', 'glossary']
       };
 
+      const genStart = Date.now();
       for (let attempt = 0; attempt < TF_MAX_ATTEMPTS; attempt++) {
+        if (Date.now() - genStart > 30000) break;
         if (attempt > 0 && domain === 'Tout') {
           targetDomain = ALL_SCIENTIFIC_DOMAINS[Math.floor(Math.random() * ALL_SCIENTIFIC_DOMAINS.length)];
         }
@@ -13850,7 +13887,8 @@
           prompt,
           systemInstruction: 'Tu es un créateur de quiz scientifique rigoureux. Tu écris des affirmations courtes et vérifiables, et tu indiques honnêtement si elles sont vraies ou fausses. Tu respectes strictement le niveau de difficulté indiqué dans la consigne. Une affirmation n’est proposée que si elle est corroborée par au moins deux sources indépendantes ; au moindre doute, tu changes de sujet plutôt que d’affirmer. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué.',
           responseSchema: schema,
-          temperature: 0.9 + attempt * 0.05
+          temperature: 0.9 + attempt * 0.05,
+          timeoutMs: Math.max(6000, 32000 - (Date.now() - genStart))
         });
 
         const statement = (data.statement || '').trim();
@@ -14130,7 +14168,9 @@
         propertyOrdering: ['category', 'belief', 'reality', 'explanation', 'glossary']
       };
 
+      const genStart = Date.now();
       for (let attempt = 0; attempt < MYTH_MAX_ATTEMPTS; attempt++) {
+        if (Date.now() - genStart > 30000) break;
         if (attempt > 0 && domain === 'Tout') {
           targetDomain = ALL_SCIENTIFIC_DOMAINS[Math.floor(Math.random() * ALL_SCIENTIFIC_DOMAINS.length)];
         }
@@ -14157,7 +14197,8 @@
           prompt,
           systemInstruction: 'Tu es un scientifique qui démonte les idées reçues. Tu distingues toujours la croyance populaire de la réalité mesurée, tu chiffres quand c’est utile et tu n’inventes jamais une source. Tu adaptes le degré de technicité au niveau de difficulté indiqué dans la consigne. Tu donnes des explications développées et tu définis simplement chaque terme technique, sans jamais l’expliquer par un autre terme non expliqué. Le démenti ne repose que sur un consensus corroboré par plusieurs sources indépendantes ; si le sujet est disputé, tu l’écartes.',
           responseSchema: schema,
-          temperature: 0.85 + attempt * 0.05
+          temperature: 0.85 + attempt * 0.05,
+          timeoutMs: Math.max(6000, 32000 - (Date.now() - genStart))
         });
 
         const belief = (data.belief || '').trim();
@@ -15718,6 +15759,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
       const items = [
+        S('Génération IA plus rapide : requête annulée après 12 s sans réponse, nouvelle requête immédiate, et bascule temporaire (5 min) sur un autre modèle si le modèle est surchargé ou indisponible.', 'Faster AI generation: request cancelled after 12 s without an answer, new request right away, and a temporary switch (5 min) to another model if the model is overloaded or unavailable.'),
         S('Mini-jeux plus clairs : un bloc « Comment jouer » (but, étapes, exemple) dans chaque nouveau mini-jeu. Le circuit à allumer montre un vrai schéma avec série/dérivation, l’ampoule et l’état des interrupteurs.', 'Clearer mini-games: a “How to play” block (goal, steps, example) in each new mini-game. The circuit game shows a real diagram with series/parallel, the bulb and the switch states.'),
         S('Mini-jeux IA illimités : mot mystère, chaîne alimentaire, combien, tri express, molécule, memory, réflexe et les mini-jeux sciences utilisent ta clé API pour du contenu neuf à chaque partie. Chaque mini-jeu garde ses 50 derniers contenus et refuse de les reposer avant 50 autres. Sans clé ou si l’IA échoue, un secours local prend le relais.', 'Unlimited AI mini-games: mystery word, food chain, how many, speed sort, molecule, memory, reflex and the science mini-games use your API key for fresh content in each game. Each mini-game keeps its last 50 items and refuses to repeat them before 50 others. Without a key or if AI fails, a local fallback takes over.'),
         S('Anti-répétition : chaque mode garde les 50 dernières questions et refuse de les reposer (même reformulées) avant 50 questions d’écart. Quiz, Marathon, Survie, Vrai/Faux, Idées reçues, duel, lobby et mini-jeux IA sont concernés.', 'Anti-repetition: each mode keeps its last 50 questions and refuses to ask them again (even reworded) before 50 other questions. Quiz, Marathon, Survival, True/False, Misconceptions, duel, lobby and AI mini-games are covered.'),
@@ -21341,11 +21383,14 @@
     async function l7gAskIntrus() {
       const schema = { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'STRING' } }, odd: { type: 'INTEGER' }, explanation: { type: 'STRING' } }, required: ['items', 'odd', 'explanation'] };
       const avoidIntrus = recentQBrief('mg:intrus', RECENT_Q_MAX);
+      const genStart = Date.now();
       for (let attempt = 0; attempt < 4; attempt++) {
+        if (Date.now() - genStart > 24000) break;
         const data = await callGeminiAPI({
           prompt: 'Donne 4 éléments courts (1 à 5 mots chacun) en sciences : 3 appartiennent à une même famille ou partagent une propriété claire, et 1 est l’intrus. Indique "odd" = l’indice (0 à 3) de l’intrus dans le tableau "items" AVANT tout mélange, et "explanation" = une phrase simple qui dit pourquoi. Les 4 éléments doivent être du même type (par exemple 4 animaux, 4 planètes, 4 organes, 4 unités) pour que l’intrus soit juste. Ne mets pas l’indice dans le texte des éléments. Ne reprends aucun des intrus ou des familles déjà proposés : ' + (avoidIntrus || 'aucun') + '.',
           systemInstruction: 'Tu es un créateur de mini-jeux scientifiques pour le grand public. Réponses courtes, exactes, sans ambiguïté. ' + langLine(),
-          responseSchema: schema, temperature: 0.9
+          responseSchema: schema, temperature: 0.9,
+          timeoutMs: Math.max(6000, 26000 - (Date.now() - genStart))
         });
         const items = (Array.isArray(data.items) ? data.items : []).map(x => String(x || '').trim().slice(0, 80)).filter(Boolean);
         const odd = Number(data.odd);
@@ -21360,11 +21405,14 @@
     async function l7gAskDiscipline() {
       const schema = { type: 'OBJECT', properties: { statement: { type: 'STRING' }, domain: { type: 'STRING' }, explanation: { type: 'STRING' } }, required: ['statement', 'domain', 'explanation'] };
       const avoidDisc = recentQBrief('mg:discipline', RECENT_Q_MAX);
+      const genStart = Date.now();
       for (let attempt = 0; attempt < 4; attempt++) {
+        if (Date.now() - genStart > 24000) break;
         const data = await callGeminiAPI({
           prompt: 'Écris une question scientifique courte et vraie (une phrase, avec point d’interrogation) qui appartient clairement à UNE seule discipline parmi exactement : physics, chemistry, biology, geology, astronomy, computing. "domain" doit être l’un de ces 6 mots exactement (en anglais, minuscules). "explanation" = une phrase simple qui dit pourquoi cette question appartient à cette discipline. N’écris pas le nom de la discipline dans "statement". Ne reprends aucune des questions déjà posées : ' + (avoidDisc || 'aucune') + '.',
           systemInstruction: 'Tu es un créateur de quiz scientifiques. Une seule discipline correcte par question, sans ambiguïté. ' + langLine(),
-          responseSchema: schema, temperature: 0.95
+          responseSchema: schema, temperature: 0.95,
+          timeoutMs: Math.max(6000, 26000 - (Date.now() - genStart))
         });
         const st = String(data.statement || '').trim().slice(0, 260);
         const dom = L7_DISC.filter(d => d.id === String(data.domain || '').trim().toLowerCase())[0];
