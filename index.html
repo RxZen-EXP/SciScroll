@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="231a97e6d61d78d6091c45298d36ca1afc48ac2e8c17ec87a4ea98999820c223">
+  <meta name="app-build" content="2c24aced4405c13f92cc6eddc96d7fe5d67e14bcee2548a7915a73325c2098d8">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -989,6 +989,12 @@
         </button>
       </div>
 
+      <!-- Enjeu du quiz perso : chrono et vies -->
+      <div id="quiz-enjeu" class="hidden bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-2 items-center justify-between gap-2 text-[11px] font-bold">
+        <span class="text-slate-300">⏱ <b id="quiz-enjeu-time">30 s</b></span>
+        <span id="quiz-enjeu-lives" class="text-rose-300 tracking-widest">❤❤❤</span>
+      </div>
+
       <!-- Carte Question Quiz -->
       <div id="quiz-card" class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2 min-w-0">
@@ -1057,6 +1063,10 @@
         <button id="btn-reset-tf-score" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 border border-slate-700/70 transition" data-i18n="reset">
           Reset score
         </button>
+      </div>
+      <div class="bg-[#131a2a] border border-slate-800 rounded-2xl px-4 py-2 flex items-center justify-between gap-2 text-[11px] font-bold">
+        <span class="text-slate-300">⏱ <b id="tf-time">30 s</b></span>
+        <span id="tf-lives" class="text-rose-300 tracking-widest">❤❤❤</span>
       </div>
 
       <div class="bg-[#131a2a] border border-slate-800 rounded-3xl p-5 card-glow flex flex-col gap-4">
@@ -2235,7 +2245,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.59.0';
+    const APP_VERSION = '2.60.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2886,6 +2896,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.60.0', d: '2026-12-24', k: 'clLot25' },
       { v: '2.59.0', d: '2026-12-24', k: 'clLot24' },
       { v: '2.58.0', d: '2026-12-24', k: 'clLot23' },
       { v: '2.57.0', d: '2026-12-24', k: 'clLot22' },
@@ -3176,6 +3187,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot25: 'Enjeux pour tous les jeux : Marathon 20, Niveau et Thème (quiz sciences) ont maintenant un chronomètre (15 s par question) et 3 vies (❤), comme la survie. Vrai/Faux (30 s par affirmation), Mes quiz perso (30 s par question) et le Défi du jour maths (180 s) ont aussi un chrono et 3 vies. L’entraînement, Mes erreurs, les problèmes maths et les cartes à lire (Idées reçues) restent sans enjeu.',
         clLot24: 'Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot23: 'Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot22: 'Fenêtre « Quoi de neuf » : elle ne dépasse plus l’écran. Le titre et la croix restent fixes en haut, la liste des nouveautés défile au milieu, et le bouton « Compris » reste toujours visible en bas. La touche Échap la ferme aussi.',
@@ -3391,6 +3403,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot25: 'Stakes for every game: Marathon 20, Level and Theme (science quiz) now have a clock (15 s per question) and 3 lives (❤), like survival. True/False (30 s per statement), My quizzes (30 s per question) and the maths Daily challenge (180 s) also have a clock and 3 lives. Training, My mistakes, maths problems and reading cards (Misconceptions) stay without stakes.',
         clLot24: 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot23: 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot22: '“What is new” window: it no longer goes past the screen. The title and the cross stay fixed at the top, the list of news scrolls in the middle, and the “Got it” button stays always visible at the bottom. The Esc key also closes it.',
@@ -12825,6 +12838,11 @@
     function renderQuizQuestion(quiz) {
       state.currentQuiz = quiz;
       state.quizNotice = false;
+      if (!cqEnjeuActive()) {
+        cqEnjeuStop();
+        CQ_ENJEU.lives = 3; CQ_ENJEU.left = CQ_ENJEU_MS; CQ_ENJEU.deadline = 0;
+        cqPaintEnjeu();
+      }
       // Garde les 20 dernières questions pour le mode hors ligne.
       if (typeof v3CacheQuiz === 'function') { try { v3CacheQuiz(quiz); } catch (e) {} }
       const badge = document.getElementById('quiz-badge');
@@ -12865,14 +12883,23 @@
       autoReadNow(500);
     }
 
-    function handleQuizAnswer(selectedIndex) {
+    function handleQuizAnswer(selectedIndex, timedOut) {
       if (state.quizAnswered || !state.currentQuiz) return;
       state.quizAnswered = true;
       // La question lue ne continue pas par-dessus la correction.
       stopSpeech();
+      const customQuiz = cqEnjeuActive();
+      if (customQuiz) {
+        if (CQ_ENJEU.timerId) CQ_ENJEU.left = Math.max(0, CQ_ENJEU.deadline - performance.now());
+        cqEnjeuStop();
+      }
       if (typeof v3NoteQuizAnswer === 'function') v3NoteQuizAnswer(state.currentQuiz, selectedIndex === state.currentQuiz.correctIndex);
 
-      const isCorrect = selectedIndex === state.currentQuiz.correctIndex;
+      const isCorrect = !timedOut && selectedIndex === state.currentQuiz.correctIndex;
+      if (customQuiz) {
+        if (!isCorrect) CQ_ENJEU.lives = Math.max(0, CQ_ENJEU.lives - 1);
+        cqPaintEnjeu();
+      }
       try { if (typeof l4SciStat === 'function') l4SciStat('quiz', isCorrect); } catch (e) {}
       state.quizStats.total += 1;
       if (isCorrect) {
@@ -12907,6 +12934,9 @@
       if (isCorrect) {
         verdictEl.className = 'font-bold mb-1 text-emerald-400';
         verdictEl.textContent = t('correct');
+      } else if (timedOut) {
+        verdictEl.className = 'font-bold mb-1 text-amber-400';
+        verdictEl.textContent = S('⏱ Temps écoulé ! La bonne réponse était {letter}.', '⏱ Time is up! The right answer was {letter}.').replace('{letter}', ['A', 'B', 'C', 'D'][state.currentQuiz.correctIndex]);
       } else {
         verdictEl.className = 'font-bold mb-1 text-rose-400';
         verdictEl.textContent = t('wrong', { letter: ['A', 'B', 'C', 'D'][state.currentQuiz.correctIndex] });
@@ -13255,6 +13285,13 @@
       if (m === 'duel') { const c = SCI_GAME.duelCfg; const n = c ? Number(c.count) : 10; return [5, 10, 15].indexOf(n) >= 0 ? n : 10; }
       return (m === 'level' || m === 'theme') ? 10 : 0;
     }
+    function sciGameTimed(mode) { return mode === 'marathon' || mode === 'level' || mode === 'theme'; }
+    function sciGameArmClock(g, total) {
+      if (!sciGameTimed(g.mode)) return;
+      g.startAt = performance.now();
+      g.deadline = g.startAt + Math.max(1, total || g.total || 10) * 15000;
+      g.endReason = '';
+    }
     function sciGameStart() {
       const g = SCI_GAME;
       const mode = g.mode;
@@ -13268,6 +13305,7 @@
       g.best = Number(sciGameBestAll()[mode]) || 0; g.newBest = false; g.ended = false; g.medal = '';
       g.setup = false; g.loading = false; g.errList = []; g.sequence = []; g.wrong = []; g.times = []; g.avgMs = 0;
       g.replay = false; g.qStartAt = 0; g.duelTimes = [0, 0]; g.duelBonuses = [false, false]; g.duelPts = [0, 0]; g.duelCorrect = [0, 0]; g.duelDeadline = 0;
+      g.endReason = '';
       g.duelStreaks = [0, 0]; g.duelBestStreaks = [0, 0]; g.duelTimeSum = [0, 0]; g.duelFastest = [0, 0]; g.duelNames = ['', ''];
       if (mode !== 'level' && mode !== 'theme') g.choice = '';
       sciGameShow(true);
@@ -13286,6 +13324,7 @@
       if (rep) {
         g.replay = true; g.errList = rep; g.total = rep.length;
         if (mode === 'sprint') g.deadline = performance.now() + 60000;
+        sciGameArmClock(g, rep.length);
         g.timerId = setInterval(sciGameTick, 200);
         sciGameLoad();
         return;
@@ -13316,6 +13355,7 @@
         sciGameRender();
         return;
       }
+      sciGameArmClock(g, g.total);
       g.timerId = setInterval(sciGameTick, 200);
       sciGameLoad();
     }
@@ -13400,9 +13440,13 @@
         if (timeEl) timeEl.textContent = Math.ceil(left / 1000) + ' s';
         const bar = document.getElementById('sg-bar');
         if (bar) bar.style.width = Math.max(0, Math.min(100, left / 600)) + '%';
-      } else if (g.mode === 'marathon') {
+      } else if (sciGameTimed(g.mode) && g.deadline) {
+        const left = g.deadline - performance.now();
+        if (left <= 0) { g.endReason = 'time'; sciGameEnd(); return; }
         const timeEl = document.getElementById('sg-time');
-        if (timeEl) timeEl.textContent = sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000));
+        if (timeEl) timeEl.textContent = sciGameFmt(Math.ceil(left / 1000));
+        const bar = document.getElementById('sg-bar');
+        if (bar) bar.style.width = Math.max(0, Math.min(100, left / ((g.total || 10) * 150))) + '%';
       } else if (g.mode === 'duel' && g.q && !g.answered && g.duelDeadline) {
         const left = g.duelDeadline - performance.now();
         if (left <= 0) { sciGameDuelTimeout(); return; }
@@ -13522,6 +13566,7 @@
       if (g.nextId) { clearTimeout(g.nextId); g.nextId = null; }
       if (g.mode === 'sprint' && g.deadline && performance.now() >= g.deadline) { sciGameEnd(); return; }
       if (g.mode === 'survival' && g.errors >= 3) { sciGameEnd(); return; }
+      if (sciGameTimed(g.mode) && g.errors >= 3) { g.endReason = 'lives'; sciGameEnd(); return; }
       g.index += 1;
       if ((g.mode === 'marathon' || g.mode === 'duel' || g.mode === 'level' || g.mode === 'theme' || g.mode === 'errors') && g.index >= g.total) { sciGameEnd(); return; }
       if (g.replay && (g.mode === 'survival' || g.mode === 'sprint') && g.index >= g.total) { sciGameEnd(); return; }
@@ -13585,7 +13630,9 @@
         } else {
           const medalKey = g.medal === 'gold' ? 'sciGameMedalGold' : g.medal === 'silver' ? 'sciGameMedalSilver' : g.medal === 'bronze' ? 'sciGameMedalBronze' : '';
           const answeredCount = g.score + g.errors;
+          const reasonTxt = g.endReason === 'time' ? S('Temps écoulé !', 'Time is up!') : g.endReason === 'lives' ? S('Plus de vies !', 'Out of lives!') : '';
           main = `<p class="text-4xl font-black text-cyan-200 py-1">${g.score}${g.total ? `<span class="text-base text-slate-400"> / ${g.total}</span>` : ''}</p>
+            ${reasonTxt ? `<p class="text-[12px] font-bold text-rose-300">${sciEsc(reasonTxt)}</p>` : ''}
             ${medalKey ? `<p class="text-[13px] font-extrabold text-amber-300">${sciEsc(t(medalKey))}</p>` : ''}
             <p class="text-[11.5px] text-slate-300">🎯 ${sciEsc(S('Précision', 'Accuracy'))} : <b>${answeredCount ? Math.round(g.score / answeredCount * 100) : 0} %</b> · ⚡ ${sciEsc(S('Vitesse', 'Speed'))} : <b>${g.avgMs ? Math.round(g.avgMs / 100) / 10 : 0} s/${sciEsc(S('question', 'question'))}</b></p>
             ${mode === 'marathon' ? `<p class="text-[11px] text-slate-400">${sciEsc(t('sciGameElapsed', { t: sciGameFmt(g.elapsed) }))}</p>` : ''}
@@ -13639,7 +13686,9 @@
       if (g.loading || !g.q) {
         const stats = mode === 'sprint' && g.deadline
           ? `<p class="text-[11px] font-semibold text-slate-300">⏱ <b id="sg-time">${Math.ceil(Math.max(0, g.deadline - performance.now()) / 1000)} s</b> · ${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`
-          : `<p class="text-[11px] font-semibold text-slate-300">${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`;
+          : sciGameTimed(mode) && g.deadline
+            ? `<p class="text-[11px] font-semibold text-slate-300">⏱ <b id="sg-time">${sciGameFmt(Math.ceil(Math.max(0, g.deadline - performance.now()) / 1000))}</b> · ${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`
+            : `<p class="text-[11px] font-semibold text-slate-300">${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></p>`;
         box.innerHTML = `<div class="flex items-center justify-between gap-2">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel(mode))}</span>
             ${quitBtn}
@@ -13652,12 +13701,12 @@
       }
       const q = g.q;
       const statusBits = [`<span class="text-cyan-300">${sciEsc(t('sciGameScore'))} : <b>${g.score}</b></span>`];
-      if (mode === 'survival') {
+      if (mode === 'survival' || sciGameTimed(mode)) {
         const left = Math.max(0, 3 - g.errors);
         statusBits.push(`<span class="text-rose-300 tracking-widest">${'❤'.repeat(left)}${'♡'.repeat(3 - left)}</span>`);
       }
       if (mode === 'sprint') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${Math.ceil(Math.max(0, (g.deadline || (performance.now() + 60000)) - performance.now()) / 1000)} s</b></span>`);
-      if (mode === 'marathon') statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${sciGameFmt(Math.floor((performance.now() - g.startAt) / 1000))}</b></span>`);
+      if (sciGameTimed(mode)) statusBits.push(`<span class="text-slate-300">⏱ <b id="sg-time">${sciGameFmt(Math.ceil(Math.max(0, (g.deadline || performance.now()) - performance.now()) / 1000))}</b></span>`);
       const progress = (mode === 'marathon' || mode === 'duel' || mode === 'level' || mode === 'theme' || mode === 'errors')
         ? `<p class="text-center text-[10px] text-slate-500">${sciEsc(t('sciGameQuestionOf', { i: Math.min(g.index + 1, g.total), n: g.total }))}</p>`
         : '';
@@ -13715,12 +13764,14 @@
       }
       let nextBtn = '';
       if (g.answered) {
-        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || ((mode === 'level' || mode === 'theme' || mode === 'errors') && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3) || (g.replay && (mode === 'survival' || mode === 'sprint') && g.index + 1 >= g.total);
+        const isLast = (mode === 'marathon' && g.index + 1 >= g.total) || (mode === 'duel' && g.index + 1 >= g.total) || ((mode === 'level' || mode === 'theme' || mode === 'errors') && g.index + 1 >= g.total) || (mode === 'survival' && g.errors >= 3) || (sciGameTimed(mode) && g.errors >= 3) || (g.replay && (mode === 'survival' || mode === 'sprint') && g.index + 1 >= g.total);
         nextBtn = `<button type="button" data-sg="next" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold transition active:scale-95">${sciEsc(t(isLast ? 'sciGameSeeResult' : 'sciGameNextQ'))}</button>`;
       }
       const barHtml = mode === 'sprint'
         ? `<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="sg-bar" class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500" style="width:${g.deadline ? Math.max(0, Math.min(100, (g.deadline - performance.now()) / 600)) : 100}%"></div></div>`
-        : '';
+        : sciGameTimed(mode) && g.deadline
+          ? `<div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden"><div id="sg-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:${g.deadline ? Math.max(0, Math.min(100, (g.deadline - performance.now()) / ((g.total || 10) * 150))) : 100}%"></div></div>`
+          : '';
       box.innerHTML = `<div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel(mode))}</span>
           <span class="text-[11px] font-semibold text-slate-400">${sciEsc(q.category || '')}</span>
@@ -13946,9 +13997,40 @@
       throw refused;
     }
 
+    const TF_ENJEU = { lives: 3, deadline: 0, timerId: null, over: false, left: 30000 };
+    const TF_ENJEU_MS = 30000;
+    function tfPaintEnjeu() {
+      const livesEl = document.getElementById('tf-lives');
+      if (livesEl) livesEl.textContent = TF_ENJEU.lives > 0 ? '❤'.repeat(TF_ENJEU.lives) + '♡'.repeat(3 - TF_ENJEU.lives) : S('💔 Plus de vies !', '💔 Out of lives!');
+      const timeEl = document.getElementById('tf-time');
+      if (timeEl) {
+        const left = TF_ENJEU.timerId ? Math.max(0, TF_ENJEU.deadline - performance.now()) : TF_ENJEU.left;
+        timeEl.textContent = Math.ceil(Math.max(0, left) / 1000) + ' s';
+      }
+    }
+    function tfEnjeuStop() {
+      if (TF_ENJEU.timerId) { clearInterval(TF_ENJEU.timerId); TF_ENJEU.timerId = null; }
+    }
+    function tfEnjeuStart() {
+      tfEnjeuStop();
+      if (TF_ENJEU.over || TF_ENJEU.lives <= 0) { tfPaintEnjeu(); return; }
+      TF_ENJEU.left = TF_ENJEU_MS; TF_ENJEU.deadline = performance.now() + TF_ENJEU_MS;
+      TF_ENJEU.timerId = setInterval(tfEnjeuTick, 200);
+      tfPaintEnjeu();
+    }
+    function tfEnjeuTick() {
+      if (state.activeView !== 'tf' || !state.currentStatement || state.tfAnswered || TF_ENJEU.over) { tfEnjeuStop(); return; }
+      const left = TF_ENJEU.deadline - performance.now();
+      TF_ENJEU.left = Math.max(0, left);
+      if (left <= 0) { tfEnjeuStop(); TF_ENJEU.left = 0; tfPaintEnjeu(); handleTrueFalseAnswer(null, true); return; }
+      tfPaintEnjeu();
+    }
+
     function renderTFNotice(title, message, actionLabel, action) {
       state.currentStatement = null;
       state.tfAnswered = false;
+      tfEnjeuStop();
+      tfPaintEnjeu();
 
       const badge = document.getElementById('tf-badge');
       badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase border bg-amber-500/20 text-amber-300 border-amber-500/40';
@@ -13985,6 +14067,10 @@
     async function loadNextStatement() {
       if (state.viewBusy.tf) return;
       stopSpeech();
+      tfEnjeuStop();
+      if (TF_ENJEU.over || TF_ENJEU.lives <= 0) { TF_ENJEU.lives = 3; TF_ENJEU.over = false; }
+      TF_ENJEU.left = TF_ENJEU_MS;
+      tfPaintEnjeu();
       // L’ancienne affirmation ne doit plus pouvoir être validée pendant le chargement.
       state.currentStatement = null;
       state.tfAnswered = false;
@@ -14064,16 +14150,19 @@
         btn.addEventListener('click', () => handleTrueFalseAnswer(choice.value));
         container.appendChild(btn);
       });
+      tfEnjeuStart();
       autoReadNow(500);
     }
 
-    function handleTrueFalseAnswer(answer) {
+    function handleTrueFalseAnswer(answer, timedOut) {
       if (state.tfAnswered || !state.currentStatement) return;
       state.tfAnswered = true;
       // La réponse coupe la voix : elle ne parle pas par-dessus la correction.
       stopSpeech();
+      if (TF_ENJEU.timerId) TF_ENJEU.left = Math.max(0, TF_ENJEU.deadline - performance.now());
+      tfEnjeuStop();
 
-      const isCorrect = answer === state.currentStatement.isTrue;
+      const isCorrect = !timedOut && answer === state.currentStatement.isTrue;
       try { if (typeof l4SciStat === 'function') l4SciStat('tf', isCorrect); } catch (e) {}
       state.tfStats.total += 1;
       if (isCorrect) {
@@ -14085,6 +14174,11 @@
       }
       saveState();
       updateTFStatsUI();
+      if (!isCorrect) {
+        TF_ENJEU.lives = Math.max(0, TF_ENJEU.lives - 1);
+        if (TF_ENJEU.lives <= 0) TF_ENJEU.over = true;
+      }
+      tfPaintEnjeu();
       dailyTick('quiz');
       domRecord((state.currentStatement && state.currentStatement.category) || state.activeCategory || 'Tout', isCorrect);
 
@@ -14109,6 +14203,9 @@
       if (isCorrect) {
         verdictEl.className = 'font-bold mb-1 text-emerald-400';
         verdictEl.textContent = t('tfRight', { answer: truthLabel });
+      } else if (timedOut) {
+        verdictEl.className = 'font-bold mb-1 text-amber-400';
+        verdictEl.textContent = S('⏱ Temps écoulé ! La bonne réponse était : {answer}.', '⏱ Time is up! The right answer was: {answer}.').replace('{answer}', truthLabel);
       } else {
         verdictEl.className = 'font-bold mb-1 text-rose-400';
         verdictEl.textContent = t('tfWrong', { answer: truthLabel });
@@ -27736,10 +27833,42 @@
         render();
       });
     }
+    const CQ_ENJEU = { active: false, lives: 3, deadline: 0, timerId: null, left: 30000 };
+    const CQ_ENJEU_MS = 30000;
+    function cqEnjeuActive() { return !!CQ_ENJEU.active; }
+    function cqPaintEnjeu() {
+      const bar = document.getElementById('quiz-enjeu');
+      if (!bar) return;
+      bar.classList.toggle('hidden', !CQ_ENJEU.active);
+      bar.classList.toggle('flex', CQ_ENJEU.active);
+      const livesEl = document.getElementById('quiz-enjeu-lives');
+      if (livesEl) livesEl.textContent = CQ_ENJEU.lives > 0 ? '❤'.repeat(CQ_ENJEU.lives) + '♡'.repeat(3 - CQ_ENJEU.lives) : S('💔 Plus de vies !', '💔 Out of lives!');
+      const timeEl = document.getElementById('quiz-enjeu-time');
+      if (timeEl) {
+        const left = CQ_ENJEU.timerId ? Math.max(0, CQ_ENJEU.deadline - performance.now()) : CQ_ENJEU.left;
+        timeEl.textContent = Math.ceil(Math.max(0, left) / 1000) + ' s';
+      }
+    }
+    function cqEnjeuStop() { if (CQ_ENJEU.timerId) { clearInterval(CQ_ENJEU.timerId); CQ_ENJEU.timerId = null; } }
+    function cqEnjeuStart() {
+      cqEnjeuStop();
+      if (!CQ_ENJEU.active || CQ_ENJEU.lives <= 0) { cqPaintEnjeu(); return; }
+      CQ_ENJEU.left = CQ_ENJEU_MS; CQ_ENJEU.deadline = performance.now() + CQ_ENJEU_MS;
+      CQ_ENJEU.timerId = setInterval(cqEnjeuTick, 200);
+      cqPaintEnjeu();
+    }
+    function cqEnjeuTick() {
+      if (!CQ_ENJEU.active || state.activeView !== 'quiz' || state.quizAnswered) { cqEnjeuStop(); return; }
+      const left = CQ_ENJEU.deadline - performance.now();
+      CQ_ENJEU.left = Math.max(0, left);
+      if (left <= 0) { cqEnjeuStop(); CQ_ENJEU.left = 0; cqPaintEnjeu(); handleQuizAnswer(-1, true); return; }
+      cqPaintEnjeu();
+    }
     function l6CustomStart(items) {
       const list = l6Shuffle((items || []).filter(Boolean));
       if (!list.length) { showToast(S('Aucune question dans ton quiz perso.', 'No question in your own quiz yet.')); return false; }
       L6.session = { on: true, list: list, idx: 0 };
+      CQ_ENJEU.active = true; CQ_ENJEU.lives = 3; CQ_ENJEU.left = CQ_ENJEU_MS; CQ_ENJEU.deadline = 0;
       l6CustomShow();
       return true;
     }
@@ -27758,6 +27887,7 @@
       if (typeof sciGameShow === 'function') sciGameShow(false);
       if (typeof sciGamePaintBar === 'function') sciGamePaintBar();
       renderQuizQuestion(quiz);
+      cqEnjeuStart();
       const badge = document.getElementById('quiz-badge');
       if (badge) badge.textContent = S('Quiz perso', 'My quiz');
       const next = document.getElementById('btn-quiz-next');
@@ -27767,6 +27897,11 @@
     function l6CustomNext() {
       const s = L6.session;
       if (!s || !s.on) return;
+      if (CQ_ENJEU.lives <= 0) {
+        l6CustomEnd();
+        showToast(S('Plus de vies ! Quiz perso terminé.', 'Out of lives! Own quiz finished.'));
+        return;
+      }
       s.idx++;
       if (s.idx >= s.list.length) {
         l6CustomEnd();
@@ -27776,7 +27911,10 @@
       l6CustomShow();
     }
     function l6CustomEnd() {
+      CQ_ENJEU.active = false;
+      cqEnjeuStop(); CQ_ENJEU.lives = 3; CQ_ENJEU.left = CQ_ENJEU_MS; CQ_ENJEU.deadline = 0;
       if (L6.session) { L6.session.on = false; L6.session.list = []; L6.session.idx = 0; }
+      cqPaintEnjeu();
       state.currentQuiz = null;
       state.quizAnswered = false;
       state.quizNotice = false;
@@ -30215,7 +30353,7 @@
         feed: { cat: 'all', favOnly: false, currentId: '', loading: false, error: '', needKey: false, promise: null, topicPending: '', token: 0 },
         calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
         problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, tried: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
-        daily: { date: '', playDate: '', month: '', practice: false, items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false },
+        daily: { date: '', playDate: '', month: '', practice: false, items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false, failed: '', lives: 3, deadline: 0, lastTick: 0, left: 180000, timerId: null },
         count: { inited: false },
         quiz: { cardId: '', loading: false, error: '', needKey: false, items: null, picked: [], token: 0 },
         quizCache: {},
@@ -31456,6 +31594,7 @@
           d.date = date;
           d.items = dailyItems(date);
           d.step = 0; d.input = ''; d.feedback = ''; d.ok = false; d.next = false; d.done = false; d.replay = false; d.correct = 0; d.showHint = false;
+          dailyEnjeuReset(d);
         }
         d.practice = practice;
         const top = `<div class="rounded-2xl bg-[#131a2a] border border-slate-800 p-3.5 flex items-center justify-between gap-2 card-glow">
@@ -31474,7 +31613,20 @@
         const pastScore = practice ? (Object.prototype.hasOwnProperty.call(hist, date) ? Number(hist[date]) : null) : null;
         const doneToday = !practice && MATH.daily.last === today && !d.replay && !d.done;
         const donePast = practice && pastScore != null && !d.replay && !d.done;
+        if (d.failed) {
+          dailyEnjeuStop();
+          const failTitle = d.failed === 'time' ? S('Temps écoulé !', 'Time is up!') : S('Plus de vies !', 'Out of lives!');
+          body.innerHTML = top + cal + `<div class="rounded-3xl bg-[#131a2a] border border-rose-800/50 p-6 text-center flex flex-col gap-2 card-glow">
+              <p class="text-2xl">⏱</p>
+              <p class="text-lg font-extrabold text-white">${esc(failTitle)}</p>
+              <p class="text-[11.5px] text-slate-400 leading-snug">${esc(S('Le défi du jour n’est pas validé. Tu peux le réessayer.', 'The daily challenge is not validated. You can try again.'))}</p>
+            </div>
+            <button type="button" data-daily="replay" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">${esc(t('mathDailyReplay'))}</button>
+            ${pastBtn}`;
+          return;
+        }
         if (doneToday || donePast || d.done) {
+          dailyEnjeuStop();
           const score = d.done ? d.correct : (practice ? pastScore : (MATH.daily.score || 0));
           body.innerHTML = top + cal + `<div class="rounded-3xl bg-[#131a2a] border border-emerald-800/50 p-6 text-center flex flex-col gap-2 card-glow">
               <p class="text-2xl">${practice ? '🗓' : '🏆'}</p>
@@ -31500,6 +31652,10 @@
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">${esc(t('mathDailyStep', { i: d.step + 1 }))}</span>
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${esc(t(item.labelKey))}</span>
             </div>
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+              <span class="text-slate-300">⏱ <b id="math-daily-time">${countFmtTime(d.left || 0)}</b></span>
+              <span class="text-rose-300 tracking-widest">${'❤'.repeat(Math.max(0, d.lives))}${'♡'.repeat(3 - Math.max(0, d.lives))}</span>
+            </div>
             ${questionHtml}
             ${d.showHint && item.hint ? `<div class="rounded-2xl bg-amber-950/30 border border-amber-800/40 p-3"><p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">${esc(t('mathProblemHint'))}</p><p class="mt-1 text-[12px] text-amber-100 leading-snug">${esc(item.hint)}</p></div>` : ''}
             <div class="flex gap-2">
@@ -31514,6 +31670,35 @@
             </div>
           </div>
           <p class="text-center text-[10px] text-slate-500 leading-snug">${esc(t('mathDailySub'))}</p>`;
+        dailyEnjeuEnsure();
+      }
+      const DAILY_ENJEU_MS = 180000;
+      function dailyEnjeuReset(d) {
+        if (d.timerId) { clearInterval(d.timerId); d.timerId = null; }
+        d.failed = ''; d.lives = 3; d.left = DAILY_ENJEU_MS; d.deadline = 0; d.lastTick = 0;
+      }
+      function dailyEnjeuStop() {
+        const d = rt.daily;
+        if (d && d.timerId) { clearInterval(d.timerId); d.timerId = null; }
+      }
+      function dailyEnjeuEnsure() {
+        const d = rt.daily;
+        if (!d || d.done || d.failed || !d.items) return;
+        const now = Date.now();
+        if (!d.deadline) { d.left = DAILY_ENJEU_MS; d.deadline = now + DAILY_ENJEU_MS; d.lastTick = now; }
+        if (!d.timerId) d.timerId = setInterval(dailyEnjeuTick, 200);
+      }
+      function dailyEnjeuTick() {
+        const d = rt.daily;
+        if (!d || !d.timerId) return;
+        const now = Date.now();
+        const paused = state.activeView !== 'math-daily' || d.done || !!d.failed || d.next || !d.items;
+        if (paused) { d.deadline += now - (d.lastTick || now); d.lastTick = now; return; }
+        d.lastTick = now;
+        d.left = Math.max(0, d.deadline - now);
+        const el = document.getElementById('math-daily-time');
+        if (el) el.textContent = countFmtTime(d.left);
+        if (d.left <= 0) { d.failed = 'time'; d.next = false; dailyEnjeuStop(); renderDaily(); }
       }
       function dailyCheck() {
         const d = rt.daily;
@@ -31527,6 +31712,8 @@
         d.feedback = ok ? t('mathDailyCorrect') : t('mathDailyWrong', { a: answerLabel(item) });
         d.next = true;
         if (ok) d.correct++;
+        else d.lives = Math.max(0, d.lives - 1);
+        if (d.lives <= 0) { d.failed = 'lives'; d.next = false; dailyEnjeuStop(); showToast(S('Plus de vies !', 'Out of lives!')); }
         renderDaily();
       }
       function dailyNext() {
@@ -31539,6 +31726,7 @@
         }
         if (d.practice) {
           d.done = true;
+          dailyEnjeuStop();
           renderDaily();
           return;
         }
@@ -31557,12 +31745,14 @@
         while (keys.length > 400) delete hist[keys.shift()];
         save();
         d.done = true;
+        dailyEnjeuStop();
         if (typeof l14Check === 'function') { try { l14Check(); } catch (e) {} }
         renderDaily();
       }
       function dailyReplay() {
         const d = rt.daily;
         d.replay = true; d.done = false; d.step = 0; d.input = ''; d.feedback = ''; d.ok = false; d.next = false; d.correct = 0; d.showHint = false;
+        dailyEnjeuReset(d);
         renderDaily();
       }
       function dailyOpenDay(date) {
