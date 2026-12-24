@@ -1,0 +1,33 @@
+# SciFlash — journal des actions
+# version 2.64.0 · mise à jour 2026-12-24 · build 131e97571586086aa6a7395e722b7e9c10e05ea20e5c96e4b65f6c2ba2196c2d
+# session 2026-12-24 14:52:37.125 · 30 ligne(s)
+2026-12-24 14:52:37.126 | APP | Lancement SciFlash V 2.64.0 | build 131e97571586086a · about:
+2026-12-24 14:52:37.126 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 14:52:37.126 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 14:52:37.126 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 14:52:37.252 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 14:52:37.318 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 14:52:37.346 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 14:52:37.347 | APP | Ajouts v2.11 prêts
+2026-12-24 14:52:37.350 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 14:52:37.352 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 14:52:37.379 | INFO | Voix | voix en ligne
+2026-12-24 14:52:37.952 | AUTO | Recherche d’une mise à jour
+2026-12-24 14:52:38.012 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 14:52:40.588 | AUTO | Fenêtre des nouveautés affichée | 2.64.0
+2026-12-24 14:52:50.390 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-24 14:52:51.536 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 282 ms
+2026-12-24 14:52:54.272 | CLIC | button #nav-tab-games · Jeux
+2026-12-24 14:52:56.616 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 50 ms
+2026-12-24 14:53:01.713 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-24 14:53:06.811 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-24 14:53:11.895 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 50 ms
+2026-12-24 14:53:12.544 | CLIC | button 🎮 Mini-jeux Jeux rapides : sciences, maths, mémoire, réflexes.
+2026-12-24 14:53:16.989 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-24 14:53:22.095 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-24 14:53:27.184 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-24 14:53:32.291 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 63 ms
+2026-12-24 14:53:37.426 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 90 ms
+2026-12-24 14:53:42.522 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 14:53:43.147 | CLIC | button ✦ Nouveaux mini-jeux (13) Ouvrir → Molécule à construire, combien de f
+2026-12-24 14:53:45.527 | AUTO | Application en arrière-plan
