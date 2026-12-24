@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="0b5dca8ecd1dd3f3fbf53939b6b69c21d24dca3361557f5969e7d511450bc0ff">
+  <meta name="app-build" content="a93c2c1c0ffa7ff929b7f0f74492c77f95070211a029b2ea186fc7b8afe3297a">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -1609,7 +1609,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h2 class="text-sm font-extrabold text-white" data-i18n="mathDailyTitle">Défi du jour</h2>
-          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathDailySub">Un calcul, une suite, un problème. Le même pour toute la journée.</p>
+          <p class="text-[11px] text-slate-400 leading-snug" data-i18n="mathDailySub">Un calcul, une suite, un problème générés par l’IA. Le même pour toute la journée.</p>
         </div>
         <button type="button" class="screen-listen-btn shrink-0 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 transition active:scale-95" data-listen-view="math-daily" title="Écouter cette page" data-i18n-title="listenScreen" aria-label="Écouter cette page" aria-pressed="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" /></svg></button>
       </div>
@@ -2172,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.65.0';
+    const APP_VERSION = '2.66.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2823,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.66.0', d: '2026-12-24', k: 'clLot31' },
       { v: '2.65.0', d: '2026-12-24', k: 'clLot30' },
       { v: '2.64.0', d: '2026-12-24', k: 'clLot29' },
       { v: '2.63.0', d: '2026-12-24', k: 'clLot28' },
@@ -3037,7 +3038,7 @@
         mathAll: 'Tout', mathFavs: 'Favoris', mathFavNone: 'Aucune formule en favori. Touche l’étoile sur une carte pour la retrouver ici.',
         mathFeedTitle: 'Formules', mathFeedSub: 'Fiches de maths générées par l’IA, à la demande.',
         mathAiBadge: 'IA', mathAiFeedTitle: 'Fiches générées par l’IA', mathFeedGenerating: 'L’IA rédige une nouvelle fiche…', mathFeedNextAi: 'Nouvelle fiche IA', mathFeedEmpty: 'Aucune fiche pour l’instant.',
-        mathAiNoKey: 'Ajoute une clé d’IA dans les réglages pour générer les fiches et les problèmes.', mathAiBadCard: 'L’IA n’a pas renvoyé de fiche valide. Réessaie.', mathAiBadProblem: 'L’IA n’a pas renvoyé de problème valide. Réessaie.',
+        mathAiNoKey: 'Ajoute une clé d’IA dans les réglages pour générer les fiches, les problèmes et le défi du jour.', mathAiBadCard: 'L’IA n’a pas renvoyé de fiche valide. Réessaie.', mathAiBadProblem: 'L’IA n’a pas renvoyé de problème valide. Réessaie.',
         mathAiRetry: 'Réessayer', mathAiSettings: 'Ouvrir les réglages', mathSearchAskAi: 'Demander une nouvelle fiche à l’IA', mathProblemGenerating: 'L’IA rédige un nouveau problème…',
         mathFeedCatArith: 'Arithmétique', mathFeedCatAlgebre: 'Algèbre', mathFeedCatGeometrie: 'Géométrie', mathFeedCatProba: 'Probabilités & stats', mathFeedCatAnalyse: 'Analyse',
         mathFormula: 'Formule', mathInShort: 'En clair', mathExample: 'Exemple', mathTip: 'À retenir',
@@ -3075,7 +3076,7 @@
         mathProblemAnswerLabel: 'Ta réponse', mathProblemPh: 'Ta réponse…', mathProblemNoAnswer: 'Tape un nombre avant de valider.',
         mathProblemCorrect: '✓ Bonne réponse !', mathProblemWrong: '✕ Pas tout à fait. La réponse est {a}.',
         mathProblemHint: 'Indice', mathProblemSolution: 'Solution', mathProblemSolved: 'Problèmes réussis : {n}',
-        mathDailyTitle: 'Défi du jour', mathDailySub: 'Un calcul, une suite, un problème. Le même pour toute la journée.',
+        mathDailyTitle: 'Défi du jour', mathDailySub: 'Un calcul, une suite, un problème générés par l’IA. Le même pour toute la journée.', mathDailyLoading: 'L’IA prépare le défi du jour…', mathAiBadDaily: 'L’IA n’a pas renvoyé de défi valide. Réessaie.',
         mathDailyToday: 'Aujourd’hui', mathDailyStreak: 'Série', mathDailyDay: 'jour', mathDailyDays: 'jours', mathDailyBest: 'Record : {n} jours',
         mathDailyStep: 'Étape {i} / 3', mathDailyCalc: 'Calcul', mathDailySuite: 'Suite', mathDailyProblem: 'Problème',
         mathDailySuiteQ: 'Quel est le nombre suivant ?', mathDailySuiteHint: 'Cherche la régularité entre les termes : écart constant, multiplication, carrés, somme des deux précédents…',
@@ -3119,6 +3120,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot31: 'Questions de maths générées par l’IA uniquement : les duels et lobbies maths, le défi du jour et le quiz ciblé n’utilisent plus aucune banque ni calcul prédéfini. Chaque question est inventée par l’IA, les 50 dernières questions de maths sont interdites (même reformulées) et les problèmes gardent leur historique entre les sessions pour éviter les redites. Les duels et lobbies maths demandent maintenant une clé API.',
         clLot30: 'Réponses mathématiquement justes acceptées partout : 12/12 vaut 1, 2/4 vaut 1/2, 0,5 vaut 50 %. Mini-jeux, quiz, duels, défi du jour, examens et révisions acceptent une réponse de même valeur même non simplifiée, et la correction l’affiche en vert.',
         clLot29: 'Appels IA corrigés : plus de requêtes refusées (HTTP 400) avant chaque génération avec le modèle rapide. La génération commence par la bonne requête, avec le schéma JSON attendu par l’API.',
         clLot28: 'Mini-jeu Tableau périodique (élément ou composé) : numéro atomique, électronégativité avec tolérance ± 0,2, catégorie et symbole, corrigés champ par champ avec un bilan détaillé. En cas de dernière vie perdue ou de temps écoulé, la bonne réponse reste affichée avec un bouton Continuer avant le bilan. Quiz perso : import d’un code SCI1-… ou de JSON avec messages clairs, et copie du code de partage même sans permission presse-papiers (code affiché à la main).',
@@ -3258,7 +3260,7 @@
         mathAll: 'All', mathFavs: 'Favourites', mathFavNone: 'No favourite formula yet. Tap the star on a card to find it here.',
         mathFeedTitle: 'Formulas', mathFeedSub: 'Maths cards generated by AI, on demand.',
         mathAiBadge: 'AI', mathAiFeedTitle: 'Cards generated by AI', mathFeedGenerating: 'AI is writing a new card…', mathFeedNextAi: 'New AI card', mathFeedEmpty: 'No card yet.',
-        mathAiNoKey: 'Add an AI key in Settings to generate cards and problems.', mathAiBadCard: 'AI did not return a valid card. Try again.', mathAiBadProblem: 'AI did not return a valid problem. Try again.',
+        mathAiNoKey: 'Add an AI key in Settings to generate cards, problems and the daily challenge.', mathAiBadCard: 'AI did not return a valid card. Try again.', mathAiBadProblem: 'AI did not return a valid problem. Try again.',
         mathAiRetry: 'Try again', mathAiSettings: 'Open settings', mathSearchAskAi: 'Ask AI for a new card', mathProblemGenerating: 'AI is writing a new problem…',
         mathFeedCatArith: 'Arithmetic', mathFeedCatAlgebre: 'Algebra', mathFeedCatGeometrie: 'Geometry', mathFeedCatProba: 'Probability & stats', mathFeedCatAnalyse: 'Calculus',
         mathFormula: 'Formula', mathInShort: 'In plain words', mathExample: 'Example', mathTip: 'Remember',
@@ -3296,7 +3298,7 @@
         mathProblemAnswerLabel: 'Your answer', mathProblemPh: 'Your answer…', mathProblemNoAnswer: 'Type a number before checking.',
         mathProblemCorrect: '✓ Right answer!', mathProblemWrong: '✕ Not quite. The answer is {a}.',
         mathProblemHint: 'Hint', mathProblemSolution: 'Solution', mathProblemSolved: 'Problems solved: {n}',
-        mathDailyTitle: 'Daily challenge', mathDailySub: 'One calculation, one sequence, one problem. The same all day.',
+        mathDailyTitle: 'Daily challenge', mathDailySub: 'One calculation, one sequence, one problem, generated by AI. The same all day.', mathDailyLoading: 'AI is preparing today’s challenge…', mathAiBadDaily: 'AI did not return a valid challenge. Try again.',
         mathDailyToday: 'Today', mathDailyStreak: 'Streak', mathDailyDay: 'day', mathDailyDays: 'days', mathDailyBest: 'Record: {n} days',
         mathDailyStep: 'Step {i} / 3', mathDailyCalc: 'Calculation', mathDailySuite: 'Sequence', mathDailyProblem: 'Problem',
         mathDailySuiteQ: 'What is the next number?', mathDailySuiteHint: 'Look for the pattern: constant step, multiplication, squares, sum of the two previous terms…',
@@ -3340,6 +3342,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot31: 'Maths questions generated by AI only: maths duels and lobbies, the daily challenge and the targeted quiz no longer use any predefined bank or calculation. Every question is created by AI, the last 50 maths questions are banned (even reworded), and problems keep their history between sessions to avoid repeats. Maths duels and lobbies now require an API key.',
         clLot30: 'Mathematically correct answers accepted everywhere: 12/12 is 1, 2/4 is 1/2, 0.5 is 50%. Mini-games, quizzes, duels, daily challenge, exams and reviews accept an equal-value answer even when not simplified, and the correction shows it in green.',
         clLot29: 'AI calls fixed: no more rejected requests (HTTP 400) before each generation with the fast model. Generation starts with the correct request, with the JSON schema expected by the API.',
         clLot28: 'Periodic table mini-game (element or compound): atomic number, electronegativity with ± 0.2 tolerance, category and symbol, checked field by field with a detailed review. When the last life is lost or time runs out, the right answer stays on screen with a Continue button before the result. Custom quizzes: import a SCI1-… code or JSON with clear messages, and copy the share code even without clipboard permission (code shown for manual copy).',
@@ -13122,11 +13125,9 @@
       const diff = [['normal', S('Normale', 'Normal')], ['hard', S('Difficile', 'Hard')], ['extreme', S('Extrême', 'Extreme')]]
         .map(x => chip('data-duel-diff', x[0], x[1], c.diff === x[0])).join('');
       const count = [5, 10, 15].map(n => chip('data-duel-count', n, S(n + ' questions', n + ' questions'), c.count === n)).join('');
-      const note = c.subject === 'maths'
-        ? `<p class="text-[10.5px] text-emerald-300 leading-snug">${sciEsc(S('Calculs créés dans l’appli : aucune clé API ni Internet nécessaire.', 'Calculations made in the app: no API key or Internet needed.'))}</p>`
-        : (!isConfigured()
-          ? `<p class="text-[10.5px] text-amber-300 leading-snug">${sciEsc(S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.'))}</p>`
-          : `<p class="text-[10.5px] text-slate-400 leading-snug">${sciEsc(S('Questions de sciences générées par l’IA.', 'Science questions generated by the AI.'))}</p>`);
+      const note = !isConfigured()
+        ? `<p class="text-[10.5px] text-amber-300 leading-snug">${sciEsc(S('Clé API nécessaire pour les questions générées par l’IA.', 'API key needed for AI-generated questions.'))}</p>`
+        : `<p class="text-[10.5px] text-slate-400 leading-snug">${sciEsc(S('Questions de sciences et de maths générées par l’IA.', 'Science and maths questions generated by the AI.'))}</p>`;
       const inputCls = 'w-full px-3 py-2 rounded-xl bg-[#0d1320] border border-slate-700 text-[12px] text-white outline-none focus:border-fuchsia-500/60 select-text';
       return `<div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/30">${sciEsc(sciGameLabel('duel'))}</span>
@@ -13385,10 +13386,11 @@
         sciGameLoad();
         return;
       }
-      const duelNoAi = mode === 'duel' && g.duelCfg && g.duelCfg.subject === 'maths';
-      if (!duelNoAi && !isConfigured()) {
+      if (!isConfigured()) {
         g.loading = false; g.needKey = true;
-        g.error = mode === 'duel' ? S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.') : t('noKeyTitle');
+        g.error = mode === 'duel'
+          ? S('Clé API nécessaire pour les questions générées par l’IA.', 'API key needed for AI-generated questions.')
+          : t('noKeyTitle');
         sciGameRender();
         return;
       }
@@ -13424,20 +13426,24 @@
       const dc = g.mode === 'duel' ? (g.duelCfg || duelLoadCfg()) : null;
       const wantMaths = !!dc && (dc.subject === 'maths' || (dc.subject === 'mixte' && g.index % 2 === 0));
       if (wantMaths) {
-        // Maths : calcul créé dans l’appli, instantané et hors ligne.
-        try {
-          const mq = l7bMathQuestion(duelMathLevel(dc.diff));
-          if (tk !== g.token || !g.active) return;
-          mq.category = S('Maths', 'Maths');
-          mq.duelMaths = true;
-          g.q = mq; g.loading = false;
-          sciGameOnQuestion();
-        } catch (err) {
-          if (tk !== g.token || !g.active) return;
+        // Maths : question générée par l’IA, jamais de banque ni de calcul prédéfini.
+        let mq = null, mErr = null;
+        try { mq = await generateAiMathQuestion(duelMathLevel(dc.diff), MATH_DUEL_MODE); }
+        catch (err) { mErr = err; }
+        if (tk !== g.token || !g.active) return;
+        if (mErr) {
           g.loading = false;
-          g.error = S('Impossible de créer un calcul. Réessaie.', 'Could not build a calculation. Try again.');
+          g.needKey = !!(mErr && (mErr.message === 'NO_API_KEY' || mErr.code === 'NO_API_KEY'));
+          g.error = (mErr && mErr.code === 'NO_FRESH_QUESTION')
+            ? S('L’IA n’a pas trouvé de question inédite. Réessaie.', 'AI could not find a fresh question. Try again.')
+            : formatGeminiError(mErr);
           sciGameRender();
+          return;
         }
+        mq.category = S('Maths', 'Maths');
+        mq.duelMaths = true;
+        g.q = mq; g.loading = false;
+        sciGameOnQuestion();
         return;
       }
       sciGameRender();
@@ -13775,7 +13781,7 @@
             <p class="text-[11px] font-semibold text-slate-200 mt-1.5">${sciEsc(turnText)}</p>
             <p class="text-[11px] font-bold text-cyan-200 mt-0.5">⏱ <b id="sg-time">${g.duelDeadline ? Math.max(0, Math.ceil((g.duelDeadline - performance.now()) / 1000)) : 15} s</b> · ⚡ ${sciEsc(S('bonus si réponse en 5 s ou moins', 'bonus if answered in 5 s or less'))}</p>
             <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden mt-1"><div id="sg-bar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:${g.duelDeadline ? Math.max(0, Math.min(100, (g.duelDeadline - performance.now()) / 150)) : 100}%"></div></div>
-            <p class="text-[10px] text-slate-400 mt-1">${sciEsc(duelSubjLabel(dc.subject))} · ${sciEsc(duelDiffLabel(dc.diff))}${q.duelMaths ? ' · ' + sciEsc(S('calcul mental', 'mental maths')) : ''}</p>
+            <p class="text-[10px] text-slate-400 mt-1">${sciEsc(duelSubjLabel(dc.subject))} · ${sciEsc(duelDiffLabel(dc.diff))}${q.duelMaths ? ' · ' + sciEsc(S('IA', 'AI')) : ''}</p>
           </div>`;
       }
       const opts = q.options.slice(0, 4).map((opt, idx) => {
@@ -13900,7 +13906,7 @@
         else if (a === 'retry') {
           SCI_GAME.error = ''; SCI_GAME.needKey = false;
           if (SCI_GAME.mode === 'errors' || SCI_GAME.mode === 'level' || SCI_GAME.mode === 'theme') sciGameStart();
-          else if (!(SCI_GAME.mode === 'duel' && SCI_GAME.duelCfg && SCI_GAME.duelCfg.subject === 'maths') && !isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
+          else if (!isConfigured()) { SCI_GAME.needKey = true; SCI_GAME.error = t('noKeyTitle'); sciGameRender(); }
           else sciGameLoad();
         }
         else if (a === 'settings') openApiSettings();
@@ -16728,32 +16734,7 @@
       v3Write(V3_KEYS.ERRORS, list);
       v3RenderErrors();
     }
-    /* Banque locale de secours pour le quiz ciblé (aucune connexion requise). */
-    const V3_FALLBACK_QUIZ = [
-      { fr: '7 × 8 = ?', en: '7 × 8 = ?', of: ['54', '56', '63', '48'], oe: ['54', '56', '63', '48'], a: 1, ef: '7 × 8 = 56.', ee: '7 × 8 = 56.' },
-      { fr: 'Combien de côtés a un hexagone ?', en: 'How many sides does a hexagon have?', of: ['5', '6', '7', '8'], oe: ['5', '6', '7', '8'], a: 1, ef: 'Un hexagone a 6 côtés.', ee: 'A hexagon has 6 sides.' },
-      { fr: '15 % de 200 = ?', en: '15 % of 200 = ?', of: ['15', '30', '20', '45'], oe: ['15', '30', '20', '45'], a: 1, ef: '200 × 15 ÷ 100 = 30.', ee: '200 × 15 ÷ 100 = 30.' },
-      { fr: 'Aire d’un rectangle de 6 cm sur 4 cm ?', en: 'Area of a 6 cm by 4 cm rectangle?', of: ['10 cm²', '24 cm²', '20 cm²', '12 cm²'], oe: ['10 cm²', '24 cm²', '20 cm²', '12 cm²'], a: 1, ef: 'Aire = 6 × 4 = 24 cm².', ee: 'Area = 6 × 4 = 24 cm².' },
-      { fr: 'Somme des angles d’un triangle ?', en: 'Sum of the angles of a triangle?', of: ['90°', '180°', '270°', '360°'], oe: ['90°', '180°', '270°', '360°'], a: 1, ef: 'La somme vaut toujours 180°.', ee: 'The sum is always 180°.' },
-      { fr: '3² + 4² = ?', en: '3² + 4² = ?', of: ['7', '25', '12', '49'], oe: ['7', '25', '12', '49'], a: 1, ef: '9 + 16 = 25.', ee: '9 + 16 = 25.' },
-      { fr: 'La moitié de 46 est ?', en: 'Half of 46 is?', of: ['23', '22', '24', '32'], oe: ['23', '22', '24', '32'], a: 0, ef: '46 ÷ 2 = 23.', ee: '46 ÷ 2 = 23.' },
-      { fr: 'Combien de minutes dans 2 heures ?', en: 'How many minutes in 2 hours?', of: ['90', '120', '100', '150'], oe: ['90', '120', '100', '150'], a: 1, ef: '2 × 60 = 120 minutes.', ee: '2 × 60 = 120 minutes.' },
-      { fr: 'PGCD de 12 et 18 ?', en: 'GCD of 12 and 18?', of: ['3', '6', '2', '9'], oe: ['3', '6', '2', '9'], a: 1, ef: 'Le plus grand diviseur commun est 6.', ee: 'The greatest common divisor is 6.' },
-      { fr: '5 × 6 − 4 = ?', en: '5 × 6 − 4 = ?', of: ['26', '30', '34', '20'], oe: ['26', '30', '34', '20'], a: 0, ef: '30 − 4 = 26.', ee: '30 − 4 = 26.' },
-      { fr: 'Périmètre d’un carré de côté 5 cm ?', en: 'Perimeter of a square with side 5 cm?', of: ['10 cm', '20 cm', '25 cm', '15 cm'], oe: ['10 cm', '20 cm', '25 cm', '15 cm'], a: 1, ef: '4 × 5 = 20 cm.', ee: '4 × 5 = 20 cm.' },
-      { fr: 'Suite : 2, 4, 8, 16, … ?', en: 'Sequence: 2, 4, 8, 16, … ?', of: ['18', '24', '32', '20'], oe: ['18', '24', '32', '20'], a: 2, ef: 'On multiplie par 2 : 16 × 2 = 32.', ee: 'Multiply by 2: 16 × 2 = 32.' },
-      { fr: 'Quel est le plus petit nombre premier ?', en: 'What is the smallest prime number?', of: ['0', '1', '2', '3'], oe: ['0', '1', '2', '3'], a: 2, ef: '2 est le seul nombre premier pair et le plus petit.', ee: '2 is the only even prime and the smallest one.' },
-      { fr: 'Moyenne de 4, 8 et 12 ?', en: 'Average of 4, 8 and 12?', of: ['8', '6', '10', '24'], oe: ['8', '6', '10', '24'], a: 0, ef: '(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.', ee: '(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.' }
-    ];
-    function v3FallbackList() {
-      return V3_FALLBACK_QUIZ.map(function (it) {
-        return {
-          question: S(it.fr, it.en), options: it.of.map(function (x, i) { return S(x, it.oe[i]); }),
-          correctIndex: it.a, explanation: S(it.ef, it.ee), category: S('Maths', 'Maths')
-        };
-      });
-    }
-    /* Pool du quiz ciblé : erreurs triées par taux d'échec, complétées proprement par des questions de secours. */
+    /* Pool du quiz ciblé : erreurs triées par taux d'échec, complétées par les questions déjà générées par l'IA (cache). Aucune banque prédéfinie. */
     function v3TargetReviewPool(limit) {
       const max = Math.max(1, Number(limit) || 10);
       const seen = {};
@@ -16777,7 +16758,7 @@
       }).map(function (q) {
         return { quiz: { question: q.question, options: q.options.slice(0, 4), correctIndex: Number(q.correctIndex), explanation: q.explanation || '', category: q.category || 'Tout' }, stat: null };
       }) : [];
-      const fallback = cacheList.concat(v3FallbackList().map(function (q) { return { quiz: q, stat: null }; }));
+      const fallback = cacheList;
       for (let i = 0; i < fallback.length && items.length < max; i++) {
         const it = fallback[i];
         const key = normalizeText(it.quiz.question);
@@ -16789,7 +16770,7 @@
     }
     function v3StartTargetQuiz() {
       const pool = v3TargetReviewPool(10);
-      if (!pool.items.length) { showToast(S('Aucune question disponible.', 'No question available.')); return; }
+      if (!pool.items.length) { showToast(S('Aucune erreur à réviser ni question IA en cache pour le moment.', 'No mistake to review or AI question cached yet.')); return; }
       V2.review = { mode: 'target', items: pool.items, index: 0, picked: -1, answered: false, correct: 0, results: [], targeted: pool.targeted, fallback: pool.fallback };
       v2RenderReview();
       logAdd('CLIC', 'Quiz ciblé révision', pool.targeted + '/' + pool.total);
@@ -16823,8 +16804,8 @@
         return '<li class="flex items-start justify-between gap-2 text-[10.5px] text-amber-100/85 leading-snug"><span>' + esc(q) + '</span><span class="shrink-0 font-bold text-amber-200">' + e.wrong + '/' + e.total + ' · ' + rate + '%</span></li>';
       }).join('');
       let hint;
-      if (!ranked.length) hint = S('Pas encore d’erreurs enregistrées : le quiz démarre avec des questions de secours.', 'No saved mistakes yet: the quiz starts with backup questions.');
-      else if (pool.fallback > 0) hint = S('{n} question(s) ciblée(s) sur tes erreurs, complétée(s) par {f} question(s) de secours.', '{n} question(s) targeting your mistakes, completed with {f} backup question(s).').replace('{n}', pool.targeted).replace('{f}', pool.fallback);
+      if (!ranked.length) hint = S('Pas encore d’erreurs enregistrées : ce quiz reprend uniquement des questions déjà générées par l’IA.', 'No saved mistakes yet: this quiz only reuses questions already generated by AI.');
+      else if (pool.fallback > 0) hint = S('{n} question(s) ciblée(s) sur tes erreurs, complétée(s) par {f} question(s) déjà générées par l’IA.', '{n} question(s) targeting your mistakes, completed with {f} question(s) already generated by AI.').replace('{n}', pool.targeted).replace('{f}', pool.fallback);
       else hint = S('{n} questions ciblées sur tes erreurs, triées par taux d’échec.', '{n} questions targeting your mistakes, sorted by failure rate.').replace('{n}', pool.targeted);
       return '<div class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 flex flex-col gap-2">' +
         '<p class="text-sm font-bold text-amber-200">' + esc(S('Quiz ciblé sur tes erreurs', 'Quiz targeting your mistakes')) + '</p>' +
@@ -16845,7 +16826,7 @@
       if (s.index >= total) {
         const rows = s.results.map(function (r, i) {
           const q = r.quiz;
-          const tag = r.targeted ? S('Ciblée', 'Targeted') : S('Secours', 'Backup');
+          const tag = r.targeted ? S('Ciblée', 'Targeted') : S('IA', 'AI');
           return '<li class="p-3 rounded-xl border ' + (r.ok ? 'border-emerald-700/50 bg-emerald-950/30' : 'border-rose-800/50 bg-rose-950/25') + '">' +
             '<div class="flex items-start justify-between gap-2"><p class="text-[11.5px] font-bold leading-snug ' + (r.ok ? 'text-emerald-200' : 'text-rose-200') + '">' + (r.ok ? '✓' : '✕') + ' ' + esc(q.question) + '</p>' +
             '<span class="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">' + esc(tag) + '</span></div>' +
@@ -16855,7 +16836,7 @@
         body.innerHTML = '<div class="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex flex-col gap-2">' +
           '<p class="text-sm font-bold text-amber-200">' + esc(S('Quiz ciblé terminé', 'Targeted quiz finished')) + '</p>' +
           '<p class="text-3xl font-black text-center text-amber-200 py-1">' + s.correct + '<span class="text-base text-slate-400"> / ' + total + '</span></p>' +
-          '<p class="text-[11px] text-center text-amber-100/80 leading-snug">' + esc(S('{n} question(s) ciblée(s) · {f} de secours. Les compteurs d’erreurs sont mis à jour.', '{n} targeted question(s) · {f} backup. Mistake counters are updated.').replace('{n}', s.targeted).replace('{f}', s.fallback)) + '</p>' +
+          '<p class="text-[11px] text-center text-amber-100/80 leading-snug">' + esc(S('{n} question(s) ciblée(s) · {f} générée(s) par l’IA. Les compteurs d’erreurs sont mis à jour.', '{n} targeted question(s) · {f} generated by AI. Mistake counters are updated.').replace('{n}', s.targeted).replace('{f}', s.fallback)) + '</p>' +
           '<div class="flex gap-2 mt-1"><button id="rv-target-again" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold transition active:scale-95">' + esc(S('Refaire un quiz ciblé', 'New targeted quiz')) + '</button>' +
           '<button id="rv-target-quit" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition active:scale-95">' + esc(S('Retour', 'Back')) + '</button></div></div>' +
           '<ol class="flex flex-col gap-2">' + rows + '</ol>';
@@ -16868,7 +16849,7 @@
       const it = s.items[s.index];
       const q = it.quiz;
       const letters = ['A', 'B', 'C', 'D'];
-      const statTxt = it.stat ? S('Ciblée · {w} / {t} essais ratés', 'Targeted · {w} / {t} wrong tries').replace('{w}', it.stat.wrong).replace('{t}', it.stat.total) : S('Question de secours', 'Backup question');
+      const statTxt = it.stat ? S('Ciblée · {w} / {t} essais ratés', 'Targeted · {w} / {t} wrong tries').replace('{w}', it.stat.wrong).replace('{t}', it.stat.total) : S('Question déjà générée par l’IA', 'Question already generated by AI');
       const opts = q.options.slice(0, 4).map(function (opt, idx) {
         let cls = 'w-full text-left p-3 rounded-2xl border text-[13px] font-semibold flex items-center gap-2.5 transition active:scale-[0.99] ';
         if (s.answered) {
@@ -22623,138 +22604,140 @@
       l7bSend({ t: 'ready', ready: b.guestReady });
       l7bRender();
     }
-    function l7bDistractors(ans, L) {
-      const out = [];
-      const span = Math.max(2, Math.round(Math.abs(ans) * 0.2), L === 0 ? 3 : 6);
-      let guard = 0;
-      while (out.length < 3 && guard++ < 120) {
-        let d = ans + (Math.random() < 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * span));
-        if (d === ans || d < 0 || out.indexOf(d) >= 0) continue;
-        out.push(d);
-      }
-      let k = 1;
-      while (out.length < 3) { if (ans + k !== ans && out.indexOf(ans + k) < 0) out.push(ans + k); k++; }
-      return out;
+    /* Maths généré par l’IA : duels, lobbies et quiz ciblé.
+       Aucune banque locale ni calcul prédéfini : chaque question vient de l’IA et
+       les 50 dernières questions du mode sont interdites. */
+    const MATH_DUEL_MODE = 'maths_duel';
+    const MATH_DUEL_AI_SCHEMA = {
+      type: 'OBJECT',
+      properties: {
+        topic: { type: 'STRING' },
+        question: { type: 'STRING' },
+        answer: { type: 'STRING' },
+        wrongAnswers: { type: 'ARRAY', items: { type: 'STRING' } },
+        explanation: { type: 'STRING' }
+      },
+      required: ['topic', 'question', 'answer', 'wrongAnswers', 'explanation'],
+      propertyOrdering: ['topic', 'question', 'answer', 'wrongAnswers', 'explanation']
+    };
+    const MATH_DUEL_LEVEL_GUIDE = [
+      'Niveau facile : un seul calcul ou une seule notion de base (additions, soustractions, multiplications simples, pourcentages simples, aires et périmètres, unités), réponse entière positive ou décimale courte.',
+      'Niveau intermédiaire : deux étapes ou une notion de collège (divisions, fractions, pourcentages, équations simples, Pythagore, Thalès, suites, statistiques), réponse exacte sans calculatrice.',
+      'Niveau difficile : raisonnement en deux ou trois étapes (Pythagore, Thalès, équations, puissances, racines, PGCD/PPCM, probabilités, aires et volumes, suites), faisable en moins de 20 secondes.',
+      'Niveau extrême : plusieurs étapes ou notion avancée (fonctions, dérivées simples, trigonométrie, probabilités composées, systèmes, géométrie dans l’espace, statistiques), réponse courte et exacte, sans piège de calcul.'
+    ];
+    function normalizeMathAiOption(v) {
+      return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, 80);
     }
-    function l7bMathQuestion(diff) {
-      const L = [0, 1, 2, 3].indexOf(Number(diff)) >= 0 ? Number(diff) : 1;
-      const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-      const kindsByLevel = [
-        ['add', 'sub', 'mul', 'pct', 'wordp', 'suite', 'seqgeo', 'props'],
-        ['mul', 'div', 'pct', 'add', 'eq', 'wordp', 'wordv', 'suite', 'seqgeo', 'pyth', 'props'],
-        ['mul2', 'div', 'pct', 'pct2', 'square', 'eq', 'neg', 'wordp', 'wordv', 'suite', 'fib', 'pyth', 'thales', 'props', 'props2'],
-        ['mul3', 'div2', 'pct', 'pct2', 'frac', 'power', 'root', 'eq2', 'avg', 'neg2', 'wordp', 'wordv', 'suite', 'fib', 'pyth', 'thales', 'props2', 'median']
-      ];
-      const kind = pick(kindsByLevel[L]);
-      let text = '', ans = 0, expl = '';
-      if (kind === 'add') { const a = ri(2, 30), b = ri(2, 30); text = a + ' + ' + b + ' = ?'; ans = a + b; }
-      else if (kind === 'sub') { const a = ri(10, 40), b = ri(1, a); text = a + ' − ' + b + ' = ?'; ans = a - b; }
-      else if (kind === 'mul') { const a = ri(2, 9), b = ri(2, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
-      else if (kind === 'mul2') { const a = ri(11, 29), b = ri(3, 9); text = a + ' × ' + b + ' = ?'; ans = a * b; }
-      else if (kind === 'mul3') { const a = ri(13, 39), b = ri(12, 24); text = a + ' × ' + b + ' = ?'; ans = a * b; }
-      else if (kind === 'div') { const b = ri(2, 9), q = ri(2, 12); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
-      else if (kind === 'div2') { const b = ri(11, 19), q = ri(6, 16); text = (b * q) + ' ÷ ' + b + ' = ?'; ans = q; }
-      else if (kind === 'pct') { const p = pick(L === 0 ? [10, 50, 100] : [10, 20, 25, 50]); const n = ri(2, 10) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
-      else if (kind === 'pct2') { const p = pick([15, 30, 35, 45, 55, 65, 85]); const n = ri(4, 24) * 20; text = S('{p} % de {n} = ?', '{p} % of {n} = ?').replace('{p}', p).replace('{n}', n); ans = n * p / 100; }
-      else if (kind === 'square') { const n = ri(11, 20); text = n + '² = ?'; ans = n * n; }
-      else if (kind === 'root') { const n = ri(13, 25); text = '√' + (n * n) + ' = ?'; ans = n; }
-      else if (kind === 'frac') { const den = pick([3, 4, 5, 6, 8]); const num = ri(1, den - 1); const k = ri(4, 14); text = num + '/' + den + S(' de ', ' of ') + (den * k) + ' = ?'; ans = num * k; }
-      else if (kind === 'power') { const base = pick([2, 2, 3, 5]); const exp = base === 2 ? ri(6, 10) : base === 3 ? ri(4, 5) : ri(3, 4); const sup = String(exp).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(Number(d))).join(''); text = base + sup + ' = ?'; ans = Math.pow(base, exp); }
-      else if (kind === 'eq') { const a = ri(2, 9), x = ri(2, 12), b = ri(1, 15); text = a + 'x + ' + b + ' = ' + (a * x + b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
-      else if (kind === 'eq2') { const a = ri(4, 12), x = ri(3, 15), b = ri(3, 30); text = a + 'x − ' + b + ' = ' + (a * x - b) + S('  (x = ?)', '  (x = ?)'); ans = x; }
-      else if (kind === 'avg') { const m = ri(8, 30), d1 = ri(1, 6), d2 = ri(1, 5); const list = [m - d1, m + d1 - d2, m + d2]; text = S('Moyenne de {l} = ?', 'Average of {l} = ?').replace('{l}', list.join(', ')); ans = m; }
-      else if (kind === 'neg2') { const x = ri(15, 45), y = ri(15, 45); const big = Math.max(x, y), small = Math.min(x, y); text = big + ' − ' + small + ' = ?'; ans = big - small; }
-      else if (kind === 'wordp') {
-        if (L === 0) { const n = ri(2, 6), p = ri(2, 5); ans = n * p; text = S('{n} stylos coûtent {p} € chacun. Combien coûtent-ils ?', '{n} pens cost {p} € each. How much do they cost?').replace('{n}', n).replace('{p}', p); expl = S('{n} × {p} = {a} €.', '{n} × {p} = {a} €.').replace('{n}', n).replace('{p}', p).replace('{a}', ans); }
-        else if (L === 1) { const n = ri(3, 9), p = ri(2, 8); ans = n * p; text = S('Un cahier coûte {p} €. Combien coûtent {n} cahiers ?', 'One notebook costs {p} €. How much do {n} notebooks cost?').replace('{p}', p).replace('{n}', n); expl = S('{n} × {p} = {a} €.', '{n} × {p} = {a} €.').replace('{n}', n).replace('{p}', p).replace('{a}', ans); }
-        else if (L === 2) { const u = ri(2, 6), a = ri(2, 5), b = ri(3, 8); ans = b * u; text = S('{a} kg de pommes coûtent {p} €. Combien coûtent {b} kg ?', '{a} kg of apples cost {p} €. How much do {b} kg cost?').replace('{a}', a).replace('{p}', a * u).replace('{b}', b); expl = S('Prix d’un kg : {p} ÷ {a} = {u} €, puis {u} × {b} = {d} €.', 'Price per kg: {p} ÷ {a} = {u} €, then {u} × {b} = {d} €.').replace('{p}', a * u).replace('{a}', a).replace('{u}', u).replace('{b}', b).replace('{d}', ans); }
-        else { const P = ri(3, 12) * 20, p = pick([10, 20, 25, 50]); ans = P * (100 - p) / 100; text = S('Un article coûte {P} €. Son prix baisse de {p} %. Quel est son nouveau prix ?', 'An item costs {P} €. Its price drops by {p} %. What is the new price?').replace('{P}', P).replace('{p}', p); expl = S('Remise : {P} × {p} ÷ 100 = {r} €, donc {P} − {r} = {a} €.', 'Discount: {P} × {p} ÷ 100 = {r} €, so {P} − {r} = {a} €.').replace('{P}', P).replace('{p}', p).replace('{r}', P - ans).replace('{a}', ans); }
+    function normalizeAiMathQuestion(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const question = String(raw.question == null ? '' : raw.question).trim().replace(/\s+/g, ' ').slice(0, 420);
+      const answer = normalizeMathAiOption(raw.answer);
+      const why = String(raw.explanation == null ? '' : raw.explanation).trim().slice(0, 520);
+      const topic = String(raw.topic == null ? '' : raw.topic).trim().slice(0, 60);
+      if (question.length < 8 || !answer || !why) return null;
+      if (/<\s*script|\*\*|\$/.test(question + answer)) return null;
+      const wrongs = [];
+      (Array.isArray(raw.wrongAnswers) ? raw.wrongAnswers : []).forEach(v => {
+        const w = normalizeMathAiOption(v);
+        if (!w || w === answer) return;
+        if (answersEquivalent(w, answer) || normalizeText(w) === normalizeText(answer)) return;
+        if (wrongs.some(x => x === w || answersEquivalent(x, w) || normalizeText(x) === normalizeText(w))) return;
+        if (wrongs.length < 3) wrongs.push(w);
+      });
+      if (wrongs.length < 3) return null;
+      const combined = shuffleArray([
+        { text: answer, ok: true },
+        ...wrongs.map(w => ({ text: w, ok: false }))
+      ]);
+      return {
+        id: 'm-' + Date.now() + '-' + Math.floor(Math.random() * 100000),
+        topic,
+        question,
+        options: combined.map(x => x.text),
+        correctIndex: combined.findIndex(x => x.ok),
+        explanation: why,
+        category: S('Maths', 'Maths'),
+        difficulty: '',
+        ai: true
+      };
+    }
+    // Signature maths : mêmes mots ET mêmes nombres, quel que soit l’ordre ou la ponctuation.
+    // Deux calculs avec des nombres différents restent donc autorisés, mais une question
+    // déjà posée (ou simplement reformulée avec les mêmes données) est refusée.
+    function mathQuestionKey(text) {
+      return normalizeText(text).split(/\s+/).filter(Boolean).sort().join(' ');
+    }
+    function mathRecentHas(mode, question) {
+      const key = mathQuestionKey(question);
+      if (!key) return false;
+      const list = recentQList(mode);
+      for (let i = list.length - 1; i >= 0; i--) {
+        const e = list[i] || {};
+        if (e.q && mathQuestionKey(e.q) === key) return true;
       }
-      else if (kind === 'wordv') {
-        if (L === 1) { const v = ri(8, 20), t = ri(2, 4); ans = v * t; text = S('Un cycliste roule à {v} km/h pendant {t} h. Quelle distance parcourt-il ?', 'A cyclist rides at {v} km/h for {t} h. What distance?').replace('{v}', v).replace('{t}', t); expl = S('Distance = vitesse × durée = {v} × {t} = {a} km.', 'Distance = speed × time = {v} × {t} = {a} km.').replace('{v}', v).replace('{t}', t).replace('{a}', ans); }
-        else if (L === 2) { const t = ri(2, 4), v = ri(30, 90); ans = v; const d = v * t; text = S('Une voiture parcourt {d} km en {t} h. Quelle est sa vitesse en km/h ?', 'A car travels {d} km in {t} h. What is its speed in km/h?').replace('{d}', d).replace('{t}', t); expl = S('Vitesse = distance ÷ durée = {d} ÷ {t} = {v} km/h.', 'Speed = distance ÷ time = {d} ÷ {t} = {v} km/h.').replace('{d}', d).replace('{t}', t).replace('{v}', ans); }
-        else { const v = pick([60, 90, 120]), t = pick([10, 15, 20, 30]); ans = v * t / 60; text = S('Un train roule à {v} km/h pendant {t} min. Quelle distance parcourt-il (en km) ?', 'A train travels at {v} km/h for {t} min. What distance (in km)?').replace('{v}', v).replace('{t}', t); expl = S('{t} min = {t} ÷ 60 h, donc {v} × {t} ÷ 60 = {a} km.', '{t} min = {t} ÷ 60 h, so {v} × {t} ÷ 60 = {a} km.').replace('{t}', t).replace('{v}', v).replace('{a}', ans); }
-      }
-      else if (kind === 'suite' || kind === 'seqgeo') {
-        if (kind === 'suite') {
-          const start = ri(1, L === 0 ? 9 : 15), step = L === 0 ? ri(2, 5) : ri(3, 9);
-          const seq = [start, start + step, start + 2 * step, start + 3 * step];
-          ans = start + 4 * step;
-          text = seq.join(', ') + ', …';
-          expl = S('On ajoute {s} à chaque terme : {a}.', 'Add {s} to each term: {a}.').replace('{s}', step).replace('{a}', ans);
-        } else {
-          const start = ri(1, 5), ratio = L === 0 ? 2 : pick([2, 3]);
-          const seq = [start, start * ratio, start * ratio * ratio, start * ratio * ratio * ratio];
-          ans = start * Math.pow(ratio, 4);
-          text = seq.join(', ') + ', …';
-          expl = S('On multiplie par {r} à chaque terme : {a}.', 'Multiply by {r} each term: {a}.').replace('{r}', ratio).replace('{a}', ans);
+      return false;
+    }
+    async function generateAiMathQuestion(level, modeKey) {
+      const mode = modeKey || MATH_DUEL_MODE;
+      if (!isConfigured()) throw new Error('NO_API_KEY');
+      const lvl = Math.max(0, Math.min(3, Math.round(Number(level) || 0)));
+      const guide = MATH_DUEL_LEVEL_GUIDE[lvl];
+      const rejected = [];
+      const started = Date.now();
+      const system = 'Tu es un professeur de mathématiques exigeant qui invente des questions originales à choix multiples pour un duel de calcul. ' +
+        'Tu ne recopies jamais un exercice scolaire tout prêt ni une question de manuel, même en changeant seulement les nombres : tu crées une situation ou un calcul nouveau. ' +
+        'Chaque question a une seule bonne réponse exacte et trois distracteurs clairement faux. Tu réponds uniquement avec un objet JSON valide, sans texte autour, sans Markdown et sans LaTeX. ' + langLine();
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (Date.now() - started > 28000) break;
+        const known = recentQBrief(mode, RECENT_Q_MAX);
+        const avoid = [known, ...rejected].filter(Boolean).join(' | ');
+        const prompt = `Crée une question de maths inédite à choix multiples.\n` +
+          `Difficulté imposée : ${guide}\n` +
+          `Règles :\n` +
+          `- "question" : question courte et claire (max 170 caractères), sans LaTeX ni Markdown ; varie le thème (calcul, proportionnalité, pourcentages, géométrie, suites, équations, statistiques, probabilités) et la formulation. N’écris jamais une question scolaire classique telle quelle (« 7 × 8 = ? », « 15 % de 200 = ? », « Combien de côtés a un hexagone ? ») : invente des nombres, un contexte ou une structure nouveaux.\n` +
+          `- "answer" : la bonne réponse exacte, courte (nombre, fraction, expression simple avec unité si utile), sans explication.\n` +
+          `- "wrongAnswers" : exactement 3 réponses fausses plausibles, clairement différentes de la bonne réponse ; jamais deux distracteurs égaux et jamais une valeur mathématiquement égale à la bonne réponse.\n` +
+          `- "explanation" : 1 à 2 phrases qui donnent le calcul exact.\n` +
+          `- "topic" : 1 à 3 mots sur le thème de la question.\n` +
+          `Tentative #${attempt + 1} : interdiction absolue de reprendre une des 50 dernières questions de maths déjà posées dans ce mode, même reformulée ou avec une autre réponse : choisis un sujet, des nombres et une formulation totalement différents de ${avoid || 'aucune'}.\n` +
+          `Vérifie deux fois chaque calcul et chaque valeur des quatre réponses.`;
+        const data = await callGeminiAPI({
+          prompt,
+          systemInstruction: system,
+          responseSchema: MATH_DUEL_AI_SCHEMA,
+          temperature: 0.96 + attempt * 0.05,
+          timeoutMs: Math.max(6000, 22000 - (Date.now() - started)),
+          usage: 'quiz'
+        });
+        const q = normalizeAiMathQuestion(data);
+        if (!q) continue;
+        if (mathRecentHas(mode, q.question)) {
+          rejected.push(q.question.slice(0, 120));
+          continue;
         }
+        q.difficulty = ['facile', 'intermédiaire', 'difficile', 'extrême'][lvl] || '';
+        registerAskedQuestion(q.question, q.options[q.correctIndex], mode);
+        updateHeaderStatus();
+        return q;
       }
-      else if (kind === 'fib') {
-        const a = ri(1, L === 3 ? 4 : 2), b = ri(2, L === 3 ? 6 : 4);
-        const seq = [a, b, a + b, a + 2 * b, 2 * a + 3 * b];
-        ans = 3 * a + 5 * b;
-        text = seq.join(', ') + ', …';
-        expl = S('Chaque terme est la somme des deux précédents : {a}.', 'Each term is the sum of the two previous ones: {a}.').replace('{a}', ans);
-      }
-      else if (kind === 'pyth') {
-        const pool = L === 1 ? [[3, 4, 5], [6, 8, 10]] : L === 2 ? [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]] : [[5, 12, 13], [9, 12, 15], [8, 15, 17], [7, 24, 25], [12, 16, 20], [20, 21, 29]];
-        const tr = pick(pool); const a = tr[0], b = tr[1], c = tr[2];
-        if (L >= 2 && Math.random() < 0.5) {
-          ans = b;
-          text = S('Un triangle rectangle a une hypoténuse de {c} cm et un côté de {a} cm. Combien mesure l’autre côté (en cm) ?', 'A right triangle has a hypotenuse of {c} cm and one side of {a} cm. How long is the other side (in cm)?').replace('{c}', c).replace('{a}', a);
-          expl = S('Pythagore : {c}² − {a}² = {b}², donc l’autre côté mesure {b} cm.', 'Pythagoras: {c}² − {a}² = {b}², so the other side is {b} cm.').replace('{c}', c).replace('{a}', a).replace('{b}', b);
-        } else {
-          ans = c;
-          text = S('Un triangle rectangle a des côtés de l’angle droit de {a} cm et {b} cm. Combien mesure l’hypoténuse (en cm) ?', 'A right triangle has legs of {a} cm and {b} cm. How long is the hypotenuse (in cm)?').replace('{a}', a).replace('{b}', b);
-          expl = S('Pythagore : {a}² + {b}² = {s}, et √{s} = {c} cm.', 'Pythagoras: {a}² + {b}² = {s}, and √{s} = {c} cm.').replace('{a}', a).replace('{b}', b).replace('{s}', c * c).replace('{c}', c);
-        }
-      }
-      else if (kind === 'thales') {
-        const a = ri(2, 5), k = L === 3 ? ri(3, 6) : ri(2, 4), b = a * k, m = ri(2, 4), d = b * m;
-        ans = a * m;
-        text = S('Thalès : {a} / {b} = x / {d}. Combien vaut x ?', 'Thales: {a} / {b} = x / {d}. What is x?').replace('{a}', a).replace('{b}', b).replace('{d}', d);
-        expl = S('Produit en croix : x = {a} × {d} ÷ {b} = {x}.', 'Cross-multiply: x = {a} × {d} ÷ {b} = {x}.').replace('{a}', a).replace('{d}', d).replace('{b}', b).replace('{x}', ans);
-      }
-      else if (kind === 'props' || kind === 'props2') {
-        if (L <= 1) {
-          const which = ri(0, 3);
-          if (which === 0) { ans = 180; text = S('Combien mesure la somme des angles d’un triangle (en degrés) ?', 'What is the sum of the angles of a triangle (in degrees)?'); expl = S('La somme des angles d’un triangle vaut toujours 180°.', 'The angles of a triangle always add up to 180°.'); }
-          else if (which === 1) { const c = ri(3, 9); ans = c * c; text = S('Quelle est l’aire d’un carré de côté {s} cm (en cm²) ?', 'What is the area of a square with side {s} cm (in cm²)?').replace('{s}', c); expl = S('Aire = côté × côté = {s} × {s} = {a} cm².', 'Area = side × side = {s} × {s} = {a} cm².').replace('{s}', c).replace('{a}', ans); }
-          else if (which === 2) { const Lr = ri(4, 12), lr = ri(3, 9); ans = 2 * (Lr + lr); text = S('Périmètre d’un rectangle de {L} cm sur {l} cm (en cm) ?', 'Perimeter of a {L} cm by {l} cm rectangle (in cm)?').replace('{L}', Lr).replace('{l}', lr); expl = S('Périmètre = 2 × ({L} + {l}) = {a} cm.', 'Perimeter = 2 × ({L} + {l}) = {a} cm.').replace('{L}', Lr).replace('{l}', lr).replace('{a}', ans); }
-          else { const h = ri(2, 5); ans = 60 * h; text = S('Combien de minutes dans {h} heures ?', 'How many minutes are in {h} hours?').replace('{h}', h); expl = S('{h} × 60 = {a} minutes.', '{h} × 60 = {a} minutes.').replace('{h}', h).replace('{a}', ans); }
-        } else if (L === 2) {
-          const which = ri(0, 3);
-          if (which === 0) { ans = 29; text = S('Quel est le plus grand nombre premier inférieur à 30 ?', 'What is the largest prime number below 30?'); expl = S('29 n’est divisible que par 1 et 29.', '29 is divisible only by 1 and 29.'); }
-          else if (which === 1) { const pairs = [[18, 24, 6], [20, 30, 10], [12, 18, 6], [24, 36, 12], [15, 25, 5]]; const pp = pick(pairs); ans = pp[2]; text = S('Quel est le PGCD de {a} et {b} ?', 'What is the GCD of {a} and {b}?').replace('{a}', pp[0]).replace('{b}', pp[1]); expl = S('Le plus grand diviseur commun de {a} et {b} est {g}.', 'The greatest common divisor of {a} and {b} is {g}.').replace('{a}', pp[0]).replace('{b}', pp[1]).replace('{g}', pp[2]); }
-          else if (which === 2) { ans = 12; text = S('Combien d’arêtes a un cube ?', 'How many edges does a cube have?'); expl = S('Un cube a 12 arêtes, 6 faces et 8 sommets.', 'A cube has 12 edges, 6 faces and 8 vertices.'); }
-          else { ans = 6; text = S('Combien de côtés a un hexagone ?', 'How many sides does a hexagon have?'); expl = S('Un hexagone a 6 côtés.', 'A hexagon has 6 sides.'); }
-        } else {
-          const which = ri(0, 3);
-          if (which === 0) { const pairs = [[4, 6, 12], [6, 8, 24], [9, 12, 36], [10, 15, 30], [8, 12, 24]]; const pp = pick(pairs); ans = pp[2]; text = S('Quel est le PPCM de {a} et {b} ?', 'What is the LCM of {a} and {b}?').replace('{a}', pp[0]).replace('{b}', pp[1]); expl = S('Le plus petit multiple commun de {a} et {b} est {l}.', 'The least common multiple of {a} and {b} is {l}.').replace('{a}', pp[0]).replace('{b}', pp[1]).replace('{l}', pp[2]); }
-          else if (which === 1) { ans = 540; text = S('Combien mesure la somme des angles d’un pentagone (en degrés) ?', 'What is the sum of the angles of a pentagon (in degrees)?'); expl = S('(5 − 2) × 180 = 540°.', '(5 − 2) × 180 = 540°.'); }
-          else if (which === 2) { ans = 47; text = S('Quel est le plus grand nombre premier inférieur à 50 ?', 'What is the largest prime number below 50?'); expl = S('47 n’est divisible que par 1 et 47.', '47 is divisible only by 1 and 47.'); }
-          else { ans = 9; text = S('Combien de diagonales a un hexagone ?', 'How many diagonals does a hexagon have?'); expl = S('Formule : n × (n − 3) ÷ 2 = 6 × 3 ÷ 2 = 9.', 'Formula: n × (n − 3) ÷ 2 = 6 × 3 ÷ 2 = 9.'); }
-        }
-      }
-      else if (kind === 'median') {
-        const m = ri(10, 30); const set = [m - 6, m - 2, m, m + 3, m + 7];
-        ans = m; text = S('Quelle est la médiane de la série {l} ?', 'What is the median of the series {l}?').replace('{l}', set.join(', '));
-        expl = S('La valeur du milieu, après tri, est {m}.', 'The middle value after sorting is {m}.').replace('{m}', m);
-      }
-      else { const a = ri(2, 20), b = ri(2, 20); text = '−' + a + ' + ' + b + ' = ?'; ans = -a + b; }
-      if (!expl) expl = S('La réponse est {a}.', 'The answer is {a}.').replace('{a}', ans);
-      const options = shuffleArray([ans].concat(l7bDistractors(ans, L))).map(v => String(v));
-      return { question: text, options: options, correctIndex: options.indexOf(String(ans)), explanation: expl };
+      const refused = new Error('Aucune question de maths inédite n’a pu être générée.');
+      refused.code = 'NO_FRESH_QUESTION';
+      throw refused;
     }
     // __L7_LOBBY_END__
     function l7bHostStart() {
       const b = L7B;
       if (b.role !== 'host' || !b.connected || !b.guestReady || b.busy || !b.active) return;
       const s = l7bCleanSettings(b.settings); b.settings = s;
-      if (s.subject !== 'maths' && !isConfigured()) { b.error = t('noKeyTitle'); l7bRender(); return; }
+      if (!isConfigured()) {
+        b.error = S('Clé API nécessaire pour les questions générées par l’IA.', 'API key needed for AI-generated questions.');
+        b.needKey = true;
+        l7bRender();
+        return;
+      }
       l7bStopTimer(); b.token += 1;
+      b.needKey = false;
       b.view = 'play'; b.round = 0; b.maxRounds = 20;
       b.myLives = s.lives; b.oppLives = s.lives; b.myScore = 0; b.oppScore = 0;
       b.q = null; b.myPick = -1; b.oppPick = -1; b.myAnswered = false; b.oppAnswered = false;
@@ -22787,7 +22770,7 @@
       try {
         const mathsRound = b.settings.subject === 'maths' || (b.settings.subject === 'mixte' && b.round % 2 === 1);
         if (mathsRound) {
-          quiz = l7bMathQuestion(b.settings.diff);
+          quiz = await generateAiMathQuestion(b.settings.diff, MATH_DUEL_MODE);
           if (quiz) quiz.category = S('Maths', 'Maths');
         } else {
           const diffId = ['debutant', 'intermediaire', 'expert', 'extreme'][b.settings.diff] || 'intermediaire';
@@ -22799,7 +22782,9 @@
       } catch (err) {
         if (tk !== b.token || b.role !== 'host' || b.view !== 'play') return;
         b.busy = false;
-        b.error = formatGeminiError(err);
+        b.error = (err && err.code === 'NO_FRESH_QUESTION')
+          ? S('L’IA n’a pas trouvé de question inédite. Réessaie.', 'AI could not find a fresh question. Try again.')
+          : formatGeminiError(err);
         b.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
         l7bRender();
         return;
@@ -23040,7 +23025,7 @@
         '<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500"><span class="h-px flex-1 bg-slate-800"></span>' + l7Esc(S('ou', 'or')) + '<span class="h-px flex-1 bg-slate-800"></span></div>' +
         '<input id="l7b-code" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="' + l7Esc(S('Code à 6 caractères', '6-character code')) + '" aria-label="' + l7Esc(S('Code du lobby', 'Lobby code')) + '" class="w-full px-3 py-3 rounded-2xl bg-[#0d1320] border border-slate-700 text-base text-center text-white tracking-[0.3em] font-mono uppercase placeholder:tracking-normal placeholder:text-slate-600 outline-none focus:border-cyan-500/60" />' +
         '<button type="button" data-l7b="join" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-extrabold text-cyan-200 transition active:scale-95">' + l7Esc(S('Rejoindre avec le code', 'Join with the code')) + '</button></div>';
-      const note = '<p class="text-[10px] text-slate-500 leading-snug px-1">' + l7Esc(S('Connexion directe entre appareils (WebRTC) : Internet nécessaire pour un lobby. En maths, aucune clé API n’est demandée ; en sciences, l’hôte a besoin de sa clé.', 'Direct connection between devices (WebRTC): Internet needed for a lobby. In maths, no API key is asked; in science, the host needs their key.')) + '</p>';
+      const note = '<p class="text-[10px] text-slate-500 leading-snug px-1">' + l7Esc(S('Connexion directe entre appareils (WebRTC) : Internet nécessaire pour un lobby. Toutes les questions (sciences et maths) sont générées par l’IA : l’hôte a besoin de sa clé API.', 'Direct connection between devices (WebRTC): Internet needed for a lobby. All questions (science and maths) are generated by AI: the host needs their API key.')) + '</p>';
       return title + (b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '') + localCard + onlineCard + note;
     }
     function l7bRoomHtml() {
@@ -23064,7 +23049,7 @@
       } else statusTxt = isHost ? S('En attente de ton ami…', 'Waiting for your friend…') : S('Connexion au lobby…', 'Connecting to the lobby…');
       const status = '<div class="rounded-2xl p-3 text-center text-[12px] font-bold ' + (b.connected ? 'bg-emerald-950/40 border border-emerald-800/50 text-emerald-200' : 'bg-amber-950/30 border border-amber-800/40 text-amber-200') + '">' + l7Esc(statusTxt) + '</div>';
       const err = b.error ? '<p class="p-3 rounded-2xl bg-rose-950/50 border border-rose-800/60 text-[12px] text-rose-200 leading-snug">' + l7Esc(b.error) + '</p>' : '';
-      const needKey = isHost && s.subject !== 'maths' && !isConfigured();
+      const needKey = isHost && !isConfigured();
       const settingsBlock = '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-[12px] font-extrabold text-white">' + l7Esc(S('Règles de la partie', 'Game rules')) + '</p>' +
         row(S('Matière', 'Subject'), pill('subject', 'sciences', S('Sciences', 'Science')) + pill('subject', 'maths', S('Maths', 'Maths')) + pill('subject', 'mixte', S('Sciences + Maths', 'Science + Maths')), 'grid-cols-3') +
@@ -23076,7 +23061,7 @@
       const actions = [];
       if (isHost) {
         if (needKey) {
-          actions.push('<p class="p-3 rounded-2xl bg-amber-950/30 border border-amber-800/40 text-[11.5px] text-amber-200 leading-snug">' + l7Esc(S('Clé API nécessaire pour les questions de sciences. Choisis Maths pour jouer sans clé.', 'API key needed for science questions. Pick Maths to play without a key.')) + '</p>');
+          actions.push('<p class="p-3 rounded-2xl bg-amber-950/30 border border-amber-800/40 text-[11.5px] text-amber-200 leading-snug">' + l7Esc(S('Clé API nécessaire pour les questions générées par l’IA (sciences et maths).', 'API key needed for AI-generated questions (science and maths).')) + '</p>');
           actions.push('<button type="button" data-l7b="settings" class="py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">' + l7Esc(t('noKeyCta')) + '</button>');
         }
         const canStart = b.connected && b.guestReady && !needKey && !b.busy;
@@ -30215,8 +30200,9 @@
     /* ===================== v2.30.0 : PAGE MATHS =====================
        Page séparée « Maths » : formules, recherche maths, calcul mental
        (Classique, Sprint 60 s, Survie), problèmes, défi du jour, compte
-       est bon et convertisseur d’unités. Tout est local : aucune IA,
-       aucune attente, aucune erreur de génération. */
+       est bon et convertisseur d’unités. Les fiches, problèmes, défi du
+       jour et quiz viennent de l’IA ; calcul mental, compte est bon et
+       convertisseur restent locaux. */
     window.SciMath = (function () {
       'use strict';
       const FORMULA_KEY = 'sciscroll_math_v1';
@@ -30232,8 +30218,8 @@
         favs: [], aiCards: [], feedCurrentId: '',
         calc: { diff: 1, chrono: 1, mode: 'classique', table: 0, seen: [], review: [], recent: [] },
         best: {},
-        daily: { last: '', streak: 0, best: 0, score: 0, history: {} },
-        problemsSolved: 0, countSolved: 0,
+        daily: { last: '', streak: 0, best: 0, score: 0, history: {}, cache: {}, recent: [] },
+        problemsSolved: 0, problemHistory: [], countSolved: 0,
         stats: { calc: { n: 0, ok: 0 }, problems: { n: 0, ok: 0 }, count: { n: 0, ok: 0 }, daily: { n: 0, ok: 0 }, quiz: { n: 0, ok: 0 }, days: {} },
         count: { lastMode: 'classic', best: {}, streak: 0, bestStreak: 0, totalWins: 0 }
       };
@@ -30377,6 +30363,21 @@
             });
             MATH.daily.history = hist;
           }
+          if (saved.daily.cache && typeof saved.daily.cache === 'object') {
+            const cache = {};
+            const kinds = ['calc', 'suite', 'problem'];
+            Object.keys(saved.daily.cache).forEach(k => {
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+              const arr = saved.daily.cache[k];
+              if (!Array.isArray(arr) || arr.length !== 3) return;
+              const items = arr.map((it, i) => cleanDailyItem(it, kinds[i]));
+              if (items.every(Boolean)) cache[k] = items;
+            });
+            MATH.daily.cache = cache;
+          }
+          if (Array.isArray(saved.daily.recent)) {
+            MATH.daily.recent = saved.daily.recent.filter(x => typeof x === 'string').map(x => x.slice(0, 160)).slice(-40);
+          }
         }
         if (saved.count && typeof saved.count === 'object') {
           MATH.count.lastMode = ['quick', 'classic', 'infini'].indexOf(saved.count.lastMode) >= 0 ? saved.count.lastMode : 'classic';
@@ -30391,6 +30392,7 @@
           }
         }
         MATH.problemsSolved = Number(saved.problemsSolved) || 0;
+        if (Array.isArray(saved.problemHistory)) MATH.problemHistory = saved.problemHistory.filter(x => typeof x === 'string' && x.trim()).map(x => x.slice(0, 300)).slice(-60);
         MATH.countSolved = Number(saved.countSolved) || 0;
         if (saved.stats && typeof saved.stats === 'object') {
           MATH.stats = saved.stats;
@@ -30408,7 +30410,7 @@
         extraWrite(FORMULA_KEY, {
           favs: MATH.favs, aiCards: MATH.aiCards, feedCurrentId: MATH.feedCurrentId,
           calc: MATH.calc, best: MATH.best, daily: MATH.daily,
-          problemsSolved: MATH.problemsSolved, countSolved: MATH.countSolved, count: MATH.count,
+          problemsSolved: MATH.problemsSolved, problemHistory: MATH.problemHistory, countSolved: MATH.countSolved, count: MATH.count,
           stats: MATH.stats
         });
       }
@@ -30503,6 +30505,7 @@
         if (msg === 'NO_API_KEY') return t('mathAiNoKey');
         if (msg === 'BAD_AI_CARD') return t('mathAiBadCard');
         if (msg === 'BAD_AI_PROBLEM') return t('mathAiBadProblem');
+        if (msg === 'BAD_AI_DAILY') return t('mathAiBadDaily');
         if (msg === 'BAD_AI_QUIZ') return t('mathQuizBad');
         try { return formatGeminiError(err); } catch (e) { return t(kind === 'problem' ? 'mathAiBadProblem' : kind === 'quiz' ? 'mathQuizBad' : 'mathAiBadCard'); }
       }
@@ -30520,7 +30523,7 @@
         for (let attempt = 0; attempt < 3; attempt++) {
           const prompt = `Rédige une nouvelle fiche de maths originale pour le fil de formules.\n` +
             `Catégorie imposée : "${cat}" (${FEED_CAT_BRIEFS[cat]}).\n` +
-            `Choisis un thème précis, utile et varié ; évite les fiches trop générales ou déjà vues.` + topicLine + exclusion + `\n` +
+            `Choisis un thème précis, utile, varié et original ; évite les fiches trop générales ou déjà vues. Ne recopie jamais une fiche ou une formule d’un manuel mot pour mot : reformule et invente un exemple numérique nouveau.` + topicLine + exclusion + `\n` +
             `Règles de contenu :\n` +
             `- "cat" : exactement "${cat}".\n` +
             `- "tag" : un hashtag court sans espace (ex. "#Fractions").\n` +
@@ -31460,51 +31463,103 @@
         }
         return gAdd(L);
       }
-      /* ---------- DÉFI DU JOUR : même contenu toute la journée ---------- */
-      function hashStr(s) {
-        let h = 2166136261;
-        for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-        return h >>> 0;
-      }
-      function mulberry(a) {
-        return function () {
-          a |= 0; a = a + 0x6D2B79F5 | 0;
-          let t = Math.imul(a ^ a >>> 15, 1 | a);
-          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      /* ---------- DÉFI DU JOUR : trois questions générées par l’IA, mises en cache pour la journée ---------- */
+      const DAILY_AI_SCHEMA = {
+        type: 'OBJECT',
+        properties: {
+          calc: {
+            type: 'OBJECT',
+            properties: { question: { type: 'STRING' }, answer: { type: 'NUMBER' }, hint: { type: 'STRING' } },
+            required: ['question', 'answer', 'hint'], propertyOrdering: ['question', 'answer', 'hint']
+          },
+          suite: {
+            type: 'OBJECT',
+            properties: { sequence: { type: 'STRING' }, answer: { type: 'NUMBER' }, hint: { type: 'STRING' } },
+            required: ['sequence', 'answer', 'hint'], propertyOrdering: ['sequence', 'answer', 'hint']
+          },
+          problem: {
+            type: 'OBJECT',
+            properties: { statement: { type: 'STRING' }, answer: { type: 'NUMBER' }, unit: { type: 'STRING' }, hint: { type: 'STRING' } },
+            required: ['statement', 'answer', 'unit', 'hint'], propertyOrdering: ['statement', 'answer', 'unit', 'hint']
+          }
+        },
+        required: ['calc', 'suite', 'problem'],
+        propertyOrdering: ['calc', 'suite', 'problem']
+      };
+      function cleanDailyItem(it, kind) {
+        if (!it || typeof it !== 'object') return null;
+        const k = kind === 'calc' || kind === 'suite' ? kind : 'problem';
+        const text = String(it.text == null ? '' : it.text).trim().replace(/\s+/g, ' ').slice(0, 500);
+        const answer = Number(it.answer);
+        if (!text || !isFinite(answer) || Math.abs(answer) > 1e7) return null;
+        if (k !== 'suite' && Math.abs(answer * 100 - Math.round(answer * 100)) > 1e-6) return null;
+        if (k === 'problem' && text.length < 15) return null;
+        const unit = String(it.unit == null ? '' : it.unit).trim().slice(0, 16);
+        const hint = String(it.hint == null ? '' : it.hint).trim().slice(0, 280);
+        return {
+          kind: k,
+          labelKey: k === 'calc' ? 'mathDailyCalc' : k === 'suite' ? 'mathDailySuite' : 'mathDailyProblem',
+          text, answer, unit, hint
         };
       }
-      function dailyItems(today) {
-        const R = mulberry(hashStr('sciscroll-math-' + today));
-        const riR = (a, b) => a + Math.floor(R() * (b - a + 1));
-        const pickR = arr => arr[Math.floor(R() * arr.length)];
-        /* 1. calcul */
-        const ctype = pickR(['add', 'sub', 'mul', 'pct', 'div']);
-        let cq, ca;
-        if (ctype === 'add') { const a = riR(23, 89), b = riR(23, 89); cq = `${a} + ${b}`; ca = a + b; }
-        else if (ctype === 'sub') { const a = riR(40, 99), b = riR(12, 39); cq = `${a} − ${b}`; ca = a - b; }
-        else if (ctype === 'mul') { const a = riR(12, 29), b = riR(3, 9); cq = `${a} × ${b}`; ca = a * b; }
-        else if (ctype === 'pct') { const p = pickR([10, 20, 25, 50]), n = riR(2, 10) * 20; cq = `${p} % de ${n}`; ca = n * p / 100; }
-        else { const b = riR(3, 9), q = riR(4, 12); cq = `${b * q} ÷ ${b}`; ca = q; }
-        /* 2. suite */
-        const stype = pickR(['arith', 'geo', 'square', 'fib', 'alt']);
-        let seq, snext;
-        if (stype === 'arith') { const start = riR(1, 10), step = riR(2, 9); seq = [start, start + step, start + 2 * step, start + 3 * step]; snext = start + 4 * step; }
-        else if (stype === 'geo') { const start = pickR([1, 2, 2, 3, 4]), ratio = pickR([2, 2, 3]); seq = [start, start * ratio, start * ratio * ratio, start * ratio * ratio * ratio]; snext = start * Math.pow(ratio, 4); }
-        else if (stype === 'square') { const n = riR(2, 8); seq = [n * n, (n + 1) * (n + 1), (n + 2) * (n + 2), (n + 3) * (n + 3)]; snext = (n + 4) * (n + 4); }
-        else if (stype === 'fib') { const a = riR(1, 4), b = riR(1, 5); seq = [a, b, a + b, a + 2 * b]; snext = 2 * a + 3 * b; }
-        else { const start = riR(5, 10), d1 = riR(3, 7), d2 = riR(1, 3); seq = [start, start + d1, start + d1 - d2, start + 2 * d1 - d2]; snext = start + 2 * d1 - 2 * d2; }
-        /* 3. problème */
-        const ptype = pickR(['prop', 'pct', 'rect']);
-        let pq, pa, pu, ph;
-        if (ptype === 'prop') { const u = riR(2, 7), a = riR(2, 5), b = riR(3, 8); pq = `${a} kg de pommes coûtent ${a * u} €. Combien coûtent ${b} kg ?`; pa = b * u; pu = '€'; ph = 'Règle de trois : trouve d’abord le prix d’un kg.'; }
-        else if (ptype === 'pct') { const p = pickR([10, 20, 25, 50]), P = riR(2, 10) * 20; pq = `Un article coûte ${P} €. Son prix baisse de ${p} %. Quel est son nouveau prix ?`; pa = P * (100 - p) / 100; pu = '€'; ph = 'p % de P = (p ÷ 100) × P.'; }
-        else { const L = riR(5, 15), l = riR(3, 9); pq = `Un rectangle mesure ${L} cm de long et ${l} cm de large. Quelle est son aire en cm² ?`; pa = L * l; pu = 'cm²'; ph = 'Aire du rectangle = longueur × largeur.'; }
-        return [
-          { kind: 'calc', labelKey: 'mathDailyCalc', text: cq, answer: ca, unit: '', hint: '' },
-          { kind: 'suite', labelKey: 'mathDailySuite', text: seq.join(', ') + ', …', answer: snext, unit: '', hint: t('mathDailySuiteHint') },
-          { kind: 'problem', labelKey: 'mathDailyProblem', text: pq, answer: pa, unit: pu, hint: ph }
-        ];
+      function normalizeAiDaily(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const c = raw.calc || {}, su = raw.suite || {}, pr = raw.problem || {};
+        const calcText = String(c.question == null ? '' : c.question).trim().replace(/\s+/g, ' ');
+        if (calcText.length < 3 || calcText.length > 160) return null;
+        const calc = cleanDailyItem({ text: calcText, answer: c.answer, hint: c.hint }, 'calc');
+        let seq = String(su.sequence == null ? '' : su.sequence).trim().replace(/\s+/g, ' ');
+        const nums = seq.match(/-?\d+(?:[.,]\d+)?/g) || [];
+        if (nums.length < 3 || seq.length > 160) return null;
+        if (!/[.…]\s*$/.test(seq)) seq = seq.replace(/[,;\s]+$/, '') + ', …';
+        const suite = cleanDailyItem({ text: seq, answer: su.answer, hint: su.hint }, 'suite');
+        const stmt = String(pr.statement == null ? '' : pr.statement).trim().replace(/\s+/g, ' ');
+        if (stmt.length < 15 || stmt.length > 700) return null;
+        const prob = cleanDailyItem({ text: stmt, answer: pr.answer, unit: pr.unit, hint: pr.hint }, 'problem');
+        if (!calc || !suite || !prob) return null;
+        if (calc.text === suite.text || calc.text === prob.text || suite.text === prob.text) return null;
+        return [calc, suite, prob];
+      }
+      function dailyCacheGet(date) {
+        const cache = MATH.daily && MATH.daily.cache;
+        const arr = cache && cache[date];
+        if (!Array.isArray(arr) || arr.length !== 3) return null;
+        const kinds = ['calc', 'suite', 'problem'];
+        const out = [];
+        for (let i = 0; i < 3; i++) {
+          const it = cleanDailyItem(arr[i], kinds[i]);
+          if (!it) return null;
+          out.push(it);
+        }
+        return out;
+      }
+      async function generateAiDaily(date) {
+        const st = MATH.daily;
+        const recent = (Array.isArray(st.recent) ? st.recent : []).slice(-30).map(x => String(x || '').trim()).filter(Boolean);
+        const exclusion = recent.length
+          ? `\nInterdiction absolue de reprendre ces questions déjà posées dans le défi du jour (même avec d’autres nombres ou une autre formulation) : ${recent.join(' | ')}.`
+          : '';
+        const system = 'Tu es un professeur de mathématiques qui invente des questions originales, claires et rigoureuses pour une application de révision. ' +
+          'Tu ne recopies jamais un exercice scolaire classique ni une question de manuel : tu crées des nombres, des contextes et des formulations nouveaux. ' +
+          langLine() + ' Tu réponds uniquement avec un objet JSON valide, sans texte autour, sans Markdown et sans LaTeX. Chaque réponse est numérique et exacte.';
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const prompt = `Prépare le défi de maths du ${date} : trois questions inédites (un calcul, une suite logique, un problème).\n` +
+            `Règles :\n` +
+            `- "calc" : un calcul court et original à effectuer de tête, avec "question" (max 70 caractères, par exemple une opération ou une courte consigne), "answer" (nombre exact, au plus 2 décimales) et "hint" (indice court).\n` +
+            `- "suite" : une suite logique de 4 nombres suivie de « … », avec "sequence", "answer" (le nombre suivant exact) et "hint" (la régularité à chercher). Varie le type de suite (écart constant, multiplication, carrés, Fibonacci, alternance…).\n` +
+            `- "problem" : un problème court et concret en 1 à 3 phrases, avec "statement", "answer" (nombre exact, au plus 2 décimales), "unit" (unité ou chaîne vide) et "hint" (indice qui oriente sans donner la réponse). Varie le contexte (objets, personnes, lieux, nombres) ; n’utilise jamais un énoncé scolaire classique recopié.\n` +
+            `Écris tout le texte dans la langue imposée par la consigne système. Vérifie deux fois chaque calcul.` +
+            exclusion;
+          const parsed = await mathAI({ prompt, systemInstruction: system, responseSchema: DAILY_AI_SCHEMA, temperature: 0.96 + attempt * 0.05, timeoutMs: 30000 });
+          const items = normalizeAiDaily(parsed);
+          if (!items) continue;
+          const recentNorm = recent.map(x => norm(x));
+          if (items.some(it => recentNorm.indexOf(norm(it.text)) >= 0)) continue;
+          return items;
+        }
+        const err = new Error('L’IA n’a pas renvoyé de défi valide. Réessaie.');
+        err.code = 'BAD_AI_DAILY';
+        throw err;
       }
 
       /* ---------- LE COMPTE EST BON ---------- */
@@ -31669,7 +31724,7 @@
         feed: { cat: 'all', favOnly: false, currentId: '', loading: false, error: '', needKey: false, promise: null, topicPending: '', token: 0 },
         calc: { running: false, ended: false, mode: 'classique', q: null, qNumber: 0, input: '', feedback: null, locked: false, score: 0, errors: 0, timerId: null, waitId: null, qTime: 30000, deadline: 0, sprintEnd: 0, result: null, history: [] },
         problems: { theme: 'all', level: 2, current: null, currentKey: '', input: '', feedback: '', feedbackOk: false, showHint: false, showSolution: false, solved: false, tried: false, history: [], loading: false, error: '', needKey: false, token: 0, prefetched: {}, pending: {} },
-        daily: { date: '', playDate: '', month: '', practice: false, items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false, failed: '', lives: 3, deadline: 0, lastTick: 0, left: 180000, timerId: null },
+        daily: { date: '', playDate: '', month: '', practice: false, items: null, step: 0, input: '', feedback: '', ok: false, next: false, done: false, replay: false, correct: 0, showHint: false, failed: '', lives: 3, deadline: 0, lastTick: 0, left: 180000, timerId: null, loading: false, error: '', needKey: false, aiDay: '', token: 0 },
         count: { inited: false },
         quiz: { cardId: '', loading: false, error: '', needKey: false, items: null, picked: [], token: 0 },
         quizCache: {},
@@ -32019,11 +32074,16 @@
           `- "options" : exactement 4 réponses courtes, plausibles, différentes, dont une seule est juste.\n` +
           `- "answer" : l’indice (0 à 3) de la bonne réponse dans "options".\n` +
           `- "why" : une phrase courte qui explique pourquoi la bonne réponse est juste.\n` +
-          `Rédige tout dans la langue imposée par la consigne système. Vérifie deux fois chaque calcul.`;
+                      `Rédige tout dans la langue imposée par la consigne système. Vérifie deux fois chaque calcul.`;
+        const avoidQuiz = recentQBrief('math_quiz', 30);
+        const fullPrompt = prompt + (avoidQuiz ? `\nInterdiction absolue de reprendre une de ces questions déjà posées dans les quiz de fiches, même reformulée : ${avoidQuiz}.` : '') + `\nInvente des questions nouvelles, jamais des exercices scolaires recopiés tels quels.`;
         for (let attempt = 0; attempt < 3; attempt++) {
-          const parsed = await mathAI({ prompt, systemInstruction: system, responseSchema: QUIZ_AI_SCHEMA, temperature: 0.6 + attempt * 0.08, timeoutMs: 30000 });
+          const parsed = await mathAI({ prompt: fullPrompt, systemInstruction: system, responseSchema: QUIZ_AI_SCHEMA, temperature: 0.6 + attempt * 0.08, timeoutMs: 30000 });
           const items = normalizeAiQuiz(parsed);
-          if (items) return items;
+          if (!items) continue;
+          if (items.some(it => mathRecentHas('math_quiz', it.q))) continue;
+          items.forEach(it => registerAskedQuestion(it.q, it.options[it.answer], 'math_quiz'));
+          return items;
         }
         throw new Error('BAD_AI_QUIZ');
       }
@@ -32651,6 +32711,7 @@
           const p = st.prefetched[k];
           if (p && p.statement) seen[norm(p.statement).slice(0, 140)] = 1;
         });
+        (Array.isArray(MATH.problemHistory) ? MATH.problemHistory : []).forEach(s => { if (s) seen[norm(s).slice(0, 140)] = 1; });
         return seen;
       }
       function normalizeAiProblem(raw, def, level) {
@@ -32681,9 +32742,11 @@
         const def = pick(pool);
         const themeLabel = t(def.key);
         const seen = problemSeenSet();
-        const recent = (st.history || []).slice(-10);
-        const exclusion = recent.length ? `\nNe reprends pas ces énoncés déjà proposés (change le contexte, les prénoms, les objets et les nombres) : ${recent.join(' | ')}.` : '';
-        const system = 'Tu es un professeur de mathématiques qui invente des problèmes variés, réalistes et rigoureux pour une application de révision. ' + langLine() +
+        const memHist = Array.isArray(MATH.problemHistory) ? MATH.problemHistory.slice(-30) : [];
+        const recent = [...new Set([...memHist, ...((st.history || []).slice(-12))])].slice(-24);
+        const exclusion = recent.length ? `\nNe reprends pas ces énoncés déjà proposés (change le contexte, les prénoms, les objets, les nombres et la formulation) : ${recent.join(' | ')}.` : '';
+        const system = 'Tu es un professeur de mathématiques qui invente des problèmes variés, réalistes et rigoureux pour une application de révision. ' +
+          'Tu ne recopies jamais un exercice scolaire tout prêt ni un énoncé de manuel : tu inventes une situation originale, avec des personnages, des objets, des lieux et des nombres nouveaux. ' + langLine() +
           ' Tu réponds uniquement avec un objet JSON valide, sans texte autour et sans Markdown. Chaque problème a une solution numérique exacte.';
         for (let attempt = 0; attempt < 3; attempt++) {
           const prompt = `Invente un problème de maths inédit et original.\n` +
@@ -32696,14 +32759,19 @@
             `- "unit" : l’unité de la réponse (par exemple "cm", "m", "cm²", "€", "%", "km/h", "g", "min") ou "" s’il n’y en a pas. N’inclus pas l’unité dans "answer".\n` +
             `- "hint" : un indice court qui oriente sans donner la réponse.\n` +
             `- "steps" : un tableau de 2 à 5 étapes de correction, chacune avec le calcul exact ; la dernière étape aboutit à la réponse "answer".\n` +
+            `Interdiction absolue de recopier un problème de manuel ou un énoncé scolaire classique, même en changeant seulement les nombres : invente une situation, une structure et des valeurs nouvelles.\n` +
             exclusion +
-            `\nNe recopie jamais un problème scolaire classique mot pour mot : change le contexte et les valeurs.`;
+            `\nVérifie deux fois chaque calcul et la cohérence de la réponse avec les données de l’énoncé.`;
           const parsed = await mathAI({ prompt, systemInstruction: system, responseSchema: PROBLEM_AI_SCHEMA, temperature: 0.96 + attempt * 0.05, timeoutMs: 30000 });
           const p = normalizeAiProblem(parsed, def, lvl);
           if (!p) continue;
           if (seen[p.sig]) continue;
           const preList = st.prefetched ? Object.keys(st.prefetched).map(k => st.prefetched[k]) : [];
           if (preList.some(x => x && norm(x.statement).slice(0, 140) === p.sig)) continue;
+          if (!Array.isArray(MATH.problemHistory)) MATH.problemHistory = [];
+          MATH.problemHistory.push(p.statement.slice(0, 300));
+          while (MATH.problemHistory.length > 60) MATH.problemHistory.shift();
+          save();
           return p;
         }
         throw new Error('BAD_AI_PROBLEM');
@@ -32918,6 +32986,64 @@
             <p class="text-[9.5px] text-slate-500 leading-snug">${esc(t('mathDailyLegend'))}</p>
           </div>`;
       }
+      function dailyAiLoad(date) {
+        const d = rt.daily;
+        d.aiDay = date;
+        d.error = ''; d.needKey = false; d.loading = false;
+        if (!isConfigured()) {
+          d.items = null; d.error = t('mathAiNoKey'); d.needKey = true;
+          return;
+        }
+        d.loading = true;
+        const token = (d.token = (d.token || 0) + 1);
+        generateAiDaily(date).then(items => {
+          if (token !== d.token) return;
+          d.loading = false; d.aiDay = '';
+          d.error = ''; d.needKey = false;
+          if (!MATH.daily.cache || typeof MATH.daily.cache !== 'object') MATH.daily.cache = {};
+          MATH.daily.cache[date] = items;
+          const keys = Object.keys(MATH.daily.cache).sort();
+          while (keys.length > 14) delete MATH.daily.cache[keys.shift()];
+          if (!Array.isArray(MATH.daily.recent)) MATH.daily.recent = [];
+          items.forEach(it => {
+            const txt = it.text.slice(0, 160);
+            if (MATH.daily.recent.indexOf(txt) < 0) MATH.daily.recent.push(txt);
+          });
+          while (MATH.daily.recent.length > 40) MATH.daily.recent.shift();
+          if (d.date === date) d.items = items;
+          save();
+          logAdd('IA', 'Maths', 'Défi du jour', date);
+          renderDaily();
+        }).catch(err => {
+          if (token !== d.token) return;
+          d.loading = false; d.items = null;
+          d.error = mathAiErrorText(err, 'daily');
+          d.needKey = !!(err && (err.message === 'NO_API_KEY' || err.code === 'NO_API_KEY'));
+          renderDaily();
+        });
+      }
+      function dailyEnsureItems(date) {
+        const d = rt.daily;
+        if (d.items && d.items.length === 3) return;
+        if (d.aiDay === date) {
+          if (d.needKey && isConfigured()) { d.aiDay = ''; d.error = ''; d.needKey = false; }
+          else return;
+        }
+        const cached = dailyCacheGet(date);
+        if (cached) {
+          d.items = cached; d.loading = false; d.error = ''; d.needKey = false;
+          return;
+        }
+        d.items = null;
+        dailyAiLoad(date);
+      }
+      function dailyRetry() {
+        const d = rt.daily;
+        const date = d.date || d.playDate || dayStamp();
+        d.aiDay = ''; d.error = ''; d.needKey = false; d.items = null;
+        dailyAiLoad(date);
+        renderDaily();
+      }
       function renderDaily() {
         const body = document.getElementById('math-daily-body');
         if (!body) return;
@@ -32928,7 +33054,8 @@
         if (!/^\d{4}-\d{2}$/.test(d.month || '')) d.month = today.slice(0, 7);
         if (d.date !== date) {
           d.date = date;
-          d.items = dailyItems(date);
+          d.items = null; d.loading = false; d.error = ''; d.needKey = false; d.aiDay = '';
+          d.token = (d.token || 0) + 1;
           d.step = 0; d.input = ''; d.feedback = ''; d.ok = false; d.next = false; d.done = false; d.replay = false; d.correct = 0; d.showHint = false;
           dailyEnjeuReset(d);
         }
@@ -32972,6 +33099,32 @@
             </div>
             <button type="button" data-daily="replay" class="w-full py-3 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-200 transition active:scale-95">${esc(t('mathDailyReplay'))}</button>
             ${pastBtn}`;
+          return;
+        }
+        dailyEnsureItems(date);
+        if (d.loading) {
+          body.innerHTML = top + (practice ? `<p class="text-center text-[10px] text-cyan-300/90 leading-snug">${esc(t('mathDailyPractice'))}</p>` : '') + cal +
+            `<div class="rounded-3xl bg-[#131a2a] border border-fuchsia-500/25 p-6 text-center flex flex-col gap-2 card-glow animate-pulse">
+              <p class="text-[13px] font-extrabold text-white">✨ ${esc(t('mathDailyLoading'))}</p>
+              <div class="h-3 w-full rounded bg-slate-800"></div>
+              <div class="h-3 w-5/6 mx-auto rounded bg-slate-800"></div>
+              <div class="h-3 w-2/3 mx-auto rounded bg-slate-800"></div>
+            </div>` + pastBtn;
+          return;
+        }
+        if (d.error) {
+          body.innerHTML = top + (practice ? `<p class="text-center text-[10px] text-cyan-300/90 leading-snug">${esc(t('mathDailyPractice'))}</p>` : '') + cal +
+            `<div class="rounded-3xl bg-[#131a2a] border border-rose-800/40 p-5 flex flex-col gap-3 card-glow">
+              <p class="text-[12px] text-rose-100 leading-snug text-center">${esc(d.error)}</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" data-daily="retry" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-[11px] font-extrabold transition active:scale-95">${esc(t('mathAiRetry'))}</button>
+                ${d.needKey ? `<button type="button" data-daily="settings" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition active:scale-95">${esc(t('mathAiSettings'))}</button>` : ''}
+              </div>
+            </div>` + pastBtn;
+          return;
+        }
+        if (!d.items || !d.items[d.step]) {
+          body.innerHTML = top + cal + pastBtn;
           return;
         }
         const item = d.items[d.step];
@@ -34730,8 +34883,11 @@
             const qz = rt.quiz;
             if (qa === 'close') { feedQuizClose(); renderFeed(); }
             else if (qa === 'restart') {
-              if (Array.isArray(qz.items)) qz.picked = qz.items.map(() => -1);
-              renderFeed();
+              const curCard = feedCurrent();
+              if (curCard && rt.quizCache) delete rt.quizCache[curCard.id];
+              qz.items = null; qz.picked = []; qz.cardId = ''; qz.error = ''; qz.needKey = false;
+              qz.token = (qz.token || 0) + 1;
+              feedQuizStart();
             } else if (qa === 'retry') {
               qz.error = ''; qz.needKey = false; qz.cardId = ''; qz.loading = false;
               feedQuizStart();
@@ -34850,6 +35006,8 @@
             if (a === 'check') dailyCheck();
             else if (a === 'next') dailyNext();
             else if (a === 'replay') dailyReplay();
+            else if (a === 'retry') dailyRetry();
+            else if (a === 'settings') openApiSettings();
             else if (a === 'hint') { rt.daily.showHint = !rt.daily.showHint; renderDaily(); }
             else if (a === 'day') dailyOpenDay(b.getAttribute('data-date') || '');
             else if (a === 'today') { rt.daily.playDate = ''; rt.daily.date = ''; renderDaily(); }
