@@ -1,0 +1,93 @@
+# SciFlash — journal des actions
+# version 2.50.0 · mise à jour 2026-12-24 · build 7baa772626fa36e55a0eb18f8e79a4525ec6309a4bcce005774ab3189f4508f2
+# session 2026-12-24 10:01:30.395 · 90 ligne(s)
+2026-12-24 10:01:30.396 | APP | Lancement SciFlash V 2.50.0 | build 7baa772626fa36e5 · about:
+2026-12-24 10:01:30.396 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 10:01:30.396 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 10:01:30.396 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 10:01:30.520 | AUTO | Carte affichée | L'effet tunnel quantique : quand les électrons passent à travers les murs · Hardware
+2026-12-24 10:01:30.589 | AUTO | Reprise de la dernière carte | L'effet tunnel quantique : quand les électrons passent à travers les murs
+2026-12-24 10:01:30.616 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 10:01:30.616 | APP | Ajouts v2.11 prêts
+2026-12-24 10:01:30.620 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 10:01:30.622 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 10:01:30.651 | INFO | Voix | voix en ligne
+2026-12-24 10:01:31.221 | AUTO | Recherche d’une mise à jour
+2026-12-24 10:01:31.273 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 51 ms
+2026-12-24 10:01:32.174 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-24 10:01:33.395 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 1206 ms
+2026-12-24 10:01:33.754 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 350 ms
+2026-12-24 10:01:33.826 | AUTO | Fenêtre des nouveautés affichée | 2.50.0
+2026-12-24 10:01:34.692 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-24 10:01:36.240 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2475 ms
+2026-12-24 10:01:37.077 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 819 ms
+2026-12-24 10:01:37.321 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 228 ms
+2026-12-24 10:01:37.536 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 205 ms
+2026-12-24 10:01:40.243 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 2690 ms
+2026-12-24 10:01:44.594 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2026-12-24 10:01:49.701 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-24 10:01:54.837 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 95 ms
+2026-12-24 10:02:00.037 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 182 ms
+2026-12-24 10:02:05.133 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2026-12-24 10:02:07.252 | CLIC | button #nav-tab-tf · Vrai/Faux
+2026-12-24 10:02:07.437 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 172 ms
+2026-12-24 10:02:07.723 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 279 ms
+2026-12-24 10:02:08.103 | CLIC | button #nav-tab-quiz · Quiz
+2026-12-24 10:02:09.863 | CLIC | button l7Lobby · Multijoueur local
+2026-12-24 10:02:10.219 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 46 ms
+2026-12-24 10:02:11.021 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 3287 ms
+2026-12-24 10:02:11.435 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 402 ms
+2026-12-24 10:02:11.826 | RESEAU | GET en.wikipedia.org/w/api.php → 200 | 373 ms
+2026-12-24 10:02:15.303 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-24 10:02:17.286 | CLIC | Page | zone sans bouton
+2026-12-24 10:02:17.960 | CLIC | Page | zone sans bouton
+2026-12-24 10:02:18.319 | CLIC | Page | zone sans bouton
+2026-12-24 10:02:20.542 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 203 ms
+2026-12-24 10:02:25.820 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 257 ms
+2026-12-24 10:02:30.943 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 81 ms
+2026-12-24 10:02:31.296 | CLIC | Page | zone sans bouton
+2026-12-24 10:02:36.019 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 39 ms
+2026-12-24 10:02:36.717 | CLIC | button Créer un lobby
+2026-12-24 10:02:41.128 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2026-12-24 10:03:41.231 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-24 10:04:05.674 | CLIC | button l7MiniGames · Mini-jeux
+2026-12-24 10:04:15.685 | CLIC | button ⚛️ Symboles Associe chaque élément à son symbole chimique.
+2026-12-24 10:04:15.696 | CLIC | Mini-jeu sciences | symboles
+2026-12-24 10:04:20.676 | CLIC | button A Zinc
+2026-12-24 10:04:21.694 | CLIC | button Question suivante →
+2026-12-24 10:04:26.377 | CLIC | button B Chlore
+2026-12-24 10:04:27.501 | CLIC | button Question suivante →
+2026-12-24 10:04:29.468 | CLIC | button C O
+2026-12-24 10:04:30.144 | CLIC | button Question suivante →
+2026-12-24 10:04:34.560 | CLIC | button B I
+2026-12-24 10:04:35.430 | CLIC | button Question suivante →
+2026-12-24 10:04:37.645 | CLIC | button B Li
+2026-12-24 10:04:38.177 | CLIC | button Question suivante →
+2026-12-24 10:04:41.327 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-24 10:04:42.836 | CLIC | button C P
+2026-12-24 10:04:43.853 | CLIC | button Question suivante →
+2026-12-24 10:04:47.246 | CLIC | button B H
+2026-12-24 10:04:47.884 | CLIC | button Question suivante →
+2026-12-24 10:04:49.903 | CLIC | button C Al
+2026-12-24 10:04:50.613 | CLIC | button Question suivante →
+2026-12-24 10:04:53.429 | CLIC | button D K
+2026-12-24 10:04:53.978 | CLIC | button Question suivante →
+2026-12-24 10:04:57.563 | CLIC | button C Uranium
+2026-12-24 10:05:09.055 | CLIC | button sciGameMarathon · Marathon 20
+2026-12-24 10:05:09.342 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 268 ms
+2026-12-24 10:05:09.645 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 295 ms
+2026-12-24 10:05:11.744 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 2077 ms
+2026-12-24 10:05:12.257 | CLIC | button Quitter
+2026-12-24 10:05:18.249 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent → 503 | 6479 ms
+2026-12-24 10:05:41.408 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 55 ms
+2026-12-24 10:05:43.286 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent → ÉCHEC | signal is aborted without reason · 25004 ms
+2026-12-24 10:06:08.304 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent → ÉCHEC | signal is aborted without reason · 25003 ms
+2026-12-24 10:06:41.829 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 398 ms
+2026-12-24 10:07:42.117 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 256 ms
+2026-12-24 10:08:42.353 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 197 ms
+2026-12-24 10:09:42.656 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 271 ms
+2026-12-24 10:10:42.934 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 234 ms
+2026-12-24 10:11:43.343 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 363 ms
+2026-12-24 10:12:43.612 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 224 ms
+2026-12-24 10:13:43.859 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 205 ms
+2026-12-24 10:14:17.459 | AUTO | Application en arrière-plan
