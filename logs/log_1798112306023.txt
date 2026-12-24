@@ -1,0 +1,37 @@
+# SciFlash — journal des actions
+# version 2.58.0 · mise à jour 2026-12-24 · build b86c3a208558e2dda55199fd5acc148b7673ac0df98a47f9aa04511fa92f026a
+# session 2026-12-24 12:37:37.377 · 34 ligne(s)
+2026-12-24 12:37:37.377 | APP | Lancement SciFlash V 2.58.0 | build b86c3a208558e2dd · about:
+2026-12-24 12:37:37.377 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-24 12:37:37.377 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-24 12:37:37.378 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-24 12:37:37.508 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-24 12:37:37.558 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-24 12:37:37.580 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-24 12:37:37.581 | APP | Ajouts v2.11 prêts
+2026-12-24 12:37:37.585 | APP | v2.18 prêt | 50 ajouts
+2026-12-24 12:37:37.587 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-24 12:37:37.616 | INFO | Voix | voix en ligne
+2026-12-24 12:37:38.208 | AUTO | Recherche d’une mise à jour
+2026-12-24 12:37:38.244 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 36 ms
+2026-12-24 12:37:40.800 | AUTO | Fenêtre des nouveautés affichée | 2.58.0
+2026-12-24 12:37:46.387 | CLIC | button #sfx-whatsnew-ok · Compris
+2026-12-24 12:37:49.616 | CLIC | button #nav-tab-games · Jeux
+2026-12-24 12:37:51.543 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 34 ms
+2026-12-24 12:37:53.501 | CLIC | button 🎮 Mini-jeux Jeux rapides : sciences, maths, mémoire, réflexes.
+2026-12-24 12:37:56.614 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 49 ms
+2026-12-24 12:38:01.673 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 39 ms
+2026-12-24 12:38:03.102 | CLIC | button 🃏 IA Memory des symboles Retrouve les paires symbole ↔ élément.
+2026-12-24 12:38:03.115 | CLIC | Mini-jeu sciences | memory
+2026-12-24 12:38:03.497 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 379 ms
+2026-12-24 12:38:03.713 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 400 | 196 ms
+2026-12-24 12:38:04.463 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 503 | 743 ms
+2026-12-24 12:38:04.621 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent → 429 | 144 ms
+2026-12-24 12:38:06.755 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 58 ms
+2026-12-24 12:38:11.824 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 42 ms
+2026-12-24 12:38:16.634 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent → ÉCHEC | signal is aborted without reason · 12004 ms
+2026-12-24 12:38:16.784 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent → 429 | 135 ms
+2026-12-24 12:38:17.100 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 255 ms
+2026-12-24 12:38:17.634 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent → 200 | 842 ms
+2026-12-24 12:38:22.183 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 60 ms
+2026-12-24 12:38:25.989 | AUTO | Application en arrière-plan
