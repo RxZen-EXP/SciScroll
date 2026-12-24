@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="app-build" content="2c24aced4405c13f92cc6eddc96d7fe5d67e14bcee2548a7915a73325c2098d8">
+  <meta name="app-build" content="47b09b6835aab6a13a662903db1c7be8b151f02abd4a3d34e262aa1edc4cf7d2">
   <meta name="theme-color" content="#0b0f19" />
   <meta name="description" content="SciFlash : feed scientifique infini, questions/réponses sourcées, quiz et vrai/faux vérifiés, molécules et tableau périodique." />
   <!-- Aucun referer : sinon Google renvoie une page 404 pour la voix en ligne. -->
@@ -701,15 +701,9 @@
 
       <!-- Sélecteur de page (Sciences / Maths) + filtres rapides par domaine -->
       <div class="flex items-center gap-1.5 pb-1">
-        <button id="btn-page-switch" type="button" class="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-[10.5px] font-bold text-cyan-300 border border-slate-700/70 transition active:scale-95" title="Changer de page" aria-label="Changer de page">
-          <span id="page-switch-icon" aria-hidden="true">🔬</span>
-          <span id="page-switch-label" data-i18n="pageSciences">Sciences</span>
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
-        </button>
         <div id="category-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1 min-w-0">
           <!-- Généré dynamiquement en JS -->
         </div>
-        <span id="math-header-hint" class="hidden shrink-0 text-[10px] font-semibold text-fuchsia-300 whitespace-nowrap" data-i18n="mathHeaderHint">Formules · Calcul · Problèmes</span>
       </div>
     </div>
   </header>
@@ -1792,73 +1786,6 @@
     </div>
   </nav>
 
-  <!-- ==================== BARRE DE NAVIGATION BASSE : PAGE MATHS ==================== -->
-  <nav id="math-nav" class="hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-t border-slate-800/90 px-1 py-2">
-    <div class="max-w-xl mx-auto grid grid-cols-8 gap-0">
-      <button id="mnav-feed" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14M5 8h14M5 12h9M5 16h11" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavFeed">Formules</span>
-      </button>
-      <button id="mnav-search" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavSearch">Recherche</span>
-      </button>
-      <button id="mnav-calc" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h6M8 9v6M14 9h5M14 15h5" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavCalc">Calcul mental</span>
-      </button>
-      <button id="mnav-problems" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavProblems">Problèmes</span>
-      </button>
-      <button id="mnav-daily" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 6.1L21 10l-4.8 4.2L17.6 21 12 17.7 6.4 21l1.4-6.8L3 10l6.6-.9L12 3z" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavDaily">Défi</span>
-      </button>
-      <button id="mnav-count" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5h14v14H5zM8 9h8M8 13h3M8 17h8" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavCount">Compte est bon</span>
-      </button>
-      <button id="mnav-tools" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7l3-3 13 13-3 3L4 7zm4 1.5l1.5 1.5M10 10.5l1.5 1.5M13 13.5l1.5 1.5" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavTools">Outils</span>
-      </button>
-      <button id="mnav-stats" type="button" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold transition">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 20v-8M10 20V5M15 20v-6M20 20V9" /></svg>
-        <span class="w-full text-[6.5px] leading-[1.15] text-center break-normal px-0" data-i18n="mathNavStats">Stats</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ==================== MODALE : CHOIX DE PAGE (SCIENCES / MATHS) ==================== -->
-  <div id="page-switch-modal" class="hidden fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-[#131a2a] border border-slate-700 rounded-3xl p-4 flex flex-col gap-3 shadow-2xl">
-      <div class="flex items-start justify-between gap-2">
-        <div>
-          <p class="text-sm font-extrabold text-white" data-i18n="pagePickerTitle">Choisir une page</p>
-          <p class="text-[11px] text-slate-400" data-i18n="pagePickerSub">Chaque page a ses propres onglets.</p>
-        </div>
-        <button id="page-switch-close" type="button" class="shrink-0 w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700/70 transition active:scale-95" data-i18n-title="pageClose" title="Fermer" aria-label="Fermer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-      <button type="button" id="page-choice-sciences" class="w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 transition active:scale-[0.98] bg-cyan-500/15 border-cyan-500/50">
-        <span class="w-10 h-10 shrink-0 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-lg" aria-hidden="true">🔬</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-extrabold text-white" data-i18n="pageSciences">Sciences</span>
-          <span class="block text-[11px] text-slate-400 leading-snug mt-0.5" data-i18n="pagePickerSciDesc">Feed scientifique, quiz, vrai/faux, molécules, tableau périodique…</span>
-        </span>
-      </button>
-      <button type="button" id="page-choice-maths" class="w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 transition active:scale-[0.98] bg-[#0d1320] border-slate-700 hover:border-slate-500">
-        <span class="w-10 h-10 shrink-0 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center text-lg font-black text-fuchsia-200" aria-hidden="true">∑</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-extrabold text-white" data-i18n="pageMaths">Maths</span>
-          <span class="block text-[11px] text-slate-400 leading-snug mt-0.5" data-i18n="pagePickerMathDesc">Formules, calcul mental, problèmes, défis et outils.</span>
-        </span>
-      </button>
-    </div>
-  </div>
-
   <!-- ==================== MODALE MATHS (règles Survie, décompte 3-2-1) ==================== -->
   <div id="math-modal" class="hidden fixed inset-0 z-[72] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"></div>
 
@@ -2245,7 +2172,7 @@
      * 2. IDENTITÉ DE L’APPLICATION & HISTORIQUE DES VERSIONS
      */
     const APP_NAME = 'SciFlash';
-    const APP_VERSION = '2.60.0';
+    const APP_VERSION = '2.61.0';
     const APP_UPDATED = '2026-12-24';
     /* Configuration Firebase du projet (valeurs publiques, ce ne sont pas des secrets).
        Elle peut aussi être collée dans les réglages → Compte Google → Configurer la connexion. */
@@ -2896,6 +2823,7 @@
     }
 
     const CHANGELOG = [
+      { v: '2.61.0', d: '2026-12-24', k: 'clLot26' },
       { v: '2.60.0', d: '2026-12-24', k: 'clLot25' },
       { v: '2.59.0', d: '2026-12-24', k: 'clLot24' },
       { v: '2.58.0', d: '2026-12-24', k: 'clLot23' },
@@ -3187,6 +3115,7 @@
         sciGameBest: 'Record : {n}', sciGameNewBest: '★ Nouveau record !', sciGameElapsed: 'Durée : {t}',
         sciGamePlayer1: 'Joueur 1', sciGamePlayer2: 'Joueur 2', sciGameTurn: 'Au tour de {p}', sciGameP1Hidden: 'Joueur 1 a répondu. Au tour de Joueur 2.',
         diffExtreme: 'Extrême', diffExtremeDesc: 'Niveau concours et olympiades : plusieurs étapes de raisonnement, cas limites et pièges subtils.', diffExtremeShort: 'niveau concours',
+        clLot26: 'Code secret plus juste : 8 essais (au lieu de 6), 240 secondes (au lieu de 150) et chiffres absents indiqués à chaque essai. Les maths n’ont plus d’onglet séparé : la barre commune reste visible et tous les modes maths (calcul mental, problèmes, défi du jour, compte est bon, formules, recherche, outils, stats, jeux maths) sont dans Mini-jeux. Mini-jeu d’association : toutes les cartes ont la même taille (hauteur fixe, 3 lignes maximum). Questions plus variées : pools élargis, anti-répétition sur la session, dédupe des jeux maths et consigne de variété dans l’IA. Réponses numériques plus tolérantes : virgule ou point, espaces, milliers, fractions, signe moins unicode, unités et %, et message d’erreur jamais identique à la saisie. Clics plus réactifs : délais raccourcis, décompte sautable, touche pour passer la correction, quiz perso sans double abandon. Memory : tous les « ? » ont exactement le même style.',
         clLot25: 'Enjeux pour tous les jeux : Marathon 20, Niveau et Thème (quiz sciences) ont maintenant un chronomètre (15 s par question) et 3 vies (❤), comme la survie. Vrai/Faux (30 s par affirmation), Mes quiz perso (30 s par question) et le Défi du jour maths (180 s) ont aussi un chrono et 3 vies. L’entraînement, Mes erreurs, les problèmes maths et les cartes à lire (Idées reçues) restent sans enjeu.',
         clLot24: 'Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
         clLot23: 'Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.',
@@ -3403,6 +3332,7 @@
         sciGameBest: 'Best: {n}', sciGameNewBest: '★ New best!', sciGameElapsed: 'Duration: {t}',
         sciGamePlayer1: 'Player 1', sciGamePlayer2: 'Player 2', sciGameTurn: '{p}’s turn', sciGameP1Hidden: 'Player 1 answered. Player 2’s turn.',
         diffExtreme: 'Extreme', diffExtremeDesc: 'Competition and olympiad level: multi-step reasoning, edge cases and subtle traps.', diffExtremeShort: 'competition level',
+        clLot26: 'Fairer secret code: 8 tries (instead of 6), 240 seconds (instead of 150) and absent digits shown after each try. Maths no longer has a separate tab: the common bar stays visible and all maths modes (mental maths, problems, daily challenge, countdown numbers, formulas, search, tools, stats, maths games) are in Mini-games. Matching mini-game: all cards have the same size (fixed height, 3 lines maximum). More varied questions: larger pools, in-session anti-repetition, maths games dedupe and variety instruction in the AI prompt. More tolerant number answers: comma or dot, spaces, thousands, fractions, Unicode minus sign, units and %, and an error message never identical to the input. Snappier taps: shorter delays, skippable countdown, tap to skip feedback, own quiz without double abort. Memory: all “?” have exactly the same style.',
         clLot25: 'Stakes for every game: Marathon 20, Level and Theme (science quiz) now have a clock (15 s per question) and 3 lives (❤), like survival. True/False (30 s per statement), My quizzes (30 s per question) and the maths Daily challenge (180 s) also have a clock and 3 lives. Training, My mistakes, maths problems and reading cards (Misconceptions) stay without stakes.',
         clLot24: 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
         clLot23: 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.',
@@ -4195,6 +4125,22 @@
         if (normQ && eq && (normQ === eq || (normQ.length > 18 && (eq.indexOf(normQ) >= 0 || normQ.indexOf(eq) >= 0)))) return true;
       }
       return false;
+    }
+    // Comparaison exacte (normalisée) : pour les pools à formulation répétitive
+    // (« Combien de… ? »), la similarité par mots-clés confondrait toutes les questions.
+    function recentQHasExact(mode, texts) {
+      const list = recentQList(mode);
+      const want = (Array.isArray(texts) ? texts : [texts]).map(x => normalizeText(x || '')).filter(Boolean);
+      if (!want.length) return false;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const e = list[i] || {};
+        const eq = normalizeText(e.q || '');
+        if (eq && want.indexOf(eq) >= 0) return true;
+      }
+      return false;
+    }
+    function recentQResetMode(mode) {
+      if (RECENT_Q && RECENT_Q[mode]) { delete RECENT_Q[mode]; recentQSave(); }
     }
     function recentQAdd(mode, questionText, answerText) {
       const m = String(mode || 'quiz');
@@ -12096,8 +12042,9 @@
       // Un nouvel onglet s'ouvre en haut de son contenu, jamais au milieu de l'ancien.
       if (previousView !== viewName) window.scrollTo(0, 0);
       if (previousView !== viewName) {
-        const wasGames = previousView === 'quiz' || previousView === 'tf' || previousView === 'myths';
-        const isGames = viewName === 'quiz' || viewName === 'tf' || viewName === 'myths';
+        const isMathV = v => typeof v === 'string' && v.indexOf('math-') === 0;
+        const wasGames = previousView === 'quiz' || previousView === 'tf' || previousView === 'myths' || isMathV(previousView);
+        const isGames = viewName === 'quiz' || viewName === 'tf' || viewName === 'myths' || isMathV(viewName);
         if (previousView === 'quiz' && viewName !== 'quiz') {
           try { sciGameAbort(); } catch (e) {}
           try { if (typeof l7ModeLeave === 'function') l7ModeLeave(); } catch (e) {}
@@ -12122,14 +12069,14 @@
       document.querySelectorAll('.math-view').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewName + '-view'));
 
       // Mise à jour style onglets inférieurs
-      const inGamesTab = viewName === 'quiz' || viewName === 'tf' || viewName === 'myths';
+      const inGamesTab = viewName === 'quiz' || viewName === 'tf' || viewName === 'myths' || ['math-calc', 'math-count', 'math-daily', 'math-problems', 'math-stats'].indexOf(viewName) >= 0;
       const tabs = [
-        { id: 'nav-tab-feed', active: viewName === 'feed' },
-        { id: 'nav-tab-search', active: viewName === 'search' },
+        { id: 'nav-tab-feed', active: viewName === 'feed' || viewName === 'math-feed' },
+        { id: 'nav-tab-search', active: viewName === 'search' || viewName === 'math-search' },
         { id: 'nav-tab-elements', active: viewName === 'elements' },
         { id: 'nav-tab-games', active: inGamesTab },
         { id: 'nav-tab-molecules', active: viewName === 'molecules' },
-        { id: 'nav-tab-tools', active: viewName === 'tools' }
+        { id: 'nav-tab-tools', active: viewName === 'tools' || viewName === 'math-tools' }
       ];
       tabs.forEach(t => {
         const el = document.getElementById(t.id);
@@ -12649,7 +12596,7 @@
           `Le sujet doit être précis et vérifiable, et ne doit figurer dans aucune des questions de la liste.\n` +
           `Fournis :\n` +
           `- "category" : "${targetDomain}"\n` +
-          `- "question" : une question claire et précise\n` +
+          `- "question" : une question claire et précise. Varie le format et la formulation par rapport aux questions de la liste : question directe, comparaison, calcul, inversion (« lequel n’est pas… »), mini-situation concrète ou estimation. Change aussi de notion et de niveau de raisonnement (connaissance, raisonnement, calcul).\n` +
           `- "trueAnswer" : la réponse exacte et vraie\n` +
           `- "falseAnswers" : un tableau de STRICTEMENT 3 réponses fausses mais plausibles (distracteurs crédibles, pas absurdes)\n` +
           `- "explanation" : explication claire et complète (3 à 5 phrases) justifiant la bonne réponse, expliquant pourquoi les pièges sont faux et donnant un exemple concret.\n` +
@@ -15879,6 +15826,7 @@
       host.id = 'sfx-whatsnew';
       host.className = 'fixed inset-0 z-[92] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3';
       const items = [
+        S('Code secret plus juste (8 essais, 240 s, chiffres absents indiqués), maths réunis dans Mini-jeux sans onglet séparé, cartes d’association de taille égale, « ? » identiques dans le memory, réponses numériques plus tolérantes, questions plus variées et clics plus réactifs.', 'Fairer secret code (8 tries, 240 s, absent digits shown), maths gathered in Mini-games without a separate tab, equal-size matching cards, identical “?” in memory, more tolerant number answers, more varied questions and snappier taps.'),
         S('Anciens mini-jeux aussi : les mini-jeux sciences et les mini-jeux maths (hors grille de révision des tables) ont maintenant un chronomètre et 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory des symboles laisse choisir 5, 10, 15 ou 20 paires.', 'Old mini-games too: the science mini-games and the maths mini-games (except the times-table revision grid) now have a clock and 3 lives (❤): 3 errors or 0 s = end of the game. Symbol memory lets you choose 5, 10, 15 or 20 pairs.'),
         S('Mini-jeux : le circuit à allumer est retiré. Chaque jeu a maintenant un chronomètre. Plusieurs jeux ont 3 vies (❤) : 3 erreurs ou 0 s = fin de la partie. Le memory laisse choisir la grille : 5, 10, 15 ou 20 paires, avec un chrono adapté.', 'Mini-games: the light-the-circuit game is removed. Each game now has a clock. Several games have 3 lives (❤): 3 errors or 0 s = end of the game. Memory lets you choose the grid: 5, 10, 15 or 20 pairs, with a matching clock.'),
         S('Fenêtre « Quoi de neuf » : titre et croix fixes en haut, liste défilable au milieu, bouton « Compris » toujours visible en bas, touche Échap.', '“What is new” window: title and cross fixed at the top, scrollable list in the middle, “Got it” button always visible at the bottom, Esc key.'),
@@ -21530,7 +21478,7 @@
       if (g.ok) g.score += 1;
       else if (l7gLoseLife()) return;
       if (g.game === 'vf') {
-        g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended) l7gNext(); }, 600);
+        g.nextId = setTimeout(() => { if (g.active && g.game === 'vf' && g.answered && !g.ended) l7gNext(); }, 350);
       }
       l7gRender();
     }
@@ -21734,7 +21682,7 @@
       g.wrongDef = i; g.selTerm = -1; g.lock = true;
       if (l7gLoseLife()) return;
       l7gRender();
-      g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended) l7gRender(); }, 550);
+      g.nextId = setTimeout(() => { g.lock = false; g.wrongDef = -1; if (g.active && g.game === 'assoc' && !g.ended) l7gRender(); }, 350);
     }
     /* ---------- Memory des symboles ---------- */
     function l7gMemChoose(n) {
@@ -21785,7 +21733,7 @@
         }
         g.errors += 1; g.lock = true;
         l7gRender();
-        g.flipTimer = setTimeout(() => { g.lock = false; g.flipped = []; if (g.active && g.game === 'memory' && !g.ended) l7gRender(); }, 800);
+        g.flipTimer = setTimeout(() => { g.lock = false; g.flipped = []; if (g.active && g.game === 'memory' && !g.ended) l7gRender(); }, 550);
         return;
       }
       l7gRender();
@@ -21827,6 +21775,25 @@
             '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(l7Bi({ fr: gm.dfr, en: gm.den })) + '</p>' +
             (bestTxt ? '<p class="text-[9.5px] font-bold text-amber-300/90 mt-1">' + l7Esc(bestTxt) + '</p>' : '') + '</button>';
         }).join('') + '</div>' +
+        '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 card-glow">' +
+        '<p class="text-sm font-extrabold text-white">' + l7Esc(S('Mini-jeux maths', 'Maths mini-games')) + '</p>' +
+        '<p class="text-[11px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Tous les modes maths sont ici : calcul mental, problèmes, défi du jour, compte est bon, formules, recherche, outils et stats.', 'All maths modes are here: mental maths, problems, daily challenge, countdown numbers, formulas, search, tools and stats.')) + '</p></div>' +
+        '<div class="grid grid-cols-2 gap-2">' + [
+          { v: 'math-calc', icon: '🧮', fr: 'Calcul mental', en: 'Mental maths' },
+          { v: 'math-problems', icon: '📝', fr: 'Problèmes', en: 'Word problems' },
+          { v: 'math-daily', icon: '🌟', fr: 'Défi du jour', en: 'Daily challenge' },
+          { v: 'math-count', icon: '🔢', fr: 'Compte est bon', en: 'Countdown numbers' },
+          { v: 'math-feed', icon: 'ƒ', fr: 'Formules', en: 'Formulas' },
+          { v: 'math-search', icon: '🔎', fr: 'Recherche maths', en: 'Maths search' },
+          { v: 'math-tools', icon: '🧰', fr: 'Outils maths', en: 'Maths tools' },
+          { v: 'math-stats', icon: '📊', fr: 'Stats maths', en: 'Maths stats' }
+        ].map(function (mt) {
+          return '<button type="button" data-l7g="math" data-l7-view="' + mt.v + '" class="text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-slate-700/80 transition active:scale-[0.98]">' +
+            '<div class="flex items-center gap-1.5"><span class="text-base leading-none">' + mt.icon + '</span><span class="text-[12px] font-extrabold text-fuchsia-200 leading-tight">' + l7Esc(l7Bi({ fr: mt.fr, en: mt.en })) + '</span></div></button>';
+        }).join('') + '</div>' +
+        '<button type="button" data-l7g="math-l8" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-cyan-500/40 transition active:scale-[0.98]">' +
+        '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-cyan-200">∑ ' + l7Esc(S('Jeux maths (12)', 'Maths games (12)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
+        '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Fractions, pourcentages, puissances, relatifs, priorités, suites, équations, horloge, monnaie, comparaison, grille des tables…', 'Fractions, percentages, powers, negatives, order of operations, sequences, equations, clock, money, compare, times table grid…')) + '</p></button>' +
         '<button type="button" data-l9-act="open" class="w-full text-left p-3 rounded-2xl bg-[#0d1320] hover:bg-slate-800 border border-fuchsia-500/40 transition active:scale-[0.98]">' +
         '<div class="flex items-center justify-between gap-2"><span class="text-[12px] font-extrabold text-fuchsia-200">✦ ' + l7Esc(S('Nouveaux mini-jeux (11)', 'New mini-games (11)')) + '</span><span class="text-[10px] font-bold text-slate-400">' + l7Esc(S('Ouvrir', 'Open')) + ' →</span></div>' +
         '<p class="text-[10px] text-slate-400 leading-snug mt-0.5">' + l7Esc(S('Molécule à construire, combien de fois, tri express, code secret, mot mystère, memory, planète en orbite…', 'Build a molecule, how many, speed sort, secret code, mystery word, memory, orbiting planet…')) + '</p></button>';
@@ -21884,18 +21851,22 @@
         const done = g.matched.indexOf(i) >= 0;
         const sel = kind === 'term' && g.selTerm === i;
         const bad = kind === 'def' && g.wrongDef === i;
-        let cls = 'w-full text-left p-2.5 rounded-xl border text-[11px] leading-snug font-semibold transition active:scale-[0.98] ';
+        // Toutes les cartes ont la même taille : largeur de colonne, hauteur fixe h-16, texte limité à 3 lignes.
+        let cls = 'w-full h-16 min-w-0 p-2 rounded-xl border text-[11px] leading-snug font-semibold flex items-center justify-center gap-1 text-center overflow-hidden transition active:scale-[0.98] ';
         if (done) cls += 'bg-emerald-950/50 border-emerald-700/50 text-emerald-300/70';
         else if (bad) cls += 'bg-rose-950/70 border-rose-500 text-rose-100';
         else if (sel) cls += 'bg-cyan-950/60 border-cyan-400 text-cyan-100';
         else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-200 hover:bg-slate-800';
-        return '<button type="button" data-l7g="' + kind + '" data-l7-idx="' + i + '" ' + (done ? 'disabled' : '') + ' class="' + cls + '">' + l7Esc(kind === 'term' ? p.term : p.def) + (done ? ' ✓' : '') + '</button>';
+        const txt = kind === 'term' ? p.term : p.def;
+        return '<button type="button" data-l7g="' + kind + '" data-l7-idx="' + i + '" ' + (done ? 'disabled' : '') + ' title="' + l7Esc(txt) + '" class="' + cls + '">' +
+          '<span class="min-w-0" style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;">' + l7Esc(txt) + '</span>' +
+          (done ? '<span class="shrink-0">✓</span>' : '') + '</button>';
       };
       const head = l7gHeader('<span class="flex flex-wrap items-center gap-1.5 justify-end"><span class="text-[11px] font-bold text-slate-300">' + l7Esc(S('Paires : {a} / {b}', 'Pairs: {a} / {b}').replace('{a}', g.matched.length).replace('{b}', g.deck.length)) + '</span>' + l7gHud() + '</span>');
+      const rows = g.deck.map((p, r) => '<div class="grid grid-cols-2 gap-2 items-stretch">' + btn('term', p.i) + btn('def', g.defOrder[r]) + '</div>').join('');
       return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Relie chaque mot à sa définition. Touche un mot, puis sa définition.', 'Match each word with its definition. Tap a word, then its definition.')) + '</p>' +
-        '<div class="grid grid-cols-2 gap-2"><div class="flex flex-col gap-2">' + g.deck.map(p => btn('term', p.i)).join('') + '</div>' +
-        '<div class="flex flex-col gap-2">' + g.defOrder.map(i => btn('def', i)).join('') + '</div></div>' +
+        '<div class="flex flex-col gap-2">' + rows + '</div>' +
         '<p class="text-[10.5px] text-slate-500">' + l7Esc(S('Erreurs : {n}', 'Mistakes: {n}').replace('{n}', g.errors)) + '</p></div>';
     }
     function l7gRenderFrise() {
@@ -21943,8 +21914,9 @@
         if (matched) cls += 'bg-emerald-950/60 border-emerald-600/60 text-emerald-200';
         else if (open) cls += 'bg-cyan-950/60 border-cyan-500 text-cyan-100';
         else cls += 'bg-[#0d1320] border-slate-700/80 text-slate-500 hover:bg-slate-800';
-        const size = c.kind === 'sym' ? (big ? 'text-base font-black' : 'text-lg font-black') : (big ? 'text-[9px] font-bold leading-tight' : 'text-[10px] font-bold leading-tight');
-        return '<button type="button" data-l7g="mem" data-l7-idx="' + idx + '" ' + (matched ? 'disabled' : '') + ' class="' + cls + '"><span class="' + size + '">' + l7Esc(open ? c.text : '?') + '</span></button>';
+        const size = c.kind === 'sym' ? (big ? 'text-base font-black leading-none' : 'text-lg font-black leading-none') : (big ? 'text-[9px] font-bold leading-tight' : 'text-[10px] font-bold leading-tight');
+        const face = open ? '<span class="' + size + '">' + l7Esc(c.text) + '</span>' : '<span class="text-lg font-black leading-none text-slate-400">?</span>';
+        return '<button type="button" data-l7g="mem" data-l7-idx="' + idx + '" ' + (matched ? 'disabled' : '') + ' class="' + cls + '">' + face + '</button>';
       }).join('');
       return head + '<div class="rounded-3xl bg-[#131a2a] border border-slate-800 p-4 flex flex-col gap-3 card-glow">' +
         '<p class="text-[12px] font-bold text-white">' + l7Esc(S('Retrouve les {n} paires : un symbole et son élément. Trouve toutes les paires avant la fin du chrono.', 'Find the {n} pairs: a symbol and its element. Find all pairs before the clock runs out.').replace('{n}', g.total)) + '</p>' +
@@ -22004,6 +21976,8 @@
         if (a === 'next') { l7gNext(); return; }
         if (a === 'replay') { l7gStart(L7G.game); return; }
         if (a === 'hub') { l7gGoHub(); return; }
+        if (a === 'math') { const v = el.getAttribute('data-l7-view') || 'math-calc'; if (typeof switchView === 'function') switchView(v); return; }
+        if (a === 'math-l8') { if (typeof l8Open === 'function') l8Open(); return; }
         if (a === 'retry') { l7gRetry(); return; }
         if (a === 'settings') { openApiSettings(); return; }
         if (a === 'term' || a === 'def') { l7gAssocPick(a, Number(el.getAttribute('data-l7-idx'))); return; }
@@ -23242,6 +23216,31 @@
       if (id === 'comparaison') return l8GenComparaison();
       return [];
     }
+    function l8PickDeck(id) {
+      const ns = 'mg8:' + id;
+      const seen = {};
+      const all = [], fresh = [];
+      // Plusieurs tirages si besoin : on garantit 10 questions uniques, jamais posées dans la session.
+      for (let attempt = 0; attempt < 8 && fresh.length < 10; attempt++) {
+        const list = l8Deck(id) || [];
+        for (let i = 0; i < list.length; i++) {
+          const q = list[i];
+          if (!q || !q.question || seen[q.question]) continue;
+          seen[q.question] = 1;
+          all.push(q);
+          if (!recentQHasExact(ns, q.question)) fresh.push(q);
+        }
+      }
+      if (fresh.length < 10 && all.length >= 10) {
+        // Pool local épuisé : on repart pour un nouveau cycle.
+        recentQResetMode(ns);
+        fresh.length = 0;
+        all.forEach(function (q) { fresh.push(q); });
+      }
+      const picked = l8Shuffle(fresh.length ? fresh : all).slice(0, 10);
+      picked.forEach(function (q) { recentQAdd(ns, q.question, q.options && q.options[q.correctIndex]); });
+      return picked;
+    }
     function l8Start(id) {
       const meta = l8Mini(id);
       if (!meta) return;
@@ -23256,7 +23255,7 @@
         return;
       }
       L8.view = 'play';
-      L8.deck = l8Deck(id).slice(0, 10);
+      L8.deck = l8PickDeck(id);
       L8.total = L8.deck.length;
       L8.best = l8Best(id);
       L8.q = L8.deck[0] || null;
@@ -23472,7 +23471,8 @@
       { id: 'memory', icon: '🧠', fr: 'Memory des formules', en: 'Formula memory', dfr: 'Choisis 5, 10, 15 ou 20 paires. Trouve les paires avant la fin du chrono.', den: 'Choose 5, 10, 15 or 20 pairs. Find the pairs before time runs out.' },
       { id: 'orbit', icon: '🪐', fr: 'Planète en orbite', en: 'Orbiting planet', dfr: 'Règle la vitesse pour une orbite stable.', den: 'Set the speed for a stable orbit.' }
     ];
-    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 150, hang: 90, chain: 90, build: 120, orbit: 90 };
+    const L9_CLOCK = { combien: 75, molecule: 90, tri: 60, balance: 90, code: 240, hang: 90, chain: 90, build: 120, orbit: 90 };
+    const L9_CODE_TRIES = 8;
     const L9_LIVES = { combien: 3, molecule: 3, tri: 3, code: 3, chain: 3, build: 3, orbit: 3 };
     const L9_MEM_SIZES = [5, 10, 15, 20];
     const L9_MOLS = [
@@ -23504,7 +23504,15 @@
       { fr: 'Combien de fourmis sur Terre ?', en: 'How many ants are on Earth?', a: 20000000000000000 },
       { fr: 'Combien d’atomes dans une goutte d’eau ?', en: 'How many atoms are in a drop of water?', a: 1700000000000000000000 },
       { fr: 'Combien de fois la France tient-elle dans la Russie ?', en: 'How many times does France fit inside Russia?', a: 30 },
-      { fr: 'Combien de jours pour compter jusqu’à un million, à 1 par seconde ?', en: 'How many days to count to one million, one per second?', a: 12 }
+      { fr: 'Combien de jours pour compter jusqu’à un million, à 1 par seconde ?', en: 'How many days to count to one million, one per second?', a: 12 },
+      { fr: 'Combien de minutes dans une semaine ?', en: 'How many minutes are in a week?', a: 10080 },
+      { fr: 'Combien de jours dans un siècle ?', en: 'How many days are in a century?', a: 36525 },
+      { fr: 'Combien de litres dans une piscine olympique ?', en: 'How many litres are in an Olympic pool?', a: 2500000 },
+      { fr: 'Combien de kilomètres parcourt la lumière en une seconde ?', en: 'How many kilometres does light travel in one second?', a: 300000 },
+      { fr: 'Combien de fois le cœur bat-il dans une vie de 80 ans ?', en: 'How many heartbeats are there in an 80-year life?', a: 2500000000 },
+      { fr: 'Combien de grains de riz dans un sac de 1 kg ?', en: 'How many grains of rice are in a 1 kg bag?', a: 50000 },
+      { fr: 'Combien de cheveux sur une tête humaine ?', en: 'How many hairs are on a human head?', a: 100000 },
+      { fr: 'Combien de feuilles de papier pour atteindre la Lune ?', en: 'How many sheets of paper to reach the Moon?', a: 3844000000000 }
     ];
     const L9_REFLEX = [
       { fr: 'L’eau bout à 100 °C au niveau de la mer.', en: 'Water boils at 100 °C at sea level.', v: true },
@@ -23530,29 +23538,60 @@
       { fr: 'Les végétaux produisent du dioxygène.', en: 'Plants produce oxygen.', v: true },
       { fr: 'Le son se déplace dans le vide.', en: 'Sound travels in a vacuum.', v: false },
       { fr: '3/4 est plus grand que 1/2.', en: '3/4 is bigger than 1/2.', v: true },
-      { fr: 'La masse se mesure en litres.', en: 'Mass is measured in litres.', v: false }
+      { fr: 'La masse se mesure en litres.', en: 'Mass is measured in litres.', v: false },
+      { fr: 'Un losange a quatre côtés égaux.', en: 'A rhombus has four equal sides.', v: true },
+      { fr: '9 × 9 = 81.', en: '9 × 9 = 81.', v: true },
+      { fr: 'Tous les nombres pairs sont divisibles par 4.', en: 'Every even number is divisible by 4.', v: false },
+      { fr: 'La gravité de la Lune est environ 6 fois plus faible que celle de la Terre.', en: 'Gravity on the Moon is about 6 times weaker than on Earth.', v: true },
+      { fr: 'Un litre d’eau pèse environ 1 kilogramme.', en: 'One litre of water weighs about 1 kilogram.', v: true },
+      { fr: 'La Terre est la troisième planète du Système solaire.', en: 'Earth is the third planet of the Solar System.', v: true },
+      { fr: 'Un nombre premier est divisible uniquement par 1 et par lui-même.', en: 'A prime number is divisible only by 1 and itself.', v: true },
+      { fr: 'Le cœur d’un adulte au repos bat environ 5 litres de sang par minute.', en: 'An adult heart at rest pumps about 5 litres of blood per minute.', v: true },
+      { fr: 'L’ozone protège la Terre des rayons ultraviolets.', en: 'Ozone protects Earth from ultraviolet rays.', v: true },
+      { fr: 'Une année-lumière mesure une durée.', en: 'A light-year measures a duration.', v: false },
+      { fr: 'Le fer rouille en présence d’eau et de dioxygène.', en: 'Iron rusts in the presence of water and oxygen.', v: true },
+      { fr: 'Un pH de 12 : la solution est acide.', en: 'A pH of 12 means the solution is acidic.', v: false },
+      { fr: 'Un carré est toujours un rectangle.', en: 'A square is always a rectangle.', v: true },
+      { fr: 'L’eau gèle à 0 °F.', en: 'Water freezes at 0 °F.', v: false },
+      { fr: 'Deux vecteurs de même norme sont toujours égaux.', en: 'Two vectors with the same length are always equal.', v: false },
+      { fr: 'La médiane d’une série est toujours l’une des valeurs de la série.', en: 'The median of a series is always one of its values.', v: false },
+      { fr: 'Une force est une grandeur vectorielle.', en: 'A force is a vector quantity.', v: true },
+      { fr: 'Le dioxyde de carbone est un gaz à effet de serre.', en: 'Carbon dioxide is a greenhouse gas.', v: true },
+      { fr: 'Un nombre négatif est toujours plus petit que zéro.', en: 'A negative number is always smaller than zero.', v: true }
     ];
     const L9_HANG_FR = [
       { w: 'ATOME', h: 'Petite brique de la matière' }, { w: 'CELLULE', h: 'Brique du vivant' },
       { w: 'ENERGIE', h: 'Elle se mesure en joules' }, { w: 'GRAVITE', h: 'Force qui fait tomber les pommes' },
       { w: 'MOLECULE', h: 'Groupe d’atomes liés' }, { w: 'PLANETE', h: 'Elle tourne autour d’une étoile' },
-      { w: 'EQUATION', h: 'Égalité mathématique' }, { w: 'TRIANGLE', h: 'Polygone à trois côtés' }
+      { w: 'EQUATION', h: 'Égalité mathématique' }, { w: 'TRIANGLE', h: 'Polygone à trois côtés' },
+      { w: 'HORLOGE', h: 'Instrument qui mesure le temps' }, { w: 'CARBONE', h: 'Élément chimique de symbole C' },
+      { w: 'ECLIPSE', h: 'La Lune cache alors le Soleil' }, { w: 'VOLCAN', h: 'Montagne qui crache de la lave' },
+      { w: 'ELECTRON', h: 'Particule négative de l’atome' }, { w: 'POUMON', h: 'Organe qui capte le dioxygène' },
+      { w: 'AIMANT', h: 'Il attire le fer' }, { w: 'COMETE', h: 'Boule de glace qui voyage dans l’espace' }
     ];
     const L9_HANG_EN = [
       { w: 'ATOM', h: 'Small building block of matter' }, { w: 'CELL', h: 'Building block of life' },
       { w: 'ENERGY', h: 'It is measured in joules' }, { w: 'GRAVITY', h: 'Force that makes apples fall' },
       { w: 'MOLECULE', h: 'Group of bonded atoms' }, { w: 'PLANET', h: 'It orbits a star' },
-      { w: 'EQUATION', h: 'Mathematical equality' }, { w: 'TRIANGLE', h: 'Polygon with three sides' }
+      { w: 'EQUATION', h: 'Mathematical equality' }, { w: 'TRIANGLE', h: 'Polygon with three sides' },
+      { w: 'CLOCK', h: 'Instrument that measures time' }, { w: 'CARBON', h: 'Chemical element with symbol C' },
+      { w: 'ECLIPSE', h: 'The Moon then hides the Sun' }, { w: 'VOLCANO', h: 'Mountain that spews lava' },
+      { w: 'ELECTRON', h: 'Negative particle of the atom' }, { w: 'LUNG', h: 'Organ that takes in oxygen' },
+      { w: 'MAGNET', h: 'It attracts iron' }, { w: 'COMET', h: 'Ball of ice travelling through space' }
     ];
     const L9_CHAINS_FR = [
       ['Herbe', 'Sauterelle', 'Grenouille', 'Cigogne'], ['Feuilles', 'Chenille', 'Mésange', 'Épervier'],
       ['Algue', 'Petit poisson', 'Thon', 'Orque'], ['Feuille', 'Escargot', 'Grive', 'Épervier'],
-      ['Plancton', 'Crevette', 'Poisson', 'Requin'], ['Graine', 'Souris', 'Couleuvre', 'Buse']
+      ['Plancton', 'Crevette', 'Poisson', 'Requin'], ['Graine', 'Souris', 'Couleuvre', 'Buse'],
+      ['Phytoplancton', 'Krill', 'Baleine', 'Orque'], ['Mousse', 'Lapin', 'Renard', 'Aigle'],
+      ['Nectar', 'Abeille', 'Hirondelle', 'Épervier'], ['Baies', 'Merle', 'Chat', 'Aigle']
     ];
     const L9_CHAINS_EN = [
       ['Grass', 'Grasshopper', 'Frog', 'Stork'], ['Leaves', 'Caterpillar', 'Titmouse', 'Sparrowhawk'],
       ['Algae', 'Small fish', 'Tuna', 'Orca'], ['Leaf', 'Snail', 'Thrush', 'Hawk'],
-      ['Plankton', 'Shrimp', 'Fish', 'Shark'], ['Seed', 'Mouse', 'Snake', 'Buzzard']
+      ['Plankton', 'Shrimp', 'Fish', 'Shark'], ['Seed', 'Mouse', 'Snake', 'Buzzard'],
+      ['Phytoplankton', 'Krill', 'Whale', 'Orca'], ['Moss', 'Rabbit', 'Fox', 'Eagle'],
+      ['Nectar', 'Bee', 'Swallow', 'Sparrowhawk'], ['Berries', 'Blackbird', 'Cat', 'Eagle']
     ];
     const L9_FORMULAS = [
       { f: 'a² + b² = c²', fr: 'Théorème de Pythagore', en: 'Pythagoras theorem' },
@@ -23729,12 +23768,17 @@
       }
       l9LocalStart(id);
       l9Render();
+      if (id === 'code') l9CodeFocus();
     }
     function l9LocalStart(id) {
       if (id === 'combien') {
         L9.view = 'combien'; L9.deck = l9CombienDeck(); L9.total = L9.deck.length; L9.q = L9.deck[0] || null; l9ClockStart(L9_CLOCK.combien);
       } else if (id === 'reflex') {
         L9.view = 'reflex';
+        if (!L9.reflexDeck.length) {
+          const fresh = L9_REFLEX.filter(function (q) { return !recentQHasExact('mg9:reflex', [q.fr, q.en]); });
+          if (fresh.length >= 12) L9.reflexDeck = fresh;
+        }
         L9.reflex = { order: l9Shuffle((L9.reflexDeck.length ? L9.reflexDeck : L9_REFLEX).map(function (_, i) { return i; })), pos: 0, q: null, msg: '', msgOk: false };
         l9ReflexNext();
       } else if (id === 'molecule') {
@@ -23987,7 +24031,12 @@
       return out;
     }
     function l9CombienDeck() {
-      return l9Shuffle(L9_FACTS).slice(0, 10).map(function (it) {
+      const ns = 'mg9:combien';
+      let fresh = L9_FACTS.filter(function (it) { return !recentQHasExact(ns, S(it.fr, it.en)); });
+      if (fresh.length < 10) { recentQResetMode(ns); fresh = L9_FACTS.slice(); }
+      const picked = l9Shuffle(fresh).slice(0, 10);
+      picked.forEach(function (it) { recentQAdd(ns, S(it.fr, it.en)); });
+      return picked.map(function (it) {
         const correct = l9NumStr(it.a);
         const shuffled = l9Shuffle(l9CombienOpts(it.a));
         return {
@@ -24039,7 +24088,7 @@
       if (r.pos >= r.order.length) { r.order = l9Shuffle(deck.map(function (_, i) { return i; })); r.pos = 0; }
       r.q = deck[r.order[r.pos]];
       r.pos++;
-      if (r.q && r.q.fr && !recentQHas('mg9:reflex', r.q.fr)) recentQAdd('mg9:reflex', r.q.fr, r.q.v ? S('VRAI', 'TRUE') : S('FAUX', 'FALSE'));
+      if (r.q && r.q.fr && !recentQHasExact('mg9:reflex', [r.q.fr, r.q.en])) recentQAdd('mg9:reflex', r.q.fr, r.q.v ? S('VRAI', 'TRUE') : S('FAUX', 'FALSE'));
       r.deadline = performance.now() + 5000;
       L9.deadline = r.deadline;
       if (!L9.timer) L9.timer = setInterval(l9ReflexTick, 100);
@@ -24268,21 +24317,32 @@
         if (guess[i] === secret[i]) good++;
         else if (secret.indexOf(guess[i]) >= 0) bad++;
       }
-      return { good: good, bad: bad };
+      const absent = [];
+      for (let i = 0; i < 4; i++) {
+        if (secret.indexOf(guess[i]) < 0 && absent.indexOf(guess[i]) < 0) absent.push(guess[i]);
+      }
+      return { good: good, bad: bad, absent: absent };
+    }
+    function l9CodeFocus() {
+      const c = L9.code;
+      if (!c || c.solved || c.failed || L9.ended) return;
+      const el = document.getElementById('l9-code-input');
+      if (el) { try { el.focus(); } catch (e) {} }
     }
     function l9CodeGo() {
       const c = L9.code;
       if (!c || c.solved || c.failed || L9.ended) return;
       const inp = document.getElementById('l9-code-input');
       const raw = inp ? String(inp.value || '').trim() : (c.input || '');
-      if (!/^\d{4}$/.test(raw)) { c.msg = S('Entre 4 chiffres.', 'Enter 4 digits.'); c.input = raw; l9Render(); return; }
-      if (raw.split('').filter(function (d, i, a) { return a.indexOf(d) === i; }).length !== 4) { c.msg = S('Les 4 chiffres doivent être différents.', 'The 4 digits must be different.'); c.input = raw; l9Render(); return; }
+      if (!/^\d{4}$/.test(raw)) { c.msg = S('Entre 4 chiffres.', 'Enter 4 digits.'); c.input = raw; l9Render(); l9CodeFocus(); return; }
+      if (raw.split('').filter(function (d, i, a) { return a.indexOf(d) === i; }).length !== 4) { c.msg = S('Les 4 chiffres doivent être différents.', 'The 4 digits must be different.'); c.input = raw; l9Render(); l9CodeFocus(); return; }
       const clue = l9CodeClue(raw, c.secret);
-      c.tries.push({ g: raw, good: clue.good, bad: clue.bad });
+      c.tries.push({ g: raw, good: clue.good, bad: clue.bad, absent: clue.absent });
       c.input = ''; c.msg = '';
       if (raw === c.secret) { c.solved = true; L9.score++; }
-      else if (c.tries.length >= 6) { c.failed = true; if (l9LoseLife()) return; }
+      else if (c.tries.length >= L9_CODE_TRIES) { c.failed = true; if (l9LoseLife()) return; }
       l9Render();
+      l9CodeFocus();
     }
     function l9RenderCode() {
       const g = L9, c = g.code, gm = l9Mini('code');
@@ -24296,14 +24356,14 @@
           return '<span class="w-7 h-8 rounded-lg border flex items-center justify-center text-sm font-black ' + cls + '">' + d + '</span>';
         }).join('');
         return '<div class="flex items-center justify-between gap-2"><div class="flex gap-1">' + digits + '</div>' +
-          '<span class="text-[10px] font-bold text-slate-300">' + l9Esc(l9Fmt(S('{g} bien placé(s) · {b} mal placé(s)', '{g} right place · {b} wrong place'), { g: t.good, b: t.bad })) + '</span></div>';
+          '<span class="text-[10px] font-bold text-slate-300 text-right">' + l9Esc(l9Fmt(S('{g} bien placé(s) · {b} mal placé(s)', '{g} right place · {b} wrong place'), { g: t.good, b: t.bad })) + ((t.absent && t.absent.length) ? '<br><span class="text-slate-500">' + l9Esc(S('Absents : ', 'Absent: ')) + l9Esc(t.absent.join(', ')) + '</span>' : '') + '</span></div>';
       }).join('');
       const over = c.solved || c.failed;
       const status = c.solved ? S('Code trouvé !', 'Code found!') : c.failed ? l9Fmt(S('Perdu ! Le code était {s}.', 'Lost! The code was {s}.'), { s: c.secret }) : '';
       return head +
         '<div class="rounded-3xl bg-[#131a2a] border ' + (c.solved ? 'border-emerald-700/50' : c.failed ? 'border-rose-700/50' : 'border-slate-800') + ' p-4 flex flex-col gap-3 card-glow">' +
-        l9Help(S('Trouve le code secret de 4 chiffres (tous différents) en 6 essais maximum. Touche le champ, tape 4 chiffres, puis Valider. Vert = bon chiffre au bon endroit. Jaune = bon chiffre au mauvais endroit. Gris = chiffre absent du code. Tu as 150 secondes et 3 vies : un code perdu coûte une vie.', 'Find the secret 4-digit code (all different digits) in at most 6 tries. Tap the field, type 4 digits, then Check. Green = right digit in the right place. Amber = right digit in the wrong place. Grey = digit not in the code. You have 150 seconds and 3 lives: a lost code costs one life.')) +
-        '<p class="text-[10.5px] text-slate-400">' + l9Esc(S('Essais restants', 'Attempts left')) + ' : <b class="text-slate-100">' + Math.max(0, 6 - c.tries.length) + '</b></p>' +
+        l9Help(S('Trouve le code secret de 4 chiffres (tous différents) en 8 essais maximum. Touche le champ, tape 4 chiffres, puis Valider. Vert = bon chiffre au bon endroit. Jaune = bon chiffre au mauvais endroit. Gris = chiffre absent du code. Tu as 240 secondes et 3 vies : un code perdu coûte une vie.', 'Find the secret 4-digit code (all different digits) in at most 8 tries. Tap the field, type 4 digits, then Check. Green = right digit in the right place. Amber = right digit in the wrong place. Grey = digit not in the code. You have 240 seconds and 3 lives: a lost code costs one life.')) +
+        '<p class="text-[10.5px] text-slate-400">' + l9Esc(S('Essais restants', 'Attempts left')) + ' : <b class="text-slate-100">' + Math.max(0, L9_CODE_TRIES - c.tries.length) + '</b></p>' +
         (rows ? '<div class="flex flex-col gap-2">' + rows + '</div>' : '') +
         (c.msg ? '<p class="text-center text-[11px] font-bold text-amber-300">' + l9Esc(c.msg) + '</p>' : '') +
         (status ? '<p class="text-center text-[13px] font-extrabold ' + (c.solved ? 'text-emerald-300' : 'text-rose-300') + '">' + l9Esc(status) + '</p>' : '') +
@@ -24598,7 +24658,7 @@
             if (!L9.open || L9.game !== 'memory' || L9.view !== 'memory' || L9.ended) return;
             m.flipped = []; m.lock = false;
             l9Render();
-          }, 800);
+          }, 550);
         }
       } else l9Render();
     }
@@ -24611,7 +24671,7 @@
         const flipped = m.flipped.indexOf(idx) >= 0;
         const show = matched || flipped;
         const cls = matched ? 'bg-emerald-950/50 border-emerald-700/50 text-emerald-100' : flipped ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-white' : 'bg-[#0d1320] border-slate-700 text-slate-500 hover:border-slate-500';
-        const txt = show ? (c.kind === 'f' ? '<span class="text-[10.5px] font-black leading-tight">' + l9Esc(c.text) + '</span>' : '<span class="text-[9.5px] font-bold leading-tight">' + l9Esc(c.text) + '</span>') : '<span class="text-base">?</span>';
+        const txt = show ? (c.kind === 'f' ? '<span class="text-[10.5px] font-black leading-tight">' + l9Esc(c.text) + '</span>' : '<span class="text-[9.5px] font-bold leading-tight">' + l9Esc(c.text) + '</span>') : '<span class="text-base font-black leading-none">?</span>';
         return '<button type="button" data-l9-act="mem" data-l9-idx="' + idx + '" ' + (matched || m.lock ? 'disabled' : '') + ' class="min-h-[58px] p-1.5 rounded-2xl border flex items-center justify-center text-center transition active:scale-95 ' + cls + '">' + txt + '</button>';
       }).join('');
       return head +
@@ -27875,7 +27935,6 @@
     function l6CustomShow() {
       const s = L6.session;
       if (!s || !s.on || !s.list[s.idx]) { l6CustomEnd(); return; }
-      if (typeof sciGameAbort === 'function') { try { sciGameAbort(); } catch (e) {} }
       state.quizAnswered = false;
       state.quizNotice = false;
       const quiz = l6CqQuestion(s.list[s.idx]);
@@ -27883,7 +27942,6 @@
       if (state.activeView !== 'quiz') switchView('quiz');
       SCI_GAME.screen = 'training';
       if (typeof sciGameAbort === 'function') { try { sciGameAbort(); } catch (e) {} }
-      SCI_GAME.screen = 'training';
       if (typeof sciGameShow === 'function') sciGameShow(false);
       if (typeof sciGamePaintBar === 'function') sciGamePaintBar();
       renderQuizQuestion(quiz);
@@ -28962,9 +29020,44 @@
       const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
       const esc = s => escapeHtml(String(s == null ? '' : s));
+      function cleanNumText(v) {
+        let s = String(v == null ? '' : v).trim();
+        s = s.replace(/[\u2212\u2013\u2014]/g, '-').replace(/[\u00a0\u202f\u2009\u2007\u200b]/g, ' ').replace(/\s+/g, '');
+        s = s.replace(/^[a-zA-Z][=:]/, '').replace(/[%€$£]/g, '');
+        return s;
+      }
+      // Toutes les écritures acceptées pour une même valeur : décimale (virgule ou point),
+      // milliers (1.000 ou 1,000), fraction (3/4), signe moins unicode, espaces et unités.
+      function numValues(v) {
+        const s0 = cleanNumText(v);
+        const out = [];
+        const add = x => { if (isFinite(x) && out.indexOf(x) < 0) out.push(x); };
+        const frac = /^([-+]?\d+(?:[.,]\d+)?)\/([-+]?\d+(?:[.,]\d+)?)/.exec(s0);
+        if (frac) {
+          const a = parseFloat(frac[1].replace(',', '.'));
+          const b = parseFloat(frac[2].replace(',', '.'));
+          if (b !== 0) add(a / b);
+          return out;
+        }
+        const dec = /^[-+]?\d+(?:[.,]\d+)?/.exec(s0);
+        if (dec) add(parseFloat(dec[0].replace(',', '.')));
+        if (/^[-+]?\d{1,3}(?:[.,]\d{3})+$/.test(s0)) add(parseFloat(s0.replace(/[.,]/g, '')));
+        return out;
+      }
       function num(v) {
-        const x = parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/\s/g, ''));
-        return isFinite(x) ? x : NaN;
+        const vals = numValues(v);
+        return vals.length ? vals[0] : NaN;
+      }
+      // Filet de sécurité : le message d'erreur ne montre jamais une réponse identique à la saisie.
+      function showWrongAnswer(answer, shown, input, unit) {
+        const u = norm(String(input == null ? '' : input));
+        const sh = norm(String(shown == null ? '' : shown));
+        const uv = numValues(input);
+        const sv = numValues(shown);
+        let same = !!u && u === sh;
+        if (!same && uv.length && sv.length) same = uv.some(a => sv.some(b => Math.abs(a - b) <= Math.max(0.0051, Math.abs(b) * 1e-9)));
+        if (!same) return shown;
+        return fmtSmart(answer, 6) + (unit ? ' ' + unit : '');
       }
       function fmt(n, digits) {
         if (!isFinite(n)) return '—';
@@ -31199,19 +31292,19 @@
         const c = rt.calc;
         if (!c.running || c.locked || !c.q) return;
         if (c.input === '' || c.input === '-') return;
-        const val = num(c.input);
-        if (!isFinite(val)) return;
-        const good = matchesAnswer(c.q.answer, val);
+        const vals = numValues(c.input);
+        if (!vals.length) return;
+        const good = vals.some(v => matchesAnswer(c.q.answer, v));
         c.locked = true;
         statsTrack('calc', good);
         const msAns = Math.max(1, Math.round(performance.now() - (c.qStartAt || performance.now())));
         if (typeof l12RecordTime === 'function') { try { l12RecordTime('calc-' + c.mode, 'Calcul mental', msAns); } catch (e) {} }
         calcAdaptiveNote(good);
         if (good) { c.score++; calcReviewResolve(c.q.text); c.feedback = { ok: true, text: t('mathCalcCorrect') }; }
-        else { c.errors++; calcReviewAdd(c.q); c.feedback = { ok: false, text: t('mathCalcWrong', { a: fmt(c.q.answer, 3) }) }; }
+        else { c.errors++; calcReviewAdd(c.q); const shown = fmt(c.q.answer, 3); c.feedback = { ok: false, text: t('mathCalcWrong', { a: showWrongAnswer(c.q.answer, shown, c.input, '') }) }; }
         renderCalc();
         if (typeof l13SpeakCalcFeedback === 'function') { try { l13SpeakCalcFeedback(c.feedback, c.q ? c.q.answer : ''); } catch (e) {} }
-        c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, good ? 480 : 1100);
+        c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, good ? 240 : 650);
       }
       function calcTimeout() {
         const c = rt.calc;
@@ -31225,11 +31318,16 @@
         c.feedback = { ok: false, text: t('mathCalcTimeout', { a: fmt(c.q.answer, 3) }) };
         renderCalc();
         if (typeof l13SpeakCalcFeedback === 'function') { try { l13SpeakCalcFeedback(c.feedback, c.q ? c.q.answer : ''); } catch (e) {} }
-        c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, 1300);
+        c.waitId = setTimeout(() => { c.waitId = null; if (c !== rt.calc) return; calcAfterAnswer(); }, 800);
       }
       function calcKey(k) {
         const c = rt.calc;
-        if (!c.running || c.locked) return;
+        if (!c.running) return;
+        // Pendant le court retour visuel, toute touche passe immédiatement à la question suivante.
+        if (c.locked) {
+          if (c.waitId && (k === 'ok' || k === 'back' || /^[0-9]$/.test(k))) { clearTimeout(c.waitId); c.waitId = null; calcAfterAnswer(); }
+          return;
+        }
         if (k === 'ok') { calcSubmit(); return; }
         if (k === 'back') { c.input = c.input.slice(0, -1); }
         else if (k === '-') {
@@ -31279,18 +31377,32 @@
         if (!m) { done(); return; }
         cancelCountdown();
         m.classList.remove('hidden');
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          cancelCountdown();
+          m.removeEventListener('click', finish);
+          m.removeEventListener('pointerdown', finish);
+          closeModal();
+          done();
+        };
         const show = txt => {
           m.innerHTML = `<div class="text-center flex flex-col items-center gap-2"><p class="text-[12px] font-bold uppercase tracking-widest text-fuchsia-300">${esc(t('mathGetReady'))}</p><p class="text-7xl font-black text-white leading-none">${esc(txt)}</p></div>`;
         };
         const step = n => {
+          if (finished) return;
           if (n === 0) {
             show(t('mathGo'));
-            rt.countdownTimers.push(setTimeout(() => { closeModal(); done(); }, 520));
+            rt.countdownTimers.push(setTimeout(finish, 260));
             return;
           }
           show(String(n));
-          rt.countdownTimers.push(setTimeout(() => step(n - 1), 720));
+          rt.countdownTimers.push(setTimeout(() => step(n - 1), 460));
         };
+        // Un toucher ou un clic passe tout de suite le décompte.
+        m.addEventListener('click', finish);
+        m.addEventListener('pointerdown', finish);
         step(3);
       }
       function openSurvivalRules() {
@@ -31509,9 +31621,9 @@
         const st = rt.problems;
         const p = st.current;
         if (!p || st.solved) return;
-        const val = num(st.input);
-        if (!isFinite(val)) { st.feedback = t('mathProblemNoAnswer'); st.feedbackOk = false; renderProblems(); return; }
-        const okAns = matchesAnswer(p.answer, val);
+        const vals = numValues(st.input);
+        if (!vals.length) { st.feedback = t('mathProblemNoAnswer'); st.feedbackOk = false; renderProblems(); return; }
+        const okAns = vals.some(v => matchesAnswer(p.answer, v));
         if (!st.tried) { st.tried = true; statsTrack('problems', okAns); }
         if (okAns) {
           st.solved = true; st.feedbackOk = true; st.feedback = t('mathProblemCorrect');
@@ -31521,7 +31633,7 @@
           showToast(t('mathProblemCorrect'));
         } else {
           st.feedbackOk = false;
-          st.feedback = t('mathProblemWrong', { a: answerLabel(p) });
+          st.feedback = t('mathProblemWrong', { a: showWrongAnswer(p.answer, answerLabel(p), st.input, p.unit) });
         }
         renderProblems();
       }
@@ -31704,12 +31816,12 @@
         const d = rt.daily;
         if (!d.items || d.next) return;
         const item = d.items[d.step];
-        const val = num(d.input);
-        if (!isFinite(val)) return;
-        const ok = matchesAnswer(item.answer, val);
+        const vals = numValues(d.input);
+        if (!vals.length) return;
+        const ok = vals.some(v => matchesAnswer(item.answer, v));
         d.ok = ok;
         statsTrack('daily', ok);
-        d.feedback = ok ? t('mathDailyCorrect') : t('mathDailyWrong', { a: answerLabel(item) });
+        d.feedback = ok ? t('mathDailyCorrect') : t('mathDailyWrong', { a: showWrongAnswer(item.answer, answerLabel(item), d.input, item.unit) });
         d.next = true;
         if (ok) d.correct++;
         else d.lives = Math.max(0, d.lives - 1);
@@ -33232,28 +33344,16 @@
         if (m) m.classList.add('hidden');
       }
       function syncNav() {
-        const isMath = rt.page === 'maths';
+        // Navigation unifiée : la barre commune reste toujours visible, même sur les vues maths.
         const sciNav = document.getElementById('sci-nav');
-        const mathNav = document.getElementById('math-nav');
-        if (sciNav) sciNav.classList.toggle('hidden', isMath);
-        if (mathNav) mathNav.classList.toggle('hidden', !isMath);
+        if (sciNav) sciNav.classList.remove('hidden');
         const catBar = document.getElementById('category-bar');
-        if (catBar) catBar.classList.toggle('hidden', isMath);
-        const hint = document.getElementById('math-header-hint');
-        if (hint) hint.classList.toggle('hidden', !isMath);
+        if (catBar) catBar.classList.remove('hidden');
         const rev = document.getElementById('btn-open-review');
-        if (rev) rev.style.display = isMath ? 'none' : '';
+        if (rev) rev.style.display = '';
         const fav = document.getElementById('btn-toggle-favorites');
-        if (fav) fav.style.display = isMath ? 'none' : '';
+        if (fav) fav.style.display = '';
         setPageLabels();
-        NAV_TABS.forEach(pair => {
-          const el = document.getElementById(pair[0]);
-          if (!el) return;
-          const active = isMath && state.activeView === pair[1];
-          el.className = 'flex flex-col items-center justify-center py-1 rounded-xl transition ' + (active
-            ? 'bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-500/35 text-xs font-bold'
-            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent text-xs font-semibold');
-        });
       }
       function renderView(viewName) {
         if (viewName === 'math-feed') feedEnsure();
@@ -33485,6 +33585,7 @@
         });
         const mathModal = document.getElementById('math-modal');
         if (mathModal) mathModal.addEventListener('click', e => {
+          if (e.target === mathModal && !(rt.countdownTimers && rt.countdownTimers.length)) { closeModal(); return; }
           const btn = e.target.closest('[data-math-modal]');
           if (!btn) return;
           const a = btn.getAttribute('data-math-modal');
