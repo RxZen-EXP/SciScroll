@@ -1,0 +1,46 @@
+# SciFlash — journal des actions
+# version 2.67.0 · mise à jour 2026-12-24 · build a963289e20fc2b73a1a13b8c3e950c87ee5989b564131e3d8a331786e3f623ca
+# session 2026-12-26 12:18:11.545 · 43 ligne(s)
+2026-12-26 12:18:11.545 | APP | Lancement SciFlash V 2.67.0 | build a963289e20fc2b73 · about:
+2026-12-26 12:18:11.546 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-26 12:18:11.546 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-26 12:18:11.546 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-26 12:18:11.799 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-26 12:18:11.893 | INFO | Thèmes débloqués | Pointillés
+2026-12-26 12:18:11.949 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-26 12:18:11.972 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-26 12:18:11.972 | APP | Ajouts v2.11 prêts
+2026-12-26 12:18:11.978 | APP | v2.18 prêt | 50 ajouts
+2026-12-26 12:18:11.980 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-26 12:18:12.011 | INFO | Voix | voix en ligne
+2026-12-26 12:18:12.500 | AUTO | Recherche d’une mise à jour
+2026-12-26 12:18:12.950 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 449 ms
+2026-12-26 12:18:21.993 | CLIC | button #nav-tab-molecules · Molécules
+2026-12-26 12:18:22.436 | CLIC | button #nav-tab-tools · Outils
+2026-12-26 12:18:25.854 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 52 ms
+2026-12-26 12:18:30.945 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-26 12:18:32.462 | CLIC | button Labo
+2026-12-26 12:18:34.365 | CLIC | button Progrès
+2026-12-26 12:18:36.036 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 57 ms
+2026-12-26 12:18:41.149 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 88 ms
+2026-12-26 12:18:46.278 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 96 ms
+2026-12-26 12:18:51.382 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-26 12:18:56.519 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 91 ms
+2026-12-26 12:19:01.659 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 92 ms
+2026-12-26 12:19:06.775 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 83 ms
+2026-12-26 12:19:07.366 | CLIC | button #nav-tab-molecules · Molécules
+2026-12-26 12:19:07.924 | CLIC | button #nav-tab-elements · Tableau périodique
+2026-12-26 12:19:11.873 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-26 12:19:17.000 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 94 ms
+2026-12-26 12:19:22.177 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 129 ms
+2026-12-26 12:20:22.474 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 250 ms
+2026-12-26 12:21:22.718 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 198 ms
+2026-12-26 12:21:58.994 | CLIC | button Zinc (Zn), Numéro atomique 30
+2026-12-26 12:22:08.972 | CLIC | button #btn-atom-back · Retour
+2026-12-26 12:22:16.376 | CLIC | button Cadmium (Cd), Numéro atomique 48
+2026-12-26 12:22:22.825 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2026-12-26 12:23:23.043 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 197 ms
+2026-12-26 12:24:23.253 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 186 ms
+2026-12-26 12:25:23.504 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 228 ms
+2026-12-26 12:25:32.563 | CLIC | button #nav-tab-feed · Feed
+2026-12-26 12:25:41.678 | AUTO | Application en arrière-plan
