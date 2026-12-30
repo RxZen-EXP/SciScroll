@@ -1,0 +1,58 @@
+# SciFlash — journal des actions
+# version 2.67.0 · mise à jour 2026-12-24 · build a963289e20fc2b73a1a13b8c3e950c87ee5989b564131e3d8a331786e3f623ca
+# session 2026-12-30 08:37:58.411 · 55 ligne(s)
+2026-12-30 08:37:58.411 | APP | Lancement SciFlash V 2.67.0 | build a963289e20fc2b73 · about:
+2026-12-30 08:37:58.411 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2026-12-30 08:37:58.412 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2026-12-30 08:37:58.412 | APP | Voix | pas de voix navigateur · voix en ligne
+2026-12-30 08:37:58.669 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2026-12-30 08:37:58.911 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2026-12-30 08:37:58.983 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2026-12-30 08:37:58.983 | APP | Ajouts v2.11 prêts
+2026-12-30 08:37:58.989 | APP | v2.18 prêt | 50 ajouts
+2026-12-30 08:37:58.991 | APP | v2.22 prêt | 25 ajouts livrés
+2026-12-30 08:37:59.026 | INFO | Voix | voix en ligne
+2026-12-30 08:37:59.433 | AUTO | Recherche d’une mise à jour
+2026-12-30 08:37:59.942 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 509 ms
+2026-12-30 08:38:12.753 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2026-12-30 08:38:18.001 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 193 ms
+2026-12-30 08:38:23.108 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-30 08:38:28.233 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-30 08:38:33.367 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2026-12-30 08:38:38.479 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-30 08:38:43.596 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2026-12-30 08:38:48.696 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 59 ms
+2026-12-30 08:38:53.812 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2026-12-30 08:38:58.922 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2026-12-30 08:39:04.046 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 72 ms
+2026-12-30 08:39:09.164 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2026-12-30 08:40:09.636 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 419 ms
+2026-12-30 08:41:09.762 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 64 ms
+2026-12-30 08:42:09.991 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 179 ms
+2026-12-30 08:42:35.659 | CLIC | button #nav-tab-games · Jeux
+2026-12-30 08:42:41.469 | CLIC | button 🗓️ Défi du jour 10 questions, 1 seul essai par jour.
+2026-12-30 08:42:44.400 | CLIC | button Commencer le défi (1 essai)
+2026-12-30 08:42:47.061 | CLIC | button C 70
+2026-12-30 08:42:48.278 | CLIC | button Question suivante
+2026-12-30 08:42:50.760 | CLIC | button C Mars
+2026-12-30 08:42:51.811 | CLIC | button Question suivante
+2026-12-30 08:43:01.908 | CLIC | button B 30
+2026-12-30 08:43:03.153 | CLIC | button Question suivante
+2026-12-30 08:43:08.930 | CLIC | button A 300 000 km/s
+2026-12-30 08:43:09.743 | CLIC | button Question suivante
+2026-12-30 08:43:10.426 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 389 ms
+2026-12-30 08:43:18.612 | CLIC | button A 324
+2026-12-30 08:43:19.460 | CLIC | button Question suivante
+2026-12-30 08:43:22.638 | CLIC | button A Mercure
+2026-12-30 08:43:23.222 | CLIC | button Question suivante
+2026-12-30 08:44:00.431 | CLIC | button C 40
+2026-12-30 08:44:10.651 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 196 ms
+2026-12-30 08:44:16.534 | CLIC | button Question suivante
+2026-12-30 08:44:22.496 | CLIC | button B Le volt
+2026-12-30 08:44:24.918 | CLIC | button Question suivante
+2026-12-30 08:44:27.629 | CLIC | button A 10
+2026-12-30 08:44:28.469 | CLIC | button Question suivante
+2026-12-30 08:44:31.213 | CLIC | button A Le cœur
+2026-12-30 08:44:31.745 | CLIC | button Voir mon score
+2026-12-30 08:44:32.026 | CLIC | Page | zone sans bouton
+2026-12-30 08:44:38.633 | AUTO | Application en arrière-plan
