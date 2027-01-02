@@ -1,0 +1,40 @@
+# SciFlash — journal des actions
+# version 2.68.5 · mise à jour 2027-01-02 · build cee3a22d5a4142bc7417d8ecdce7758b815b981f08910ca0982e0971ddf415e5
+# session 2027-01-02 12:41:48.540 · 37 ligne(s)
+2027-01-02 12:41:48.540 | APP | Lancement SciFlash V 2.68.5 | build cee3a22d5a4142bc · about:
+2027-01-02 12:41:48.541 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2027-01-02 12:41:48.541 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2027-01-02 12:41:48.541 | APP | Voix | pas de voix navigateur · voix en ligne
+2027-01-02 12:41:48.641 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2027-01-02 12:41:48.703 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2027-01-02 12:41:48.723 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2027-01-02 12:41:48.724 | APP | Ajouts v2.11 prêts
+2027-01-02 12:41:48.728 | APP | v2.18 prêt | 50 ajouts
+2027-01-02 12:41:48.730 | APP | v2.22 prêt | 25 ajouts livrés
+2027-01-02 12:41:48.782 | INFO | Voix | voix en ligne
+2027-01-02 12:41:49.341 | AUTO | Recherche d’une mise à jour
+2027-01-02 12:41:49.755 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 413 ms
+2027-01-02 12:41:53.258 | CLIC | button #nav-tab-feed · Feed
+2027-01-02 12:42:02.723 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2027-01-02 12:42:06.031 | CLIC | button #btn-next · Suivant • Nouvelle info
+2027-01-02 12:42:07.838 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 73 ms
+2027-01-02 12:42:11.576 | RESEAU | POST generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent → 200 | 5532 ms
+2027-01-02 12:42:12.218 | RESEAU | GET fr.wikipedia.org/w/api.php → 200 | 629 ms
+2027-01-02 12:42:12.260 | AUTO | Carte affichée | La catalyse enzymatique : le secret de la vitesse chimique · Chimie
+2027-01-02 12:42:12.947 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2027-01-02 12:42:18.058 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 84 ms
+2027-01-02 12:42:23.182 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 78 ms
+2027-01-02 12:42:28.308 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 80 ms
+2027-01-02 12:42:33.420 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2027-01-02 12:42:38.519 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 68 ms
+2027-01-02 12:42:43.660 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 93 ms
+2027-01-02 12:42:48.788 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 79 ms
+2027-01-02 12:42:53.903 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 70 ms
+2027-01-02 12:42:59.046 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 121 ms
+2027-01-02 12:43:59.144 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 76 ms
+2027-01-02 12:44:00.205 | CLIC | Page | zone sans bouton
+2027-01-02 12:44:01.593 | CLIC | button #nav-tab-games · Jeux
+2027-01-02 12:44:04.089 | CLIC | Page | zone sans bouton
+2027-01-02 12:44:04.663 | CLIC | Page | zone sans bouton
+2027-01-02 12:44:11.734 | CLIC | button ✅ IA Vrai/Faux Des affirmations à juger, générées par l’IA.
+2027-01-02 12:44:14.518 | AUTO | Application en arrière-plan
