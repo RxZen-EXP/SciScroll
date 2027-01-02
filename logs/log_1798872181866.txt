@@ -1,0 +1,34 @@
+# SciFlash — journal des actions
+# version 2.68.5 · mise à jour 2027-01-02 · build cee3a22d5a4142bc7417d8ecdce7758b815b981f08910ca0982e0971ddf415e5
+# session 2027-01-02 07:41:54.721 · 31 ligne(s)
+2027-01-02 07:41:54.721 | APP | Lancement SciFlash V 2.68.5 | build cee3a22d5a4142bc · about:
+2027-01-02 07:41:54.722 | APP | Appareil | Mozilla/5.0 (Linux; Android 16; SM-A165F Build/BP4A.251205.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/159.0.8154.107 Mobile Safari/537.36
+2027-01-02 07:41:54.722 | APP | Écran | 384×832 · 2.8125× · fr-FR · en ligne
+2027-01-02 07:41:54.722 | APP | Voix | pas de voix navigateur · voix en ligne
+2027-01-02 07:41:54.772 | AUTO | Carte affichée | L'intrication quantique : quand deux particules ne forment plus qu'une · Physique Quantique
+2027-01-02 07:41:54.828 | AUTO | Reprise de la dernière carte | L'intrication quantique : quand deux particules ne forment plus qu'une
+2027-01-02 07:41:54.850 | AUTO | Voix préparée | lecture manuelle · fr-FR
+2027-01-02 07:41:54.850 | APP | Ajouts v2.11 prêts
+2027-01-02 07:41:54.854 | APP | v2.18 prêt | 50 ajouts
+2027-01-02 07:41:54.855 | APP | v2.22 prêt | 25 ajouts livrés
+2027-01-02 07:41:54.915 | INFO | Voix | voix en ligne
+2027-01-02 07:41:55.473 | AUTO | Recherche d’une mise à jour
+2027-01-02 07:41:55.532 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 56 ms
+2027-01-02 07:41:58.079 | AUTO | Fenêtre des nouveautés affichée | 2.68.5
+2027-01-02 07:42:01.212 | CLIC | button #sfx-whatsnew-ok · Compris
+2027-01-02 07:42:05.813 | CLIC | button #nav-tab-molecules · Molécules
+2027-01-02 07:42:09.073 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 299 ms
+2027-01-02 07:42:13.488 | CLIC | button #nav-tab-games · Jeux
+2027-01-02 07:42:14.169 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 69 ms
+2027-01-02 07:42:18.208 | CLIC | button 🎮 Mini-jeux Jeux rapides : sciences, maths, mémoire, réflexes.
+2027-01-02 07:42:19.269 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 74 ms
+2027-01-02 07:42:24.365 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2027-01-02 07:42:29.459 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 75 ms
+2027-01-02 07:42:34.571 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 92 ms
+2027-01-02 07:42:39.661 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 62 ms
+2027-01-02 07:42:44.747 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 66 ms
+2027-01-02 07:42:49.847 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 82 ms
+2027-01-02 07:42:54.178 | CLIC | button ✦ Nouveaux mini-jeux (19) Ouvrir → Catalogue en grille : molécule à co
+2027-01-02 07:42:54.969 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 100 ms
+2027-01-02 07:43:00.105 | RESEAU | GET raw.githubusercontent.com/RxZen-EXP/SciScroll/main/latest.json → 200 | 115 ms
+2027-01-02 07:43:01.848 | AUTO | Application en arrière-plan
